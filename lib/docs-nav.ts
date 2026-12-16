@@ -1,0 +1,203 @@
+/**
+ * The docs site's navigation: the header links, the sidebar groups and every page
+ * the docs router builds. Site-only; the CLI never ships it.
+ */
+
+export interface DocsPage {
+  title: string
+  href: string
+  description: string
+  /** The browser tab and search title, when the page's own title is not what people search for. */
+  metaTitle?: string
+  /**
+   * The search result's description (150 to 160 characters), when the lead under the
+   * title is shorter than a search engine wants. The lead stays the visible line.
+   */
+  metaDescription?: string
+  /** Built and reachable by its URL, but left out of the sidebar. */
+  hidden?: boolean
+  /** This page's design in the Paper file, linked beside Copy page. */
+  paper?: string
+}
+
+export interface DocsGroup {
+  title: string
+  pages: DocsPage[]
+}
+
+export const docsGroups: DocsGroup[] = [
+  {
+    title: "Getting started",
+    pages: [
+      {
+        title: "Introduction",
+        href: "/docs",
+        metaTitle: "Introduction to YolkUI, React components on Base UI",
+        description: "Accessible React components on Base UI and Tailwind CSS. You copy each one into your project with the CLI, and from then on the code is yours to change.",
+      },
+      {
+        title: "Installation",
+        href: "/docs/installation",
+        description: "Install YolkUI in a Next.js or Vite project with Tailwind CSS v4. Run init once, then add any component with one command and change its code as you like.",
+      },
+      {
+        title: "Theming",
+        href: "/docs/theming",
+        description: "The theme is a set of CSS variables in your CSS file, for light and dark mode. Change a color, add one, set the radius and fonts, or paste a shadcn theme.",
+        metaTitle: "Theming: colors, dark mode and radius · YolkUI",
+        metaDescription: "Theme React components with CSS variables and Tailwind CSS v4: change or add a color, set up dark mode, change the radius and fonts, or paste a shadcn theme.",
+      },
+      {
+        title: "Accessibility",
+        href: "/docs/accessibility",
+        description: "How YolkUI components work with a keyboard, screen readers, WCAG AA contrast, right to left and Windows High Contrast, how I test them, and the known gaps.",
+        metaTitle: "Accessibility: keyboard, screen readers, WCAG · YolkUI",
+      },
+      {
+        title: "CLI",
+        href: "/docs/cli",
+        description: "The YolkUI CLI sets up your project and copies components into it. Three commands, init, add and list, plus options for CI, AI agents and other registries.",
+      },
+    ],
+  },
+  {
+    title: "Foundations",
+    pages: [
+      {
+        title: "Colors",
+        href: "/docs/colors",
+        description: "Every color token in light and dark mode, with the contrast of each pair. Every text pair passes WCAG AA, and a test checks them whenever a value changes.",
+        metaTitle: "Colors: theme tokens and contrast · YolkUI",
+        paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-6-0/R0O-0",
+      },
+      {
+        title: "Typography",
+        href: "/docs/typography",
+        description: "The text roles YolkUI components use. One class sets the size, line height, weight and tracking, and each role points at a step of Tailwind's type scale.",
+        metaTitle: "Typography: text roles for Tailwind CSS · YolkUI",
+        paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-7-0/VHK-0",
+      },
+      {
+        title: "Radius",
+        href: "/docs/radius",
+        description: "Tailwind's border radius steps, written as multiples of one CSS variable, so a single value rounds every corner. With the components that use each step.",
+        metaTitle: "Radius: the border radius scale · YolkUI",
+        paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-8-0/W50-0",
+      },
+      {
+        title: "Shadows",
+        href: "/docs/shadows",
+        description: "One shadow for menus and popups, a deeper one for dialogs, and the soft shadows that give fields and buttons their edge, each with a light and a dark value.",
+        metaTitle: "Shadows: elevation and soft edges · YolkUI",
+        paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-9-0/WQV-0",
+      },
+      {
+        title: "Icons",
+        href: "/docs/icons",
+        description: "The glyphs inside components are Lucide's shapes, written into each file, so nothing needs an icon package. Icons you add from lucide-react match them.",
+        metaTitle: "Icons: Lucide glyphs in React components · YolkUI",
+        paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-A-0/10GN-0",
+      },
+    ],
+  },
+  {
+    title: "Components",
+    pages: [
+      {
+        title: "All components",
+        href: "/docs/components",
+        description: "Every YolkUI component on one page: buttons, form controls, menus, dialogs, navigation and feedback, each built on Base UI and styled with Tailwind CSS v4.",
+        metaTitle: "React component list: forms, menus, dialogs · YolkUI",
+      },
+      { title: "Accordion", href: "/docs/components/accordion", description: "Headings that each open the section under them: questions and answers, settings, filters.", metaDescription: "A React accordion for FAQs, settings and filters: one or several sections open, disabled items and browser search, built on Base UI and Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-F-0/1MQS-0" },
+      { title: "Alert", href: "/docs/components/alert", description: "A message in the page, where it applies: a notice, a success, a warning or an error, with buttons and a close.", metaDescription: "A React alert for notices, successes, warnings and errors inside the page, with buttons, a close button and a tinted style. Examples, API and screen readers.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-G-0/1MPB-0" },
+      { title: "Alert Dialog", href: "/docs/components/alert-dialog", description: "Asks before something that cannot be undone; a click outside never closes it.", metaDescription: "A React alert dialog that asks before a delete or another step that cannot be undone: layouts, sizes, an icon and a loading state. On Base UI and Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-H-0/1IQR-0" },
+      { title: "Avatar", href: "/docs/components/avatar", description: "A photo with initials as the fallback, a status badge and overlapping groups.", metaDescription: "A React avatar with a photo, initials as the fallback, a status dot and overlapping groups, in five sizes. Built on Base UI and Tailwind CSS, with the API.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-I-0/1MMD-0" },
+      { title: "Badge", href: "/docs/components/badge", description: "A status or category label in solid, subtle, outline or dot emphasis.", metaDescription: "A React badge for a status, a category or a count: five tones, solid, subtle, outline or dot, two sizes, a pill shape and links. Built with Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-J-0/1MKW-0" },
+      { title: "Breadcrumb", href: "/docs/components/breadcrumb", description: "The path from the top of a site to the current page, each step a link back.", metaDescription: "A React breadcrumb that shows the path to the current page: icons, a custom separator, a collapsed middle, long paths and router links. Built on Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-K-0/1OI7-0" },
+      { title: "Button", href: "/docs/components/button", description: "A button or a link styled as one, with sizes, variants, icons and a loading state that keeps its width.", metaDescription: "A React button in eleven variants and four sizes, with icons, a pill shape, a loading state that keeps its width and a disabled state that keeps focus.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-L-0/12WJ-0" },
+      { title: "Button Group", href: "/docs/components/button-group", description: "Joins buttons and fields into one control, with separators that match each button.", metaDescription: "A React button group that joins buttons and fields into one control: split buttons, separators, vertical groups and a search input with its submit button.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-M-0/15Q6-0" },
+      { title: "Calendar", href: "/docs/components/calendar", description: "A month of days to pick a date or a range, with days nobody can pick.", metaTitle: "React Calendar and date picker \u00b7 YolkUI", metaDescription: "A React calendar and date picker: pick a date, several dates or a range, disable days, jump to a month and year, show week numbers. Built on react-day-picker.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-N-0/1PH7-0" },
+      { title: "Card", href: "/docs/components/card", description: "A container with header, content and footer that share one edge.", metaDescription: "A React card with a header, content and footer: a small size, images at the top or bottom, footer buttons and dividers, with live examples and the full API.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-O-0/1MNU-0" },
+      { title: "Checkbox", href: "/docs/components/checkbox", description: "An on/off choice, mixed for a parent over a group.", metaDescription: "A React checkbox for forms: checked, unchecked and mixed, groups with a parent, and invalid, disabled and read-only states. Built on Base UI and Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-P-0/1H2P-0" },
+      { title: "Combobox", href: "/docs/components/combobox", description: "A field you type into to filter a list, with chips for several values.", metaTitle: "React Combobox and autocomplete \u00b7 YolkUI", metaDescription: "A React combobox and autocomplete: type to filter a list, pick one value or several as chips, with groups, sizes and read-only. Built on Base UI and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-Q-0/1H18-0" },
+      { title: "Context Menu", href: "/docs/components/context-menu", description: "A menu of actions on whatever was right-clicked or long-pressed.", metaDescription: "A React context menu for right click and long press: icons, shortcuts, checkbox and radio items, submenus and a menu per row. Built on Base UI and Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-R-0/1IKV-0" },
+      { title: "Dialog", href: "/docs/components/dialog", description: "A window over the page that holds focus until it closes: a form, a confirmation, details.", metaDescription: "A React dialog (modal) for forms, settings and details: scrolling content, one dialog for many triggers, unsaved changes and focus control. Built on Base UI.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-S-0/1IPA-0" },
+      { title: "Dropdown Menu", href: "/docs/components/dropdown-menu", description: "A menu of actions opened from a button: icons, shortcuts, check and radio items, submenus.", metaDescription: "A React dropdown menu opened from a button: icons, keyboard shortcuts, checkbox and radio items, submenus and link items. Built on Base UI and Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-T-0/1IH2-0" },
+      { title: "Field", href: "/docs/components/field", description: "Label, description and error message wired to a field, and a fieldset with its legend.", metaDescription: "A React form field that wires a label, a description and an error to its control: horizontal layout, fieldsets, validation, react-hook-form. Built on Base UI.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-U-0/1GH7-0" },
+      { title: "Input", href: "/docs/components/input", description: "Text, password, search and file fields in four sizes.", metaDescription: "A React input for text, email, password, search, numbers and files: four sizes, a pill shape, states and web form fields. Built on Base UI and Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-V-0/18MU-0" },
+      { title: "Input Group", href: "/docs/components/input-group", description: "The field surface: an input with text, icons or buttons at either end.", metaDescription: "A React input group: a text field with icons, text or buttons inside one shape, such as a URL prefix, a copy button or a search icon. Built with Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-W-0/19SQ-0" },
+      { title: "Label", href: "/docs/components/label", description: "A plain label for a control outside a Field.", metaDescription: "A React label for a control outside a form field: point it at the control with htmlFor, and it fades with a disabled checkbox or radio. Built with Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-X-0/1GQE-0" },
+      { title: "Native Select", href: "/docs/components/native-select", description: "The browser's own select, styled: the system's list on every device.", metaDescription: "A React native select: the browser's own list, styled, with three variants, four sizes, placeholders, option groups and an invalid state. Built on Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-Y-0/18D4-0" },
+      { title: "Navigation Menu", href: "/docs/components/navigation-menu", description: "The row of links at the top of a site; some items open a panel of more links.", metaDescription: "A React navigation menu for a site header: links and panels of links, the current page, a vertical menu, two levels, sticky headers, phones. Built on Base UI.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-Z-0/1P8G-0" },
+      { title: "Pagination", href: "/docs/components/pagination", description: "Links to the pages of a long list: Previous, the page numbers, Next.", metaDescription: "A React pagination with Previous, page numbers and Next: links in the URL, many pages, four sizes, a compact row for narrow places and router links. Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-10-0/1OQY-0" },
+      { title: "Popover", href: "/docs/components/popover", description: "A small panel opened from a button: a short form, settings or a date picker, with the page usable around it.", metaDescription: "A React popover: a small panel opened from a button for a short form, settings or a date picker, with alignment, sides and close buttons. Base UI and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-11-0/1IMC-0" },
+      { title: "Progress", href: "/docs/components/progress", description: "How much of a task is done, as a bar with a label and a value; a sliding piece when nobody knows how long.", metaDescription: "A React progress bar with a label and a value: success and failed tones, an indeterminate state, your own range and words. Built on Base UI and Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-12-0/1M3H-0" },
+      { title: "Radio Group", href: "/docs/components/radio-group", description: "One choice from a short list, named by a legend.", metaDescription: "A React radio group for one choice out of a few: descriptions, a horizontal row, invalid, disabled and read-only states. Built on Base UI and Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-13-0/1H46-0" },
+      { title: "Segmented Control", href: "/docs/components/segmented-control", description: "Picks one value from a few and is never empty; the selection slides between equal-width items.", metaDescription: "A React segmented control that picks one of a few values: sizes, a pill shape, full width, icons and right to left. Built on Base UI's radio group and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-14-0/1JMP-0" },
+      {
+        title: "Select",
+        href: "/docs/components/select",
+        description: "Picks one value from a list that opens over the trigger, the chosen item in place.",
+        metaDescription: "An accessible React select on Base UI and Tailwind CSS: one or several values, groups, long lists and form validation, with keyboard and screen reader support.",
+        paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-15-0/QSW-0",
+      },
+      { title: "Slider", href: "/docs/components/slider", description: "A value picked by dragging along a line: one thumb for a number, two for a range.", metaDescription: "A React slider for one value or a range: steps, marks with words, a vertical track, form fields and right to left. Built on Base UI and Tailwind CSS v4.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-16-0/1JR4-0" },
+      { title: "Switch", href: "/docs/components/switch", description: "A setting that turns on or off and takes effect at once.", metaDescription: "A React switch for settings that take effect at once: a settings list, controlled state, two sizes, invalid, disabled and read-only. Base UI and Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-17-0/1H5N-0" },
+      { title: "Tabs", href: "/docs/components/tabs", description: "Switches the panel below it; each tab hugs its label and the selection slides between them.", metaDescription: "React tabs that switch panels of content: four sizes, a pill shape, a line variant, vertical tabs, scrollable tabs and icons. Built on Base UI and Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-18-0/1JO6-0" },
+      { title: "Textarea", href: "/docs/components/textarea", description: "A multi-line field that grows with its content.", metaDescription: "A React textarea for several lines of text that grows with its content: rows set its height, plus invalid, disabled and read-only states. Built on Tailwind CSS.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-19-0/1G1B-0" },
+      { title: "Toast", href: "/docs/components/toast", description: "A short message at the edge of the screen that leaves by itself: saved, sent, failed, undo.", metaTitle: "React Toast notification component \u00b7 YolkUI", metaDescription: "A React toast notification for short messages: success and error types, an Undo action, promise toasts, durations and stacking. Built on Base UI and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-1A-0/1OZP-0" },
+      { title: "Toggle", href: "/docs/components/toggle", description: "A button that stays pressed: bold in a toolbar, a pinned item, a filter.", metaDescription: "A React toggle button that stays pressed (Bold, Mute, Pin): outline and ghost variants, four sizes and filled icons for an item's state. Base UI and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-1B-0/1JJR-0" },
+      { title: "Toggle Group", href: "/docs/components/toggle-group", description: "Toggles that work as one: one tab stop, arrow keys between items, one or several on.", metaDescription: "A React toggle group for text alignment and formatting: one or several pressed, joined or apart, vertical, four sizes and filled icons. Base UI and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-1C-0/1JL8-0" },
+      { title: "Toolbar", href: "/docs/components/toolbar", description: "Buttons, toggles and toggle groups in one row: one tab stop, arrow keys across them all.", metaDescription: "A React toolbar for a row of tools: one Tab stop and arrow keys across buttons, toggles and menus, three variants, vertical rails, overflow. Built on Base UI.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-1D-0/1JPN-0" },
+      { title: "Tooltip", href: "/docs/components/tooltip", description: "A short description of a control, on hover and on keyboard focus.", metaDescription: "A React tooltip that shows a short text on hover and keyboard focus: placement, a disabled button, label tooltips and shortcuts. Built on Base UI and Tailwind.", paper: "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-1E-0/1INT-0" },
+    ],
+  },
+]
+
+/** The header links. A link is current when the path starts with one of its prefixes. */
+export const docsTopNav = [
+  { title: "Docs", href: "/docs", match: (path: string) => path.startsWith("/docs") && !path.startsWith("/docs/components") && path !== "/docs/theming" },
+  { title: "Components", href: "/docs/components", match: (path: string) => path === "/docs/components" || path.startsWith("/docs/components/") },
+  { title: "Theming", href: "/docs/theming", match: (path: string) => path === "/docs/theming" },
+  { title: "Playground", href: "/playground", match: (path: string) => path === "/playground" },
+]
+
+export const allDocsPages = docsGroups.flatMap((group) => group.pages.map((page) => ({ ...page, group: group.title })))
+
+export function findDocsPage(href: string) {
+  return allDocsPages.find((page) => page.href === href)
+}
+
+/**
+ * The title in the browser tab and in search results. A component page names the
+ * stack and the word people search with: "React Select component".
+ */
+export function docsPageTitle(page: DocsPage) {
+  if (page.metaTitle) return page.metaTitle
+  if (page.href.startsWith("/docs/components/")) return `React ${page.title} component · YolkUI`
+  return `${page.title} · YolkUI`
+}
+
+/** The description in search results: the search one when the page has it, else the lead. */
+export function docsPageDescription(page: DocsPage) {
+  return page.metaDescription ?? page.description
+}
+
+export const SITE_URL = "https://yolkui.com"
+
+/** The picture a link to the site shows when shared (Open Graph and X), drawn at twice 1200×630. */
+export const SHARE_IMAGE = {
+  url: "/share-image.png?v=3",
+  width: 2400,
+  height: 1260,
+  alt: "Yolk UI Design System, with the Tailwind CSS, React, Base UI and Paper logos, beside a collage of its components: a slider, a radio group, switches, buttons and two charts.",
+}
+
+export const GITHUB_URL = "https://github.com/antonibotev/yolkui"
+
+/** The Paper design file, opened on its Getting started board. */
+export const PAPER_URL = "https://app.paper.design/file/01M8S6VWTZ6BV6NQKX5D7T0JN2/p-3-0/a2EG6"
+
+/** True once the Paper file is shared; false turns its links back into inactive buttons. */
+export const PAPER_OPEN = true

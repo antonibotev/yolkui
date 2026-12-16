@@ -1,0 +1,84 @@
+/*
+ * The docs header's backdrop: one layer behind the header's content, the header's
+ * height plus 48px below it. The fade is 80px: it starts 32px up inside the header
+ * and ends 48px below it, so the content's offsets stay as they were. The header
+ * itself has no fill: an element with backdrop-filter is a backdrop root, so the
+ * blur layers must not sit inside one.
+ *
+ * - Colour: the page colour, solid at the top of the header and 85% where the fade
+ *   starts (32px above its bottom), then easing to transparent over the
+ *   fade along a smoothstep curve (no visible line at either end).
+ * - Blur: three stacked layers (2 · 4 · 8px), each masked shorter than the one
+ *   before, so the blur is strongest at the header and thins to none.
+ */
+.backdrop {
+  --fade: 5rem; /* the whole fade */
+  --below: 3rem; /* the part below the header */
+  --page: var(--docs-page); /* siteTokens in page-background.ts */
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  bottom: calc(var(--below) * -1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.backdrop > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* Where the fade starts: 80px above the layer's bottom, 32px inside the header. */
+.backdrop {
+  --f0: calc(100% - var(--fade));
+}
+
+.blur2 {
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, #000 calc(var(--f0) + 33px), transparent calc(var(--f0) + 60px));
+}
+.blur3 {
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, #000 calc(var(--f0) + 13px), transparent calc(var(--f0) + 40px));
+}
+.blur4 {
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, #000 var(--f0), transparent calc(var(--f0) + 20px));
+}
+
+/* Solid at the top of the header, 85% where the fade starts, then
+   85% × (1 − smoothstep) at every eighth of the fade (10px). */
+.tint {
+  background-image: linear-gradient(
+    to bottom,
+    var(--page) 0,
+    color-mix(in oklab, var(--page) 85%, transparent) var(--f0),
+    color-mix(in oklab, var(--page) 81.3%, transparent) calc(var(--f0) + 10px),
+    color-mix(in oklab, var(--page) 71.7%, transparent) calc(var(--f0) + 20px),
+    color-mix(in oklab, var(--page) 58.1%, transparent) calc(var(--f0) + 30px),
+    color-mix(in oklab, var(--page) 42.5%, transparent) calc(var(--f0) + 40px),
+    color-mix(in oklab, var(--page) 26.9%, transparent) calc(var(--f0) + 50px),
+    color-mix(in oklab, var(--page) 13.3%, transparent) calc(var(--f0) + 60px),
+    color-mix(in oklab, var(--page) 3.7%, transparent) calc(var(--f0) + 70px),
+    transparent 100%
+  );
+}
+
+/* Asked for less transparency: a solid header, the fade kept without blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .blur2,
+  .blur3,
+  .blur4 {
+    display: none;
+  }
+  .tint {
+    background-image: linear-gradient(to bottom, var(--page) var(--f0), transparent 100%);
+  }
+}
+
+/* Forced colours drop background images: the header takes Canvas instead. */
+@media (forced-colors: active) {
+  .backdrop {
+    display: none;
+  }
+}

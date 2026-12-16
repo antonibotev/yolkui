@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+/*
+ * YolkUI design tokens
+ *
+ * Every component reads from these semantic variables — never from raw colors.
+ * Each one points at a Tailwind v4 palette color, so swapping a shade is one line.
+ * Pairs like `--primary` / `--primary-foreground` are checked for WCAG AA
+ * contrast (4.5:1 text, 3:1 input border and focus ring) in both themes.
+ *
+ * Token names and meanings match shadcn/ui, so a shadcn theme pastes in and
+ * shadcn components drop in. Everything beyond shadcn's set (state tokens,
+ * --accent-primary, soft, brand, subtle pairs, type roles) is additive.
+ */
+
+/* Dark mode follows our data-theme attribute or shadcn's / next-themes' .dark class. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: var(--color-white);
+  --foreground: var(--color-gray-950);
+
+  --card: var(--color-white);
+  --card-foreground: var(--color-gray-950);
+
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-gray-950);
+
+  --primary: var(--color-gray-900);
+  --primary-foreground: var(--color-gray-50);
+  /* Fills step lighter on hover and press, away from the near-black base: darker
+     than gray-900 barely registers. */
+  --primary-hover: color-mix(in oklab, var(--color-gray-800), var(--color-gray-700));
+  --primary-active: var(--color-gray-700);
+  /* ButtonGroupSeparator between two fills: a solid line two steps toward the middle
+     of the scale, so no gap shows. Secondary steps only one: it is the quieter button. */
+  --primary-separator: var(--color-gray-700);
+
+  --secondary: var(--color-gray-100);
+  --secondary-foreground: var(--color-gray-900);
+  /* Light moves further per state than dark: the light end of the gray scale is
+     tightly spaced, so dark's half steps would barely register here. */
+  --secondary-hover: color-mix(in oklab, var(--color-gray-100) 25%, var(--color-gray-200));
+  --secondary-active: color-mix(in oklab, var(--color-gray-200), var(--color-gray-300));
+  --secondary-separator: var(--color-gray-200);
+  /* SegmentedControl's and TabsList's track: secondary's fill in light. */
+  --segment-track: var(--secondary);
+  /* The selected item: the soft surface (white). */
+  --segment-indicator: var(--soft);
+  /* Switch: the off track is --border's gray-200 with a hairline ring; the thumb is the
+     soft surface, flush with the track (20 in 20). */
+  --switch-track: var(--border);
+  --switch-ring: var(--hairline);
+  --switch-thumb: var(--soft);
+  --switch-thumb-checked: var(--soft);
+  /* The off thumb's ring and edge sit a step above soft's (soft's hover values), so
+     the thumb reads against the gray track. */
+  --switch-thumb-ring: var(--soft-ring-hover);
+  --switch-thumb-edge: var(--soft-edge-hover);
+  /* Hover and press darken the off track, as on, primary does. Light takes a full
+     step (gray-300), where the tightly spaced light grays barely show a half one. */
+  --switch-track-hover: var(--color-gray-300);
+  --switch-track-active: color-mix(in oklab, var(--color-gray-300), var(--color-gray-400));
+  /* On, the track's hover and press sit a step further than primary's: Button's
+     step is too faint on the small track. */
+  --switch-on-hover: var(--primary-active);
+  --switch-on-active: color-mix(in oklab, var(--color-gray-700), var(--color-gray-600));
+  /* Toggle: pressing a toggle that is on darkens it a step past --secondary-active,
+     so it answers the press. Light has no semantic token
+     at gray-300; dark is --soft-active. */
+  --toggle-active: var(--color-gray-300);
+
+  /* Accent, as in shadcn: the hover fill for anything that sits on the page with no
+     fill of its own — outline and ghost buttons, menu items, table rows. Press
+     (--accent-active) is ours; shadcn has no press state. */
+  --accent: var(--color-gray-100);
+  --accent-foreground: var(--color-gray-950);
+  --accent-active: color-mix(in oklab, var(--color-gray-100) 40%, var(--color-gray-200));
+
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--color-gray-600);
+
+  /* Accent primary — the one chromatic action colour, for when an action should
+     stand out without reading as brand. The Button and Badge API still call it
+     "accent"; the token carries the suffix because shadcn's --accent is the gray
+     hover fill above. Named like shadcn's --sidebar-primary. */
+  --accent-primary: var(--color-blue-700);
+  --accent-primary-foreground: var(--color-white);
+  --accent-primary-hover: color-mix(in oklab, var(--color-blue-700), var(--color-blue-800));
+  --accent-primary-active: var(--color-blue-800);
+  /* accent-soft's outline. The shared soft ring is tuned for near-white and
+     near-black fills and disappears on a saturated blue, so this one is denser. */
+  --accent-soft-ring: --alpha(var(--color-blue-950) / 50%);
+  --accent-soft-edge: --alpha(var(--color-blue-950) / 75%);
+  /* The same in both themes; translucent, so the separator draws it over the fill. */
+  --accent-primary-separator: --alpha(var(--color-white) / 15%);
+
+  /* Yolk — the logo color. Use sparingly (logo, highlights), never as the default button, and only as a fill: as text it fails contrast on light surfaces. */
+  --brand: var(--color-amber-500);
+  --brand-foreground: var(--color-gray-950);
+  /* Dark text on a mid-light fill, so states step lighter to keep contrast. */
+  --brand-hover: color-mix(in oklab, var(--color-amber-500), var(--color-amber-400));
+  --brand-active: var(--color-amber-400);
+  /* brand-soft's outline: the plain soft one reads fine on amber in light. */
+  --brand-soft-ring: var(--soft-ring);
+  --brand-soft-edge: var(--soft-edge);
+  /* brand and brand-soft split with the brand-soft ring, in both themes. */
+  --brand-separator: var(--brand-soft-ring);
+
+  --destructive: var(--color-rose-700);
+  --destructive-foreground: var(--color-white);
+  --destructive-hover: color-mix(in oklab, var(--color-rose-700), var(--color-rose-800));
+  --destructive-active: var(--color-rose-800);
+  --destructive-separator: var(--color-rose-600);
+
+  /* Hover steps half a shade away from the text, as the Button fills do, so a
+     linked solid Badge keeps its contrast. */
+  --success: var(--color-emerald-700);
+  --success-foreground: var(--color-white);
+  --success-hover: color-mix(in oklab, var(--color-emerald-700), var(--color-emerald-800));
+
+  --warning: var(--color-orange-500);
+  --warning-foreground: var(--color-orange-950);
+  --warning-hover: color-mix(in oklab, var(--color-orange-500), var(--color-orange-400));
+
+  --info: var(--color-indigo-600);
+  --info-foreground: var(--color-white);
+  --info-hover: color-mix(in oklab, var(--color-indigo-600), var(--color-indigo-700));
+
+  /* Subtle pairs — a quiet tint for status in dense lists (badges, later alerts).
+     Light: -100 fill / -800 text (brand -900: amber is lighter). Dark: -950 / -300. */
+  --brand-subtle: var(--color-amber-100);
+  --brand-subtle-foreground: var(--color-amber-900);
+  --success-subtle: var(--color-emerald-100);
+  --success-subtle-foreground: var(--color-emerald-800);
+  --warning-subtle: var(--color-orange-100);
+  --warning-subtle-foreground: var(--color-orange-800);
+  --info-subtle: var(--color-indigo-100);
+  --info-subtle-foreground: var(--color-indigo-800);
+  --destructive-subtle: var(--color-rose-100);
+  --destructive-subtle-foreground: var(--color-rose-800);
+  /* Blue, like --accent-primary: subtle pairs tint their hue, and accent's hue is
+     accent-primary's. */
+  --accent-subtle: var(--color-blue-100);
+  --accent-subtle-foreground: var(--color-blue-800);
+
+  --border: var(--color-gray-200);
+  --outline-border: var(--border); /* the outline button's edge */
+  /* The outline button's fill, its own so it never follows --soft. Light: the page.
+     Hover is --accent in both themes, used directly. */
+  --outline-fill: var(--background);
+  --outline-fill-active: var(--accent-active);
+  --input: var(--color-gray-500);
+  --ring: var(--color-gray-900);
+
+  /* Soft — a raised hairline surface. The outline is an inset ring rather than a
+     border, so it costs no layout size and reads on any background. */
+  --soft: var(--color-white);
+  --soft-foreground: var(--color-gray-800);
+  --soft-hover: color-mix(in oklab, var(--color-gray-50), var(--color-gray-100));
+  --soft-active: color-mix(in oklab, var(--color-gray-100), var(--color-gray-200));
+  /* Darker inner edge along the bottom: the light-from-above cue that makes the
+     surface read as raised. On dark it flips to the top and turns light. */
+  --soft-edge: --alpha(var(--color-gray-950) / 16%);
+  --soft-edge-offset: -1px; /* negative = bottom edge */
+  /* With the edge stacked on it the bottom lands near 29%, so the top reads lit. */
+  --soft-ring: --alpha(var(--color-gray-950) / 15%);
+  --soft-lift: --alpha(var(--color-gray-950) / 4%);
+  /* Input hover: the fill stays, the ring and edge darken two steps. */
+  --soft-ring-hover: --alpha(var(--color-gray-950) / 22%);
+  --soft-edge-hover: --alpha(var(--color-gray-950) / 22%);
+  /* Icon buttons inside an Input (clear, copy, show password) at rest: as faint as an
+     icon may be. 3.5:1 on --soft and 3.2:1 on read-only --muted in light, 4.6:1 and
+     4.2:1 in dark, over the 3:1 an icon needs, so it is the same in both themes.
+     Hover turns them --foreground, the ghost Button's hover colour. */
+  --input-action: color-mix(in oklab, var(--color-gray-400), var(--color-gray-500));
+
+  /* The generic 1px translucent outline, drawn as an inset shadow. */
+  --hairline: --alpha(var(--color-gray-950) / 12%);
+
+  /* Elevation — the drop shadow under anything that floats over the page. One
+     value per level, overridden in the dark block, so a theme re-shadows every
+     popup from here: --popover-shadow for menus, Select, Combobox and Toast,
+     --dialog-shadow a step deeper for Dialog and Alert Dialog. Used as
+     shadow-(--popover-shadow) beside ring-1 ring-hairline, which draws the edge.
+     Light is two layers, a wide soft one and a tight one that anchors the edge. */
+  --popover-shadow: 0 12px 28px -4px --alpha(var(--color-gray-900) / 12%),
+    0 2px 6px -1px --alpha(var(--color-gray-900) / 6%);
+  --dialog-shadow: 0 16px 40px -8px --alpha(var(--color-gray-900) / 20%),
+    0 2px 6px -1px --alpha(var(--color-gray-900) / 6%);
+
+  /* Charts — shadcn's chart-1…5. Categorical, so five distinct hues; each mark
+     clears 3:1 against the page (non-text contrast) in its theme. */
+  --chart-1: var(--color-blue-600);
+  --chart-2: var(--color-emerald-600);
+  --chart-3: var(--color-amber-600);
+  --chart-4: var(--color-rose-600);
+  --chart-5: var(--color-violet-600);
+
+  /* Sidebar — shadcn's sidebar-* set: a panel one step off the page, with its own
+     primary, hover fill, border and ring. */
+  --sidebar: var(--color-gray-50);
+  --sidebar-foreground: var(--color-gray-950);
+  --sidebar-primary: var(--color-gray-900);
+  --sidebar-primary-foreground: var(--color-gray-50);
+  --sidebar-accent: var(--color-gray-100);
+  --sidebar-accent-foreground: var(--color-gray-900);
+  --sidebar-border: var(--color-gray-200);
+  --sidebar-ring: var(--color-gray-900);
+
+  --radius: 0.5rem;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: var(--color-gray-950);
+  --foreground: var(--color-gray-50);
+
+  --card: var(--color-gray-900);
+  --card-foreground: var(--color-gray-50);
+
+  --popover: var(--color-gray-900);
+  --popover-foreground: var(--color-gray-50);
+
+  --primary: var(--color-gray-50);
+  --primary-foreground: var(--color-gray-900);
+  /* On dark the fills step lighter, away from the background, not darker. */
+  --primary-hover: color-mix(in oklab, var(--color-gray-200), var(--color-gray-300));
+  --primary-active: color-mix(in oklab, var(--color-gray-300), var(--color-gray-400));
+  --primary-separator: var(--color-gray-200);
+
+  /* gray-900, below soft (900/800): soft is the raised surface in both themes, so a
+     soft item on a secondary fill (the segmented control's track) lifts, never sinks.
+     The same as --card, so a secondary fill on a card shows only on hover. */
+  --secondary: color-mix(in oklab, var(--color-gray-900), var(--color-gray-800)); /* half a step above gray-900, so a secondary fill shows on a card */
+  --secondary-foreground: var(--color-gray-50);
+  --secondary-hover: var(--color-gray-800);
+  --secondary-active: color-mix(in oklab, var(--color-gray-800), var(--color-gray-700));
+  --secondary-separator: color-mix(in oklab, var(--color-gray-800), var(--color-gray-700));
+  /* The track of SegmentedControl and TabsList: a step above the card (gray-800), as
+     shadcn's TabsList, so it shows on the page and on a card. */
+  --segment-track: var(--muted);
+  /* The selected item of SegmentedControl and Tabs: soft's surface half a step above the
+     track (gray-800/700), so it lifts off it; soft buttons keep --soft. */
+  --segment-indicator: color-mix(in oklab, var(--muted), var(--soft-active));
+  /* Switch, dark: the track follows --border (gray-800), its ring quieter than soft's;
+     the off thumb is gray-600, a full step above --soft-active so it stands off the
+     track (no semantic token sits there); on, the thumb is --primary-foreground. */
+  --switch-ring: color-mix(in oklab, var(--soft-ring) 70%, transparent);
+  --switch-thumb: var(--color-gray-600);
+  --switch-thumb-checked: var(--primary-foreground);
+  --switch-thumb-ring: var(--soft-ring-hover);
+  --switch-thumb-edge: --alpha(var(--color-white) / 20%);
+  --switch-track-hover: var(--secondary-active);
+  --switch-track-active: var(--soft-active);
+  --switch-on-hover: var(--primary-hover);
+  --switch-on-active: var(--primary-active);
+  --toggle-active: var(--soft-active);
+
+  --accent: color-mix(in oklab, var(--color-gray-900), var(--color-gray-800));
+  --accent-foreground: var(--color-gray-50);
+  --accent-active: var(--color-gray-800);
+
+  --muted: var(--color-gray-800);
+  --muted-foreground: var(--color-gray-400);
+
+  /* Kept dark enough for white text. States step darker here too, unlike the other
+     dark fills: anything lighter than blue-600 drops white below 4.5:1. */
+  --accent-primary: var(--color-blue-600);
+  --accent-primary-foreground: var(--color-white);
+  --accent-primary-hover: color-mix(in oklab, var(--color-blue-600), var(--color-blue-700));
+  --accent-primary-active: var(--color-blue-700);
+  /* A touch above the plain soft outline (11% / 6.5%) so it still reads on blue. */
+  --accent-soft-ring: --alpha(var(--color-white) / 15%);
+  --accent-soft-edge: --alpha(var(--color-white) / 10%);
+
+  /* --brand and its states are the same in both themes and come from :root. */
+  /* A touch brighter than accent-soft's: white reads less against amber than blue. */
+  --brand-soft-ring: --alpha(var(--color-white) / 32%);
+  --brand-soft-edge: --alpha(var(--color-white) / 20%);
+
+  --destructive: var(--color-rose-400);
+  --destructive-foreground: var(--color-rose-950);
+  --destructive-hover: color-mix(in oklab, var(--color-rose-400), var(--color-rose-300));
+  --destructive-active: var(--color-rose-300);
+
+  --success: var(--color-emerald-400);
+  --success-foreground: var(--color-emerald-950);
+  --success-hover: color-mix(in oklab, var(--color-emerald-400), var(--color-emerald-300));
+
+  --warning: var(--color-orange-400);
+  --warning-foreground: var(--color-orange-950);
+  --warning-hover: color-mix(in oklab, var(--color-orange-400), var(--color-orange-300));
+
+  --info: var(--color-indigo-400);
+  --info-foreground: var(--color-indigo-950);
+  --info-hover: color-mix(in oklab, var(--color-indigo-400), var(--color-indigo-300));
+
+  --brand-subtle: var(--color-amber-950);
+  --brand-subtle-foreground: var(--color-amber-300);
+  --success-subtle: var(--color-emerald-950);
+  --success-subtle-foreground: var(--color-emerald-300);
+  --warning-subtle: var(--color-orange-950);
+  --warning-subtle-foreground: var(--color-orange-300);
+  --info-subtle: var(--color-indigo-950);
+  --info-subtle-foreground: var(--color-indigo-300);
+  --destructive-subtle: var(--color-rose-950);
+  --destructive-subtle-foreground: var(--color-rose-300);
+  --accent-subtle: var(--color-blue-950);
+  --accent-subtle-foreground: var(--color-blue-300);
+
+  --border: var(--color-gray-800);
+  --outline-border: var(--secondary-separator); /* gray-800/700: half a step above --border */
+  /* A raised fill, never the page's gray-950, which sat darker than a card like a hole. */
+  /* No fill at rest, so it shows the surface under it and is
+     never a dark hole on a card; hover is --accent (900/800, used directly), press --secondary-active (800/700). */
+  --outline-fill: transparent;
+  --outline-fill-active: var(--secondary-active);
+  --input: var(--color-gray-500);
+  --ring: var(--color-gray-300);
+
+  /* Half a step above gray-900, so soft lifts off cards, popovers and secondary fills
+     (all gray-900), not only the page. Fields share it (InputGroup, Textarea). */
+  --soft: var(--color-gray-800); /* half a step above --secondary, so the raised surface lifts off it */
+  --soft-foreground: var(--color-gray-200);
+  --soft-hover: color-mix(in oklab, var(--color-gray-800), var(--color-gray-700));
+  --soft-active: var(--color-gray-700);
+  /* On dark the lit edge moves to the top and the shadow has to be far denser —
+     4% black over gray-950 is invisible. */
+  /* 14%: the top line reads about gray-600, a
+     step above gray-700; hover (ring 19%, edge 12%) still lands lighter. */
+  --soft-edge: --alpha(var(--color-white) / 14%);
+  --soft-edge-offset: 1px;
+  /* Quieter than the shared hairline: on a lifted dark fill anything near 14% reads as a drawn border. */
+  --soft-ring: --alpha(var(--color-white) / 11%);
+  --soft-lift: --alpha(var(--color-black) / 30%);
+  --soft-ring-hover: --alpha(var(--color-white) / 19%);
+  --soft-edge-hover: --alpha(var(--color-white) / 12%);
+
+  --hairline: --alpha(var(--color-white) / 14%);
+
+  /* On a dark page a shadow has to be much stronger to show at all; one layer. */
+  --popover-shadow: 0 12px 32px -6px --alpha(var(--color-black) / 50%);
+  --dialog-shadow: 0 16px 48px -8px --alpha(var(--color-black) / 60%);
+
+  --chart-1: var(--color-blue-400);
+  --chart-2: var(--color-emerald-400);
+  --chart-3: var(--color-amber-400);
+  --chart-4: var(--color-rose-400);
+  --chart-5: var(--color-violet-400);
+
+  --sidebar: var(--color-gray-900);
+  --sidebar-foreground: var(--color-gray-50);
+  --sidebar-primary: var(--color-gray-50);
+  --sidebar-primary-foreground: var(--color-gray-900);
+  --sidebar-accent: var(--color-gray-800);
+  --sidebar-accent-foreground: var(--color-gray-50);
+  --sidebar-border: var(--color-gray-800);
+  --sidebar-ring: var(--color-gray-300);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-separator: var(--primary-separator);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-secondary-separator: var(--secondary-separator);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-active: var(--accent-active);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-foreground: var(--accent-primary-foreground);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-primary-active: var(--accent-primary-active);
+  --color-accent-soft-ring: var(--accent-soft-ring);
+  --color-accent-soft-edge: var(--accent-soft-edge);
+  --color-accent-primary-separator: var(--accent-primary-separator);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-brand-soft-ring: var(--brand-soft-ring);
+  --color-brand-soft-edge: var(--brand-soft-edge);
+  --color-brand-separator: var(--brand-separator);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-active: var(--destructive-active);
+  --color-destructive-separator: var(--destructive-separator);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-hover: var(--success-hover);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-hover: var(--warning-hover);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-hover: var(--info-hover);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-foreground: var(--brand-subtle-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-subtle-foreground: var(--accent-subtle-foreground);
+  --color-border: var(--border);
+  --color-outline-border: var(--outline-border);
+  --color-segment-track: var(--segment-track);
+  --color-segment-indicator: var(--segment-indicator);
+  --color-switch-track: var(--switch-track);
+  --color-switch-ring: var(--switch-ring);
+  --color-switch-thumb: var(--switch-thumb);
+  --color-switch-thumb-checked: var(--switch-thumb-checked);
+  --color-toggle-active: var(--toggle-active);
+  --color-outline-fill: var(--outline-fill);
+  --color-outline-fill-active: var(--outline-fill-active);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-soft: var(--soft);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-soft-hover: var(--soft-hover);
+  --color-soft-active: var(--soft-active);
+  --color-soft-edge: var(--soft-edge);
+  --color-soft-lift: var(--soft-lift);
+  --color-soft-ring: var(--soft-ring);
+  --color-soft-ring-hover: var(--soft-ring-hover);
+  --color-soft-edge-hover: var(--soft-edge-hover);
+  --color-input-action: var(--input-action);
+  --color-hairline: var(--hairline);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* soft has its own ring, quieter than the system hairline in both themes. Order
+     matters: the lift sits under, the edge and ring over. */
+  --shadow-soft: 0 1px 3px 0 var(--soft-lift), inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge),
+    inset 0 0 0 1px var(--soft-ring);
+  --shadow-accent-soft: 0 1px 3px 0 var(--soft-lift),
+    inset 0 var(--soft-edge-offset) 0 0 var(--accent-soft-edge), inset 0 0 0 1px var(--accent-soft-ring);
+  --shadow-brand-soft: 0 1px 3px 0 var(--soft-lift),
+    inset 0 var(--soft-edge-offset) 0 0 var(--brand-soft-edge), inset 0 0 0 1px var(--brand-soft-ring);
+  /* Input states on the soft surface: hover darkens the ring and edge, invalid
+     draws the ring in --destructive and keeps it on hover, where only the edge darkens.
+     Focus keeps the ring and adds an outline. */
+  --shadow-soft-hover: 0 1px 3px 0 var(--soft-lift),
+    inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge-hover), inset 0 0 0 1px var(--soft-ring-hover);
+  --shadow-soft-invalid: 0 1px 3px 0 var(--soft-lift),
+    inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge), inset 0 0 0 1px var(--destructive);
+  --shadow-soft-invalid-hover: 0 1px 3px 0 var(--soft-lift),
+    inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge-hover), inset 0 0 0 1px var(--destructive);
+
+  /* Tailwind's scale (2, 4, 6, 8, 12, 16, 24, 32 at the 8px default), written as
+     multiples of --radius like shadcn, so one value still re-rounds everything in
+     proportion (and never goes negative). Controls (Button, Input) are lg, Badge md. */
+  --radius-xs: calc(var(--radius) * 0.25);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+
+  /*
+   * Type roles. Each one points at a Tailwind step and carries its own
+   * line-height, weight and tracking, so a component writes `text-label`
+   * instead of `text-sm font-medium`. The steps stay available as usual.
+   */
+  --text-display: var(--text-5xl);
+  --text-display--line-height: 3.25rem; /* 5xl pairs with 1, too tight for two lines */
+  --text-display--font-weight: var(--font-weight-bold);
+  --text-display--letter-spacing: var(--tracking-tight);
+
+  --text-h1: var(--text-4xl);
+  --text-h1--line-height: var(--text-4xl--line-height);
+  --text-h1--font-weight: var(--font-weight-bold);
+  --text-h1--letter-spacing: var(--tracking-tight);
+
+  --text-h2: var(--text-3xl);
+  --text-h2--line-height: var(--text-3xl--line-height);
+  --text-h2--font-weight: var(--font-weight-semibold);
+  --text-h2--letter-spacing: var(--tracking-tight);
+
+  --text-h3: var(--text-2xl);
+  --text-h3--line-height: var(--text-2xl--line-height);
+  --text-h3--font-weight: var(--font-weight-semibold);
+
+  --text-h4: var(--text-xl);
+  --text-h4--line-height: var(--text-xl--line-height);
+  --text-h4--font-weight: var(--font-weight-semibold);
+
+  --text-h5: var(--text-lg);
+  --text-h5--line-height: var(--text-lg--line-height);
+  --text-h5--font-weight: var(--font-weight-semibold);
+
+  --text-h6: var(--text-base);
+  --text-h6--line-height: var(--text-base--line-height);
+  --text-h6--font-weight: var(--font-weight-semibold);
+
+  --text-body-lg: var(--text-lg);
+  --text-body-lg--line-height: var(--text-lg--line-height);
+
+  --text-body: var(--text-base);
+  --text-body--line-height: var(--text-base--line-height);
+
+  --text-body-sm: var(--text-sm);
+  --text-body-sm--line-height: var(--text-sm--line-height);
+
+  --text-label: var(--text-sm);
+  --text-label--line-height: var(--text-sm--line-height);
+  --text-label--font-weight: var(--font-weight-medium);
+
+  --text-label-sm: var(--text-xs);
+  --text-label-sm--line-height: var(--text-xs--line-height);
+  --text-label-sm--font-weight: var(--font-weight-medium);
+
+  --text-caption: var(--text-xs);
+  --text-caption--line-height: var(--text-xs--line-height);
+
+  --text-overline: var(--text-xs);
+  --text-overline--line-height: var(--text-xs--line-height);
+  --text-overline--font-weight: var(--font-weight-semibold);
+  --text-overline--letter-spacing: 0.06em;
+
+  /* The overline in the mono face: a small all-caps label over a group. The
+     face and the capitals come from the text-overline-mono utility below (a text
+     role cannot carry them), so the text stays in normal case for screen readers
+     and copying, and a project's own --font-mono is used. */
+  --text-overline-mono: var(--text-xs);
+  --text-overline-mono--line-height: var(--text-xs--line-height);
+  --text-overline-mono--font-weight: var(--font-weight-normal);
+  --text-overline-mono--letter-spacing: 0.06em;
+
+  --text-code: var(--text-sm);
+  --text-code--line-height: var(--text-sm--line-height);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-paper-mono);
+}
+
+/* Rides on the same class as the role's size, weight and tracking, so
+   text-overline-mono stays one utility. */
+@utility text-overline-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}

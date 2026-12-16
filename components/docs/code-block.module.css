@@ -1,0 +1,31 @@
+/* Syntax colours from the theme's tokens only, each one that reads as text at 4.5:1
+   on --background in both themes (tests/contrast.test.ts). --warning and
+   --accent-primary are fills: orange-500 on white and blue-600 on gray-950 fall short. */
+.code {
+  --shiki-foreground: var(--foreground);
+  --shiki-token-keyword: var(--destructive);
+  --shiki-token-function: var(--info);
+  --shiki-token-constant: var(--info);
+  --shiki-token-string: var(--success);
+  --shiki-token-string-expression: var(--success);
+  --shiki-token-comment: var(--muted-foreground);
+  --shiki-token-parameter: var(--foreground);
+  --shiki-token-punctuation: var(--foreground);
+  --shiki-token-link: var(--info);
+}
+
+/* Line numbers as generated content, so selecting and copying the code leaves them
+   out; the empty alt text keeps a screen reader from reading them. */
+.numbered {
+  counter-reset: line;
+}
+.numbered :global(.line)::before {
+  counter-increment: line;
+  content: counter(line) / "";
+  display: inline-block;
+  inline-size: 2ch;
+  margin-inline-end: 1.25rem;
+  text-align: end;
+  color: var(--muted-foreground);
+  user-select: none;
+}

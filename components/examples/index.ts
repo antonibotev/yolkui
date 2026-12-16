@@ -1,0 +1,469 @@
+/**
+ * Every docs example by file name. Each file is a whole, copyable example: the docs
+ * show it live and as source, and the playground renders the same files.
+ */
+import AvatarFallbackExample from "./avatar-fallback"
+import AvatarGroupExample from "./avatar-group"
+import AvatarListExample from "./avatar-list"
+import AvatarNotificationExample from "./avatar-notification"
+import AvatarPhotoExample from "./avatar-photo"
+import AvatarSizesExample from "./avatar-sizes"
+import AvatarStatusExample from "./avatar-status"
+import BadgeIconsExample from "./badge-icons"
+import BadgeLinkExample from "./badge-link"
+import BadgeSizesExample from "./badge-sizes"
+import BadgeTonesExample from "./badge-tones"
+import BreadcrumbDemoExample from "./breadcrumb-demo"
+import BreadcrumbEllipsisExample from "./breadcrumb-ellipsis"
+import BreadcrumbIconsExample from "./breadcrumb-icons"
+import BreadcrumbTruncateExample from "./breadcrumb-truncate"
+import BreadcrumbSeparatorExample from "./breadcrumb-separator"
+import BreadcrumbLinkExample from "./breadcrumb-link"
+import BreadcrumbLongExample from "./breadcrumb-long"
+import BreadcrumbRtlExample from "./breadcrumb-rtl"
+import PaginationCompactExample from "./pagination-compact"
+import PaginationDemoExample from "./pagination-demo"
+import PaginationLinksExample from "./pagination-links"
+import PaginationManyExample from "./pagination-many"
+import PaginationSizesExample from "./pagination-sizes"
+import PaginationSummaryExample from "./pagination-summary"
+import PaginationPartsExample from "./pagination-parts"
+import PaginationRouterExample from "./pagination-router"
+import PaginationRtlExample from "./pagination-rtl"
+import ButtonDemoExample from "./button-demo"
+import ThemingDarkSectionExample from "./theming-dark-section"
+import ButtonGroupDemoExample from "./button-group-demo"
+import ButtonGroupInputExample from "./button-group-input"
+import ButtonGroupInputSoftExample from "./button-group-input-soft"
+import ButtonGroupOrientationExample from "./button-group-orientation"
+import ButtonGroupPillExample from "./button-group-pill"
+import ButtonGroupSeparatorExample from "./button-group-separator"
+import ButtonGroupSoftExample from "./button-group-soft"
+import ButtonGroupVariantsExample from "./button-group-variants"
+import ButtonIconsExample from "./button-icons"
+import ButtonPillExample from "./button-pill"
+import ButtonStatesExample from "./button-states"
+import ButtonVariantsExample from "./button-variants"
+import CalendarDemoExample from "./calendar-demo"
+import CalendarRangeExample from "./calendar-range"
+import CalendarDisabledExample from "./calendar-disabled"
+import CalendarDropdownExample from "./calendar-dropdown"
+import CalendarOutsideDaysExample from "./calendar-outside-days"
+import CalendarRtlExample from "./calendar-rtl"
+import CalendarWeekNumbersExample from "./calendar-week-numbers"
+import CalendarCardExample from "./calendar-card"
+import CalendarDatePickerExample from "./calendar-date-picker"
+import CardDemoExample from "./card-demo"
+import CardDividerExample from "./card-divider"
+import CardFooterExample from "./card-footer"
+import CardImageExample from "./card-image"
+import CardImageEndExample from "./card-image-end"
+import CardSmallExample from "./card-small"
+import CheckboxDemoExample from "./checkbox-demo"
+import CheckboxDisabledExample from "./checkbox-disabled"
+import CheckboxGroupExample from "./checkbox-group"
+import CheckboxInvalidExample from "./checkbox-invalid"
+import CheckboxReadOnlyExample from "./checkbox-read-only"
+import FieldDemoExample from "./field-demo"
+import FieldHorizontalExample from "./field-horizontal"
+import FieldValidationExample from "./field-validation"
+import LabelDemoExample from "./label-demo"
+import InputAddonsExample from "./input-addons"
+import InputFileExample from "./input-file"
+import InputFormExample from "./input-form"
+import InputPillExample from "./input-pill"
+import InputSizesExample from "./input-sizes"
+import InputStatesExample from "./input-states"
+import ComboboxDemoExample from "./combobox-demo"
+import ComboboxMultipleExample from "./combobox-multiple"
+import ComboboxGroupsExample from "./combobox-groups"
+import ComboboxInvalidExample from "./combobox-invalid"
+import ComboboxDisabledExample from "./combobox-disabled"
+import ComboboxReadOnlyExample from "./combobox-read-only"
+import ComboboxSizesExample from "./combobox-sizes"
+import ComboboxAutoHighlightExample from "./combobox-auto-highlight"
+import ComboboxFieldButtonsExample from "./combobox-field-buttons"
+import ContextMenuDemoExample from "./context-menu-demo"
+import ContextMenuListExample from "./context-menu-list"
+import DialogDemoExample from "./dialog-demo"
+import DialogScrollableExample from "./dialog-scrollable"
+import AlertDialogDemoExample from "./alert-dialog-demo"
+import AlertDialogFromMenuExample from "./alert-dialog-from-menu"
+import AlertDialogAsyncExample from "./alert-dialog-async"
+import DialogConfirmCloseExample from "./dialog-confirm-close"
+import DialogNoCloseButtonExample from "./dialog-no-close-button"
+import DialogDetachedTriggersExample from "./dialog-detached-triggers"
+import DialogRtlExample from "./dialog-rtl"
+import DialogOutsideScrollExample from "./dialog-outside-scroll"
+import DialogOutsideCloseExample from "./dialog-outside-close"
+import DialogFocusExample from "./dialog-focus"
+import DialogTabsExample from "./dialog-tabs"
+import DialogNonModalExample from "./dialog-non-modal"
+import DialogLoadingExample from "./dialog-loading"
+import AlertDialogMediaExample from "./alert-dialog-media"
+import AlertDialogSmallExample from "./alert-dialog-small"
+import DropdownMenuDemoExample from "./dropdown-menu-demo"
+import DropdownMenuCheckboxesExample from "./dropdown-menu-checkboxes"
+import DropdownMenuDisabledExample from "./dropdown-menu-disabled"
+import DropdownMenuLinksExample from "./dropdown-menu-links"
+import DropdownMenuToolbarExample from "./dropdown-menu-toolbar"
+import SelectDemoExample from "./select-demo"
+import SelectDisabledExample from "./select-disabled"
+import SelectGroupExample from "./select-group"
+import SelectGroupsExample from "./select-groups"
+import SelectInvalidExample from "./select-invalid"
+import SelectScrollableExample from "./select-scrollable"
+import SelectMultipleExample from "./select-multiple"
+import SelectSizesExample from "./select-sizes"
+import SelectVariantsExample from "./select-variants"
+import SelectBelowExample from "./select-below"
+import SelectObjectsExample from "./select-objects"
+import SelectReadOnlyExample from "./select-read-only"
+import SwitchControlledExample from "./switch-controlled"
+import SwitchDemoExample from "./switch-demo"
+import SwitchDisabledExample from "./switch-disabled"
+import SwitchInvalidExample from "./switch-invalid"
+import SwitchReadOnlyExample from "./switch-readonly"
+import SwitchSettingsExample from "./switch-settings"
+import SwitchSizesExample from "./switch-sizes"
+import NativeSelectDemoExample from "./native-select-demo"
+import NativeSelectDisabledExample from "./native-select-disabled"
+import NativeSelectGroupExample from "./native-select-group"
+import NativeSelectGroupsExample from "./native-select-groups"
+import NativeSelectInvalidExample from "./native-select-invalid"
+import NativeSelectSizesExample from "./native-select-sizes"
+import NativeSelectVariantsExample from "./native-select-variants"
+import RadioGroupDemoExample from "./radio-group-demo"
+import RadioGroupDescriptionsExample from "./radio-group-descriptions"
+import RadioGroupDisabledExample from "./radio-group-disabled"
+import RadioGroupReadOnlyExample from "./radio-group-read-only"
+import RadioGroupHorizontalExample from "./radio-group-horizontal"
+import RadioGroupInvalidExample from "./radio-group-invalid"
+import SegmentedControlDemoExample from "./segmented-control-demo"
+import SegmentedControlDisabledExample from "./segmented-control-disabled"
+import SegmentedControlFullWidthExample from "./segmented-control-full-width"
+import SegmentedControlIconsExample from "./segmented-control-icons"
+import SegmentedControlRtlExample from "./segmented-control-rtl"
+import SegmentedControlSizesExample from "./segmented-control-sizes"
+import TabsDemoExample from "./tabs-demo"
+import TabsFullWidthExample from "./tabs-full-width"
+import TabsDisabledExample from "./tabs-disabled"
+import TabsIconsExample from "./tabs-icons"
+import TabsLineExample from "./tabs-line"
+import TabsOverflowExample from "./tabs-overflow"
+import TabsRtlExample from "./tabs-rtl"
+import TabsVerticalExample from "./tabs-vertical"
+import TabsSizesExample from "./tabs-sizes"
+import TextareaDemoExample from "./textarea-demo"
+import AccordionDemoExample from "./accordion-demo"
+import AccordionMultipleExample from "./accordion-multiple"
+import AccordionDisabledExample from "./accordion-disabled"
+import AccordionBordersExample from "./accordion-borders"
+import AccordionCardExample from "./accordion-card"
+import AccordionRtlExample from "./accordion-rtl"
+import AccordionFindExample from "./accordion-find"
+import InputGroupAddonsExample from "./input-group-addons"
+import InputGroupSizesExample from "./input-group-sizes"
+import TextareaRowsExample from "./textarea-rows"
+import TextareaStatesExample from "./textarea-states"
+import LabelCheckboxExample from "./label-checkbox"
+import PopoverDemoExample from "./popover-demo"
+import PopoverActionsExample from "./popover-actions"
+import PopoverAlignExample from "./popover-align"
+import PopoverSideExample from "./popover-side"
+import PopoverRtlExample from "./popover-rtl"
+import TooltipDemoExample from "./tooltip-demo"
+import TooltipDisabledExample from "./tooltip-disabled"
+import TooltipSidesExample from "./tooltip-sides"
+import ToggleDemoExample from "./toggle-demo"
+import ToggleGroupDemoExample from "./toggle-group-demo"
+import ToggleGroupDisabledExample from "./toggle-group-disabled"
+import ToggleGroupItemStateExample from "./toggle-group-item-state"
+import ToggleGroupOutlineExample from "./toggle-group-outline"
+import ToggleGroupSingleExample from "./toggle-group-single"
+import ToggleGroupSizesExample from "./toggle-group-sizes"
+import ToggleDisabledExample from "./toggle-disabled"
+import ToggleItemStateExample from "./toggle-item-state"
+import ToggleOutlineExample from "./toggle-outline"
+import ToggleSizesExample from "./toggle-sizes"
+import ToolbarDemoExample from "./toolbar-demo"
+import ToolbarDisabledExample from "./toolbar-disabled"
+import ToolbarVariantsExample from "./toolbar-variants"
+import ToolbarVerticalExample from "./toolbar-vertical"
+import NavigationMenuDemoExample from "./navigation-menu-demo"
+import NavigationMenuIconsExample from "./navigation-menu-icons"
+import NavigationMenuRouterExample from "./navigation-menu-router"
+import NavigationMenuSizesExample from "./navigation-menu-sizes"
+import NavigationMenuVerticalExample from "./navigation-menu-vertical"
+import NavigationMenuRtlExample from "./navigation-menu-rtl"
+import NavigationMenuNestedExample from "./navigation-menu-nested"
+import NavigationMenuInlineExample from "./navigation-menu-inline"
+import NavigationMenuDisabledExample from "./navigation-menu-disabled"
+import NavigationMenuPhoneExample from "./navigation-menu-phone"
+import AlertDemoExample from "./alert-demo"
+import AlertSubtleExample from "./alert-subtle"
+import AlertSubtleActionExample from "./alert-subtle-action"
+import AlertTonesExample from "./alert-tones"
+import AlertActionExample from "./alert-action"
+import AlertCloseExample from "./alert-close"
+import AlertListExample from "./alert-list"
+import AlertNarrowExample from "./alert-narrow"
+import AlertLinkExample from "./alert-link"
+import AlertIconExample from "./alert-icon"
+import AlertRtlExample from "./alert-rtl"
+import ProgressDemoExample from "./progress-demo"
+import ProgressTonesExample from "./progress-tones"
+import ProgressUploadExample from "./progress-upload"
+import ProgressIndeterminateExample from "./progress-indeterminate"
+import ProgressFormatExample from "./progress-format"
+import ProgressBarOnlyExample from "./progress-bar-only"
+import ProgressRtlExample from "./progress-rtl"
+import SliderDemoExample from "./slider-demo"
+import SliderRangeExample from "./slider-range"
+import SliderMarksExample from "./slider-marks"
+import SliderMarkLabelsExample from "./slider-mark-labels"
+import SliderProgressExample from "./slider-progress"
+import SliderFieldExample from "./slider-field"
+import SliderVerticalExample from "./slider-vertical"
+import SliderRtlExample from "./slider-rtl"
+import ToastDemoExample from "./toast-demo"
+import ToastOnceExample from "./toast-once"
+import ToastPositionExample from "./toast-position"
+import ToastPromiseExample from "./toast-promise"
+import ToastStayExample from "./toast-stay"
+import ToastTypesExample from "./toast-types"
+
+export const examples = {
+  "avatar-fallback": AvatarFallbackExample,
+  "avatar-group": AvatarGroupExample,
+  "avatar-list": AvatarListExample,
+  "avatar-notification": AvatarNotificationExample,
+  "avatar-photo": AvatarPhotoExample,
+  "avatar-sizes": AvatarSizesExample,
+  "avatar-status": AvatarStatusExample,
+  "badge-icons": BadgeIconsExample,
+  "badge-link": BadgeLinkExample,
+  "badge-sizes": BadgeSizesExample,
+  "badge-tones": BadgeTonesExample,
+  "pagination-compact": PaginationCompactExample,
+  "pagination-demo": PaginationDemoExample,
+  "pagination-links": PaginationLinksExample,
+  "pagination-many": PaginationManyExample,
+  "pagination-sizes": PaginationSizesExample,
+  "pagination-summary": PaginationSummaryExample,
+  "pagination-parts": PaginationPartsExample,
+  "pagination-router": PaginationRouterExample,
+  "pagination-rtl": PaginationRtlExample,
+  "navigation-menu-demo": NavigationMenuDemoExample,
+  "navigation-menu-icons": NavigationMenuIconsExample,
+  "navigation-menu-router": NavigationMenuRouterExample,
+  "navigation-menu-sizes": NavigationMenuSizesExample,
+  "navigation-menu-vertical": NavigationMenuVerticalExample,
+  "navigation-menu-rtl": NavigationMenuRtlExample,
+  "navigation-menu-nested": NavigationMenuNestedExample,
+  "navigation-menu-inline": NavigationMenuInlineExample,
+  "navigation-menu-disabled": NavigationMenuDisabledExample,
+  "navigation-menu-phone": NavigationMenuPhoneExample,
+  "alert-demo": AlertDemoExample,
+  "alert-subtle": AlertSubtleExample,
+  "alert-subtle-action": AlertSubtleActionExample,
+  "alert-tones": AlertTonesExample,
+  "alert-action": AlertActionExample,
+  "alert-close": AlertCloseExample,
+  "alert-list": AlertListExample,
+  "alert-narrow": AlertNarrowExample,
+  "alert-link": AlertLinkExample,
+  "alert-icon": AlertIconExample,
+  "alert-rtl": AlertRtlExample,
+  "progress-demo": ProgressDemoExample,
+  "progress-tones": ProgressTonesExample,
+  "progress-upload": ProgressUploadExample,
+  "progress-indeterminate": ProgressIndeterminateExample,
+  "progress-format": ProgressFormatExample,
+  "progress-bar-only": ProgressBarOnlyExample,
+  "progress-rtl": ProgressRtlExample,
+  "slider-demo": SliderDemoExample,
+  "slider-range": SliderRangeExample,
+  "slider-marks": SliderMarksExample,
+  "slider-mark-labels": SliderMarkLabelsExample,
+  "slider-progress": SliderProgressExample,
+  "slider-field": SliderFieldExample,
+  "slider-vertical": SliderVerticalExample,
+  "slider-rtl": SliderRtlExample,
+  "toast-demo": ToastDemoExample,
+  "toast-once": ToastOnceExample,
+  "toast-position": ToastPositionExample,
+  "toast-promise": ToastPromiseExample,
+  "toast-stay": ToastStayExample,
+  "toast-types": ToastTypesExample,
+  "breadcrumb-demo": BreadcrumbDemoExample,
+  "breadcrumb-ellipsis": BreadcrumbEllipsisExample,
+  "breadcrumb-icons": BreadcrumbIconsExample,
+  "breadcrumb-truncate": BreadcrumbTruncateExample,
+  "breadcrumb-separator": BreadcrumbSeparatorExample,
+  "breadcrumb-link": BreadcrumbLinkExample,
+  "breadcrumb-long": BreadcrumbLongExample,
+  "breadcrumb-rtl": BreadcrumbRtlExample,
+  "button-demo": ButtonDemoExample,
+  "button-group-demo": ButtonGroupDemoExample,
+  "button-group-input": ButtonGroupInputExample,
+  "button-group-input-soft": ButtonGroupInputSoftExample,
+  "button-group-orientation": ButtonGroupOrientationExample,
+  "button-group-pill": ButtonGroupPillExample,
+  "button-group-separator": ButtonGroupSeparatorExample,
+  "button-group-soft": ButtonGroupSoftExample,
+  "button-group-variants": ButtonGroupVariantsExample,
+  "button-icons": ButtonIconsExample,
+  "button-pill": ButtonPillExample,
+  "button-states": ButtonStatesExample,
+  "button-variants": ButtonVariantsExample,
+  "calendar-demo": CalendarDemoExample,
+  "calendar-range": CalendarRangeExample,
+  "calendar-disabled": CalendarDisabledExample,
+  "calendar-dropdown": CalendarDropdownExample,
+  "calendar-outside-days": CalendarOutsideDaysExample,
+  "calendar-rtl": CalendarRtlExample,
+  "calendar-week-numbers": CalendarWeekNumbersExample,
+  "calendar-card": CalendarCardExample,
+  "calendar-date-picker": CalendarDatePickerExample,
+  "card-demo": CardDemoExample,
+  "card-divider": CardDividerExample,
+  "card-footer": CardFooterExample,
+  "card-image": CardImageExample,
+  "card-image-end": CardImageEndExample,
+  "card-small": CardSmallExample,
+  "checkbox-demo": CheckboxDemoExample,
+  "checkbox-disabled": CheckboxDisabledExample,
+  "checkbox-group": CheckboxGroupExample,
+  "checkbox-invalid": CheckboxInvalidExample,
+  "checkbox-read-only": CheckboxReadOnlyExample,
+  "field-demo": FieldDemoExample,
+  "field-horizontal": FieldHorizontalExample,
+  "field-validation": FieldValidationExample,
+  "label-demo": LabelDemoExample,
+  "input-addons": InputAddonsExample,
+  "input-file": InputFileExample,
+  "input-form": InputFormExample,
+  "input-pill": InputPillExample,
+  "input-sizes": InputSizesExample,
+  "input-states": InputStatesExample,
+  "combobox-demo": ComboboxDemoExample,
+  "combobox-multiple": ComboboxMultipleExample,
+  "combobox-groups": ComboboxGroupsExample,
+  "combobox-invalid": ComboboxInvalidExample,
+  "combobox-disabled": ComboboxDisabledExample,
+  "combobox-read-only": ComboboxReadOnlyExample,
+  "combobox-sizes": ComboboxSizesExample,
+  "combobox-auto-highlight": ComboboxAutoHighlightExample,
+  "combobox-field-buttons": ComboboxFieldButtonsExample,
+  "context-menu-demo": ContextMenuDemoExample,
+  "context-menu-list": ContextMenuListExample,
+  "dialog-demo": DialogDemoExample,
+  "dialog-scrollable": DialogScrollableExample,
+  "alert-dialog-demo": AlertDialogDemoExample,
+  "alert-dialog-from-menu": AlertDialogFromMenuExample,
+  "alert-dialog-async": AlertDialogAsyncExample,
+  "dialog-confirm-close": DialogConfirmCloseExample,
+  "dialog-no-close-button": DialogNoCloseButtonExample,
+  "dialog-detached-triggers": DialogDetachedTriggersExample,
+  "dialog-rtl": DialogRtlExample,
+  "dialog-outside-scroll": DialogOutsideScrollExample,
+  "dialog-outside-close": DialogOutsideCloseExample,
+  "dialog-focus": DialogFocusExample,
+  "dialog-tabs": DialogTabsExample,
+  "dialog-non-modal": DialogNonModalExample,
+  "dialog-loading": DialogLoadingExample,
+  "alert-dialog-media": AlertDialogMediaExample,
+  "alert-dialog-small": AlertDialogSmallExample,
+  "dropdown-menu-demo": DropdownMenuDemoExample,
+  "dropdown-menu-checkboxes": DropdownMenuCheckboxesExample,
+  "dropdown-menu-disabled": DropdownMenuDisabledExample,
+  "dropdown-menu-links": DropdownMenuLinksExample,
+  "dropdown-menu-toolbar": DropdownMenuToolbarExample,
+  "select-demo": SelectDemoExample,
+  "select-disabled": SelectDisabledExample,
+  "select-group": SelectGroupExample,
+  "select-groups": SelectGroupsExample,
+  "select-invalid": SelectInvalidExample,
+  "select-scrollable": SelectScrollableExample,
+  "select-multiple": SelectMultipleExample,
+  "select-sizes": SelectSizesExample,
+  "select-variants": SelectVariantsExample,
+  "select-below": SelectBelowExample,
+  "select-objects": SelectObjectsExample,
+  "select-read-only": SelectReadOnlyExample,
+  "switch-controlled": SwitchControlledExample,
+  "switch-demo": SwitchDemoExample,
+  "switch-disabled": SwitchDisabledExample,
+  "switch-invalid": SwitchInvalidExample,
+  "switch-readonly": SwitchReadOnlyExample,
+  "switch-settings": SwitchSettingsExample,
+  "switch-sizes": SwitchSizesExample,
+  "native-select-demo": NativeSelectDemoExample,
+  "native-select-disabled": NativeSelectDisabledExample,
+  "native-select-group": NativeSelectGroupExample,
+  "native-select-groups": NativeSelectGroupsExample,
+  "native-select-invalid": NativeSelectInvalidExample,
+  "native-select-sizes": NativeSelectSizesExample,
+  "native-select-variants": NativeSelectVariantsExample,
+  "radio-group-demo": RadioGroupDemoExample,
+  "radio-group-descriptions": RadioGroupDescriptionsExample,
+  "radio-group-disabled": RadioGroupDisabledExample,
+  "radio-group-read-only": RadioGroupReadOnlyExample,
+  "radio-group-horizontal": RadioGroupHorizontalExample,
+  "radio-group-invalid": RadioGroupInvalidExample,
+  "segmented-control-demo": SegmentedControlDemoExample,
+  "segmented-control-disabled": SegmentedControlDisabledExample,
+  "segmented-control-full-width": SegmentedControlFullWidthExample,
+  "segmented-control-icons": SegmentedControlIconsExample,
+  "segmented-control-rtl": SegmentedControlRtlExample,
+  "segmented-control-sizes": SegmentedControlSizesExample,
+  "tabs-demo": TabsDemoExample,
+  "tabs-full-width": TabsFullWidthExample,
+  "tabs-disabled": TabsDisabledExample,
+  "tabs-icons": TabsIconsExample,
+  "tabs-line": TabsLineExample,
+  "tabs-overflow": TabsOverflowExample,
+  "tabs-rtl": TabsRtlExample,
+  "tabs-vertical": TabsVerticalExample,
+  "tabs-sizes": TabsSizesExample,
+  "textarea-demo": TextareaDemoExample,
+  "accordion-demo": AccordionDemoExample,
+  "accordion-multiple": AccordionMultipleExample,
+  "accordion-disabled": AccordionDisabledExample,
+  "accordion-borders": AccordionBordersExample,
+  "accordion-card": AccordionCardExample,
+  "accordion-rtl": AccordionRtlExample,
+  "accordion-find": AccordionFindExample,
+  "input-group-addons": InputGroupAddonsExample,
+  "input-group-sizes": InputGroupSizesExample,
+  "textarea-rows": TextareaRowsExample,
+  "textarea-states": TextareaStatesExample,
+  "label-checkbox": LabelCheckboxExample,
+  "popover-demo": PopoverDemoExample,
+  "popover-actions": PopoverActionsExample,
+  "popover-align": PopoverAlignExample,
+  "popover-side": PopoverSideExample,
+  "popover-rtl": PopoverRtlExample,
+  "tooltip-demo": TooltipDemoExample,
+  "tooltip-disabled": TooltipDisabledExample,
+  "tooltip-sides": TooltipSidesExample,
+  "toggle-demo": ToggleDemoExample,
+  "toggle-group-demo": ToggleGroupDemoExample,
+  "toggle-group-disabled": ToggleGroupDisabledExample,
+  "toggle-group-item-state": ToggleGroupItemStateExample,
+  "toggle-group-outline": ToggleGroupOutlineExample,
+  "toggle-group-single": ToggleGroupSingleExample,
+  "toggle-group-sizes": ToggleGroupSizesExample,
+  "toggle-disabled": ToggleDisabledExample,
+  "toggle-item-state": ToggleItemStateExample,
+  "toggle-outline": ToggleOutlineExample,
+  "toggle-sizes": ToggleSizesExample,
+  "toolbar-demo": ToolbarDemoExample,
+  "toolbar-disabled": ToolbarDisabledExample,
+  "toolbar-variants": ToolbarVariantsExample,
+  "toolbar-vertical": ToolbarVerticalExample,
+  "theming-dark-section": ThemingDarkSectionExample,
+}
+
+export type ExampleName = keyof typeof examples

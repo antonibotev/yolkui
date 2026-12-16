@@ -1,0 +1,128 @@
+/* The charts come in the first time they are in view: bars grow up from the
+   baseline, lines rise from flat at the bottom into their shape, rings sweep
+   round, and the meter's empty cells light one by one. Each mark waits its turn
+   (--bar counts 16ms steps); the moving ones share one curve, fast at first
+   and slowing into the value, never past it: a mark that overshoots shows a
+   number the data does not have. Paused until the chart sets data-revealed,
+   so nothing shows before its turn. */
+.grow,
+.rise,
+.sweep,
+.light {
+  animation: 720ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--bar) * 16ms) both paused;
+}
+
+.grow {
+  transform-origin: bottom;
+  animation-name: grow;
+}
+
+/* A line scaled to nothing from the chart's bottom edge lies flat there. */
+.rise {
+  transform-box: view-box;
+  transform-origin: bottom;
+  animation-name: grow;
+  animation-duration: 1000ms;
+}
+
+.sweep {
+  animation-name: sweep;
+  animation-duration: 900ms;
+}
+
+/* A cell shows empty until its turn, then takes its colour at once. */
+.light {
+  animation-name: light;
+  animation-duration: 1ms;
+  animation-timing-function: step-end;
+  /* 1ms later than its turn: a cell due at 0 was already inside its "peak" step
+     while paused, so the first column's bottom cell showed the level's colour
+     before the chart came in. */
+  animation-delay: calc(var(--bar) * 16ms + 1ms);
+}
+
+/* While a column fills, the highest lit cell wears the level's colour: each
+   cell holds it from its turn until the next cell lights (--peak-for). */
+.light.peak {
+  animation-name: light, peak;
+  animation-duration: 1ms, var(--peak-for);
+  animation-fill-mode: both, none;
+}
+
+[data-revealed] .grow,
+[data-revealed] .rise,
+[data-revealed] .sweep,
+[data-revealed] .light {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow,
+  .rise,
+  .sweep,
+  .light {
+    animation: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* A ring's arc grows from nothing to its share; the round cap of an empty
+   dash would show as a dot, so it fades in over the first steps. */
+@keyframes sweep {
+  from {
+    stroke-dasharray: 0 var(--length);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+}
+
+/* --cell-empty is the empty cell's fill, set by the chart for each theme. */
+@keyframes light {
+  from {
+    background-color: var(--cell-empty);
+  }
+}
+
+/* --cell-peak is the level's colour, set by the chart for each theme. */
+@keyframes peak {
+  from,
+  to {
+    background-color: var(--cell-peak);
+  }
+}
+
+/* Each piece of the board fades in when it arrives: the page streams them in
+   one by one, and without this they popped in. */
+.appear {
+  animation: appear 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* At full size or near it, the pieces come in as a wave from left to right:
+   each waits for its distance from the board's left edge (--wave, 0 to 1440),
+   300ms across the board. On phones the board is a small picture and they
+   just fade in as they arrive. */
+@media (min-width: 64rem) {
+  .appear {
+    animation-delay: calc(var(--wave, 0) * 300ms / 1440);
+    animation-fill-mode: backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appear {
+    animation: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

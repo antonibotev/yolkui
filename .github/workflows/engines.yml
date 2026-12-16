@@ -1,0 +1,73 @@
+# The browser tests in Firefox, WebKit (Safari's engine) and an iPhone profile: once a
+# week for main (Sunday 03:00 UTC), when main changed that week, and from the Actions
+# tab for any branch (Run workflow). Chromium runs on every push, in ci.yml. Weekly, not
+# nightly: one run takes 150 to 250 runner minutes.
+name: Engines
+
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Browsers, as a JSON list
+        default: '["firefox","webkit","iphone"]'
+      spec:
+        description: Only these specs (e2e/accordion.spec.ts:108, space between); empty runs all in three shards
+        default: ""
+
+concurrency:
+  group: engines-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changed:
+    name: Did main change this week
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -lt 604800 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
+  e2e:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    name: Browser tests (${{ matrix.project }}, ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    # A third of the suite; Chromium's halves take 16-19 minutes and these engines are slower.
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(inputs.projects || '["firefox","webkit","iphone"]') }}
+        shard: ${{ fromJSON(inputs.spec && '[1]' || '[1,2,3]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.project == 'firefox' && 'firefox' || 'webkit' }}
+      - name: npx playwright test
+        env:
+          SPEC: ${{ inputs.spec }}
+        run: |
+          if [ -n "$SPEC" ]; then npx playwright test $SPEC --project=${{ matrix.project }}
+          else npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3; fi
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.project }}-${{ matrix.shard }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
