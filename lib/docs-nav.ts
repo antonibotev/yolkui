@@ -58,6 +58,13 @@ export const docsGroups: DocsGroup[] = [
         href: "/docs/cli",
         description: "The YolkUI CLI sets up your project and copies components into it. Three commands, init, add and list, plus options for CI, AI agents and other registries.",
       },
+      {
+        title: "Elyx",
+        href: "/docs/elyx",
+        description: "Elyx is a design editor that draws your React components on its canvas. Four steps set it up for a project with YolkUI. Open popups do not draw there yet.",
+        metaTitle: "Use React and Tailwind components in Elyx · YolkUI",
+        metaDescription: "Set up Elyx to draw React components styled with Tailwind CSS v4: build the CSS, add a root component, name the fonts and turn on dark mode. With known limits.",
+      },
     ],
   },
   {

@@ -3277,7 +3277,7 @@ export default function App({ children }) {
     {
       id: "ci-and-ai-agents",
       title: "In CI and with AI agents",
-      text: "Without a terminal to ask in, the CLI takes the default answer to each question, the same as `--yes`: it keeps the component files you already have and uses the YolkUI token values in your CSS. It prints each file it created, kept or updated, so a script or an AI agent can see what changed.",
+      text: "Without a terminal to ask in, the CLI takes the default answer to each question, the same as `--yes`: it keeps the component files you already have and uses the YolkUI token values in your CSS. It prints each file it created, kept or updated, so a script or an AI agent can see what changed. An agent can also draw the components and look at the result in [Elyx](/docs/elyx).",
       shell: `${CLI} add dialog --yes`,
     },
     {
@@ -3311,6 +3311,131 @@ export default function App({ children }) {
         "**No import alias found:** add `\"paths\": { \"@/*\": [\"./*\"] }` to `tsconfig.json` (or `./src/*` in a Vite project) and run `init` again.",
         "**Installing failed:** the CLI prints the install command, so you can run it yourself.",
       ],
+    },
+  ],
+  "/docs/elyx": [
+    {
+      id: "what-works",
+      title: "What works and what does not",
+      text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.1 on 17 December 2026. Components draw as they do in a browser, in light and dark mode, and Elyx reads props such as `variant` and `size` from their types. Elyx draws the first paint only, so some things do not show yet.",
+      points: [
+        "An open Dialog, Dropdown Menu, Select list, Popover or Tooltip does not draw. You see the button that opens it.",
+        "Tabs draws no line or pill under the current tab. The component measures the tab in the browser to place it.",
+        "Icons draw with a heavier line. Elyx does not read `stroke-width` from CSS yet.",
+        "An image from the `public` folder does not draw. Elyx draws an image that the file imports.",
+      ],
+    },
+    {
+      id: "build-the-css",
+      title: "Build the CSS",
+      text: "Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The second block works around Elyx 1.0.1: it skips a rule whose selector list holds `::file-selector-button`, and Tailwind's reset for buttons and fields is one. Without it a ghost button draws gray. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
+      shell: "npm install -D @tailwindcss/cli\nnpx @tailwindcss/cli -i elyx/elyx.css -o elyx/app.css",
+      code: `/* elyx/elyx.css */
+@import "../app/globals.css";
+
+@layer base {
+  *, ::after, ::before {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  button, input, select, optgroup, textarea {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+}`,
+    },
+    {
+      id: "root-component",
+      title: "Add a root component",
+      text: "Elyx wraps every component it draws in one root component. The root imports the built CSS and passes on the color scheme, so the dark theme turns on when a frame is dark. Name it in `package.json`.",
+      code: [
+        `// elyx/RenderRoot.tsx
+import type { ReactNode } from "react"
+import "./app.css"
+
+export function RenderRoot({
+  children,
+  colorScheme,
+}: {
+  children: ReactNode
+  colorScheme: "light" | "dark"
+}) {
+  return (
+    <div data-theme={colorScheme} className="font-sans text-foreground">
+      {children}
+    </div>
+  )
+}`,
+        `{
+  "elyx": {
+    "root": "./elyx/RenderRoot.tsx#RenderRoot"
+  }
+}`,
+      ],
+    },
+    {
+      id: "project-and-fonts",
+      title: "Set up the project and the fonts",
+      text: "An `elyx.json` in the root of the repository makes the folder an Elyx project. `code.include` keeps the Components window to your own components. Elyx does not load web fonts, so copy the font file into the fonts folder and give your font variable the family's name in `elyx/elyx.css`. List `elyx/app.css` under `files.include` if your `.gitignore` holds it, or the canvas keeps the first version it read.",
+      code: [
+        `{
+  "files": { "include": [".", "elyx/app.css"] },
+  "fonts": { "include": ["elyx/fonts"] },
+  "code": { "include": ["components"] }
+}`,
+        `/* elyx/elyx.css, after the import */
+:root {
+  --font-geist-sans: "Geist";
+}`,
+      ],
+    },
+    {
+      id: "place-a-component",
+      title: "Place a component",
+      text: "The Components window in the Elyx app lists your components. You can also write the design file yourself: import the component's file and set its props. `elyx render` draws the file as a PNG, so an AI agent can check its own work.",
+      shell: "npx @elyx-design/cli render design/button.elyx -o button.png",
+      code: `// design/button.elyx
+import "components/ui/button.tsx" as button
+
+example = frame {
+  width: 400px,
+  height: 240px,
+  fill: #ffffff,
+  layout: {direction: .row, align-items: .center, justify-content: .center},
+  children: [save],
+
+  save = frame : button.Button { props: {children: "Save changes", variant: "outline"} }
+}`,
+    },
+    {
+      id: "dark-mode",
+      title: "Dark mode",
+      text: "Put `@with-context(appearance=dark)` above a top-level frame and Elyx passes `dark` to the root component, which sets `data-theme`. Every component in that frame then draws with the dark tokens. [Dark mode](/docs/theming#dark-mode) on the Theming page explains the tokens.",
+      code: `@with-context(appearance=dark)
+night = frame {
+  left: 480px,
+  width: 400px,
+  height: 240px,
+  fill: #030712,
+  layout: {direction: .row, align-items: .center, justify-content: .center},
+  children: [save],
+
+  save = frame : button.Button { props: {children: "Save changes", variant: "outline"} }
+}`,
+    },
+    {
+      id: "select",
+      title: "If Select throws",
+      text: "If Select throws in Elyx 1.0.1, your copy is from before I changed a type cast that Elyx misreads. Add it again with the [CLI](/docs/cli#add) to get the new file. `--overwrite` replaces your copy, so save your own changes first.",
+      shell: `${CLI} add select --overwrite`,
     },
   ],
 }

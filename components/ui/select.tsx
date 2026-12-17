@@ -90,7 +90,8 @@ const SelectItemsContext = React.createContext<SelectItemsContextValue>({
   multiple: false,
 })
 
-type SelectItems = SelectPrimitive.Root.Props<unknown>["items"]
+type SelectRootProps = SelectPrimitive.Root.Props<unknown>
+type SelectItems = SelectRootProps["items"]
 
 function entriesOf(items: SelectItems): [unknown, React.ReactNode][] {
   if (!items) return []
@@ -104,7 +105,7 @@ function Select<Value, Multiple extends boolean | undefined = false>(props: Sele
   const [size, setSize] = React.useState<SelectSize>("default")
   const context = React.useMemo(() => ({ size, setSize }), [size])
   const multiple = Boolean(props.multiple)
-  const { items, isItemEqualToValue, itemToStringLabel } = props as SelectPrimitive.Root.Props<unknown>
+  const { items, isItemEqualToValue, itemToStringLabel } = props as SelectRootProps
   const options = React.useMemo(() => {
     const entries = entriesOf(items)
     // A value's label: its item's, matched as Base UI matches the chosen item
