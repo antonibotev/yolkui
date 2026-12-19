@@ -3317,39 +3317,63 @@ export default function App({ children }) {
     {
       id: "what-works",
       title: "What works and what does not",
-      text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.1 on 17 December 2026. Components draw as they do in a browser, in light and dark mode, and Elyx reads props such as `variant` and `size` from their types. Elyx draws the first paint only, so some things do not show yet.",
+      text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.2 on 19 December 2026. Components draw as they do in a browser, in light and dark mode, an open Dialog, menu or Popover included, and Elyx reads props such as `variant` and `size` from their types. A few things still draw differently.",
       points: [
-        "An open Dialog, Dropdown Menu, Select list, Popover or Tooltip does not draw. You see the button that opens it.",
-        "Tabs draws no line or pill under the current tab. The component measures the tab in the browser to place it.",
-        "Icons draw with a heavier line. Elyx does not read `stroke-width` from CSS yet.",
+        "A Slider's thumb sits in the middle whatever its value. The thumb places itself by measuring the track, and Elyx measures nothing yet.",
+        "A long Badge label is cut at both ends instead of ending in an ellipsis.",
+        "Text in Arabic, or in another script your font has no letters for, draws as boxes.",
         "An image from the `public` folder does not draw. Elyx draws an image that the file imports.",
       ],
     },
     {
       id: "build-the-css",
       title: "Build the CSS",
-      text: "Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The second block works around Elyx 1.0.1: it skips a rule whose selector list holds `::file-selector-button`, and Tailwind's reset for buttons and fields is one. Without it a ghost button draws gray. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
+      text: "Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The rules after the fonts fix what Elyx 1.0.2 still draws apart from a browser: a field's text ran past its edge, Slider showed its hidden input and squeezed its track beside the label, the last outline button in a Button Group lost its end edge, and a grid stretched a Button Group across the row. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
       shell: "npm install -D @tailwindcss/cli\nnpx @tailwindcss/cli -i elyx/elyx.css -o elyx/app.css",
       code: `/* elyx/elyx.css */
 @import "../app/globals.css";
 
-@layer base {
-  *, ::after, ::before {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    border: 0 solid;
-  }
-  button, input, select, optgroup, textarea {
-    font: inherit;
-    font-feature-settings: inherit;
-    font-variation-settings: inherit;
-    letter-spacing: inherit;
-    color: inherit;
-    border-radius: 0;
-    background-color: transparent;
-    opacity: 1;
-  }
+/* What Elyx 1.0.2 still draws apart from a browser. */
+
+/* A field's text ran past its edge, over the icon beside it. */
+input, textarea {
+  overflow: hidden;
+}
+
+/* Elyx draws no clip, so the range input that Slider hides for screen readers
+   showed as a second, blue slider. */
+input[type="range"] {
+  opacity: 0;
+}
+
+/* The opposite border of a rounded box with no border on one side went missing,
+   so the last outline button in a Button Group lost its end edge. Here each joined
+   outline button keeps both borders and overlaps its neighbor by one pixel, which
+   draws the same single seam. Unlayered, so it wins over the utilities. */
+[data-slot="button-group"][data-orientation="horizontal"] > [data-variant="outline"]:not(:first-child) {
+  border-inline-start-width: 1px;
+  margin-inline-start: -1px;
+}
+[data-slot="button-group"][data-orientation="vertical"] > [data-variant="outline"]:not(:first-child) {
+  border-top-width: 1px;
+  margin-top: -1px;
+}
+
+/* A grid stretched an item that sets width: fit-content, so a Button Group in a
+   grid filled the row. A browser keeps it at its own width. */
+.w-fit {
+  justify-self: start;
+}
+
+/* A flex row with wrap kept every item on one line, so Slider's track, a full row
+   under the label and value in a browser, shrank to nothing beside them. A grid
+   puts the label and value on the first row and the track under them. */
+[data-slot="slider"][data-orientation="horizontal"] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+[data-slot="slider"][data-orientation="horizontal"] > :is([data-slot="slider-control"], [data-slot="slider-marks"]) {
+  grid-column: 1 / -1;
 }`,
     },
     {
@@ -3384,7 +3408,7 @@ export function RenderRoot({
     {
       id: "project-and-fonts",
       title: "Set up the project and the fonts",
-      text: "An `elyx.json` in the root of the repository makes the folder an Elyx project. `code.include` keeps the Components window to your own components. Elyx does not load web fonts, so copy the font file into the fonts folder and give your font variable the family's name in `elyx/elyx.css`. List `elyx/app.css` under `files.include` if your `.gitignore` holds it, or the canvas keeps the first version it read.",
+      text: "An `elyx.json` in the root of the repository makes the folder an Elyx project. `code.include` keeps the Components window to your own components. Elyx does not load web fonts. Put the font file in the project, give your font variable the family name the file holds in `elyx/elyx.css` (Inter 4 calls itself `Inter Variable`), and load the file with a `use` line at the top of each design file. List `elyx/app.css` under `files.include` if your `.gitignore` holds it, or the canvas keeps the first version it read.",
       code: [
         `{
   "files": { "include": [".", "elyx/app.css"] },
@@ -3395,6 +3419,8 @@ export function RenderRoot({
 :root {
   --font-geist-sans: "Geist";
 }`,
+        `// The first line of a design file
+use "elyx/fonts/Geist-Variable.ttf"`,
       ],
     },
     {
@@ -3403,6 +3429,7 @@ export function RenderRoot({
       text: "The Components window in the Elyx app lists your components. You can also write the design file yourself: import the component's file and set its props. `elyx render` draws the file as a PNG, so an AI agent can check its own work.",
       shell: "npx @elyx-design/cli render design/button.elyx -o button.png",
       code: `// design/button.elyx
+use "elyx/fonts/Geist-Variable.ttf"
 import "components/ui/button.tsx" as button
 
 example = frame {
