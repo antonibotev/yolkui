@@ -1,0 +1,194 @@
+// Written by scripts/elyx-boards.ts from the Toast docs page. Run npm run elyx:boards after the examples change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "components/examples/toast-demo.tsx" as toastDemo
+import "components/examples/toast-types.tsx" as toastTypes
+import "components/examples/toast-promise.tsx" as toastPromise
+import "components/examples/toast-stay.tsx" as toastStay
+import "components/examples/toast-once.tsx" as toastOnce
+import "components/examples/toast-position.tsx" as toastPosition
+
+light = frame {
+  left: 0px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, variantsGroup, layoutGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Toast", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "A short message at the edge of the screen that leaves by itself: saved, sent, failed, undo.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : toastDemo.ToastDemo { width: 100% }
+  }
+
+  variantsGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, typesSection],
+
+    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    typesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Status", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "type adds an icon before the text.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastTypes.ToastTypes { width: 100% }
+    }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, positionSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    positionSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Position", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "Toasts sit at the bottom, at the end of the screen.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastPosition.ToastPosition { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, promiseSection, staySection, onceSection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    promiseSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Promise", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "toast.promise takes a promise and shows one toast for it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastPromise.ToastPromise { width: 100% }
+    }
+
+    staySection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Duration", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A toast leaves after five seconds, or ten when it has a button.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastStay.ToastStay { width: 100% }
+    }
+
+    onceSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "One toast, not five", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "Give a toast an id and adding it again updates the one on screen and restarts its timer, so five quick clicks on Copy show one toast.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastOnce.ToastOnce { width: 100% }
+    }
+  }
+}
+
+@with-context(appearance=dark)
+dark = frame {
+  left: 1040px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, variantsGroup, layoutGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Toast", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "A short message at the edge of the screen that leaves by itself: saved, sent, failed, undo.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : toastDemo.ToastDemo { width: 100% }
+  }
+
+  variantsGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, typesSection],
+
+    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    typesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Status", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "type adds an icon before the text.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastTypes.ToastTypes { width: 100% }
+    }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, positionSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    positionSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Position", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "Toasts sit at the bottom, at the end of the screen.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastPosition.ToastPosition { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, promiseSection, staySection, onceSection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    promiseSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Promise", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "toast.promise takes a promise and shows one toast for it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastPromise.ToastPromise { width: 100% }
+    }
+
+    staySection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Duration", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A toast leaves after five seconds, or ten when it has a button.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastStay.ToastStay { width: 100% }
+    }
+
+    onceSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "One toast, not five", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "Give a toast an id and adding it again updates the one on screen and restarts its timer, so five quick clicks on Copy show one toast.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : toastOnce.ToastOnce { width: 100% }
+    }
+  }
+}

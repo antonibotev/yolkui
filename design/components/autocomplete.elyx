@@ -1,0 +1,208 @@
+// Written by scripts/elyx-boards.ts from the Autocomplete docs page. Run npm run elyx:boards after the examples change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "components/examples/autocomplete-demo.tsx" as autocompleteDemo
+import "components/examples/autocomplete-inline.tsx" as autocompleteInline
+import "components/examples/autocomplete-groups.tsx" as autocompleteGroups
+import "components/examples/autocomplete-async.tsx" as autocompleteAsync
+import "components/examples/autocomplete-icon.tsx" as autocompleteIcon
+import "components/examples/autocomplete-states.tsx" as autocompleteStates
+
+light = frame {
+  left: 0px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, layoutGroup, contentGroup, statesGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Autocomplete", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "A text field that suggests ways to finish what someone is typing.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : autocompleteDemo.AutocompleteDemo { width: 100% }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, inlineSection, groupsSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    inlineSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Inline completion", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "mode=\"both\" writes the lit suggestion into the field as the arrow keys move through the list, so Tab or Enter keeps it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteInline.AutocompleteInline { width: 100% }
+    }
+
+    groupsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Groups", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "items can be groups.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteGroups.AutocompleteGroups { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, iconPartSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    iconPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Search box", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "An icon in an Input Group addon at the start, shape=\"pill\", and openOnInputClick so recent searches show on the first click, before any typing.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteIcon.AutocompleteIcon { width: 100% }
+    }
+  }
+
+  statesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, statesSection],
+
+    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    statesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Disabled, read-only and invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A disabled field takes no text, and a FieldDescription under it says why.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteStates.AutocompleteStates { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, asyncPartSection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    asyncPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Async search", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "For suggestions that come from a server, keep the text in your state with value and onValueChange, load the items as it changes, and pass filter={null} so the list shows what the request returned.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteAsync.AutocompleteAsync { width: 100% }
+    }
+  }
+}
+
+@with-context(appearance=dark)
+dark = frame {
+  left: 1040px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, layoutGroup, contentGroup, statesGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Autocomplete", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "A text field that suggests ways to finish what someone is typing.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : autocompleteDemo.AutocompleteDemo { width: 100% }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, inlineSection, groupsSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    inlineSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Inline completion", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "mode=\"both\" writes the lit suggestion into the field as the arrow keys move through the list, so Tab or Enter keeps it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteInline.AutocompleteInline { width: 100% }
+    }
+
+    groupsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Groups", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "items can be groups.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteGroups.AutocompleteGroups { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, iconPartSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    iconPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Search box", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "An icon in an Input Group addon at the start, shape=\"pill\", and openOnInputClick so recent searches show on the first click, before any typing.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteIcon.AutocompleteIcon { width: 100% }
+    }
+  }
+
+  statesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, statesSection],
+
+    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    statesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Disabled, read-only and invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A disabled field takes no text, and a FieldDescription under it says why.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteStates.AutocompleteStates { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, asyncPartSection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    asyncPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Async search", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "For suggestions that come from a server, keep the text in your state with value and onValueChange, load the items as it changes, and pass filter={null} so the list shows what the request returned.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : autocompleteAsync.AutocompleteAsync { width: 100% }
+    }
+  }
+}

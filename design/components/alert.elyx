@@ -1,0 +1,292 @@
+// Written by scripts/elyx-boards.ts from the Alert docs page. Run npm run elyx:boards after the examples change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "components/examples/alert-demo.tsx" as alertDemo
+import "components/examples/alert-tones.tsx" as alertTones
+import "components/examples/alert-action.tsx" as alertAction
+import "components/examples/alert-narrow.tsx" as alertNarrow
+import "components/examples/alert-subtle.tsx" as alertSubtle
+import "components/examples/alert-subtle-action.tsx" as alertSubtleAction
+import "components/examples/alert-close.tsx" as alertClose
+import "components/examples/alert-list.tsx" as alertList
+import "components/examples/alert-link.tsx" as alertLink
+import "components/examples/alert-icon.tsx" as alertIcon
+
+light = frame {
+  left: 0px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, variantsGroup, sizesGroup, layoutGroup, contentGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Alert", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "A message in the page, where it applies: a notice, a success, a warning or an error, with buttons and a close.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : alertDemo.AlertDemo { width: 100% }
+  }
+
+  variantsGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, tonesSection, subtleSection, subtleActionsSection],
+
+    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    tonesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Tones", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "tone sets the icon and the color of the icon and the text.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertTones.AlertTones { width: 100% }
+    }
+
+    subtleSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Subtle", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "emphasis=\"subtle\" fills the whole alert with the tone's light color and writes the text in its dark one.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertSubtle.AlertSubtle { width: 100% }
+    }
+
+    subtleActionsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Subtle, with buttons", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A gray or a black button sits badly on a color.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertSubtleAction.AlertSubtleAction { width: 100% }
+    }
+  }
+
+  sizesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, narrowSection],
+
+    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    narrowSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "In a narrow place", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "When the alert itself is narrower than 384px, the button moves under the text by itself.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertNarrow.AlertNarrow { width: 100% }
+    }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, listSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    listSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "With a list", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A list inside AlertDescription gets its bullets and spacing.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertList.AlertList { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, actionsSection, closeSection, linkSection, iconPartSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    actionsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "With buttons", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "AlertAction holds the buttons.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertAction.AlertActionExample { width: 100% }
+    }
+
+    closeSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Close button", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "AlertClose adds a × that hides the alert.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertClose.AlertCloseExample { width: 100% }
+    }
+
+    linkSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "One line, with a link", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A short message needs no title.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertLink.AlertLink { width: 100% }
+    }
+
+    iconPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Custom icon, or none", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "icon replaces the tone's icon with yours, at the same 16px, and icon={false} leaves it out.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertIcon.AlertIcon { width: 100% }
+    }
+  }
+}
+
+@with-context(appearance=dark)
+dark = frame {
+  left: 1040px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, variantsGroup, sizesGroup, layoutGroup, contentGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Alert", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "A message in the page, where it applies: a notice, a success, a warning or an error, with buttons and a close.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : alertDemo.AlertDemo { width: 100% }
+  }
+
+  variantsGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, tonesSection, subtleSection, subtleActionsSection],
+
+    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    tonesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Tones", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "tone sets the icon and the color of the icon and the text.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertTones.AlertTones { width: 100% }
+    }
+
+    subtleSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Subtle", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "emphasis=\"subtle\" fills the whole alert with the tone's light color and writes the text in its dark one.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertSubtle.AlertSubtle { width: 100% }
+    }
+
+    subtleActionsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Subtle, with buttons", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A gray or a black button sits badly on a color.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertSubtleAction.AlertSubtleAction { width: 100% }
+    }
+  }
+
+  sizesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, narrowSection],
+
+    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    narrowSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "In a narrow place", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "When the alert itself is narrower than 384px, the button moves under the text by itself.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertNarrow.AlertNarrow { width: 100% }
+    }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, listSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    listSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "With a list", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A list inside AlertDescription gets its bullets and spacing.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertList.AlertList { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, actionsSection, closeSection, linkSection, iconPartSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    actionsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "With buttons", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "AlertAction holds the buttons.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertAction.AlertActionExample { width: 100% }
+    }
+
+    closeSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Close button", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "AlertClose adds a × that hides the alert.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertClose.AlertCloseExample { width: 100% }
+    }
+
+    linkSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "One line, with a link", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A short message needs no title.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertLink.AlertLink { width: 100% }
+    }
+
+    iconPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Custom icon, or none", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "icon replaces the tone's icon with yours, at the same 16px, and icon={false} leaves it out.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : alertIcon.AlertIcon { width: 100% }
+    }
+  }
+}

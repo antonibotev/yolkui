@@ -1,0 +1,239 @@
+// Written by scripts/elyx-boards.ts from the Native Select docs page. Run npm run elyx:boards after the examples change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "components/examples/native-select-demo.tsx" as nativeSelectDemo
+import "components/examples/native-select-variants.tsx" as nativeSelectVariants
+import "components/examples/native-select-sizes.tsx" as nativeSelectSizes
+import "components/examples/native-select-groups.tsx" as nativeSelectGroups
+import "components/examples/native-select-group.tsx" as nativeSelectGroup
+import "components/examples/native-select-invalid.tsx" as nativeSelectInvalid
+import "components/examples/native-select-disabled.tsx" as nativeSelectDisabled
+
+light = frame {
+  left: 0px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, variantsGroup, sizesGroup, contentGroup, statesGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Native Select", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "The browser's own select, styled: the system's list on every device.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : nativeSelectDemo.NativeSelectDemo { width: 100% }
+  }
+
+  variantsGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, variantsSection],
+
+    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    variantsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [note, example],
+
+      note = text { contents: "soft, the default, is Input's surface, so a select in a form matches the fields around it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectVariants.NativeSelectVariants { width: 100% }
+    }
+  }
+
+  sizesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, sizesSection],
+
+    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    sizesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [note, example],
+
+      note = text { contents: "Button's and Input's four heights, 28 · 32 · 36 · 40, so a select lines up with a button or a field of the same size.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectSizes.NativeSelectSizes { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, placeholderAndGroupsSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    placeholderAndGroupsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Placeholder and groups", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A first option with value=\"\" and disabled is a placeholder.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectGroups.NativeSelectGroups { width: 100% }
+    }
+  }
+
+  statesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, invalidSection, disabledSection],
+
+    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    invalidSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "In an invalid Field the edge and the focus outline turn red, and FieldError says why, with an icon and words.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectInvalid.NativeSelectInvalid { width: 100% }
+    }
+
+    disabledSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Disabled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A disabled select fades, does not open, and the form leaves it out, as with a native one.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectDisabled.NativeSelectDisabled { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, buttonGroupSection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    buttonGroupSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "In a group", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "In a Button Group a select joins its neighbors like a field.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectGroup.NativeSelectGroup { width: 100% }
+    }
+  }
+}
+
+@with-context(appearance=dark)
+dark = frame {
+  left: 1040px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, variantsGroup, sizesGroup, contentGroup, statesGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Native Select", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "The browser's own select, styled: the system's list on every device.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : nativeSelectDemo.NativeSelectDemo { width: 100% }
+  }
+
+  variantsGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, variantsSection],
+
+    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    variantsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [note, example],
+
+      note = text { contents: "soft, the default, is Input's surface, so a select in a form matches the fields around it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectVariants.NativeSelectVariants { width: 100% }
+    }
+  }
+
+  sizesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, sizesSection],
+
+    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    sizesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [note, example],
+
+      note = text { contents: "Button's and Input's four heights, 28 · 32 · 36 · 40, so a select lines up with a button or a field of the same size.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectSizes.NativeSelectSizes { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, placeholderAndGroupsSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    placeholderAndGroupsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Placeholder and groups", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A first option with value=\"\" and disabled is a placeholder.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectGroups.NativeSelectGroups { width: 100% }
+    }
+  }
+
+  statesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, invalidSection, disabledSection],
+
+    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    invalidSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "In an invalid Field the edge and the focus outline turn red, and FieldError says why, with an icon and words.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectInvalid.NativeSelectInvalid { width: 100% }
+    }
+
+    disabledSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Disabled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "A disabled select fades, does not open, and the form leaves it out, as with a native one.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectDisabled.NativeSelectDisabled { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, buttonGroupSection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    buttonGroupSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "In a group", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "In a Button Group a select joins its neighbors like a field.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : nativeSelectGroup.NativeSelectGroup { width: 100% }
+    }
+  }
+}

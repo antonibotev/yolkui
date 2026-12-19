@@ -107,11 +107,20 @@ function moveTab(doc: Document, backward: boolean, scope?: Element) {
     return (backward ? inside.at(-1) : inside[0])?.focus()
   }
   const index = active ? stops.indexOf(active) : -1
-  const next = backward
-    ? index < 0
-      ? stops.at(-1)
-      : stops[index - 1]
-    : stops[index + 1]
+  // Focus on something Tab never stops at (a dialog focused itself, tabindex -1):
+  // a browser goes on from where it is in the page, not from the page's start.
+  const placed = index < 0 && active && active !== doc.body
+  const after = (el: HTMLElement) => !!(active!.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)
+  const before = (el: HTMLElement) => !!(active!.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING)
+  const next = placed
+    ? backward
+      ? stops.filter(before).at(-1)
+      : stops.find(after)
+    : backward
+      ? index < 0
+        ? stops.at(-1)
+        : stops[index - 1]
+      : stops[index + 1]
   if (next) {
     next.focus()
   } else {

@@ -1,0 +1,600 @@
+// Written by scripts/elyx-boards.ts from the docs pages. Run npm run elyx:boards after the examples change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "components/examples/accordion-demo.tsx" as accordionDemo
+import "components/examples/alert-demo.tsx" as alertDemo
+import "components/examples/alert-dialog-demo.tsx" as alertDialogDemo
+import "components/examples/aspect-ratio-demo.tsx" as aspectRatioDemo
+import "components/examples/autocomplete-demo.tsx" as autocompleteDemo
+import "components/examples/avatar-group.tsx" as avatarGroup
+import "components/examples/badge-icons.tsx" as badgeIcons
+import "components/examples/breadcrumb-demo.tsx" as breadcrumbDemo
+import "components/examples/button-demo.tsx" as buttonDemo
+import "components/examples/button-group-demo.tsx" as buttonGroupDemo
+import "components/examples/calendar-demo.tsx" as calendarDemo
+import "components/examples/card-demo.tsx" as cardDemo
+import "components/examples/checkbox-demo.tsx" as checkboxDemo
+import "components/examples/collapsible-demo.tsx" as collapsibleDemo
+import "components/examples/combobox-demo.tsx" as comboboxDemo
+import "components/examples/command-demo.tsx" as commandDemo
+import "components/examples/context-menu-demo.tsx" as contextMenuDemo
+import "components/examples/date-input-demo.tsx" as dateInputDemo
+import "components/examples/date-picker-demo.tsx" as datePickerDemo
+import "components/examples/dialog-demo.tsx" as dialogDemo
+import "components/examples/drawer-demo.tsx" as drawerDemo
+import "components/examples/dropdown-menu-demo.tsx" as dropdownMenuDemo
+import "components/examples/empty-demo.tsx" as emptyDemo
+import "components/examples/field-demo.tsx" as fieldDemo
+import "components/examples/hover-card-demo.tsx" as hoverCardDemo
+import "components/examples/input-addons.tsx" as inputAddons
+import "components/examples/input-form.tsx" as inputForm
+import "components/examples/input-otp-demo.tsx" as inputOtpDemo
+import "components/examples/item-demo.tsx" as itemDemo
+import "components/examples/kbd-demo.tsx" as kbdDemo
+import "components/examples/label-demo.tsx" as labelDemo
+import "components/examples/menubar-demo.tsx" as menubarDemo
+import "components/examples/meter-demo.tsx" as meterDemo
+import "components/examples/native-select-demo.tsx" as nativeSelectDemo
+import "components/examples/navigation-menu-demo.tsx" as navigationMenuDemo
+import "components/examples/number-field-demo.tsx" as numberFieldDemo
+import "components/examples/pagination-demo.tsx" as paginationDemo
+import "components/examples/popover-demo.tsx" as popoverDemo
+import "components/examples/progress-demo.tsx" as progressDemo
+import "components/examples/radio-group-demo.tsx" as radioGroupDemo
+import "components/examples/scroll-area-demo.tsx" as scrollAreaDemo
+import "components/examples/segmented-control-demo.tsx" as segmentedControlDemo
+import "components/examples/select-demo.tsx" as selectDemo
+import "components/examples/separator-demo.tsx" as separatorDemo
+import "components/examples/sheet-demo.tsx" as sheetDemo
+import "components/examples/skeleton-demo.tsx" as skeletonDemo
+import "components/examples/slider-demo.tsx" as sliderDemo
+import "components/examples/spinner-demo.tsx" as spinnerDemo
+import "components/examples/switch-demo.tsx" as switchDemo
+import "components/examples/table-demo.tsx" as tableDemo
+import "components/examples/tabs-demo.tsx" as tabsDemo
+import "components/examples/textarea-demo.tsx" as textareaDemo
+import "components/examples/toast-demo.tsx" as toastDemo
+import "components/examples/toggle-demo.tsx" as toggleDemo
+import "components/examples/toggle-group-demo.tsx" as toggleGroupDemo
+import "components/examples/toolbar-demo.tsx" as toolbarDemo
+import "components/examples/tooltip-demo.tsx" as tooltipDemo
+
+allComponents = frame {
+  left: 0px,
+  top: 0px,
+  width: 1488px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 64px},
+  children: [intro, grid],
+
+  intro = frame {
+    width: 1328px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "YolkUI", width: 1328px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h1, font-style: roles.font-styles.h1 }
+    lead = text { contents: "Every component, drawn from the code. Each has a board of its own in design/components, light beside dark.", width: 1328px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, font-style: roles.font-styles.body }
+  }
+
+  grid = frame {
+    width: 1328px,
+    layout: {grid: {columns: [1fr, 1fr, 1fr], column-gap: 64px, row-gap: 64px}},
+    children: [accordionCell, alertCell, alertDialogCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, checkboxCell, collapsibleCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, skeletonCell, sliderCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tooltipCell],
+
+  accordionCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Accordion", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : accordionDemo.AccordionDemo { width: 100% }
+  }
+
+  alertCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Alert", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : alertDemo.AlertDemo { width: 100% }
+  }
+
+  alertDialogCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Alert Dialog", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : alertDialogDemo.AlertDialogDemo { width: 100% }
+  }
+
+  aspectRatioCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Aspect Ratio", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : aspectRatioDemo.AspectRatioDemo { width: 100% }
+  }
+
+  autocompleteCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Autocomplete", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : autocompleteDemo.AutocompleteDemo { width: 100% }
+  }
+
+  avatarCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Avatar", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : avatarGroup.AvatarGroupExample { width: 100% }
+  }
+
+  badgeCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Badge", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : badgeIcons.BadgeIcons { width: 100% }
+  }
+
+  breadcrumbCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Breadcrumb", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : breadcrumbDemo.BreadcrumbDemo { width: 100% }
+  }
+
+  buttonCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Button", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : buttonDemo.ButtonDemo { width: 100% }
+  }
+
+  buttonGroupCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Button Group", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : buttonGroupDemo.ButtonGroupDemo { width: 100% }
+  }
+
+  calendarCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Calendar", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : calendarDemo.CalendarDemo { width: 100% }
+  }
+
+  cardCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Card", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : cardDemo.CardDemo { width: 100% }
+  }
+
+  checkboxCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Checkbox", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : checkboxDemo.CheckboxDemo { width: 100% }
+  }
+
+  collapsibleCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Collapsible", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : collapsibleDemo.CollapsibleDemo { width: 100% }
+  }
+
+  comboboxCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Combobox", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : comboboxDemo.ComboboxDemo { width: 100% }
+  }
+
+  commandCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Command", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : commandDemo.CommandDemo { width: 100% }
+  }
+
+  contextMenuCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Context Menu", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : contextMenuDemo.ContextMenuDemo { width: 100% }
+  }
+
+  dateInputCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Date Input", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : dateInputDemo.DateInputDemo { width: 100% }
+  }
+
+  datePickerCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Date Picker", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : datePickerDemo.DatePickerDemo { width: 100% }
+  }
+
+  dialogCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Dialog", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : dialogDemo.DialogDemo { width: 100% }
+  }
+
+  drawerCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Drawer", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : drawerDemo.DrawerDemo { width: 100% }
+  }
+
+  dropdownMenuCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Dropdown Menu", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : dropdownMenuDemo.DropdownMenuDemo { width: 100% }
+  }
+
+  emptyCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Empty", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : emptyDemo.EmptyDemo { width: 100% }
+  }
+
+  fieldCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Field", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : fieldDemo.FieldDemo { width: 100% }
+  }
+
+  hoverCardCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Hover Card", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : hoverCardDemo.HoverCardDemo { width: 100% }
+  }
+
+  inputCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Input", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : inputAddons.InputAddons { width: 100% }
+  }
+
+  inputGroupCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Input Group", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : inputForm.InputForm { width: 100% }
+  }
+
+  inputOtpCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Input OTP", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : inputOtpDemo.InputOTPDemo { width: 100% }
+  }
+
+  itemCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Item", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : itemDemo.ItemDemo { width: 100% }
+  }
+
+  kbdCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Kbd", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : kbdDemo.KbdDemo { width: 100% }
+  }
+
+  labelCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Label", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : labelDemo.LabelDemo { width: 100% }
+  }
+
+  menubarCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Menubar", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : menubarDemo.MenubarDemo { width: 100% }
+  }
+
+  meterCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Meter", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : meterDemo.MeterDemo { width: 100% }
+  }
+
+  nativeSelectCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Native Select", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : nativeSelectDemo.NativeSelectDemo { width: 100% }
+  }
+
+  navigationMenuCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Navigation Menu", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : navigationMenuDemo.NavigationMenuDemo { width: 100% }
+  }
+
+  numberFieldCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Number Field", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : numberFieldDemo.NumberFieldDemo { width: 100% }
+  }
+
+  paginationCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Pagination", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : paginationDemo.PaginationDemo { width: 100% }
+  }
+
+  popoverCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Popover", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : popoverDemo.PopoverDemo { width: 100% }
+  }
+
+  progressCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Progress", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : progressDemo.ProgressDemo { width: 100% }
+  }
+
+  radioGroupCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Radio Group", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : radioGroupDemo.RadioGroupDemo { width: 100% }
+  }
+
+  scrollAreaCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Scroll Area", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : scrollAreaDemo.ScrollAreaDemo { width: 100% }
+  }
+
+  segmentedControlCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Segmented Control", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : segmentedControlDemo.SegmentedControlDemo { width: 100% }
+  }
+
+  selectCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Select", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : selectDemo.SelectDemo { width: 100% }
+  }
+
+  separatorCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Separator", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : separatorDemo.SeparatorDemo { width: 100% }
+  }
+
+  sheetCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Sheet", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : sheetDemo.SheetDemo { width: 100% }
+  }
+
+  skeletonCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Skeleton", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : skeletonDemo.SkeletonDemo { width: 100% }
+  }
+
+  sliderCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Slider", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : sliderDemo.SliderDemo { width: 100% }
+  }
+
+  spinnerCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Spinner", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : spinnerDemo.SpinnerDemo { width: 100% }
+  }
+
+  switchCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Switch", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : switchDemo.SwitchDemo { width: 100% }
+  }
+
+  tableCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Table", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : tableDemo.TableDemo { width: 100% }
+  }
+
+  tabsCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Tabs", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : tabsDemo.TabsDemo { width: 100% }
+  }
+
+  textareaCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Textarea", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : textareaDemo.TextareaDemo { width: 100% }
+  }
+
+  toastCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Toast", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : toastDemo.ToastDemo { width: 100% }
+  }
+
+  toggleCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Toggle", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : toggleDemo.ToggleDemo { width: 100% }
+  }
+
+  toggleGroupCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Toggle Group", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : toggleGroupDemo.ToggleGroupDemo { width: 100% }
+  }
+
+  toolbarCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Toolbar", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : toolbarDemo.ToolbarDemo { width: 100% }
+  }
+
+  tooltipCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Tooltip", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : tooltipDemo.TooltipDemo { width: 100% }
+  }
+  }
+}

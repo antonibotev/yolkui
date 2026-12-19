@@ -1,0 +1,235 @@
+"use client"
+
+import * as React from "react"
+import { useDirection } from "@base-ui/react/direction-provider"
+import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuLinkItem,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+// The row of menus at the top of an application: File, Edit, View. Each menu is a
+// Dropdown Menu, so its items, check and radio items, shortcuts and submenus are
+// the same parts under Menubar's names. shadcn's parts and names on Base UI
+// Menubar, so pasted code works.
+//
+//   <Menubar aria-label="Document">
+//     <MenubarMenu>
+//       <MenubarTrigger>File</MenubarTrigger>
+//       <MenubarContent>
+//         <MenubarItem>New tab <MenubarShortcut>⌘T</MenubarShortcut></MenubarItem>
+//         <MenubarSeparator />
+//         <MenubarItem>Print</MenubarItem>
+//       </MenubarContent>
+//     </MenubarMenu>
+//   </Menubar>
+//
+// The bar is one Tab stop: the arrow keys move between its menus, and between the
+// menus while one is open.
+
+// className may be a function of the state (Base UI's); cn() would drop it.
+// Copied into each file, never added to lib/utils (a project installed earlier
+// keeps its old utils, and an import of a new export would break it).
+function mergeClassName<State>(base: string, className: string | ((state: State) => string | undefined) | undefined) {
+  return typeof className === "function" ? (state: State) => cn(base, className(state)) : cn(base, className)
+}
+
+/**
+ * In development, warns once when the bar has no name: a reader hears "menu bar"
+ * with nothing to say what it is for.
+ */
+function useNameWarning(ref: React.RefObject<HTMLElement | null>) {
+  React.useEffect(() => {
+    if (process.env.NODE_ENV === "production") return
+    const frame = requestAnimationFrame(() => {
+      const bar = ref.current
+      if (!bar) return
+      const labelledBy = (bar.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => (id ? (document.getElementById(id)?.textContent?.trim() ?? "") : ""))
+        .join("")
+      if (!bar.getAttribute("aria-label")?.trim() && !labelledBy) {
+        console.warn('YolkUI Menubar: it has no name. Pass aria-label saying what the menus act on, e.g. "Document".', bar)
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [ref])
+}
+
+/**
+ * The bar: Toolbar's outlined surface, 40 tall with its 32px triggers. Name it
+ * with `aria-label`.
+ */
+function Menubar({ className, orientation = "horizontal", onKeyDownCapture, ref, ...props }: MenubarPrimitive.Props & { ref?: React.Ref<HTMLDivElement> }) {
+  const barRef = React.useRef<HTMLDivElement | null>(null)
+  useNameWarning(barRef)
+  const direction = useDirection()
+  // A disabled menu stays reachable by the arrow keys (it is focusable, so a tooltip
+  // can say why), but Base UI's roving focus skips anything with aria-disabled. The
+  // moves in the bar that touch one are ours; every other move stays Base UI's.
+  const handleKeyDown: NonNullable<MenubarPrimitive.Props["onKeyDownCapture"]> = (event) => {
+    onKeyDownCapture?.(event)
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+    const keys: Record<string, number> =
+      orientation === "vertical"
+        ? { ArrowDown: 1, ArrowUp: -1 }
+        : { ArrowRight: direction === "rtl" ? -1 : 1, ArrowLeft: direction === "rtl" ? 1 : -1 }
+    const step = keys[event.key]
+    if (!step || !barRef.current) return
+    const triggers = Array.from(barRef.current.querySelectorAll<HTMLElement>("[data-menubar-trigger]"))
+    // Focus inside an open menu is not ours: its keys go to the menu.
+    const from = triggers.indexOf(document.activeElement as HTMLElement)
+    if (from === -1) return
+    const target = triggers[(from + step + triggers.length) % triggers.length]
+    const isDisabled = (trigger: HTMLElement) => trigger.getAttribute("aria-disabled") === "true"
+    if (!isDisabled(target) && !isDisabled(triggers[from])) return
+    event.preventDefault()
+    event.stopPropagation()
+    target.focus()
+  }
+  const mergedRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      barRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) (ref as React.RefObject<HTMLDivElement | null>).current = node
+    },
+    [ref],
+  )
+  return (
+    <MenubarPrimitive
+      ref={mergedRef}
+      data-slot="menubar"
+      orientation={orientation}
+      onKeyDownCapture={handleKeyDown}
+      className={mergeClassName(
+        cn(
+          "flex w-fit max-w-full items-center gap-1 rounded-xl bg-outline-fill p-1 inset-ring inset-ring-outline-border",
+          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+          // Forced colors drops the ring, which is a shadow: a border keeps the bar's edge.
+          "forced-colors:border forced-colors:border-[CanvasText]",
+        ),
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/** One menu of the bar: its trigger and its content. */
+function MenubarMenu(props: React.ComponentProps<typeof DropdownMenu>) {
+  return <DropdownMenu data-slot="menubar-menu" {...props} />
+}
+
+function MenubarGroup(props: React.ComponentProps<typeof DropdownMenuGroup>) {
+  return <DropdownMenuGroup data-slot="menubar-group" {...props} />
+}
+
+function MenubarPortal(props: React.ComponentProps<typeof DropdownMenuPortal>) {
+  return <DropdownMenuPortal data-slot="menubar-portal" {...props} />
+}
+
+/**
+ * A menu's name in the bar: a small ghost Button, lit while its menu is open. A
+ * disabled one stays reachable with the arrow keys (aria-disabled).
+ */
+function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof DropdownMenuTrigger>) {
+  return (
+    <DropdownMenuTrigger
+      data-menubar-trigger=""
+      render={<Button variant="ghost" size="sm" />}
+      className={mergeClassName("shrink-0", className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * The menu, in a portal: Dropdown Menu's surface, 6 below the bar with its start
+ * edge on the bar's.
+ */
+function MenubarContent({ align = "start", alignOffset = -4, sideOffset = 10, ...props }: React.ComponentProps<typeof DropdownMenuContent>) {
+  return <DropdownMenuContent data-slot="menubar-content" align={align} alignOffset={alignOffset} sideOffset={sideOffset} {...props} />
+}
+
+/** The keys an item answers to, at its end. The item reads them into aria-keyshortcuts. */
+function MenubarShortcut(props: React.ComponentProps<typeof DropdownMenuShortcut>) {
+  return <DropdownMenuShortcut data-slot="menubar-shortcut" {...props} />
+}
+
+function MenubarItem(props: React.ComponentProps<typeof DropdownMenuItem>) {
+  return <DropdownMenuItem data-slot="menubar-item" {...props} />
+}
+
+/** An item that is a link: `href`, or `render` for a router's Link. */
+function MenubarLinkItem(props: React.ComponentProps<typeof DropdownMenuLinkItem>) {
+  return <DropdownMenuLinkItem data-slot="menubar-link-item" {...props} />
+}
+
+function MenubarCheckboxItem(props: React.ComponentProps<typeof DropdownMenuCheckboxItem>) {
+  return <DropdownMenuCheckboxItem data-slot="menubar-checkbox-item" {...props} />
+}
+
+function MenubarRadioGroup(props: React.ComponentProps<typeof DropdownMenuRadioGroup>) {
+  return <DropdownMenuRadioGroup data-slot="menubar-radio-group" {...props} />
+}
+
+function MenubarRadioItem(props: React.ComponentProps<typeof DropdownMenuRadioItem>) {
+  return <DropdownMenuRadioItem data-slot="menubar-radio-item" {...props} />
+}
+
+function MenubarLabel(props: React.ComponentProps<typeof DropdownMenuLabel>) {
+  return <DropdownMenuLabel data-slot="menubar-label" {...props} />
+}
+
+function MenubarSeparator(props: React.ComponentProps<typeof DropdownMenuSeparator>) {
+  return <DropdownMenuSeparator data-slot="menubar-separator" {...props} />
+}
+
+function MenubarSub(props: React.ComponentProps<typeof DropdownMenuSub>) {
+  return <DropdownMenuSub data-slot="menubar-sub" {...props} />
+}
+
+function MenubarSubTrigger(props: React.ComponentProps<typeof DropdownMenuSubTrigger>) {
+  return <DropdownMenuSubTrigger data-slot="menubar-sub-trigger" {...props} />
+}
+
+function MenubarSubContent(props: React.ComponentProps<typeof DropdownMenuSubContent>) {
+  return <DropdownMenuSubContent data-slot="menubar-sub-content" {...props} />
+}
+
+export {
+  Menubar,
+  MenubarPortal,
+  MenubarMenu,
+  MenubarTrigger,
+  MenubarContent,
+  MenubarGroup,
+  MenubarSeparator,
+  MenubarLabel,
+  MenubarItem,
+  MenubarLinkItem,
+  MenubarShortcut,
+  MenubarCheckboxItem,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSub,
+  MenubarSubTrigger,
+  MenubarSubContent,
+}

@@ -12,6 +12,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -756,6 +757,42 @@ describe("Dropdown Menu", () => {
       expect(shortcut).toHaveTextContent("⇧⌘D")
       const rename = screen.getByRole("menuitem", { name: "Rename" })
       expect(rename).toHaveAttribute("aria-keyshortcuts", "F2")
+    })
+
+    // On a page a server renders, a row's children arrive as references to components,
+    // so no child is the DropdownMenuShortcut function itself. A component that draws
+    // the shortcut stands in for that here: the keys are read from the row it draws.
+    it("names the keys of a shortcut another component draws, as on a server-rendered page", { tags: ["@enhancement"] }, async () => {
+      const user = userEvent.setup()
+      function Keys({ keys }: { keys: string }) {
+        return <DropdownMenuShortcut>{keys}</DropdownMenuShortcut>
+      }
+      function Counted() {
+        const [count, setCount] = React.useState(1)
+        return (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem closeOnClick={false} onClick={() => setCount(count + 1)}>
+                Save <Keys keys={count === 1 ? "⌘S" : "⇧⌘S"} />
+              </DropdownMenuItem>
+              <DropdownMenuLinkItem href="#docs">
+                Docs <Keys keys="F1" />
+              </DropdownMenuLinkItem>
+              <DropdownMenuItem>Plain</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      }
+      render(<Counted />)
+      await user.click(screen.getByRole("button", { name: "Options" }))
+      const save = await screen.findByRole("menuitem", { name: "Save" })
+      expect(save).toHaveAttribute("aria-keyshortcuts", "Meta+S")
+      expect(screen.getByRole("menuitem", { name: "Docs" })).toHaveAttribute("aria-keyshortcuts", "F1")
+      expect(screen.getByRole("menuitem", { name: "Plain" })).not.toHaveAttribute("aria-keyshortcuts")
+      // The keys follow the shortcut when it changes.
+      await user.click(save)
+      expect(save).toHaveAttribute("aria-keyshortcuts", "Shift+Meta+S")
     })
 
     it("splits written-out shortcuts on + and keeps a given aria-keyshortcuts", { tags: ["@enhancement"] }, async () => {

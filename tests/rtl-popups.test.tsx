@@ -4,10 +4,12 @@ import userEvent from "@testing-library/user-event"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { describe, expect, it } from "vitest"
 
+import { Autocomplete, AutocompleteContent, AutocompleteInput, AutocompleteItem, AutocompleteList } from "@/components/ui/autocomplete"
 import { Button } from "@/components/ui/button"
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -149,5 +151,46 @@ describe("popups inside an RTL box on an LTR page", () => {
     )
     await user.click(screen.getByRole("button", { name: "Options" }))
     expect((await screen.findByRole("menu")).closest("[dir]")).toBeNull()
+  })
+
+  it("Hover Card", async () => {
+    const user = userEvent.setup()
+    render(
+      <Rtl>
+        <Box />
+        <HoverCard>
+          <HoverCardTrigger href="#" delay={0}>
+            ملف
+          </HoverCardTrigger>
+          <HoverCardContent>معاينة</HoverCardContent>
+        </HoverCard>
+      </Rtl>,
+    )
+    await user.hover(screen.getByRole("link", { name: "ملف" }))
+    expectRtlPositioner(await screen.findByText("معاينة"))
+  })
+
+  it("Autocomplete", async () => {
+    const user = userEvent.setup()
+    render(
+      <Rtl>
+        <Box />
+        <Autocomplete items={["دبي", "بيروت"]}>
+          <AutocompleteInput aria-label="مدينة" />
+          <AutocompleteContent>
+            <AutocompleteList>
+              {(city: string) => (
+                <AutocompleteItem key={city} value={city}>
+                  {city}
+                </AutocompleteItem>
+              )}
+            </AutocompleteList>
+          </AutocompleteContent>
+        </Autocomplete>
+      </Rtl>,
+    )
+    await user.click(screen.getByRole("combobox", { name: "مدينة" }))
+    await user.keyboard("د")
+    expectRtlPositioner(await screen.findByRole("listbox"))
   })
 })

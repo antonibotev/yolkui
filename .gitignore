@@ -47,3 +47,7 @@ next-env.d.ts
 
 # cli build
 /cli/dist
+
+# Elyx: the stylesheet npm run elyx:css builds, and fetched design dependencies
+/elyx/app.css
+/elyx_deps/

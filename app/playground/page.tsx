@@ -75,6 +75,27 @@ const toc: TocItem[] = [
   { id: "accordion", title: "Accordion" },
   { id: "popover", title: "Popover" },
   { id: "tooltip", title: "Tooltip" },
+  { id: "date-input", title: "Date Input" },
+  { id: "date-picker", title: "Date Picker" },
+  { id: "separator", title: "Separator" },
+  { id: "skeleton", title: "Skeleton" },
+  { id: "spinner", title: "Spinner" },
+  { id: "kbd", title: "Kbd" },
+  { id: "aspect-ratio", title: "Aspect Ratio" },
+  { id: "empty", title: "Empty" },
+  { id: "item", title: "Item" },
+  { id: "collapsible", title: "Collapsible" },
+  { id: "drawer", title: "Drawer" },
+  { id: "sheet", title: "Sheet" },
+  { id: "scroll-area", title: "Scroll Area" },
+  { id: "number-field", title: "Number Field" },
+  { id: "meter", title: "Meter" },
+  { id: "input-otp", title: "Input OTP" },
+  { id: "hover-card", title: "Hover Card" },
+  { id: "menubar", title: "Menubar" },
+  { id: "autocomplete", title: "Autocomplete" },
+  { id: "table", title: "Table" },
+  { id: "command", title: "Command" },
   { id: "theming", title: "Theming" },
   { id: "colors", title: "Colors" },
   { id: "surfaces", title: "Surfaces" },
@@ -285,7 +306,6 @@ export default function Playground() {
           <ex.CalendarDropdown />
           <ex.CalendarWeekNumbers />
           <ex.CalendarCard />
-          <ex.CalendarDatePicker />
         </div>
       </section>
 
@@ -613,6 +633,367 @@ export default function Playground() {
           <ex.TooltipDemo />
           <ex.TooltipSides />
           <ex.TooltipDisabled />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="date-input" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Date Input</h2>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">In a field</h3>
+        <div className="mb-8">
+          <ex.DateInputDemo />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Sizes and pill</h3>
+        <div className="mb-8">
+          <ex.DateInputSizes />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">With a time</h3>
+        <div className="mb-8">
+          <ex.DateInputTime />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Locales</h3>
+        <div className="mb-8">
+          <ex.DateInputLocale />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Min and max</h3>
+        <div className="mb-8">
+          <ex.DateInputRange />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Unavailable dates</h3>
+        <div className="mb-8">
+          <ex.DateInputUnavailable />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Invalid, read-only, disabled</h3>
+        <div className="mb-8">
+          <ex.DateInputStates />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">In a form</h3>
+        <div className="mb-8">
+          <ex.DateInputForm />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Controlled</h3>
+        <div className="mb-8">
+          <ex.DateInputControlled />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Right to left</h3>
+        <div className="mb-8">
+          <ex.DateInputRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="date-picker" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Date Picker</h2>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">In a field</h3>
+        <div className="mb-8">
+          <ex.DatePickerDemo />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Sizes and pill</h3>
+        <div className="mb-8">
+          <ex.DatePickerSizes />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Min, max and unavailable days</h3>
+        <div className="mb-8">
+          <ex.DatePickerRange />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Date of birth</h3>
+        <div className="mb-8">
+          <ex.DatePickerDropdown />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">With a time</h3>
+        <div className="mb-8">
+          <ex.DatePickerTime />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">A range of dates</h3>
+        <div className="mb-8">
+          <ex.DatePickerDateRange />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">A range in a form</h3>
+        <div className="mb-8">
+          <ex.DatePickerDateRangeForm />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Presets and a clear button</h3>
+        <div className="mb-8">
+          <ex.DatePickerPresets />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Controlled</h3>
+        <div className="mb-8">
+          <ex.DatePickerControlled />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">In a form</h3>
+        <div className="mb-8">
+          <ex.DatePickerForm />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Invalid, read-only, disabled</h3>
+        <div className="mb-8">
+          <ex.DatePickerStates />
+        </div>
+
+        <h3 className="text-h5 font-medium text-foreground mb-3">Right to left</h3>
+        <div className="mb-8">
+          <ex.DatePickerRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="separator" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Separator</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.SeparatorDemo />
+          <ex.SeparatorVertical />
+          <ex.SeparatorMenu />
+          <ex.SeparatorList />
+          <ex.SeparatorRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="skeleton" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Skeleton</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.SkeletonDemo />
+          <ex.SkeletonText />
+          <ex.SkeletonCard />
+          <ex.SkeletonForm />
+          <ex.SkeletonTable />
+          <ex.SkeletonLoaded />
+          <ex.SkeletonRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="spinner" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Spinner</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.SpinnerDemo />
+          <ex.SpinnerAlone />
+          <ex.SpinnerSize />
+          <ex.SpinnerColor />
+          <ex.SpinnerButton />
+          <ex.SpinnerBadge />
+          <ex.SpinnerInputGroup />
+          <ex.SpinnerRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="kbd" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Kbd</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.KbdDemo />
+          <ex.KbdGroup />
+          <ex.KbdIcons />
+          <ex.KbdButton />
+          <ex.KbdTooltip />
+          <ex.KbdInputGroup />
+          <ex.KbdRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="aspect-ratio" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Aspect Ratio</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.AspectRatioDemo />
+          <ex.AspectRatioSquare />
+          <ex.AspectRatioPortrait />
+          <ex.AspectRatioGrid />
+          <ex.AspectRatioContent />
+          <ex.AspectRatioRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="empty" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Empty</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.EmptyDemo />
+          <ex.EmptyOutline />
+          <ex.EmptyBackground />
+          <ex.EmptyAvatar />
+          <ex.EmptyAvatarGroup />
+          <ex.EmptyInputGroup />
+          <ex.EmptyLoading />
+          <ex.EmptyRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="item" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Item</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.ItemDemo />
+          <ex.ItemVariant />
+          <ex.ItemSize />
+          <ex.ItemIcon />
+          <ex.ItemAvatar />
+          <ex.ItemImage />
+          <ex.ItemGroup />
+          <ex.ItemHeader />
+          <ex.ItemLink />
+          <ex.ItemDropdown />
+          <ex.ItemRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="collapsible" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Collapsible</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.CollapsibleDemo />
+          <ex.CollapsibleBasic />
+          <ex.CollapsibleControlled />
+          <ex.CollapsibleSettings />
+          <ex.CollapsibleFileTree />
+          <ex.CollapsibleDisabled />
+          <ex.CollapsibleFind />
+          <ex.CollapsibleRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="drawer" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Drawer</h2>
+        <div className="flex flex-wrap items-start gap-3">
+          <ex.DrawerDemo />
+          <ex.DrawerSides />
+          <ex.DrawerSwipeHandle />
+          <ex.DrawerScroll />
+          <ex.DrawerNested />
+          <ex.DrawerNonModal />
+          <ex.DrawerSnapPoints />
+          <ex.DrawerDialog />
+          <ex.DrawerRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="sheet" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Sheet</h2>
+        <div className="flex flex-wrap items-start gap-3">
+          <ex.SheetDemo />
+          <ex.SheetSide />
+          <ex.SheetNoCloseButton />
+          <ex.SheetScroll />
+          <ex.SheetRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="scroll-area" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Scroll Area</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.ScrollAreaDemo />
+          <ex.ScrollAreaHorizontal />
+          <ex.ScrollAreaBoth />
+          <ex.ScrollAreaFade />
+          <ex.ScrollAreaRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="number-field" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Number Field</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.NumberFieldDemo />
+          <ex.NumberFieldFormat />
+          <ex.NumberFieldStep />
+          <ex.NumberFieldSizes />
+          <ex.NumberFieldEnd />
+          <ex.NumberFieldScrub />
+          <ex.NumberFieldStates />
+          <ex.NumberFieldRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="meter" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Meter</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.MeterDemo />
+          <ex.MeterFormat />
+          <ex.MeterTones />
+          <ex.MeterBarOnly />
+          <ex.MeterCard />
+          <ex.MeterRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="input-otp" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Input OTP</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.InputOtpDemo />
+          <ex.InputOtpFourDigits />
+          <ex.InputOtpAlphanumeric />
+          <ex.InputOtpControlled />
+          <ex.InputOtpStates />
+          <ex.InputOtpSizes />
+          <ex.InputOtpForm />
+          <ex.InputOtpRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="hover-card" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Hover Card</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.HoverCardDemo />
+          <ex.HoverCardText />
+          <ex.HoverCardSides />
+          <ex.HoverCardDelay />
+          <ex.HoverCardRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="menubar" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Menubar</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.MenubarDemo />
+          <ex.MenubarCheckbox />
+          <ex.MenubarRadio />
+          <ex.MenubarIcons />
+          <ex.MenubarRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="autocomplete" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Autocomplete</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.AutocompleteDemo />
+          <ex.AutocompleteInline />
+          <ex.AutocompleteGroups />
+          <ex.AutocompleteAsync />
+          <ex.AutocompleteIcon />
+          <ex.AutocompleteStates />
+          <ex.AutocompleteRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="table" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Table</h2>
+        <div className="flex w-full flex-col gap-10">
+          <ex.TableDemo />
+          <ex.TableFooter />
+          <ex.TableSort />
+          <ex.TableSelection />
+          <ex.TableActions />
+          <ex.TableScroll />
+          <ex.TableRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="command" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Command</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.CommandDemo />
+          <ex.CommandDialog />
+          <ex.CommandChecked />
+          <ex.CommandRtl />
         </div>
       </section>
 

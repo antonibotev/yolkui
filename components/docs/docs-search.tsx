@@ -6,6 +6,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete"
 import { ArrowRight, ChevronRight, Search, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { createDialogHandle, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Kbd } from "@/components/ui/kbd"
 import { iconProps } from "@/components/docs/icons"
 import {
   entryKey,
@@ -21,11 +22,6 @@ import { cn } from "@/lib/utils"
 
 /** Every search button on the page opens the one dialog (Base UI's handle). */
 const searchDialog = createDialogHandle()
-
-// A key cap that holds on any surface: black at low alpha on light, white on dark,
-// a fill and a 1px inner edge on it. Hand-built until the library has a Kbd.
-const keyCap =
-  "inline-grid h-5 min-w-5 place-items-center rounded-sm bg-black/5 px-1 font-sans text-caption tracking-wider text-muted-foreground inset-ring-1 inset-ring-black/6 dark:bg-white/8 dark:inset-ring-white/8 forced-colors:border forced-colors:border-[CanvasText]"
 
 const RECENT_KEY = "yolkui-search-recent"
 const RECENT_MAX = 5
@@ -275,9 +271,9 @@ function SearchPanel() {
           }}
           className="min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:appearance-none"
         />
-        <kbd aria-hidden="true" className={cn(keyCap, "max-sm:hidden")}>
+        <Kbd aria-hidden="true" className="max-sm:hidden">
           Esc
-        </kbd>
+        </Kbd>
         <DialogClose render={<Button variant="ghost" size="icon-lg" shape="pill" aria-label="Close search" className="sm:hidden" />}>
           <X {...iconProps} />
         </DialogClose>
@@ -314,13 +310,13 @@ function SearchPanel() {
       </Autocomplete.Empty>
       <div aria-hidden="true" className="flex h-11 shrink-0 items-center gap-4 border-t border-border px-5 text-caption text-muted-foreground max-sm:hidden">
         <span className="flex items-center gap-1.5">
-          <kbd className={keyCap}>↑↓</kbd>Move
+          <Kbd>↑↓</Kbd>Move
         </span>
         <span className="flex items-center gap-1.5">
-          <kbd className={keyCap}>↵</kbd>Open
+          <Kbd>↵</Kbd>Open
         </span>
         <span className="flex items-center gap-1.5">
-          <kbd className={keyCap}>Esc</kbd>Close
+          <Kbd>Esc</Kbd>Close
         </span>
       </div>
     </Autocomplete.Root>
@@ -388,9 +384,9 @@ export function SearchField() {
     >
       <Search aria-hidden="true" className="size-4 shrink-0 text-input-action [stroke-width:2.25]" />
       <span className="flex-1 text-start">Search docs</span>
-      <kbd aria-hidden="true" className={cn(keyCap, "rounded-full px-1.5")}>
+      <Kbd aria-hidden="true" className="rounded-full px-1.5">
         {shortcut}
-      </kbd>
+      </Kbd>
     </DialogTrigger>
   )
 }

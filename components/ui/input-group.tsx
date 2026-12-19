@@ -90,6 +90,11 @@ const inputGroupVariants = cva(
           "has-[>input[type=file]]:ps-px",
           "has-[>[data-align=inline-start]>[data-slot=input-group-button]:first-child]:ps-1",
           "has-[>[data-align=inline-end]>[data-slot=input-group-button]:last-child]:pe-1",
+          // A Popover puts focus guards around its trigger while its popup shows and closes, so the
+          // button stops being the first or last child. It still counts as the edge, or the field would
+          // grow as the popup opens.
+          "has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-1",
+          "has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-1",
         ],
       },
     ],

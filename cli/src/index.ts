@@ -5,14 +5,16 @@ import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 
 import { add, init, list, type Options } from "./commands.js"
+import { setupElyx } from "./elyx.js"
 import { bold, dim, log, red, RUN } from "./io.js"
-import { CliError } from "./project.js"
+import { CliError, readConfig } from "./project.js"
 import { registryBase } from "./registry.js"
 
 const HELP = `${bold("@yolkui/cli")} — add YolkUI components to your project. The code is copied in and becomes yours.
 
 ${bold("Usage")}
   ${RUN} init              Set up the tokens, cn() and components.json
+  ${RUN} init --elyx       Also set up Elyx, the design editor, to draw your components
   ${RUN} add <name...>     Add components and what they need
   ${RUN} list              Show every component
 
@@ -22,6 +24,7 @@ ${bold("Options")}
       --no-install   Print the install command instead of running it
       --cwd <dir>    The project folder (default: the current one)
       --registry <url>  Read another registry (default: https://yolkui.com/r)
+      --elyx         With init: set up Elyx (elyx.design) as well
   -h, --help         Show this help
   -v, --version      Show the version
 
@@ -42,6 +45,7 @@ async function main(argv: string[]) {
       "no-install": { type: "boolean", default: false },
       cwd: { type: "string" },
       registry: { type: "string" },
+      elyx: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
     },
@@ -60,8 +64,13 @@ async function main(argv: string[]) {
   }
 
   switch (command) {
-    case "init":
-      return init(options)
+    case "init": {
+      await init(options)
+      if (!values.elyx) return
+      const config = readConfig(options.cwd)
+      if (!config) throw new CliError("components.json is missing after init.")
+      return setupElyx(options, config)
+    }
     case "add":
       return add(names, options)
     case "list":

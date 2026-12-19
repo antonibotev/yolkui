@@ -57,6 +57,8 @@ describe("conventions", () => {
         /^left-auto$/,
         /^left-\(--(segment|active-tab)-left\)$/, // measured with offsetLeft, physical on purpose
         /^(left|right)-full$/, // Base UI's side="left" | "right", physical by definition
+        /^(left|right)-0$/, // Drawer: Base UI's swipeDirection "left" | "right" is a side of the screen
+        /^rounded-(l|r)-2xl$/, // Drawer: the corners on the open side of a left or right drawer
       ]),
     ).toEqual([])
   })
@@ -66,7 +68,7 @@ describe("conventions", () => {
   })
 
   it("imports only React, Base UI, our own files and the registry's packages", () => {
-    const allowed = /^(react|react-dom|@\/.+|@base-ui\/react\/[\w-]+|class-variance-authority|react-day-picker(\/.+)?)$/
+    const allowed = /^(react|react-dom|@\/.+|@base-ui\/react\/(internals\/)?[\w-]+|class-variance-authority|react-day-picker(\/.+)?)$/
     const imports = components.flatMap(({ file, source }) =>
       [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]).filter((path) => !allowed.test(path)).map((path) => `${file} ${path}`),
     )
@@ -93,10 +95,10 @@ describe("conventions", () => {
   })
 
   it("points at no local-only file and holds no Cyrillic in anything the repository publishes", () => {
-    const roots = ["app", "components", "lib", "cli/src", "e2e", "tests", "scripts", ".github"]
+    const roots = ["app", "components", "lib", "cli/src", "e2e", "tests", "scripts", ".github", "design", "elyx"]
     const files = roots.flatMap((root) =>
       readdirSync(root, { recursive: true, encoding: "utf8" })
-        .filter((name) => /\.(tsx?|mts|css|json|ya?ml|md|txt)$/.test(name) && !name.includes("__snapshots__") && !name.includes("__screenshots__"))
+        .filter((name) => /\.(tsx?|mts|m?js|css|json|ya?ml|md|txt|elyx)$/.test(name) && !name.includes("__snapshots__") && !name.includes("__screenshots__"))
         .map((name) => path.join(root, name))
         // This file names them to look for them.
         .filter((file) => file !== path.join("tests", "conventions.test.ts"))

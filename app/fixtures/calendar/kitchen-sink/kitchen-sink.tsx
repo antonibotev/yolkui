@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import CalendarCard from "@/components/examples/calendar-card"
-import CalendarDatePicker from "@/components/examples/calendar-date-picker"
+import DatePickerDemo from "@/components/examples/date-picker-demo"
 import CalendarDemo from "@/components/examples/calendar-demo"
 import CalendarDisabled from "@/components/examples/calendar-disabled"
 import CalendarDropdown from "@/components/examples/calendar-dropdown"
@@ -29,7 +29,7 @@ export function CalendarKitchenSink() {
     ["dropdown", <CalendarDropdown key="dropdown" />],
     ["week numbers", <CalendarWeekNumbers key="weeks" />],
     ["card", <CalendarCard key="card" />],
-    ["date picker", <CalendarDatePicker key="date-picker" />],
+    ["date picker", <DatePickerDemo key="date-picker" />],
     ["rtl", <CalendarRtl key="rtl" />],
     ["multiple", <Calendar key="multiple" mode="multiple" />],
     [

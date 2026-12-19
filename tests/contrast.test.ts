@@ -627,3 +627,48 @@ describe("docs search match contrast", () => {
     expect(ratio(over(get("--info"), 0.25, get("--muted")), get("--muted-foreground"))).toBeLessThan(4.5)
   })
 })
+
+// Date Input: the focused part wears --info-subtle in light and --info at the alpha its
+// class names in dark, over the field's --soft. Its digits and its placeholder letters
+// both stay readable there.
+describe("date input focused part contrast", () => {
+  const source = readFileSync("components/ui/date-input.tsx", "utf8")
+  const texts = ["--foreground", "--muted-foreground"]
+  it("light: digits and placeholder letters on --info-subtle keep 4.5:1", () => {
+    expect(source).toContain("not-read-only:focus:bg-info-subtle")
+    const get = (name: string) => resolve(themes.light[name], themes.light)!
+    for (const text of texts) expect(ratio(get("--info-subtle"), get(text)), text).toBeGreaterThanOrEqual(4.5)
+  })
+  it("dark: digits and placeholder letters on the --info tint over --soft keep 4.5:1", () => {
+    const alpha = Number(/dark:not-read-only:focus:bg-info\/(\d+)/.exec(source)![1]) / 100
+    const get = (name: string) => resolve(themes.dark[name], themes.dark)!
+    const fill = over(get("--info"), alpha, get("--soft"))
+    for (const text of texts) expect(ratio(fill, get(text)), `${text} at ${alpha}`).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+// Kbd: muted text on a cap that is --foreground at the alpha its class names, over
+// the surface it sits on. In a Tooltip the cap is --background at its alpha over the
+// tooltip's --foreground fill, with --background text.
+describe("kbd contrast", () => {
+  const source = readFileSync("components/ui/kbd.tsx", "utf8")
+  const alpha = (pattern: RegExp) => Number(pattern.exec(source)![1]) / 100
+  const fills = { light: alpha(/"bg-foreground\/(\d+)/), dark: alpha(/dark:bg-foreground\/(\d+)/) }
+  const surfaces = ["--background", "--card", "--muted", "--popover", "--secondary"]
+
+  it.each(["light", "dark"] as const)("%s: muted text on the cap keeps 4.5:1 on every surface", (name) => {
+    const theme = themes[name]
+    const get = (token: string) => resolve(theme[token], theme)!
+    for (const surface of surfaces) {
+      const cap = over(get("--foreground"), fills[name], get(surface))
+      expect(ratio(cap, get("--muted-foreground")), `on ${surface}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it.each(["light", "dark"] as const)("%s: the cap in a tooltip keeps 4.5:1", (name) => {
+    const theme = themes[name]
+    const get = (token: string) => resolve(theme[token], theme)!
+    const cap = over(get("--background"), alpha(/in-data-\[slot=tooltip-content\]:bg-background\/(\d+)/), get("--foreground"))
+    expect(ratio(cap, get("--background"))).toBeGreaterThanOrEqual(4.5)
+  })
+})

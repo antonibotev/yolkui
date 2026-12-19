@@ -174,7 +174,7 @@ function CalendarDayButton({
         "not-forced-colors:[&:is([data-selected-single],[data-range-start],[data-range-end])]:not-disabled:not-aria-disabled:hover:bg-primary-hover",
         "not-forced-colors:[&:is([data-selected-single],[data-range-start],[data-range-end])]:not-disabled:not-aria-disabled:active:bg-primary-active",
         // The days between: the cell under them is the band, they are square on it.
-        "data-range-middle:rounded-none data-range-middle:text-accent-foreground not-forced-colors:data-range-middle:not-disabled:not-aria-disabled:hover:bg-accent-active",
+        "data-range-middle:rounded-none data-range-middle:focus-visible:rounded-lg data-range-middle:text-accent-foreground not-forced-colors:data-range-middle:not-disabled:not-aria-disabled:hover:bg-accent-active",
         // Unavailable: a disabled day is native (react-day-picker skips it with the
         // arrow keys); the one that holds focus is aria-disabled instead.
         "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60",

@@ -1,0 +1,12 @@
+// Written by scripts/elyx-tokens.ts from app/globals.css. Run npm run elyx:tokens after a token changes.
+export radius = tokens {
+  radius: 8px,
+  radius-xs: 2px,
+  radius-sm: 4px,
+  radius-md: 6px,
+  radius-lg: 8px,
+  radius-xl: 12px,
+  radius-2xl: 16px,
+  radius-3xl: 24px,
+  radius-4xl: 32px
+}

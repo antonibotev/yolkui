@@ -319,25 +319,20 @@ function keyShortcutsOf(shortcut: string) {
     .join("+")
 }
 
-/** The text of a ContextMenuShortcut among an item's children, if there is one. */
-function findShortcut(children: React.ReactNode): string | undefined {
-  let found: string | undefined
-  React.Children.forEach(children, (child) => {
-    if (found !== undefined || !React.isValidElement(child)) return
-    const props = child.props as { children?: React.ReactNode }
-    if (child.type === ContextMenuShortcut) {
-      if (typeof props.children === "string") found = props.children
-    } else if (child.type === React.Fragment) {
-      found = findShortcut(props.children)
-    }
+/**
+ * Puts the keys of the shortcut a row draws into the row's aria-keyshortcuts. It
+ * reads the row once it is in the page, not its React children: children that come
+ * from a server component are references, so none of them would compare equal to
+ * ContextMenuShortcut and the keys would never reach a screen reader.
+ */
+function useKeyShortcuts(rowRef: React.RefObject<HTMLElement | null>, given: string | undefined) {
+  React.useEffect(() => {
+    const row = rowRef.current
+    if (!row || given !== undefined) return
+    const text = row.querySelector("[data-shortcut]")?.textContent?.trim()
+    if (text) row.setAttribute("aria-keyshortcuts", keyShortcutsOf(text))
+    else row.removeAttribute("aria-keyshortcuts")
   })
-  return found
-}
-
-function useKeyShortcuts(children: React.ReactNode, given: string | undefined) {
-  if (given !== undefined) return given
-  const shortcut = findShortcut(children)
-  return shortcut ? keyShortcutsOf(shortcut) : undefined
 }
 
 export interface ContextMenuItemProps extends ContextMenuPrimitive.Item.Props {
@@ -353,15 +348,27 @@ function ContextMenuItem({
   variant = "default",
   children,
   "aria-keyshortcuts": ariaKeyShortcuts,
+  ref,
   ...props
-}: ContextMenuItemProps) {
-  const keyShortcuts = useKeyShortcuts(children, ariaKeyShortcuts)
+}: ContextMenuItemProps & { ref?: React.Ref<HTMLDivElement> }) {
+  const rowRef = React.useRef<HTMLDivElement | null>(null)
+  useKeyShortcuts(rowRef, ariaKeyShortcuts)
+  // Our ref reads the row for its shortcut; the caller's ref still gets it.
+  const mergedRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      rowRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) (ref as React.RefObject<HTMLDivElement | null>).current = node
+    },
+    [ref],
+  )
   return (
     <ContextMenuPrimitive.Item
+      ref={mergedRef}
       data-slot="context-menu-item"
       data-inset={inset ? "" : undefined}
       data-variant={variant}
-      aria-keyshortcuts={keyShortcuts}
+      {...(ariaKeyShortcuts !== undefined ? { "aria-keyshortcuts": ariaKeyShortcuts } : {})}
       className={mergeClassName(
         cn(
           itemClassName,
@@ -396,14 +403,26 @@ function ContextMenuLinkItem({
   closeOnClick = true,
   children,
   "aria-keyshortcuts": ariaKeyShortcuts,
+  ref,
   ...props
-}: ContextMenuLinkItemProps) {
-  const keyShortcuts = useKeyShortcuts(children, ariaKeyShortcuts)
+}: ContextMenuLinkItemProps & { ref?: React.Ref<HTMLAnchorElement> }) {
+  const rowRef = React.useRef<HTMLAnchorElement | null>(null)
+  useKeyShortcuts(rowRef, ariaKeyShortcuts)
+  // Our ref reads the row for its shortcut; the caller's ref still gets it.
+  const mergedRef = React.useCallback(
+    (node: HTMLAnchorElement | null) => {
+      rowRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) (ref as React.RefObject<HTMLAnchorElement | null>).current = node
+    },
+    [ref],
+  )
   return (
     <ContextMenuPrimitive.LinkItem
+      ref={mergedRef}
       data-slot="context-menu-link-item"
       data-inset={inset ? "" : undefined}
-      aria-keyshortcuts={keyShortcuts}
+      {...(ariaKeyShortcuts !== undefined ? { "aria-keyshortcuts": ariaKeyShortcuts } : {})}
       closeOnClick={closeOnClick}
       className={mergeClassName(itemClassName, className)}
       {...props}
@@ -522,6 +541,7 @@ function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"span
   return (
     <span
       data-slot="context-menu-shortcut"
+      data-shortcut=""
       aria-hidden="true"
       className={cn(
         "ms-auto shrink-0 ps-2 text-caption tracking-wider text-muted-foreground",

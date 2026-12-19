@@ -1,0 +1,76 @@
+// Written by scripts/elyx-tokens.ts from app/globals.css. Run npm run elyx:tokens after a token changes.
+export font-sizes = tokens {
+  display: 48,
+  h1: 36,
+  h2: 30,
+  h3: 24,
+  h4: 20,
+  h5: 18,
+  h6: 16,
+  body-lg: 18,
+  body: 16,
+  body-sm: 14,
+  label: 14,
+  label-sm: 12,
+  caption: 12,
+  overline: 12,
+  overline-mono: 12,
+  code: 14
+}
+
+export line-heights = tokens {
+  display: 1.0833,
+  h1: 1.1111,
+  h2: 1.2,
+  h3: 1.3333,
+  h4: 1.4,
+  h5: 1.5556,
+  h6: 1.5,
+  body-lg: 1.5556,
+  body: 1.5,
+  body-sm: 1.4286,
+  label: 1.4286,
+  label-sm: 1.3333,
+  caption: 1.3333,
+  overline: 1.3333,
+  overline-mono: 1.3333,
+  code: 1.4286
+}
+
+export letter-spacings = tokens {
+  display: -2.5%,
+  h1: -2.5%,
+  h2: -2.5%,
+  h3: 0%,
+  h4: 0%,
+  h5: 0%,
+  h6: 0%,
+  body-lg: 0%,
+  body: 0%,
+  body-sm: 0%,
+  label: 0%,
+  label-sm: 0%,
+  caption: 0%,
+  overline: 6%,
+  overline-mono: 6%,
+  code: 0%
+}
+
+export font-styles = tokens {
+  display: "Bold",
+  h1: "Bold",
+  h2: "SemiBold",
+  h3: "SemiBold",
+  h4: "SemiBold",
+  h5: "SemiBold",
+  h6: "SemiBold",
+  body-lg: "Regular",
+  body: "Regular",
+  body-sm: "Regular",
+  label: "Medium",
+  label-sm: "Medium",
+  caption: "Regular",
+  overline: "SemiBold",
+  overline-mono: "Regular",
+  code: "Regular"
+}

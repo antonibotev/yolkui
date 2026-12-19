@@ -1,0 +1,42 @@
+import { readFileSync, readdirSync } from "node:fs"
+import { describe, expect, it } from "vitest"
+import { BOARDS_DIR, boardFiles, COVER_FILE, coverFile } from "../scripts/elyx-boards"
+import { TOKENS_DIR, tokenFiles } from "../scripts/elyx-tokens"
+
+// Two scripts write the Elyx design files from the theme and the docs pages. These fail
+// when one has fallen behind, so the boards never show an old token or example.
+
+const read = (path: string) => {
+  try {
+    return readFileSync(path, "utf8")
+  } catch {
+    return ""
+  }
+}
+
+describe("Elyx design files", () => {
+  it("hold the theme's current tokens", () => {
+    for (const [file, text] of Object.entries(tokenFiles)) {
+      expect(read(`${TOKENS_DIR}/${file}`), `${TOKENS_DIR}/${file} is stale: run npm run elyx:tokens`).toBe(text)
+    }
+  })
+
+  it("hold a current board for every component page and no other", () => {
+    const current = readdirSync(BOARDS_DIR).filter((file) => file.endsWith(".elyx"))
+    expect(current.sort(), "a board is missing or left over: run npm run elyx:boards").toEqual(Object.keys(boardFiles).sort())
+    for (const [file, text] of Object.entries(boardFiles)) {
+      expect(read(`${BOARDS_DIR}/${file}`), `${BOARDS_DIR}/${file} is stale: run npm run elyx:boards`).toBe(text)
+    }
+  })
+
+  it("hold a current board with every component on it", () => {
+    expect(read(COVER_FILE), `${COVER_FILE} is stale: run npm run elyx:boards`).toBe(coverFile)
+  })
+
+  it("give every dark color a light one", () => {
+    const light = tokenFiles["colors.elyx"]
+    for (const [, name] of tokenFiles["colors-dark.elyx"].matchAll(/^ {2}([\w-]+):/gm)) {
+      expect(light, `${name} is dark only`).toMatch(new RegExp(`^ {2}${name}:`, "m"))
+    }
+  })
+})

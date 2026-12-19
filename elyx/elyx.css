@@ -1,0 +1,53 @@
+/* The stylesheet Elyx draws YolkUI's components with. Elyx reads CSS as it is and
+   runs no Tailwind, so `npm run elyx:css` builds this file into elyx/app.css. */
+@import "../app/globals.css";
+
+/* The site names its fonts through next/font. Elyx finds them as files in
+   elyx/fonts and app/fonts, by the family name inside the file. */
+:root {
+  --font-inter: "Inter Variable";
+  --font-paper-mono: "Paper Mono";
+}
+
+/* What Elyx 1.0.2 still draws apart from a browser. */
+
+/* A field's text ran past its edge, over the icon beside it. */
+input, textarea {
+  overflow: hidden;
+}
+
+/* Elyx draws no clip, so the range input that Slider hides for screen readers
+   showed as a second, blue slider. */
+input[type="range"] {
+  opacity: 0;
+}
+
+/* The opposite border of a rounded box with no border on one side went missing,
+   so the last outline button in a Button Group lost its end edge. Here each joined
+   outline button keeps both borders and overlaps its neighbor by one pixel, which
+   draws the same single seam. Unlayered, so it wins over the utilities. */
+[data-slot="button-group"][data-orientation="horizontal"] > [data-variant="outline"]:not(:first-child) {
+  border-inline-start-width: 1px;
+  margin-inline-start: -1px;
+}
+[data-slot="button-group"][data-orientation="vertical"] > [data-variant="outline"]:not(:first-child) {
+  border-top-width: 1px;
+  margin-top: -1px;
+}
+
+/* A grid stretched an item that sets width: fit-content, so a Button Group in a
+   grid filled the row. A browser keeps it at its own width. */
+.w-fit {
+  justify-self: start;
+}
+
+/* A flex row with wrap kept every item on one line, so Slider's track, a full row
+   under the label and value in a browser, shrank to nothing beside them. A grid
+   puts the label and value on the first row and the track under them. */
+[data-slot="slider"][data-orientation="horizontal"] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+[data-slot="slider"][data-orientation="horizontal"] > :is([data-slot="slider-control"], [data-slot="slider-marks"]) {
+  grid-column: 1 / -1;
+}

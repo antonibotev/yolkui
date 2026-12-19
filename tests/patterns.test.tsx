@@ -1,6 +1,12 @@
 // Every component that follows a WAI-ARIA pattern, driven through it by checkPattern
 // (tests/patterns/): roles, names, id references, one tab stop, then the pattern's
 // keys from the focused element, in both directions where an example is right to left.
+import CommandDemo from "@/components/examples/command-demo"
+import AutocompleteDemo from "@/components/examples/autocomplete-demo"
+import AutocompleteGroups from "@/components/examples/autocomplete-groups"
+import SheetDemo from "@/components/examples/sheet-demo"
+import DrawerNonModal from "@/components/examples/drawer-non-modal"
+import DrawerSwipeHandleExample from "@/components/examples/drawer-swipe-handle"
 import * as React from "react"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
@@ -66,6 +72,10 @@ type Case = {
 // end a thumb is ("20 start range").
 const rangeThumbs = [/(Home|End) should set the value to its (minimum|maximum)/]
 
+// A Command's list is always shown (Base UI's inline list): there is no popup for Escape
+// to close. In a CommandDialog Escape closes the dialog (tests/command.test.tsx).
+const alwaysOpen = [/Escape should close its popup/]
+
 // The chips row is a toolbar whose stops are the chips and the +. A chip's × is for the
 // pointer only (tabindex -1; Backspace or Delete removes the chip, Base UI's Chips), and
 // read-only hides it with a class jsdom does not apply, so the checker, which counts every
@@ -110,11 +120,17 @@ const cases: Case[] = [
   { name: "Select", Example: SelectDemo, pattern: "listbox", root: byRole("combobox"), open: true },
   { name: "Select, groups", Example: SelectGroups, pattern: "listbox", root: byRole("combobox"), open: true },
   { name: "Combobox", Example: ComboboxDemo, pattern: "combobox", root: byRole("combobox") },
+  { name: "Autocomplete", Example: AutocompleteDemo, pattern: "combobox", root: byRole("combobox") },
+  { name: "Command", Example: CommandDemo, pattern: "combobox", root: byRole("combobox"), known: alwaysOpen },
+  { name: "Autocomplete, groups", Example: AutocompleteGroups, pattern: "combobox", root: byRole("combobox") },
   { name: "Dropdown Menu", Example: DropdownMenuDemo, pattern: "menu", root: byRole("button"), open: true },
   { name: "Dropdown Menu, checkboxes", Example: DropdownMenuCheckboxes, pattern: "menu", root: byRole("button"), open: true },
   { name: "Dialog", Example: DialogDemo, pattern: "dialog", root: byRole("button"), open: true },
   { name: "Dialog, right to left", Example: DialogRtl, pattern: "dialog", root: byRole("button"), open: true },
   { name: "Alert Dialog", Example: AlertDialogDemo, pattern: "alertdialog", root: byRole("button"), open: true },
+  { name: "Drawer", Example: DrawerSwipeHandleExample, pattern: "dialog", root: byRole("button"), open: true },
+  { name: "Sheet", Example: SheetDemo, pattern: "dialog", root: byRole("button"), open: true },
+  { name: "Drawer, at the side", Example: DrawerNonModal, pattern: "dialog", root: byRole("button"), open: true },
   { name: "Checkbox, disabled", Example: CheckboxDisabled, pattern: "checkbox", root: () => document.body },
   { name: "Radio group, disabled item", Example: RadioGroupDisabled, pattern: "radio-group", root: byRole("radiogroup") },
   { name: "Radio group, horizontal", Example: RadioGroupHorizontal, pattern: "radio-group", root: byRole("radiogroup") },
@@ -154,6 +170,7 @@ const inPage: [role: string, pattern: Pattern][] = [
   ["tablist", "tabs"],
   ["radiogroup", "radio-group"],
   ["toolbar", "toolbar"],
+  ["menubar", "menubar"],
   ["slider", "slider"],
   ["switch", "switch"],
   ["checkbox", "checkbox"],
@@ -187,6 +204,10 @@ describe("WAI-ARIA patterns in every example", () => {
     // Patterns whose root has no role of its own, found by the component's data-slot.
     for (const root of container.querySelectorAll("[data-slot=accordion]")) {
       await expectPattern(root, "accordion", knownIn[name])
+    }
+    // Innermost first: checking a collapsible closes it, which takes the ones inside it out of the page.
+    for (const root of [...container.querySelectorAll("[data-slot=collapsible]")].reverse()) {
+      if (root.isConnected) await expectPattern(root, "disclosure", knownIn[name])
     }
     unmount()
   })

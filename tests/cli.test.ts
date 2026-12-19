@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest"
 import { DARK_VARIANT, importsTailwind, mergeCss } from "@/cli/src/css"
 import { type Config, detectProject, pathAliases, rewriteImports, stripJsonComments, targetPath } from "@/cli/src/project"
 import { itemUrl } from "@/cli/src/registry"
+import { elyxConfig, elyxCss, nextFonts, renderRoot, withElyxPackage } from "@/cli/src/elyx"
 import { installCommand } from "@/cli/src/io"
 import { themeCssVars } from "@/lib/registry"
 
@@ -256,5 +257,56 @@ describe("registry", () => {
   it("installs with the project's package manager", () => {
     expect(installCommand("npm", ["a@1"])).toEqual(["npm", ["install", "a@1"]])
     expect(installCommand("pnpm", ["a@1"])).toEqual(["pnpm", ["add", "a@1"]])
+  })
+})
+
+describe("init --elyx", () => {
+  it("names the fonts a Next app loads through next/font/google", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "yolkui-elyx-"))
+    mkdirSync(path.join(dir, "src/app"), { recursive: true })
+    writeFileSync(
+      path.join(dir, "src/app/layout.tsx"),
+      `import { Geist, Geist_Mono } from "next/font/google"
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+})`,
+    )
+    expect(nextFonts(dir)).toEqual({ "--font-geist-sans": "Geist", "--font-geist-mono": "Geist Mono" })
+  })
+
+  it("imports the project's stylesheet from the elyx folder and names its fonts", () => {
+    const css = elyxCss("src/app/globals.css", { "--font-geist-sans": "Geist" })
+    expect(css).toContain('@import "../src/app/globals.css";')
+    expect(css).toContain('--font-geist-sans: "Geist";')
+  })
+
+  it("writes the same fixes for Elyx as YolkUI's own elyx/elyx.css", () => {
+    const own = readFileSync("elyx/elyx.css", "utf8")
+    const fixes = own.slice(own.indexOf("/* What Elyx"))
+    expect(elyxCss("app/globals.css", {})).toContain(fixes.trimEnd())
+  })
+
+  it("adds the root and the build script to package.json, once, in its own indent", () => {
+    const text = `{\n    "name": "app",\n    "scripts": { "dev": "next dev" }\n}\n`
+    const once = withElyxPackage(text, "RenderRoot.tsx")
+    const pkg = JSON.parse(once)
+    expect(pkg.elyx.root).toBe("./elyx/RenderRoot.tsx#RenderRoot")
+    expect(pkg.scripts).toEqual({ dev: "next dev", "elyx:css": "tailwindcss -i elyx/elyx.css -o elyx/app.css" })
+    expect(once).toMatch(/^\{\n {4}"name"/)
+    expect(withElyxPackage(once, "RenderRoot.tsx")).toBe(once)
+  })
+
+  it("lists the components folder and the built stylesheet in elyx.json", () => {
+    const config = JSON.parse(elyxConfig("src/components"))
+    expect(config.code.include).toEqual(["src/components"])
+    expect(config.files.include).toContain("elyx/app.css")
+  })
+
+  it("passes the color scheme on as data-theme, typed only in a TypeScript project", () => {
+    expect(renderRoot(true)).toContain("colorScheme: \"light\" | \"dark\"")
+    expect(renderRoot(false)).not.toContain("ReactNode")
+    expect(renderRoot(false)).toContain("data-theme={colorScheme}")
   })
 })

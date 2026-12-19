@@ -16,11 +16,11 @@
     "date": "2026-12-06"
   },
   "/docs/cli": {
-    "hash": "e03138f869722650",
+    "hash": "245067ed9785c035",
     "date": "2026-12-17"
   },
   "/docs/elyx": {
-    "hash": "aed2b5994a942cb9",
+    "hash": "9f426d86d9009278",
     "date": "2026-12-19"
   },
   "/docs/colors": {
@@ -44,8 +44,8 @@
     "date": "2026-12-06"
   },
   "/docs/components": {
-    "hash": "39af22eed8e61f34",
-    "date": "2026-12-10"
+    "hash": "1685268ee1218a58",
+    "date": "2026-12-17"
   },
   "/docs/components/accordion": {
     "hash": "4aa554e426873420",
@@ -58,6 +58,14 @@
   "/docs/components/alert-dialog": {
     "hash": "4714914f9c08b74c",
     "date": "2026-12-10"
+  },
+  "/docs/components/aspect-ratio": {
+    "hash": "98f1ec34f4a671a4",
+    "date": "2026-12-17"
+  },
+  "/docs/components/autocomplete": {
+    "hash": "fd8b9d8b95659c78",
+    "date": "2026-12-17"
   },
   "/docs/components/avatar": {
     "hash": "7e7306599be9f114",
@@ -80,8 +88,8 @@
     "date": "2026-12-10"
   },
   "/docs/components/calendar": {
-    "hash": "b69d6916a6dbfffb",
-    "date": "2026-12-10"
+    "hash": "d27922556b1ccae8",
+    "date": "2026-12-17"
   },
   "/docs/components/card": {
     "hash": "3bc3dfbe757b8680",
@@ -91,25 +99,53 @@
     "hash": "d52273c219793870",
     "date": "2026-12-10"
   },
+  "/docs/components/collapsible": {
+    "hash": "30376385d5a930b5",
+    "date": "2026-12-17"
+  },
   "/docs/components/combobox": {
     "hash": "0541481844aa1f48",
     "date": "2026-12-10"
+  },
+  "/docs/components/command": {
+    "hash": "004d79fad0753860",
+    "date": "2026-12-17"
   },
   "/docs/components/context-menu": {
     "hash": "684aa431c9d78b3e",
     "date": "2026-12-11"
   },
+  "/docs/components/date-input": {
+    "hash": "6ed818e6eec98757",
+    "date": "2026-12-16"
+  },
+  "/docs/components/date-picker": {
+    "hash": "e3b8b5b8a81b4b02",
+    "date": "2026-12-17"
+  },
   "/docs/components/dialog": {
     "hash": "e6b38ce061fb0b66",
     "date": "2026-12-10"
+  },
+  "/docs/components/drawer": {
+    "hash": "e70d037fc5aba2ed",
+    "date": "2026-12-17"
   },
   "/docs/components/dropdown-menu": {
     "hash": "97a03d32720b11a3",
     "date": "2026-12-10"
   },
+  "/docs/components/empty": {
+    "hash": "be47570cc3e30105",
+    "date": "2026-12-17"
+  },
   "/docs/components/field": {
     "hash": "04e86fd6033bd1ba",
     "date": "2026-12-10"
+  },
+  "/docs/components/hover-card": {
+    "hash": "77583bd416e15b5c",
+    "date": "2026-12-17"
   },
   "/docs/components/input": {
     "hash": "94fe9023b1754fd5",
@@ -119,9 +155,29 @@
     "hash": "56ccd52ac6a08fee",
     "date": "2026-12-11"
   },
+  "/docs/components/input-otp": {
+    "hash": "603c4a74eacf0fd6",
+    "date": "2026-12-17"
+  },
+  "/docs/components/item": {
+    "hash": "81f4bfb13abbb42a",
+    "date": "2026-12-17"
+  },
+  "/docs/components/kbd": {
+    "hash": "18725d9f30545ccb",
+    "date": "2026-12-17"
+  },
   "/docs/components/label": {
     "hash": "a10fbb76e66c1319",
     "date": "2026-12-10"
+  },
+  "/docs/components/menubar": {
+    "hash": "be29aa72ff16843b",
+    "date": "2026-12-17"
+  },
+  "/docs/components/meter": {
+    "hash": "b43f32074bfde0a0",
+    "date": "2026-12-17"
   },
   "/docs/components/native-select": {
     "hash": "87066baea6312220",
@@ -131,13 +187,17 @@
     "hash": "a2291a56be70e7d5",
     "date": "2026-12-10"
   },
+  "/docs/components/number-field": {
+    "hash": "36b9d38e0a523f7f",
+    "date": "2026-12-17"
+  },
   "/docs/components/pagination": {
     "hash": "60ff7994d018bdf1",
     "date": "2026-12-10"
   },
   "/docs/components/popover": {
-    "hash": "17a6d97a9e5f6c01",
-    "date": "2026-12-10"
+    "hash": "8671195c2921a0b8",
+    "date": "2026-12-17"
   },
   "/docs/components/progress": {
     "hash": "e88c79f60696c4b9",
@@ -147,6 +207,10 @@
     "hash": "57ee3b3d425c9bf8",
     "date": "2026-12-10"
   },
+  "/docs/components/scroll-area": {
+    "hash": "41e4700012c72559",
+    "date": "2026-12-17"
+  },
   "/docs/components/segmented-control": {
     "hash": "74370ceb5ee64917",
     "date": "2026-12-10"
@@ -155,13 +219,33 @@
     "hash": "24580f5dbde53741",
     "date": "2026-12-09"
   },
+  "/docs/components/separator": {
+    "hash": "2fec81be26ce898d",
+    "date": "2026-12-17"
+  },
+  "/docs/components/sheet": {
+    "hash": "31a843880ffe6cdb",
+    "date": "2026-12-17"
+  },
+  "/docs/components/skeleton": {
+    "hash": "2d4f852f469b018d",
+    "date": "2026-12-17"
+  },
   "/docs/components/slider": {
     "hash": "72e6207205136afb",
     "date": "2026-12-10"
   },
+  "/docs/components/spinner": {
+    "hash": "299293fb72029032",
+    "date": "2026-12-17"
+  },
   "/docs/components/switch": {
     "hash": "c0ede7093b0ec15f",
     "date": "2026-12-10"
+  },
+  "/docs/components/table": {
+    "hash": "c37039e5f5dc20b2",
+    "date": "2026-12-17"
   },
   "/docs/components/tabs": {
     "hash": "bdab529420da699f",

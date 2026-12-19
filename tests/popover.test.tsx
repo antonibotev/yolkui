@@ -23,7 +23,6 @@ import DropdownMenuDemo from "@/components/examples/dropdown-menu-demo"
 import ComboboxDemo from "@/components/examples/combobox-demo"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import CalendarDatePickerExample from "@/components/examples/calendar-date-picker"
 import { expectNoA11yViolations } from "./a11y"
 
 function Basic(props: { className?: string }) {
@@ -554,30 +553,5 @@ describe("Popover examples", () => {
     // into an LTR body, so DirectionProvider's direction must be on it.
     expect(popup.parentElement).toHaveAttribute("dir", "rtl")
     await expectNoA11yViolations(document.body)
-  })
-})
-
-describe("Calendar date picker", () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ now: new Date(2026, 10, 19, 12), toFake: ["Date"] })
-  })
-  afterEach(() => vi.useRealTimers())
-
-  it("opens a calendar named for screen readers, picks a day, closes and shows it on the button", async () => {
-    const user = userEvent.setup()
-    const { container } = render(<CalendarDatePickerExample />)
-    await expectNoA11yViolations(container)
-    const trigger = screen.getByRole("button", {
-      name: "Delivery date Pick a date",
-    })
-    await user.click(trigger)
-    const popup = await screen.findByRole("dialog", { name: "Choose a date" })
-    expect(popup.className).toContain("p-0")
-    // Focus starts on today (the APG date picker), not on the previous-month arrow.
-    await waitFor(() => expect(document.activeElement).toHaveAccessibleName(/^Today, Thursday, November 19, 2026/))
-    await expectNoA11yViolations(popup)
-    await user.click(within(popup).getByRole("button", { name: /November 24, 2026/ }))
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-    expect(screen.getByRole("button", { name: "Delivery date November 24, 2026" })).toHaveFocus()
   })
 })

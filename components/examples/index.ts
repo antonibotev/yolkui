@@ -52,7 +52,6 @@ import CalendarOutsideDaysExample from "./calendar-outside-days"
 import CalendarRtlExample from "./calendar-rtl"
 import CalendarWeekNumbersExample from "./calendar-week-numbers"
 import CalendarCardExample from "./calendar-card"
-import CalendarDatePickerExample from "./calendar-date-picker"
 import CardDemoExample from "./card-demo"
 import CardDividerExample from "./card-divider"
 import CardFooterExample from "./card-footer"
@@ -74,6 +73,28 @@ import InputFormExample from "./input-form"
 import InputPillExample from "./input-pill"
 import InputSizesExample from "./input-sizes"
 import InputStatesExample from "./input-states"
+import DatePickerDemoExample from "./date-picker-demo"
+import DatePickerSizesExample from "./date-picker-sizes"
+import DatePickerRangeExample from "./date-picker-range"
+import DatePickerDropdownExample from "./date-picker-dropdown"
+import DatePickerDateRangeExample from "./date-picker-date-range"
+import DatePickerDateRangeFormExample from "./date-picker-date-range-form"
+import DatePickerPresetsExample from "./date-picker-presets"
+import DatePickerTimeExample from "./date-picker-time"
+import DatePickerControlledExample from "./date-picker-controlled"
+import DatePickerFormExample from "./date-picker-form"
+import DatePickerStatesExample from "./date-picker-states"
+import DatePickerRtlExample from "./date-picker-rtl"
+import DateInputDemoExample from "./date-input-demo"
+import DateInputSizesExample from "./date-input-sizes"
+import DateInputTimeExample from "./date-input-time"
+import DateInputLocaleExample from "./date-input-locale"
+import DateInputRangeExample from "./date-input-range"
+import DateInputUnavailableExample from "./date-input-unavailable"
+import DateInputStatesExample from "./date-input-states"
+import DateInputFormExample from "./date-input-form"
+import DateInputControlledExample from "./date-input-controlled"
+import DateInputRtlExample from "./date-input-rtl"
 import ComboboxDemoExample from "./combobox-demo"
 import ComboboxMultipleExample from "./combobox-multiple"
 import ComboboxGroupsExample from "./combobox-groups"
@@ -232,6 +253,135 @@ import ToastPositionExample from "./toast-position"
 import ToastPromiseExample from "./toast-promise"
 import ToastStayExample from "./toast-stay"
 import ToastTypesExample from "./toast-types"
+import SeparatorDemoExample from "./separator-demo"
+import SeparatorVerticalExample from "./separator-vertical"
+import SeparatorMenuExample from "./separator-menu"
+import SeparatorListExample from "./separator-list"
+import SeparatorRtlExample from "./separator-rtl"
+import SkeletonDemoExample from "./skeleton-demo"
+import SkeletonTextExample from "./skeleton-text"
+import SkeletonCardExample from "./skeleton-card"
+import SkeletonFormExample from "./skeleton-form"
+import SkeletonTableExample from "./skeleton-table"
+import SkeletonLoadedExample from "./skeleton-loaded"
+import SkeletonRtlExample from "./skeleton-rtl"
+import SpinnerDemoExample from "./spinner-demo"
+import SpinnerAloneExample from "./spinner-alone"
+import SpinnerSizeExample from "./spinner-size"
+import SpinnerColorExample from "./spinner-color"
+import SpinnerButtonExample from "./spinner-button"
+import SpinnerBadgeExample from "./spinner-badge"
+import SpinnerInputGroupExample from "./spinner-input-group"
+import SpinnerRtlExample from "./spinner-rtl"
+import KbdDemoExample from "./kbd-demo"
+import KbdGroupExample from "./kbd-group"
+import KbdIconsExample from "./kbd-icons"
+import KbdButtonExample from "./kbd-button"
+import KbdTooltipExample from "./kbd-tooltip"
+import KbdInputGroupExample from "./kbd-input-group"
+import KbdRtlExample from "./kbd-rtl"
+import AspectRatioDemoExample from "./aspect-ratio-demo"
+import AspectRatioSquareExample from "./aspect-ratio-square"
+import AspectRatioPortraitExample from "./aspect-ratio-portrait"
+import AspectRatioGridExample from "./aspect-ratio-grid"
+import AspectRatioContentExample from "./aspect-ratio-content"
+import AspectRatioRtlExample from "./aspect-ratio-rtl"
+import EmptyDemoExample from "./empty-demo"
+import EmptyOutlineExample from "./empty-outline"
+import EmptyBackgroundExample from "./empty-background"
+import EmptyAvatarExample from "./empty-avatar"
+import EmptyAvatarGroupExample from "./empty-avatar-group"
+import EmptyInputGroupExample from "./empty-input-group"
+import EmptyLoadingExample from "./empty-loading"
+import EmptyRtlExample from "./empty-rtl"
+import ItemDemoExample from "./item-demo"
+import ItemVariantExample from "./item-variant"
+import ItemSizeExample from "./item-size"
+import ItemIconExample from "./item-icon"
+import ItemAvatarExample from "./item-avatar"
+import ItemImageExample from "./item-image"
+import ItemGroupExample from "./item-group"
+import ItemHeaderExample from "./item-header"
+import ItemLinkExample from "./item-link"
+import ItemDropdownExample from "./item-dropdown"
+import ItemRtlExample from "./item-rtl"
+import CollapsibleDemoExample from "./collapsible-demo"
+import CollapsibleBasicExample from "./collapsible-basic"
+import CollapsibleControlledExample from "./collapsible-controlled"
+import CollapsibleSettingsExample from "./collapsible-settings"
+import CollapsibleFileTreeExample from "./collapsible-file-tree"
+import CollapsibleDisabledExample from "./collapsible-disabled"
+import CollapsibleFindExample from "./collapsible-find"
+import CollapsibleRtlExample from "./collapsible-rtl"
+import DrawerDemoExample from "./drawer-demo"
+import DrawerSidesExample from "./drawer-sides"
+import DrawerSwipeHandleExample from "./drawer-swipe-handle"
+import DrawerScrollExample from "./drawer-scroll"
+import DrawerNestedExample from "./drawer-nested"
+import DrawerNonModalExample from "./drawer-non-modal"
+import DrawerSnapPointsExample from "./drawer-snap-points"
+import DrawerDialogExample from "./drawer-dialog"
+import DrawerRtlExample from "./drawer-rtl"
+import SheetDemoExample from "./sheet-demo"
+import SheetSideExample from "./sheet-side"
+import SheetNoCloseButtonExample from "./sheet-no-close-button"
+import SheetScrollExample from "./sheet-scroll"
+import SheetRtlExample from "./sheet-rtl"
+import ScrollAreaDemoExample from "./scroll-area-demo"
+import ScrollAreaHorizontalExample from "./scroll-area-horizontal"
+import ScrollAreaBothExample from "./scroll-area-both"
+import ScrollAreaFadeExample from "./scroll-area-fade"
+import ScrollAreaRtlExample from "./scroll-area-rtl"
+import NumberFieldDemoExample from "./number-field-demo"
+import NumberFieldFormatExample from "./number-field-format"
+import NumberFieldStepExample from "./number-field-step"
+import NumberFieldSizesExample from "./number-field-sizes"
+import NumberFieldEndExample from "./number-field-end"
+import NumberFieldScrubExample from "./number-field-scrub"
+import NumberFieldStatesExample from "./number-field-states"
+import NumberFieldRtlExample from "./number-field-rtl"
+import MeterDemoExample from "./meter-demo"
+import MeterFormatExample from "./meter-format"
+import MeterTonesExample from "./meter-tones"
+import MeterBarOnlyExample from "./meter-bar-only"
+import MeterCardExample from "./meter-card"
+import MeterRtlExample from "./meter-rtl"
+import InputOtpDemoExample from "./input-otp-demo"
+import InputOtpFourDigitsExample from "./input-otp-four-digits"
+import InputOtpAlphanumericExample from "./input-otp-alphanumeric"
+import InputOtpControlledExample from "./input-otp-controlled"
+import InputOtpStatesExample from "./input-otp-states"
+import InputOtpSizesExample from "./input-otp-sizes"
+import InputOtpFormExample from "./input-otp-form"
+import InputOtpRtlExample from "./input-otp-rtl"
+import HoverCardDemoExample from "./hover-card-demo"
+import HoverCardTextExample from "./hover-card-text"
+import HoverCardSidesExample from "./hover-card-sides"
+import HoverCardDelayExample from "./hover-card-delay"
+import HoverCardRtlExample from "./hover-card-rtl"
+import MenubarDemoExample from "./menubar-demo"
+import MenubarCheckboxExample from "./menubar-checkbox"
+import MenubarRadioExample from "./menubar-radio"
+import MenubarIconsExample from "./menubar-icons"
+import MenubarRtlExample from "./menubar-rtl"
+import AutocompleteDemoExample from "./autocomplete-demo"
+import AutocompleteInlineExample from "./autocomplete-inline"
+import AutocompleteGroupsExample from "./autocomplete-groups"
+import AutocompleteAsyncExample from "./autocomplete-async"
+import AutocompleteIconExample from "./autocomplete-icon"
+import AutocompleteStatesExample from "./autocomplete-states"
+import AutocompleteRtlExample from "./autocomplete-rtl"
+import TableDemoExample from "./table-demo"
+import TableFooterExample from "./table-footer"
+import TableSortExample from "./table-sort"
+import TableSelectionExample from "./table-selection"
+import TableActionsExample from "./table-actions"
+import TableScrollExample from "./table-scroll"
+import TableRtlExample from "./table-rtl"
+import CommandDemoExample from "./command-demo"
+import CommandDialogExample from "./command-dialog"
+import CommandCheckedExample from "./command-checked"
+import CommandRtlExample from "./command-rtl"
 
 export const examples = {
   "avatar-fallback": AvatarFallbackExample,
@@ -325,7 +475,6 @@ export const examples = {
   "calendar-rtl": CalendarRtlExample,
   "calendar-week-numbers": CalendarWeekNumbersExample,
   "calendar-card": CalendarCardExample,
-  "calendar-date-picker": CalendarDatePickerExample,
   "card-demo": CardDemoExample,
   "card-divider": CardDividerExample,
   "card-footer": CardFooterExample,
@@ -347,6 +496,28 @@ export const examples = {
   "input-pill": InputPillExample,
   "input-sizes": InputSizesExample,
   "input-states": InputStatesExample,
+  "date-picker-demo": DatePickerDemoExample,
+  "date-picker-sizes": DatePickerSizesExample,
+  "date-picker-range": DatePickerRangeExample,
+  "date-picker-dropdown": DatePickerDropdownExample,
+  "date-picker-date-range": DatePickerDateRangeExample,
+  "date-picker-date-range-form": DatePickerDateRangeFormExample,
+  "date-picker-presets": DatePickerPresetsExample,
+  "date-picker-time": DatePickerTimeExample,
+  "date-picker-controlled": DatePickerControlledExample,
+  "date-picker-form": DatePickerFormExample,
+  "date-picker-states": DatePickerStatesExample,
+  "date-picker-rtl": DatePickerRtlExample,
+  "date-input-demo": DateInputDemoExample,
+  "date-input-sizes": DateInputSizesExample,
+  "date-input-time": DateInputTimeExample,
+  "date-input-locale": DateInputLocaleExample,
+  "date-input-range": DateInputRangeExample,
+  "date-input-unavailable": DateInputUnavailableExample,
+  "date-input-states": DateInputStatesExample,
+  "date-input-form": DateInputFormExample,
+  "date-input-controlled": DateInputControlledExample,
+  "date-input-rtl": DateInputRtlExample,
   "combobox-demo": ComboboxDemoExample,
   "combobox-multiple": ComboboxMultipleExample,
   "combobox-groups": ComboboxGroupsExample,
@@ -463,6 +634,135 @@ export const examples = {
   "toolbar-disabled": ToolbarDisabledExample,
   "toolbar-variants": ToolbarVariantsExample,
   "toolbar-vertical": ToolbarVerticalExample,
+  "separator-demo": SeparatorDemoExample,
+  "separator-vertical": SeparatorVerticalExample,
+  "separator-menu": SeparatorMenuExample,
+  "separator-list": SeparatorListExample,
+  "separator-rtl": SeparatorRtlExample,
+  "skeleton-demo": SkeletonDemoExample,
+  "skeleton-text": SkeletonTextExample,
+  "skeleton-card": SkeletonCardExample,
+  "skeleton-form": SkeletonFormExample,
+  "skeleton-table": SkeletonTableExample,
+  "skeleton-loaded": SkeletonLoadedExample,
+  "skeleton-rtl": SkeletonRtlExample,
+  "spinner-demo": SpinnerDemoExample,
+  "spinner-alone": SpinnerAloneExample,
+  "spinner-size": SpinnerSizeExample,
+  "spinner-color": SpinnerColorExample,
+  "spinner-button": SpinnerButtonExample,
+  "spinner-badge": SpinnerBadgeExample,
+  "spinner-input-group": SpinnerInputGroupExample,
+  "spinner-rtl": SpinnerRtlExample,
+  "kbd-demo": KbdDemoExample,
+  "kbd-group": KbdGroupExample,
+  "kbd-icons": KbdIconsExample,
+  "kbd-button": KbdButtonExample,
+  "kbd-tooltip": KbdTooltipExample,
+  "kbd-input-group": KbdInputGroupExample,
+  "kbd-rtl": KbdRtlExample,
+  "aspect-ratio-demo": AspectRatioDemoExample,
+  "aspect-ratio-square": AspectRatioSquareExample,
+  "aspect-ratio-portrait": AspectRatioPortraitExample,
+  "aspect-ratio-grid": AspectRatioGridExample,
+  "aspect-ratio-content": AspectRatioContentExample,
+  "aspect-ratio-rtl": AspectRatioRtlExample,
+  "empty-demo": EmptyDemoExample,
+  "empty-outline": EmptyOutlineExample,
+  "empty-background": EmptyBackgroundExample,
+  "empty-avatar": EmptyAvatarExample,
+  "empty-avatar-group": EmptyAvatarGroupExample,
+  "empty-input-group": EmptyInputGroupExample,
+  "empty-loading": EmptyLoadingExample,
+  "empty-rtl": EmptyRtlExample,
+  "item-demo": ItemDemoExample,
+  "item-variant": ItemVariantExample,
+  "item-size": ItemSizeExample,
+  "item-icon": ItemIconExample,
+  "item-avatar": ItemAvatarExample,
+  "item-image": ItemImageExample,
+  "item-group": ItemGroupExample,
+  "item-header": ItemHeaderExample,
+  "item-link": ItemLinkExample,
+  "item-dropdown": ItemDropdownExample,
+  "item-rtl": ItemRtlExample,
+  "collapsible-demo": CollapsibleDemoExample,
+  "collapsible-basic": CollapsibleBasicExample,
+  "collapsible-controlled": CollapsibleControlledExample,
+  "collapsible-settings": CollapsibleSettingsExample,
+  "collapsible-file-tree": CollapsibleFileTreeExample,
+  "collapsible-disabled": CollapsibleDisabledExample,
+  "collapsible-find": CollapsibleFindExample,
+  "collapsible-rtl": CollapsibleRtlExample,
+  "drawer-demo": DrawerDemoExample,
+  "drawer-sides": DrawerSidesExample,
+  "drawer-swipe-handle": DrawerSwipeHandleExample,
+  "drawer-scroll": DrawerScrollExample,
+  "drawer-nested": DrawerNestedExample,
+  "drawer-non-modal": DrawerNonModalExample,
+  "drawer-snap-points": DrawerSnapPointsExample,
+  "drawer-dialog": DrawerDialogExample,
+  "drawer-rtl": DrawerRtlExample,
+  "sheet-demo": SheetDemoExample,
+  "sheet-side": SheetSideExample,
+  "sheet-no-close-button": SheetNoCloseButtonExample,
+  "sheet-scroll": SheetScrollExample,
+  "sheet-rtl": SheetRtlExample,
+  "scroll-area-demo": ScrollAreaDemoExample,
+  "scroll-area-horizontal": ScrollAreaHorizontalExample,
+  "scroll-area-both": ScrollAreaBothExample,
+  "scroll-area-fade": ScrollAreaFadeExample,
+  "scroll-area-rtl": ScrollAreaRtlExample,
+  "number-field-demo": NumberFieldDemoExample,
+  "number-field-format": NumberFieldFormatExample,
+  "number-field-step": NumberFieldStepExample,
+  "number-field-sizes": NumberFieldSizesExample,
+  "number-field-end": NumberFieldEndExample,
+  "number-field-scrub": NumberFieldScrubExample,
+  "number-field-states": NumberFieldStatesExample,
+  "number-field-rtl": NumberFieldRtlExample,
+  "meter-demo": MeterDemoExample,
+  "meter-format": MeterFormatExample,
+  "meter-tones": MeterTonesExample,
+  "meter-bar-only": MeterBarOnlyExample,
+  "meter-card": MeterCardExample,
+  "meter-rtl": MeterRtlExample,
+  "input-otp-demo": InputOtpDemoExample,
+  "input-otp-four-digits": InputOtpFourDigitsExample,
+  "input-otp-alphanumeric": InputOtpAlphanumericExample,
+  "input-otp-controlled": InputOtpControlledExample,
+  "input-otp-states": InputOtpStatesExample,
+  "input-otp-sizes": InputOtpSizesExample,
+  "input-otp-form": InputOtpFormExample,
+  "input-otp-rtl": InputOtpRtlExample,
+  "hover-card-demo": HoverCardDemoExample,
+  "hover-card-text": HoverCardTextExample,
+  "hover-card-sides": HoverCardSidesExample,
+  "hover-card-delay": HoverCardDelayExample,
+  "hover-card-rtl": HoverCardRtlExample,
+  "menubar-demo": MenubarDemoExample,
+  "menubar-checkbox": MenubarCheckboxExample,
+  "menubar-radio": MenubarRadioExample,
+  "menubar-icons": MenubarIconsExample,
+  "menubar-rtl": MenubarRtlExample,
+  "autocomplete-demo": AutocompleteDemoExample,
+  "autocomplete-inline": AutocompleteInlineExample,
+  "autocomplete-groups": AutocompleteGroupsExample,
+  "autocomplete-async": AutocompleteAsyncExample,
+  "autocomplete-icon": AutocompleteIconExample,
+  "autocomplete-states": AutocompleteStatesExample,
+  "autocomplete-rtl": AutocompleteRtlExample,
+  "table-demo": TableDemoExample,
+  "table-footer": TableFooterExample,
+  "table-sort": TableSortExample,
+  "table-selection": TableSelectionExample,
+  "table-actions": TableActionsExample,
+  "table-scroll": TableScrollExample,
+  "table-rtl": TableRtlExample,
+  "command-demo": CommandDemoExample,
+  "command-dialog": CommandDialogExample,
+  "command-checked": CommandCheckedExample,
+  "command-rtl": CommandRtlExample,
   "theming-dark-section": ThemingDarkSectionExample,
 }
 

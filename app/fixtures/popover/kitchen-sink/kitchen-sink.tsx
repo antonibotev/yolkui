@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverClose, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
-import CalendarDatePicker from "@/components/examples/calendar-date-picker"
+import DatePickerDemo from "@/components/examples/date-picker-demo"
 import PopoverActions from "@/components/examples/popover-actions"
 import PopoverAlign from "@/components/examples/popover-align"
 import PopoverDemo from "@/components/examples/popover-demo"
@@ -70,7 +70,7 @@ export function PopoverKitchenSink() {
     ["align", <PopoverAlign key="align" />],
     ["side", <PopoverSide key="side" />],
     ["rtl", <PopoverRtl key="rtl" />],
-    ["date picker", <CalendarDatePicker key="date-picker" />],
+    ["date picker", <DatePickerDemo key="date-picker" />],
     ["modal", <Modal key="modal" />],
     ["aria-label", <Labelled key="aria-label" />],
     ["disabled", <Disabled key="disabled" />],

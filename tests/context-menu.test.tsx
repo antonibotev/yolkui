@@ -690,6 +690,28 @@ describe("Context Menu", () => {
   })
 
   describe("our parts", () => {
+    // As in Dropdown Menu: on a server-rendered page no child is the ContextMenuShortcut
+    // function itself, so the keys are read from the row once it is drawn.
+    it("names the keys of a shortcut another component draws, as on a server-rendered page", { tags: ["@enhancement"] }, async () => {
+      function Keys({ keys }: { keys: string }) {
+        return <ContextMenuShortcut>{keys}</ContextMenuShortcut>
+      }
+      render(
+        <ContextMenu>
+          <ContextMenuTrigger>Area</ContextMenuTrigger>
+          <ContextMenuContent aria-label="File actions">
+            <ContextMenuItem>
+              Save <Keys keys="⌘S" />
+            </ContextMenuItem>
+            <ContextMenuItem>Plain</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>,
+      )
+      await openByKeyboard("Area")
+      expect(screen.getByRole("menuitem", { name: "Save" })).toHaveAttribute("aria-keyshortcuts", "Meta+S")
+      expect(screen.getByRole("menuitem", { name: "Plain" })).not.toHaveAttribute("aria-keyshortcuts")
+    })
+
     it("names the keys of a shortcut in aria-keyshortcuts and hides its text", { tags: ["@enhancement"] }, async () => {
       render(<Menu />)
       await openByKeyboard("Area")

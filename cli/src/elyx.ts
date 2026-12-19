@@ -1,0 +1,230 @@
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
+import path from "node:path"
+
+import { bold, confirm, detectPackageManager, dim, green, installCommand, log, run, yellow } from "./io.js"
+import { allDependencies, CliError, type Config, readPackageJson, targetPath } from "./project.js"
+
+/**
+ * `init --elyx`: sets a project up so Elyx (elyx.design) draws its components. Elyx
+ * reads CSS as it is and runs no Tailwind, so the project builds its styles into
+ * elyx/app.css, and a root component loads them and turns on the dark theme.
+ */
+
+const ELYX_DIR = "elyx"
+const BUILT_CSS = `${ELYX_DIR}/app.css`
+
+// What Elyx 1.0.2 still draws apart from a browser: the same rules as YolkUI's own
+// elyx/elyx.css.
+const FIXES = `/* What Elyx 1.0.2 still draws apart from a browser. */
+
+/* A field's text ran past its edge, over the icon beside it. */
+input, textarea {
+  overflow: hidden;
+}
+
+/* Elyx draws no clip, so the range input that Slider hides for screen readers
+   showed as a second, blue slider. */
+input[type="range"] {
+  opacity: 0;
+}
+
+/* The opposite border of a rounded box with no border on one side went missing,
+   so the last outline button in a Button Group lost its end edge. Here each joined
+   outline button keeps both borders and overlaps its neighbor by one pixel, which
+   draws the same single seam. Unlayered, so it wins over the utilities. */
+[data-slot="button-group"][data-orientation="horizontal"] > [data-variant="outline"]:not(:first-child) {
+  border-inline-start-width: 1px;
+  margin-inline-start: -1px;
+}
+[data-slot="button-group"][data-orientation="vertical"] > [data-variant="outline"]:not(:first-child) {
+  border-top-width: 1px;
+  margin-top: -1px;
+}
+
+/* A grid stretched an item that sets width: fit-content, so a Button Group in a
+   grid filled the row. A browser keeps it at its own width. */
+.w-fit {
+  justify-self: start;
+}
+
+/* A flex row with wrap kept every item on one line, so Slider's track, a full row
+   under the label and value in a browser, shrank to nothing beside them. A grid
+   puts the label and value on the first row and the track under them. */
+[data-slot="slider"][data-orientation="horizontal"] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+[data-slot="slider"][data-orientation="horizontal"] > :is([data-slot="slider-control"], [data-slot="slider-marks"]) {
+  grid-column: 1 / -1;
+}`
+
+/** The fonts a Next app loads through next/font/google: its CSS variable and family. */
+export function nextFonts(cwd: string): Record<string, string> {
+  const fonts: Record<string, string> = {}
+  for (const dir of ["app", "src/app"]) {
+    const folder = path.join(cwd, dir)
+    if (!existsSync(folder)) continue
+    for (const file of readdirSync(folder).filter((name) => /^layout\.[jt]sx?$/.test(name))) {
+      const source = readFileSync(path.join(folder, file), "utf8")
+      if (!/from\s+["']next\/font\/google["']/.test(source)) continue
+      for (const [, loader, options] of source.matchAll(/=\s*([A-Z]\w*)\(\s*\{([^}]*)\}\s*\)/g)) {
+        const variable = options.match(/variable:\s*["'](--[\w-]+)["']/)?.[1]
+        if (variable) fonts[variable] = loader.replace(/_/g, " ")
+      }
+    }
+  }
+  return fonts
+}
+
+/** elyx/elyx.css: the project's own stylesheet, its fonts by name, and the fixes for Elyx. */
+export function elyxCss(cssFile: string, fonts: Record<string, string>) {
+  const importPath = path.posix.relative(ELYX_DIR, cssFile.split(path.sep).join("/"))
+  const names = Object.entries(fonts)
+  const fontBlock = names.length
+    ? `\n/* next/font names the fonts in the app. Elyx loads them as files: put each in
+   elyx/fonts and start a design file with use "elyx/fonts/<file>". */
+:root {
+${names.map(([variable, family]) => `  ${variable}: "${family}";`).join("\n")}
+}
+`
+    : ""
+  return `/* The stylesheet Elyx draws the components with. Elyx runs no Tailwind, so
+   npm run elyx:css builds this file into ${BUILT_CSS}. */
+@import "${importPath}";
+${fontBlock}
+${FIXES}
+`
+}
+
+/** The component Elyx wraps every render in. */
+export function renderRoot(tsx: boolean) {
+  const props = tsx ? `{ children, colorScheme }: { children: ReactNode; colorScheme: "light" | "dark" }` : `{ children, colorScheme }`
+  return `${tsx ? 'import type { ReactNode } from "react"\n' : ""}import "./app.css"
+
+/** Elyx draws every component inside this: the built styles and the theme a board asks for. */
+export function RenderRoot(${props}) {
+  return (
+    <div data-theme={colorScheme} className={colorScheme === "dark" ? "dark font-sans text-foreground" : "font-sans text-foreground"}>
+      {children}
+    </div>
+  )
+}
+`
+}
+
+/** elyx.json: the whole project, the built styles, fonts, and the components to list. */
+export function elyxConfig(componentsDir: string) {
+  const config = {
+    files: { include: [".", BUILT_CSS] },
+    fonts: { include: [`${ELYX_DIR}/fonts`] },
+    code: { include: [componentsDir] },
+  }
+  return `${JSON.stringify(config, null, 2)}\n`
+}
+
+/** package.json with Elyx's root component and the script that builds the styles. */
+export function withElyxPackage(text: string, rootFile: string) {
+  const pkg = JSON.parse(text) as Record<string, unknown> & { scripts?: Record<string, string> }
+  const indent = text.match(/^\{\n(\s+)"/)?.[1] ?? "  "
+  pkg.scripts = { ...pkg.scripts, "elyx:css": `tailwindcss -i ${ELYX_DIR}/elyx.css -o ${BUILT_CSS}` }
+  pkg.elyx = { ...(pkg.elyx as object | undefined), root: `./${ELYX_DIR}/${rootFile}#RenderRoot` }
+  return `${JSON.stringify(pkg, null, indent)}\n`
+}
+
+async function writeNew(file: string, content: string, cwd: string, overwrite: boolean, yes: boolean) {
+  const shown = path.relative(cwd, file)
+  if (existsSync(file)) {
+    if (readFileSync(file, "utf8") === content) return log(`${dim("unchanged")} ${shown}`)
+    const replace = overwrite || (!yes && (await confirm(`${shown} already exists and differs. Overwrite it?`, false)))
+    if (!replace) return log(`${yellow("kept")} ${shown} ${dim("(--overwrite replaces it)")}`)
+    writeFileSync(file, content)
+    return log(`${green("updated")} ${shown}`)
+  }
+  mkdirSync(path.dirname(file), { recursive: true })
+  writeFileSync(file, content)
+  log(`${green("created")} ${shown}`)
+}
+
+export async function setupElyx(
+  options: { cwd: string; yes: boolean; overwrite: boolean; install: boolean },
+  config: Config,
+) {
+  const { cwd } = options
+  const pkgFile = path.join(cwd, "package.json")
+  if (!existsSync(pkgFile)) throw new CliError("No package.json here. Run it in the project's folder.")
+
+  log()
+  log(bold("Elyx"))
+  const rootFile = config.tsx ? "RenderRoot.tsx" : "RenderRoot.jsx"
+  const componentsDir = path.relative(cwd, path.dirname(targetPath(cwd, "components/x.tsx", config))) || "."
+  const fonts = nextFonts(cwd)
+
+  await writeNew(path.join(cwd, ELYX_DIR, "elyx.css"), elyxCss(config.tailwind.css, fonts), cwd, options.overwrite, options.yes)
+  await writeNew(path.join(cwd, ELYX_DIR, rootFile), renderRoot(config.tsx), cwd, options.overwrite, options.yes)
+  mkdirSync(path.join(cwd, ELYX_DIR, "fonts"), { recursive: true })
+
+  const elyxJson = path.join(cwd, "elyx.json")
+  if (existsSync(elyxJson)) {
+    const names = readFileSync(elyxJson, "utf8").includes(BUILT_CSS)
+    log(names ? `${dim("unchanged")} elyx.json` : `${yellow("kept")} elyx.json ${dim(`(add "${BUILT_CSS}" to files.include)`)}`)
+  }
+  else await writeNew(elyxJson, elyxConfig(componentsDir), cwd, false, true)
+
+  const pkgText = readFileSync(pkgFile, "utf8")
+  const nextPkg = withElyxPackage(pkgText, rootFile)
+  if (nextPkg !== pkgText) {
+    writeFileSync(pkgFile, nextPkg)
+    log(`${green("updated")} package.json ${dim("(elyx.root and the elyx:css script)")}`)
+  } else log(`${dim("unchanged")} package.json`)
+
+  const gitignore = path.join(cwd, ".gitignore")
+  if (existsSync(gitignore)) {
+    const text = readFileSync(gitignore, "utf8")
+    if (!text.split("\n").includes(`/${BUILT_CSS}`)) {
+      writeFileSync(gitignore, `${text.replace(/\n?$/, "\n")}\n# Elyx: built by npm run elyx:css\n/${BUILT_CSS}\n`)
+      log(`${green("updated")} .gitignore`)
+    }
+  }
+
+  // The Tailwind CLI at the version the project already has.
+  const manager = detectPackageManager(cwd)
+  const deps = allDependencies(readPackageJson(cwd))
+  const installed = path.join(cwd, "node_modules", "tailwindcss", "package.json")
+  const version = existsSync(installed) ? `^${(JSON.parse(readFileSync(installed, "utf8")) as { version: string }).version}` : "^4"
+  const build = `${manager} run elyx:css`
+  if (!deps["@tailwindcss/cli"]) {
+    const [command, args] = installCommand(manager, [`@tailwindcss/cli@${version}`], true)
+    if (!options.install) {
+      log()
+      log(`Install the Tailwind CLI, then build the styles: ${bold(`${command} ${args.join(" ")}`)} and ${bold(build)}`)
+      return nextSteps(fonts)
+    }
+    log()
+    log(`${dim("$")} ${command} ${args.join(" ")}`)
+    try {
+      await run(command, args, cwd)
+    } catch {
+      throw new CliError(`Installing failed. Run it yourself: ${command} ${args.join(" ")}`)
+    }
+  }
+  if (options.install) {
+    log(`${dim("$")} ${build}`)
+    try {
+      await run(manager, ["run", "elyx:css"], cwd)
+    } catch {
+      throw new CliError(`Building the styles failed. Run it yourself: ${build}`)
+    }
+  }
+  nextSteps(fonts)
+}
+
+function nextSteps(fonts: Record<string, string>) {
+  log()
+  log(`${green("Ready for Elyx.")} Open this folder in Elyx and place a component from the Components window.`)
+  log(dim("Run npm run elyx:css again after a style changes."))
+  const families = [...new Set(Object.values(fonts))]
+  if (families.length) {
+    log(dim(`Elyx loads fonts as files: put ${families.join(" and ")} in elyx/fonts and start a design file with use "elyx/fonts/<file>".`))
+  }
+  log(dim("Guide: https://yolkui.com/docs/elyx"))
+}

@@ -27,6 +27,8 @@ export const patternsOf: Record<string, string[] | { none: string }> = {
   combobox: ["combobox", "listbox"],
   "context-menu": ["menu-and-menubar"],
   dialog: ["dialog-modal"],
+  "date-input": ["spinbutton"],
+  "date-picker": { none: "a Date Input (spinbutton parts, mapped there) with a button that opens a Calendar (a grid, mapped there) in a Popover, a non-modal dialog the APG has no pattern for" },
   "dropdown-menu": ["menu-button", "menu-and-menubar"],
   field: { none: "labels, descriptions and errors around a control; the control has its pattern" },
   input: { none: "a native text field; the browser's own behaviour" },
@@ -39,6 +41,7 @@ export const patternsOf: Record<string, string[] | { none: string }> = {
   progress: { none: "a progressbar, which the APG has no pattern for" },
   "radio-group": ["radio-group"],
   "segmented-control": ["radio-group"],
+  separator: { none: "a static line (a focusable splitter would follow Window Splitter); no widget" },
   select: ["combobox", "listbox"],
   slider: ["slider", "slider-multithumb"],
   switch: ["switch"],
@@ -49,12 +52,72 @@ export const patternsOf: Record<string, string[] | { none: string }> = {
   "toggle-group": ["toolbar"],
   toolbar: ["toolbar"],
   tooltip: ["tooltip"],
+  skeleton: { none: "a static placeholder; no widget" },
+  spinner: { none: "a status image; no widget" },
+  kbd: { none: "static text in a kbd element; no widget" },
+  "aspect-ratio": { none: "a box with a ratio; no widget" },
+  empty: { none: "static content around the consumer's controls; no widget" },
+  item: { none: "rows of static content; a list role, no widget" },
+  collapsible: ["disclosure"],
+  command: ["combobox"],
+  drawer: ["dialog-modal"],
+  sheet: ["dialog-modal"],
+  autocomplete: ["combobox"],
+  "hover-card": { none: "a link with a visual preview that assistive technology never meets; the link is under the link pattern by being a native a" },
+  "input-otp": { none: "a row of native text inputs; the APG has no pattern for a one-time code" },
+  menubar: ["menu-and-menubar"],
+  meter: ["meter"],
+  "number-field": ["spinbutton"],
+  table: { none: "a native table with native rows and cells; the APG's table pattern is for ARIA tables built from divs" },
+  "scroll-area": { none: "a native scroll container with drawn scrollbars; the browser's own keys" },
 }
 
 const unit = (name: string) => `tests/${name}.test.tsx`
 
 /** Each line of a component's patterns, mapped. A component appears here when it is tested. */
 export const linesOf: Record<string, Record<string, Covered>> = {
+  "date-input": {
+    "spinbutton › Up Arrow: Increases the value.":
+      { tests: [[unit("date-input"), "steps a part with ArrowUp and ArrowDown and wraps around"]] },
+    "spinbutton › Down Arrow: Decreases the value.":
+      { tests: [[unit("date-input"), "steps a part with ArrowUp and ArrowDown and wraps around"]] },
+    "spinbutton › Home: If the spinbutton has a minimum value, sets the value to its minimum.":
+      { tests: [[unit("date-input"), "goes to a part's first and last values with Home and End"]] },
+    "spinbutton › End: If the spinbutton has a maximum value, sets the value to its maximum.":
+      { tests: [[unit("date-input"), "goes to a part's first and last values with Home and End"]] },
+    "spinbutton › Page Up (Optional): Increases the value by a larger step than Up Arrow.":
+      { tests: [[unit("date-input"), "takes bigger steps with PageUp and PageDown"]] },
+    "spinbutton › Page Down (Optional): Decreases the value by a larger step than Down Arrow.":
+      { tests: [[unit("date-input"), "takes bigger steps with PageUp and PageDown"]] },
+    "spinbutton › If the spinbutton text field allows directly editing the value, the following keys are supported: Standard single line text editing keys appropriate for the device platform (see note below).":
+      { skip: "a part is not free text: it takes digits only, as a native date field's parts do, so there is no caret to move or text to select" },
+    "spinbutton › If the spinbutton text field allows directly editing the value, the following keys are supported: Printable Characters: Type characters in the textbox. Note that many implementations allow only certain characters as part of the value and prevent input of any other characters. For example, an hour-and-minute spinner would allow only integer values from 0 to 59, the colon ':', and the letters 'AM' and 'PM'. Any other character input does not change the contents of the text field nor the value of the spinbutton.":
+      { tests: [[unit("date-input"), "fills each part, moves on and reports the date once"], [unit("date-input"), "fills a part from digits an input method commits"]] },
+    "spinbutton › Note › Focus remains on the text field during operation.":
+      { tests: [[unit("date-input"), "shows a part as typed until it is done"], [unit("date-input"), "steps a part with ArrowUp and ArrowDown and wraps around"]] },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: include keys for input, cursor movement, selection, and text manipulation.":
+      { skip: "describes text editing keys; a part has no free text to edit" },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: Standard key assignments for editing functions depend on the device operating system.":
+      { skip: "describes text editing keys; a part has no free text to edit" },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: The most robust approach for providing text editing functions is to rely on browsers, which supply them for HTML inputs with type text and for elements with the contenteditable HTML attribute.":
+      { tests: [[unit("date-input"), "shows each unit as a spinbutton in the locale's order"]] },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: IMPORTANT: Be sure that JavaScript does not interfere with browser-provided text editing functions by capturing key events for the keys used to perform them.":
+      { skip: "every edit is ours on purpose: the browser never writes a part's text, so a date can never hold letters; Backspace, Delete, paste and an input method's digits are each handled and tested" },
+    "spinbutton › The focusable element serving as the spinbutton has role spinbutton. This is typically an element that supports text input.":
+      { tests: [[unit("date-input"), "shows each unit as a spinbutton in the locale's order"]] },
+    "spinbutton › The spinbutton element has the aria-valuenow property set to a decimal value representing the current value of the spinbutton.":
+      { tests: [[unit("date-input"), "names each part and gives its value, range and text"]] },
+    "spinbutton › The spinbutton element has the aria-valuemin property set to a decimal value representing the minimum allowed value of the spinbutton if it has a known minimum value.":
+      { tests: [[unit("date-input"), "names each part and gives its value, range and text"]] },
+    "spinbutton › The spinbutton element has the aria-valuemax property set to a decimal value representing the maximum allowed value of the spinbutton if it has a known maximum value.":
+      { tests: [[unit("date-input"), "names each part and gives its value, range and text"]] },
+    "spinbutton › If the value of aria-valuenow is not user-friendly, e.g., the day of the week is represented by a number, the aria-valuetext property is set on the spinbutton element to a string that makes the spinbutton value understandable, e.g., \"Monday\".":
+      { tests: [[unit("date-input"), "names each part and gives its value, range and text"], [unit("date-input"), "says an empty part is empty and shows the locale's letters for it"], [unit("date-input"), "reads a month by its name too"]] },
+    "spinbutton › If the spinbutton has a visible label, it is referenced by aria-labelledby on the spinbutton element. Otherwise, the spinbutton element has a label provided by aria-label.":
+      { tests: [[unit("date-input"), "shows each unit as a spinbutton in the locale's order"], [unit("date-input"), "takes its name from the label, which focuses the first part"]] },
+    "spinbutton › The spinbutton element has aria-invalid set to true if the value is outside the allowed range. Note that most implementations prevent input of invalid values, but in some scenarios, blocking all invalid input may not be practical.":
+      { tests: [[unit("date-input"), "turns invalid with the Field and shows its error"]] },
+  },
   calendar: {
     "grid \u203a A grid can be used to present tabular information that has column titles, row titles, or both. The grid pattern is particularly useful if the tabular information is editable or interactive. For example, when data elements are links to more information, rather than presenting them in a static table and including the links in the tab sequence, implementing the grid pattern provides users with intuitive and efficient keyboard navigation of the grid contents as well as a shorter tab sequence for the page. A grid may also offer functions, such as cell content editing, selection, cut, copy, and paste.":
       { skip: "introduces the pattern" },
@@ -1345,6 +1408,746 @@ export const linesOf: Record<string, Record<string, Covered>> = {
       { tests: [[unit("navigation-menu"), "makes each trigger a native button that says whether its panel is shown"], [unit("navigation-menu"), "toggles the focused trigger's panel with Enter, keeping focus on the trigger"]] },
     "disclosure › Optionally, the element with role button has a value specified for aria-controls that refers to the element that contains all the content that is shown or hidden.":
       { tests: [[unit("navigation-menu"), "points the open trigger at its panel with aria-controls"]] },
+  },
+  collapsible: {
+    "disclosure › When the disclosure control has focus:":
+      { skip: "the lead-in to the Enter and Space lines that follow" },
+    "disclosure › Enter: activates the disclosure control and toggles the visibility of the disclosure content.":
+      { tests: [[unit("collapsible"), "shows and hides the content with Enter, focus staying on the trigger"]] },
+    "disclosure › Space: activates the disclosure control and toggles the visibility of the disclosure content.":
+      { tests: [[unit("collapsible"), "shows and hides the content with Space, focus staying on the trigger"]] },
+    "disclosure › The element that shows and hides the content has role button.":
+      { tests: [[unit("collapsible"), "makes the trigger a native button that says whether the content shows"]] },
+    "disclosure › When the content is visible, the element with role button has aria-expanded set to true. When the content area is hidden, it is set to false.":
+      { tests: [[unit("collapsible"), "makes the trigger a native button that says whether the content shows"], [unit("collapsible"), "shows the content on click and hides it on the next"]] },
+    "disclosure › Optionally, the element with role button has a value specified for aria-controls that refers to the element that contains all the content that is shown or hidden.":
+      { tests: [[unit("collapsible"), "points the trigger at the content with aria-controls while it shows"]] },
+  },
+  drawer: {
+    "dialog-modal › In the following description, the term tabbable element refers to any element with a tabindex value of zero or greater. Note that values greater than 0 are strongly discouraged.":
+      { skip: "a definition for the lines below; no part of ours sets a tabindex above 0" },
+    "dialog-modal › When a dialog opens, focus moves to an element inside the dialog. See notes below regarding initial focus placement.":
+      { tests: [[unit("drawer"), "moves focus to the drawer itself when it opens, and Tab from there to the first control"]] },
+    "dialog-modal › Tab: Moves focus to the next tabbable element inside the dialog.":
+      { tests: [[unit("drawer"), "moves Tab through every control inside and from the last back to the first"]] },
+    "dialog-modal › Tab: If focus is on the last tabbable element inside the dialog, moves focus to the first tabbable element inside the dialog.":
+      { tests: [[unit("drawer"), "moves Tab through every control inside and from the last back to the first"], [unit("drawer"), "keeps Tab inside: the page behind is never reached"]] },
+    "dialog-modal › Shift + Tab: Moves focus to the previous tabbable element inside the dialog.":
+      { tests: [[unit("drawer"), "moves Shift+Tab back through the controls and from the first to the last"]] },
+    "dialog-modal › Shift + Tab: If focus is on the first tabbable element inside the dialog, moves focus to the last tabbable element inside the dialog.":
+      { tests: [[unit("drawer"), "moves Shift+Tab back through the controls and from the first to the last"]] },
+    "dialog-modal › Escape: Closes the dialog.":
+      { tests: [[unit("drawer"), "closes on Escape and returns focus to the button that opened it"]] },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If the dialog content includes semantic structures, such as lists, tables, or multiple paragraphs, that need to be perceived in order to easily understand the content, i.e., if the content would be difficult to understand when announced as a single unbroken string, then it is advisable to add tabindex=\"-1\" to a static element at the start of the content and initially focus that element. This makes it easier for assistive technology users to read the content by navigating the semantic structures. Additionally, it is advisable to omit applying aria-describedby to the dialog container in this scenario.":
+      { tests: [[unit("drawer"), "moves focus to the drawer itself when it opens, and Tab from there to the first control"], [unit("drawer"), "leaves aria-describedby off when it has no description"]] },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If content is large enough that focusing the first interactive element could cause the beginning of content to scroll out of view, it is advisable to add tabindex=\"-1\" to a static element at the top of the dialog, such as the dialog title or first paragraph, and initially focus that element.":
+      { tests: [[unit("drawer"), "moves focus to the drawer itself when it opens, and Tab from there to the first control"]] },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If a dialog contains the final step in a process that is not easily reversible, such as deleting data or completing a financial transaction, it may be advisable to set focus on the least destructive action, especially if undoing the action is difficult or impossible. The Alert Dialog Pattern is often employed in such circumstances.":
+      { skip: "Alert Dialog's case; a Drawer sends focus to its least destructive button with initialFocus (the next line's test)" },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If a dialog is limited to interactions that either provide additional information or continue processing, it may be advisable to set focus to the element that is likely to be most frequently used, such as an OK or Continue button.":
+      { tests: [[unit("drawer"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: The invoking element no longer exists. Then, focus is set on another element that provides logical work flow.":
+      { tests: [[unit("drawer"), "closes on Escape and returns focus to the button that opened it"], [unit("drawer"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: The work flow design includes the following conditions that can occasionally make focusing a different element a more logical choice: For example, a grid has an associated toolbar with a button for adding rows. The Add Rows button opens a dialog that prompts for the number of rows. After the dialog closes, focus is placed in the first cell of the first new row.":
+      { tests: [[unit("drawer"), "closes on Escape and returns focus to the button that opened it"], [unit("drawer"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: It is very unlikely users need to immediately re-invoke the dialog.":
+      { tests: [[unit("drawer"), "closes on Escape and returns focus to the button that opened it"], [unit("drawer"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: The task completed in the dialog is directly related to a subsequent step in the work flow.":
+      { tests: [[unit("drawer"), "closes on Escape and returns focus to the button that opened it"], [unit("drawer"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › It is strongly recommended that the tab sequence of all dialogs include a visible element with role button that closes the dialog, such as a close icon or cancel button.":
+      { tests: [[unit("drawer"), "closes from a DrawerClose inside, a button in the Tab order"]] },
+    "dialog-modal › The element that serves as the dialog container has a role of dialog.":
+      { tests: [[unit("drawer"), "opens from its trigger, named and described by its title and description"]] },
+    "dialog-modal › All elements required to operate the dialog are descendants of the element that has role dialog.":
+      { tests: [[unit("drawer"), "keeps every part inside the dialog"]] },
+    "dialog-modal › The dialog container element has aria-modal set to true.":
+      { skip: "Base UI marks the page behind aria-hidden instead (the legacy way the last two lines describe, tested there): aria-modal is still read unevenly, and the hidden page cannot be reached either way" },
+    "dialog-modal › The dialog has either: A value set for the aria-labelledby property that refers to a visible dialog title.":
+      { tests: [[unit("drawer"), "opens from its trigger, named and described by its title and description"], [unit("drawer"), "warns in development when it has no title"]] },
+    "dialog-modal › The dialog has either: A label specified by aria-label.":
+      { tests: [[unit("drawer"), "is named by aria-label when the title should not show"]] },
+    "dialog-modal › Optionally, the aria-describedby property is set on the element with the dialog role to indicate which element or elements in the dialog contain content that describes the primary purpose or message of the dialog. Specifying descriptive elements enables screen readers to announce the description along with the dialog title and initially focused element when the dialog opens, which is typically helpful only when the descriptive content is simple and can easily be understood without structural information. It is advisable to omit specifying aria-describedby if the dialog content includes semantic structures, such as lists, tables, or multiple paragraphs, that need to be perceived in order to easily understand the content, i.e., if the content would be difficult to understand when announced as a single unbroken string.":
+      { tests: [[unit("drawer"), "opens from its trigger, named and described by its title and description"], [unit("drawer"), "leaves aria-describedby off when it has no description"]] },
+    "dialog-modal › Note › Because marking a dialog modal by setting aria-modal to true can prevent users of some assistive technologies from perceiving content outside the dialog, users of those technologies will experience severe negative ramifications if a dialog is marked modal but does not behave as a modal for other users. So, mark a dialog modal only when both: Application code prevents all users from interacting in any way with content outside of it.":
+      { tests: [[unit("drawer"), "keeps Tab inside: the page behind is never reached"], [unit("drawer"), "covers the page with a backdrop when modal, and with none when not"], [unit("drawer"), "closes when the backdrop is pressed, and stays open with disablePointerDismissal"]] },
+    "dialog-modal › Note › Because marking a dialog modal by setting aria-modal to true can prevent users of some assistive technologies from perceiving content outside the dialog, users of those technologies will experience severe negative ramifications if a dialog is marked modal but does not behave as a modal for other users. So, mark a dialog modal only when both: Visual styling obscures the content outside of it.":
+      { tests: [[unit("drawer"), "keeps Tab inside: the page behind is never reached"], [unit("drawer"), "covers the page with a backdrop when modal, and with none when not"], [unit("drawer"), "closes when the backdrop is pressed, and stays open with disablePointerDismissal"]] },
+    "dialog-modal › Note › The aria-modal property introduced by ARIA 1.1 replaces aria-hidden for informing assistive technologies that content outside a dialog is inert. However, in legacy dialog implementations where aria-hidden is used to make content outside a dialog inert for assistive technology users, it is important that: aria-hidden is set to true on each element containing a portion of the inert layer.":
+      { tests: [[unit("drawer"), "hides the page behind from assistive technology while it is open, never the drawer itself"]] },
+    "dialog-modal › Note › The aria-modal property introduced by ARIA 1.1 replaces aria-hidden for informing assistive technologies that content outside a dialog is inert. However, in legacy dialog implementations where aria-hidden is used to make content outside a dialog inert for assistive technology users, it is important that: The dialog element is not a descendant of any element that has aria-hidden set to true.":
+      { tests: [[unit("drawer"), "hides the page behind from assistive technology while it is open, never the drawer itself"]] },
+  },
+  sheet: {
+    "dialog-modal › In the following description, the term tabbable element refers to any element with a tabindex value of zero or greater. Note that values greater than 0 are strongly discouraged.":
+      { skip: "a definition for the lines below; no part of ours sets a tabindex above 0" },
+    "dialog-modal › When a dialog opens, focus moves to an element inside the dialog. See notes below regarding initial focus placement.":
+      { tests: [[unit("sheet"), "moves focus to the first control when it opens, never to the \u00d7"]] },
+    "dialog-modal › Tab: Moves focus to the next tabbable element inside the dialog.":
+      { tests: [[unit("sheet"), "moves Tab through every control inside and from the last back to the first"]] },
+    "dialog-modal › Tab: If focus is on the last tabbable element inside the dialog, moves focus to the first tabbable element inside the dialog.":
+      { tests: [[unit("sheet"), "moves Tab through every control inside and from the last back to the first"], [unit("sheet"), "keeps Tab inside: the page behind is never reached"]] },
+    "dialog-modal › Shift + Tab: Moves focus to the previous tabbable element inside the dialog.":
+      { tests: [[unit("sheet"), "moves Shift+Tab back through the controls and from the first to the last"]] },
+    "dialog-modal › Shift + Tab: If focus is on the first tabbable element inside the dialog, moves focus to the last tabbable element inside the dialog.":
+      { tests: [[unit("sheet"), "moves Shift+Tab back through the controls and from the first to the last"]] },
+    "dialog-modal › Escape: Closes the dialog.":
+      { tests: [[unit("sheet"), "closes on Escape and returns focus to the button that opened it"]] },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If the dialog content includes semantic structures, such as lists, tables, or multiple paragraphs, that need to be perceived in order to easily understand the content, i.e., if the content would be difficult to understand when announced as a single unbroken string, then it is advisable to add tabindex=\"-1\" to a static element at the start of the content and initially focus that element. This makes it easier for assistive technology users to read the content by navigating the semantic structures. Additionally, it is advisable to omit applying aria-describedby to the dialog container in this scenario.":
+      { tests: [[unit("sheet"), "sends focus where initialFocus and finalFocus say"], [unit("sheet"), "leaves aria-describedby off when it has no description"]] },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If content is large enough that focusing the first interactive element could cause the beginning of content to scroll out of view, it is advisable to add tabindex=\"-1\" to a static element at the top of the dialog, such as the dialog title or first paragraph, and initially focus that element.":
+      { tests: [[unit("sheet"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If a dialog contains the final step in a process that is not easily reversible, such as deleting data or completing a financial transaction, it may be advisable to set focus on the least destructive action, especially if undoing the action is difficult or impossible. The Alert Dialog Pattern is often employed in such circumstances.":
+      { skip: "Alert Dialog's case; a Sheet sends focus to its least destructive button with initialFocus (the next line's test)" },
+    "dialog-modal › Note › When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include: If a dialog is limited to interactions that either provide additional information or continue processing, it may be advisable to set focus to the element that is likely to be most frequently used, such as an OK or Continue button.":
+      { tests: [[unit("sheet"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: The invoking element no longer exists. Then, focus is set on another element that provides logical work flow.":
+      { tests: [[unit("sheet"), "closes on Escape and returns focus to the button that opened it"], [unit("sheet"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: The work flow design includes the following conditions that can occasionally make focusing a different element a more logical choice: For example, a grid has an associated toolbar with a button for adding rows. The Add Rows button opens a dialog that prompts for the number of rows. After the dialog closes, focus is placed in the first cell of the first new row.":
+      { tests: [[unit("sheet"), "closes on Escape and returns focus to the button that opened it"], [unit("sheet"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: It is very unlikely users need to immediately re-invoke the dialog.":
+      { tests: [[unit("sheet"), "closes on Escape and returns focus to the button that opened it"], [unit("sheet"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › When a dialog closes, focus returns to the element that invoked the dialog unless either: The task completed in the dialog is directly related to a subsequent step in the work flow.":
+      { tests: [[unit("sheet"), "closes on Escape and returns focus to the button that opened it"], [unit("sheet"), "sends focus where initialFocus and finalFocus say"]] },
+    "dialog-modal › Note › It is strongly recommended that the tab sequence of all dialogs include a visible element with role button that closes the dialog, such as a close icon or cancel button.":
+      { tests: [[unit("sheet"), "draws an \u00d7 last in the sheet, a ghost icon button named Close, that closes it"], [unit("sheet"), "moves Tab through every control inside and from the last back to the first"]] },
+    "dialog-modal › The element that serves as the dialog container has a role of dialog.":
+      { tests: [[unit("sheet"), "opens from its trigger, named and described by its title and description"]] },
+    "dialog-modal › All elements required to operate the dialog are descendants of the element that has role dialog.":
+      { tests: [[unit("sheet"), "keeps every part inside the dialog, the \u00d7 included, under shadcn's data-slots"]] },
+    "dialog-modal › The dialog container element has aria-modal set to true.":
+      { skip: "Base UI marks the page behind aria-hidden instead (the legacy way the last two lines describe, tested there): aria-modal is still read unevenly, and the hidden page cannot be reached either way" },
+    "dialog-modal › The dialog has either: A value set for the aria-labelledby property that refers to a visible dialog title.":
+      { tests: [[unit("sheet"), "opens from its trigger, named and described by its title and description"], [unit("sheet"), "warns in development when it has no title"]] },
+    "dialog-modal › The dialog has either: A label specified by aria-label.":
+      { tests: [[unit("sheet"), "is named by aria-label when the title should not show"]] },
+    "dialog-modal › Optionally, the aria-describedby property is set on the element with the dialog role to indicate which element or elements in the dialog contain content that describes the primary purpose or message of the dialog. Specifying descriptive elements enables screen readers to announce the description along with the dialog title and initially focused element when the dialog opens, which is typically helpful only when the descriptive content is simple and can easily be understood without structural information. It is advisable to omit specifying aria-describedby if the dialog content includes semantic structures, such as lists, tables, or multiple paragraphs, that need to be perceived in order to easily understand the content, i.e., if the content would be difficult to understand when announced as a single unbroken string.":
+      { tests: [[unit("sheet"), "opens from its trigger, named and described by its title and description"], [unit("sheet"), "leaves aria-describedby off when it has no description"]] },
+    "dialog-modal › Note › Because marking a dialog modal by setting aria-modal to true can prevent users of some assistive technologies from perceiving content outside the dialog, users of those technologies will experience severe negative ramifications if a dialog is marked modal but does not behave as a modal for other users. So, mark a dialog modal only when both: Application code prevents all users from interacting in any way with content outside of it.":
+      { tests: [[unit("sheet"), "keeps Tab inside: the page behind is never reached"], [unit("sheet"), "covers the page with Dialog's backdrop when modal, and with none when not"], [unit("sheet"), "closes when the backdrop is pressed"]] },
+    "dialog-modal › Note › Because marking a dialog modal by setting aria-modal to true can prevent users of some assistive technologies from perceiving content outside the dialog, users of those technologies will experience severe negative ramifications if a dialog is marked modal but does not behave as a modal for other users. So, mark a dialog modal only when both: Visual styling obscures the content outside of it.":
+      { tests: [[unit("sheet"), "keeps Tab inside: the page behind is never reached"], [unit("sheet"), "covers the page with Dialog's backdrop when modal, and with none when not"], [unit("sheet"), "closes when the backdrop is pressed"]] },
+    "dialog-modal › Note › The aria-modal property introduced by ARIA 1.1 replaces aria-hidden for informing assistive technologies that content outside a dialog is inert. However, in legacy dialog implementations where aria-hidden is used to make content outside a dialog inert for assistive technology users, it is important that: aria-hidden is set to true on each element containing a portion of the inert layer.":
+      { tests: [[unit("sheet"), "hides the page behind from assistive technology while it is open, never the sheet itself"]] },
+    "dialog-modal › Note › The aria-modal property introduced by ARIA 1.1 replaces aria-hidden for informing assistive technologies that content outside a dialog is inert. However, in legacy dialog implementations where aria-hidden is used to make content outside a dialog inert for assistive technology users, it is important that: The dialog element is not a descendant of any element that has aria-hidden set to true.":
+      { tests: [[unit("sheet"), "hides the page behind from assistive technology while it is open, never the sheet itself"]] },
+  },
+  "number-field": {
+    "spinbutton › Up Arrow: Increases the value.":
+      { tests: [[unit("number-field"), "steps the value up with Arrow Up and down with Arrow Down, focus staying on the field"]] },
+    "spinbutton › Down Arrow: Decreases the value.":
+      { tests: [[unit("number-field"), "steps the value up with Arrow Up and down with Arrow Down, focus staying on the field"]] },
+    "spinbutton › Home: If the spinbutton has a minimum value, sets the value to its minimum.":
+      { tests: [[unit("number-field"), "goes to min with Home and to max with End"]] },
+    "spinbutton › End: If the spinbutton has a maximum value, sets the value to its maximum.":
+      { tests: [[unit("number-field"), "goes to min with Home and to max with End"]] },
+    "spinbutton › Page Up (Optional): Increases the value by a larger step than Up Arrow.":
+      { skip: "optional in the APG, and Base UI leaves the key to the browser; Shift with an arrow takes the larger step (\"steps by largeStep with Shift and by smallStep with Alt\")" },
+    "spinbutton › Page Down (Optional): Decreases the value by a larger step than Down Arrow.":
+      { skip: "optional in the APG, and Base UI leaves the key to the browser; Shift with an arrow takes the larger step (\"steps by largeStep with Shift and by smallStep with Alt\")" },
+    "spinbutton › If the spinbutton text field allows directly editing the value, the following keys are supported: Standard single line text editing keys appropriate for the device platform (see note below).":
+      { tests: [[unit("number-field"), "takes typed digits and keeps the text editing keys"]] },
+    "spinbutton › If the spinbutton text field allows directly editing the value, the following keys are supported: Printable Characters: Type characters in the textbox. Note that many implementations allow only certain characters as part of the value and prevent input of any other characters. For example, an hour-and-minute spinner would allow only integer values from 0 to 59, the colon ':', and the letters 'AM' and 'PM'. Any other character input does not change the contents of the text field nor the value of the spinbutton.":
+      { tests: [[unit("number-field"), "takes typed digits and keeps the text editing keys"], [unit("number-field"), "refuses letters"]] },
+    "spinbutton › Note › Focus remains on the text field during operation.":
+      { tests: [[unit("number-field"), "steps the value up with Arrow Up and down with Arrow Down, focus staying on the field"]] },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: include keys for input, cursor movement, selection, and text manipulation.":
+      { tests: [[unit("number-field"), "takes typed digits and keeps the text editing keys"]] },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: Standard key assignments for editing functions depend on the device operating system.":
+      { skip: "a note about platforms; the field is a native input, so the keys are the platform's" },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: The most robust approach for providing text editing functions is to rely on browsers, which supply them for HTML inputs with type text and for elements with the contenteditable HTML attribute.":
+      { tests: [[unit("number-field"), "is a text field a screen reader calls a number field, named by its label"]] },
+    "spinbutton › Note › Standard single line text editing keys appropriate for the device platform: IMPORTANT: Be sure that JavaScript does not interfere with browser-provided text editing functions by capturing key events for the keys used to perform them.":
+      { tests: [[unit("number-field"), "takes typed digits and keeps the text editing keys"]] },
+    "spinbutton › The focusable element serving as the spinbutton has role spinbutton. This is typically an element that supports text input.":
+      { skip: "Base UI keeps a native text input, which a screen reader calls a number field (aria-roledescription), with the formatted value as its text (\"$49.00\"); a spinbutton's aria-valuenow could only say the bare number. Tested as it is: \"is a text field a screen reader calls a number field, named by its label\"" },
+    "spinbutton › The spinbutton element has the aria-valuenow property set to a decimal value representing the current value of the spinbutton.":
+      { skip: "Base UI keeps a native text input, which a screen reader calls a number field (aria-roledescription), with the formatted value as its text (\"$49.00\"); a spinbutton's aria-valuenow could only say the bare number. Tested as it is: \"is a text field a screen reader calls a number field, named by its label\"" },
+    "spinbutton › The spinbutton element has the aria-valuemin property set to a decimal value representing the minimum allowed value of the spinbutton if it has a known minimum value.":
+      { skip: "Base UI keeps a native text input, which a screen reader calls a number field (aria-roledescription), with the formatted value as its text (\"$49.00\"); a spinbutton's aria-valuenow could only say the bare number. Tested as it is: \"is a text field a screen reader calls a number field, named by its label\"; min is enforced (\"stops at min and max with the keys\")" },
+    "spinbutton › The spinbutton element has the aria-valuemax property set to a decimal value representing the maximum allowed value of the spinbutton if it has a known maximum value.":
+      { skip: "Base UI keeps a native text input, which a screen reader calls a number field (aria-roledescription), with the formatted value as its text (\"$49.00\"); a spinbutton's aria-valuenow could only say the bare number. Tested as it is: \"is a text field a screen reader calls a number field, named by its label\"; max is enforced (\"stops at min and max with the keys\")" },
+    "spinbutton › If the value of aria-valuenow is not user-friendly, e.g., the day of the week is represented by a number, the aria-valuetext property is set on the spinbutton element to a string that makes the spinbutton value understandable, e.g., \"Monday\".":
+      { tests: [[unit("number-field"), "writes the value as format says, and still holds a plain number"]] },
+    "spinbutton › If the spinbutton has a visible label, it is referenced by aria-labelledby on the spinbutton element. Otherwise, the spinbutton element has a label provided by aria-label.":
+      { tests: [[unit("number-field"), "is a text field a screen reader calls a number field, named by its label"], [unit("number-field"), "warns in development when nothing names the field"]] },
+    "spinbutton › The spinbutton element has aria-invalid set to true if the value is outside the allowed range. Note that most implementations prevent input of invalid values, but in some scenarios, blocking all invalid input may not be practical.":
+      { tests: [[unit("number-field"), "marks the field invalid inside an invalid Field"], [unit("number-field"), "clamps a typed value to the range when the field loses focus"]] },
+  },
+  meter: {
+    "meter › Not applicable.":
+      { skip: "the pattern's keyboard section: a meter takes no keys and no focus (\"takes no focus and no keys\")" },
+    "meter › The element serving as the meter has a role of meter.":
+      { tests: [[unit("meter"), "is a meter with its value, minimum and maximum"]] },
+    "meter › The meter has aria-valuenow set to a decimal value between aria-valuemin and aria-valuemax representing the current value of the meter.":
+      { tests: [[unit("meter"), "is a meter with its value, minimum and maximum"]] },
+    "meter › The meter has aria-valuemin set to a decimal value less than aria-valuemax.":
+      { tests: [[unit("meter"), "is a meter with its value, minimum and maximum"], [unit("meter"), "takes its own range from min and max"]] },
+    "meter › The meter has aria-valuemax set to a decimal value greater than aria-valuemin.":
+      { tests: [[unit("meter"), "is a meter with its value, minimum and maximum"], [unit("meter"), "takes its own range from min and max"]] },
+    "meter › Assistive technologies often present aria-valuenow as a percentage. If conveying the value of the meter only in terms of a percentage would not be user friendly, the aria-valuetext property is set to a string that makes the meter value understandable. For example, a battery meter value might be conveyed as aria-valuetext=\"50% (6 hours) remaining\".":
+      { tests: [[unit("meter"), "says the value as a percentage, or in the words getAriaValueText gives"]] },
+    "meter › If the meter has a visible label, it is referenced by aria-labelledby on the element with role meter. Otherwise, the element with role meter has a label provided by aria-label.":
+      { tests: [[unit("meter"), "is named by its MeterLabel, or by aria-label without one"], [unit("meter"), "warns in development when nothing names it"]] },
+  },
+  menubar: {
+    "menu-and-menubar › The following description of keyboard behaviors assumes:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "menu-and-menubar › A horizontal menubar containing several menuitem, menuitemradio, or menuitemcheckbox elements.":
+      { tests: [[unit("menubar"), "is a menubar of menu items, named by aria-label, horizontal by default"]] },
+    "menu-and-menubar › Some menuitem elements in the menubar have child submenus that contain vertically arranged items.":
+      { tests: [[unit("menubar"), "opens a menu with Arrow Down and puts focus on its first item"]] },
+    "menu-and-menubar › Some of the menuitem elements in the submenus have child submenus with items that are also vertically arranged.":
+      { tests: [[unit("menubar"), "opens a submenu with Arrow Right on its row, and Arrow Left closes only that submenu"]] },
+    "menu-and-menubar › When reading the following descriptions, also keep in mind that:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "menu-and-menubar › Focusable elements, which may have role menuitem, menuitemradio, or menuitemcheckbox, are referred to as items.":
+      { skip: "a definition the lines that follow use" },
+    "menu-and-menubar › If a behavior applies to only certain types of items, e.g., menuitem elements, the specific role name is used.":
+      { skip: "a definition the lines that follow use" },
+    "menu-and-menubar › Submenus, also known as popup menus, are elements with role menu.":
+      { tests: [[unit("dropdown-menu"), "says its row opens a menu and whether it is open"]] },
+    "menu-and-menubar › Except where noted, menus opened from a menubutton behave the same as menus opened from a menubar.":
+      { skip: "a definition the lines that follow use" },
+    "menu-and-menubar › When a menu opens, or when a menubar receives focus, keyboard focus is placed on the first item. Because menubar and menu elements are composite widgets as described in the practice for Keyboard Navigation Inside Components, Tab and Shift + Tab do not move focus among the items in the menu. Instead, the keyboard commands described in this section enable users to move focus among the elements in a menubar or menu.":
+      { tests: [[unit("dropdown-menu"), "opens with Enter on the first item"], [unit("dropdown-menu"), "keeps its items out of the page's Tab order: one roving tabindex, the rest -1"]] },
+    "menu-and-menubar › Tab and Shift + Tab: Move focus into a menubar: If focus is moving into the menubar for the first time, focus is set on the first menuitem.":
+      { tests: [[unit("menubar"), "takes one Tab stop: Tab reaches the first menu and the next Tab leaves the bar"]] },
+    "menu-and-menubar › Tab and Shift + Tab: Move focus into a menubar: If the menubar has previously contained focus, focus is optionally set on the menuitem that last had focus. Otherwise, it is set on the first menuitem that is not disabled.":
+      { tests: [[unit("menubar"), "comes back to the menu that last had focus"]] },
+    "menu-and-menubar › Tab and Shift + Tab: When focus is on a menuitem in a menu or menubar, move focus out of the menu or menubar, and close all menus and submenus.":
+      { tests: [[unit("dropdown-menu"), "closes on Tab, focus moving on to what follows the trigger"], [unit("dropdown-menu"), "closes on Shift+Tab, focus going back to the trigger"], [unit("dropdown-menu"), "closes every menu on Tab from a submenu"]] },
+    "menu-and-menubar › Tab and Shift + Tab: Note that Tab and Shift + Tab do not move focus into a menu. Unlike a menubar, a menu is not visually persistent, and authors are responsible for ensuring focus moves to an item inside of a menu when the menu opens.":
+      { tests: [[unit("dropdown-menu"), "opens with Enter on the first item"], [unit("dropdown-menu"), "opens with Space on the first item"]] },
+    "menu-and-menubar › Enter: When focus is on a menuitem that has a submenu, opens the submenu and places focus on its first item.":
+      { tests: [[unit("dropdown-menu"), "opens a submenu with Enter and with Space on its first item"]] },
+    "menu-and-menubar › Enter: Otherwise, activates the item and closes the menu.":
+      { tests: [[unit("dropdown-menu"), "runs the focused item with Enter, closes, and returns focus to the trigger"], [unit("dropdown-menu"), "runs a submenu's item and closes every menu"]] },
+    "menu-and-menubar › Space: (Optional): When focus is on a menuitemcheckbox, changes the state without closing the menu.":
+      { tests: [[unit("dropdown-menu"), "toggles the focused checkbox item with Space and stays open"]] },
+    "menu-and-menubar › Space: (Optional): When focus is on a menuitemradio that is not checked, without closing the menu, checks the focused menuitemradio and unchecks any other checked menuitemradio element in the same group.":
+      { tests: [[unit("dropdown-menu"), "checks the focused radio item with Space, unchecks the others, and stays open"]] },
+    "menu-and-menubar › Space: (Optional): When focus is on a menuitem that has a submenu, opens the submenu and places focus on its first item.":
+      { tests: [[unit("dropdown-menu"), "opens a submenu with Enter and with Space on its first item"]] },
+    "menu-and-menubar › Space: (Optional): When focus is on a menuitem that does not have a submenu, activates the menuitem and closes the menu.":
+      { tests: [[unit("dropdown-menu"), "runs the focused item with Space and closes"]] },
+    "menu-and-menubar › Down Arrow: When focus is on a menuitem in a menubar, and that menuitem has a submenu, opens the submenu and places focus on the first item in the submenu.":
+      { tests: [[unit("menubar"), "opens a menu with Arrow Down and puts focus on its first item"]] },
+    "menu-and-menubar › Down Arrow: When focus is in a menu, moves focus to the next item, optionally wrapping from the last to the first.":
+      { tests: [[unit("dropdown-menu"), "moves focus down and up with the arrow keys, wrapping at either end"]] },
+    "menu-and-menubar › Up Arrow: When focus is in a menu, moves focus to the previous item, optionally wrapping from the first to the last.":
+      { tests: [[unit("dropdown-menu"), "moves focus down and up with the arrow keys, wrapping at either end"]] },
+    "menu-and-menubar › Up Arrow: (Optional): When focus is on a menuitem in a menubar, and that menuitem has a submenu, opens the submenu and places focus on the last item in the submenu.":
+      { skip: "optional in the APG; not tested here: Base UI's Menubar decides it, and Arrow Down, Enter and Space open the menu (tested)" },
+    "menu-and-menubar › Right Arrow: When focus is in a menubar, moves focus to the next item, optionally wrapping from the last to the first.":
+      { tests: [[unit("menubar"), "moves between the menus with Arrow Right and Arrow Left, round at the ends"]] },
+    "menu-and-menubar › Right Arrow: When focus is in a menu and on a menuitem that has a submenu, opens the submenu and places focus on its first item.":
+      { tests: [[unit("dropdown-menu"), "opens a submenu with ArrowRight, its row lit, and closes it with ArrowLeft"]] },
+    "menu-and-menubar › Right Arrow: When focus is in a menu and on an item that does not have a submenu, performs the following 3 actions: Note that if the menubar were not present, e.g., the menus were opened from a menubutton, Right Arrow would not do anything when focus is on an item that does not have a submenu.":
+      { tests: [[unit("dropdown-menu"), "does nothing on Right Arrow on an item with no submenu"]] },
+    "menu-and-menubar › Right Arrow: Closes the submenu and any parent menus.":
+      { tests: [[unit("menubar"), "moves from an open menu to the next one with Arrow Right"]] },
+    "menu-and-menubar › Right Arrow: Moves focus to the next item in the menubar.":
+      { tests: [[unit("menubar"), "moves from an open menu to the next one with Arrow Right"]] },
+    "menu-and-menubar › Right Arrow: If focus is now on a menuitem with a submenu, either: (Recommended) opens the submenu of that menuitem without moving focus into the submenu, or opens the submenu of that menuitem and places focus on the first item in the submenu.":
+      { tests: [[unit("menubar"), "moves from an open menu to the next one with Arrow Right"]] },
+    "menu-and-menubar › Left Arrow: When focus is in a menubar, moves focus to the previous item, optionally wrapping from the first to the last.":
+      { tests: [[unit("menubar"), "moves between the menus with Arrow Right and Arrow Left, round at the ends"]] },
+    "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menu, closes the submenu and returns focus to the parent menuitem.":
+      { tests: [[unit("dropdown-menu"), "opens a submenu with ArrowRight, its row lit, and closes it with ArrowLeft"]] },
+    "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menubar, performs the following 3 actions: Closes the submenu.":
+      { skip: "measured in Chrome 2026-12-17 (from the menu and from an item, the menu before opens) and not reproducible in jsdom; owed to e2e/menubar.spec.ts" },
+    "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menubar, performs the following 3 actions: Moves focus to the previous item in the menubar.":
+      { skip: "measured in Chrome 2026-12-17 (from the menu and from an item, the menu before opens) and not reproducible in jsdom; owed to e2e/menubar.spec.ts" },
+    "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menubar, performs the following 3 actions: If focus is now on a menuitem with a submenu, either: (Recommended) opens the submenu of that menuitem without moving focus into the submenu, or opens the submenu of that menuitem and places focus on the first item in the submenu.":
+      { skip: "measured in Chrome 2026-12-17 (from the menu and from an item, the menu before opens) and not reproducible in jsdom; owed to e2e/menubar.spec.ts" },
+    "menu-and-menubar › Home: If arrow key wrapping is not supported, moves focus to the first item in the current menu or menubar.":
+      { tests: [[unit("menubar"), "goes to the first and the last menu with Home and End"]] },
+    "menu-and-menubar › End: If arrow key wrapping is not supported, moves focus to the last item in the current menu or menubar.":
+      { tests: [[unit("menubar"), "goes to the first and the last menu with Home and End"]] },
+    "menu-and-menubar › Any key that corresponds to a printable character (Optional): Move focus to the next item in the current menu whose label begins with that printable character.":
+      { tests: [[unit("dropdown-menu"), "jumps to the next item starting with a typed letter"]] },
+    "menu-and-menubar › Escape: Close the menu that contains focus and return focus to the element or context, e.g., menu button or parent menuitem, from which the menu was opened.":
+      { tests: [[unit("dropdown-menu"), "closes on Escape and returns focus to the trigger"], [unit("dropdown-menu"), "closes only the submenu on Escape, focus back on its row"]] },
+    "menu-and-menubar › Note › Disabled menu items are focusable but cannot be activated.":
+      { tests: [[unit("dropdown-menu"), "keeps a disabled item focusable but inert"], [unit("dropdown-menu"), "reaches a disabled item with the arrow keys"]] },
+    "menu-and-menubar › Note › A separator in a menu is not focusable or interactive.":
+      { tests: [[unit("dropdown-menu"), "never focuses a separator: the arrows pass over it"]] },
+    "menu-and-menubar › Note › If a menu is opened or a menubar receives focus as a result of a context action, Escape or Enter may return focus to the invoking context. For example, a rich text editor may have a menubar that receives focus when a shortcut key, e.g., alt + F10, is pressed while editing. In this case, pressing Escape or activating a command from the menu may return focus to the editor.":
+      { skip: "a menu opened by a shortcut from an editor; ours opens from its button, where Escape and an item return focus (tested)" },
+    "menu-and-menubar › Note › Although it is recommended that authors avoid doing so, some implementations of navigation menubars may have menuitem elements that both perform a function and open a submenu. In such implementations, Enter and Space perform a navigation function, e.g., load new content, while Down Arrow, in a horizontal menubar, opens the submenu associated with that same menuitem.":
+      { skip: "advises against items that both act and open a submenu; a DropdownMenuSubTrigger only opens its submenu" },
+    "menu-and-menubar › Note › When items in a menubar are arranged vertically and items in menu containers are arranged horizontally: Down Arrow performs as Right Arrow is described above, and vice versa.":
+      { skip: "a vertical bar is Base UI's orientation=\"vertical\" (its aria-orientation is tested); the docs and examples show the horizontal bar only" },
+    "menu-and-menubar › Note › When items in a menubar are arranged vertically and items in menu containers are arranged horizontally: Up Arrow performs as Left Arrow is described above, and vice versa.":
+      { skip: "a vertical bar is Base UI's orientation=\"vertical\" (its aria-orientation is tested); the docs and examples show the horizontal bar only" },
+    "menu-and-menubar › A menu is a container of items that represent choices. The element serving as the menu has a role of either menu or menubar.":
+      { tests: [[unit("dropdown-menu"), "opens a vertical menu named by its trigger"]] },
+    "menu-and-menubar › The items contained in a menu are child elements of the containing menu or menubar and have any of the following roles: menuitem":
+      { tests: [[unit("dropdown-menu"), "holds menuitem, menuitemcheckbox and menuitemradio items inside the menu, aria-checked when checked"]] },
+    "menu-and-menubar › The items contained in a menu are child elements of the containing menu or menubar and have any of the following roles: menuitemcheckbox":
+      { tests: [[unit("dropdown-menu"), "holds menuitem, menuitemcheckbox and menuitemradio items inside the menu, aria-checked when checked"]] },
+    "menu-and-menubar › The items contained in a menu are child elements of the containing menu or menubar and have any of the following roles: menuitemradio":
+      { tests: [[unit("dropdown-menu"), "holds menuitem, menuitemcheckbox and menuitemradio items inside the menu, aria-checked when checked"]] },
+    "menu-and-menubar › If activating a menuitem opens a submenu, the menuitem is known as a parent menuitem. A submenu's menu element is: Contained inside the same menu element as its parent menuitem.":
+      { skip: "Base UI portals a submenu into <body>, so no menu's scroll or overflow clips it; its row says it opens a menu (aria-haspopup, aria-expanded), the submenu is named by its row, and focus moves into it, which readers follow (tested in tests/dropdown-menu.sr.test.tsx)" },
+    "menu-and-menubar › If activating a menuitem opens a submenu, the menuitem is known as a parent menuitem. A submenu's menu element is: Is the sibling element immediately following its parent menuitem.":
+      { skip: "the same as the line before: the submenu is portaled, not the row's next sibling" },
+    "menu-and-menubar › A parent menuitem has aria-haspopup set to either menu or true.":
+      { tests: [[unit("dropdown-menu"), "says its row opens a menu and whether it is open"]] },
+    "menu-and-menubar › A parent menuitem has aria-expanded set to false when its child menu is not visible and set to true when the child menu is visible.":
+      { tests: [[unit("dropdown-menu"), "says its row opens a menu and whether it is open"]] },
+    "menu-and-menubar › One of the following approaches is used to enable scripts to move focus among items in a menu as described in the practice for Keyboard Navigation Inside Components: The menu container has tabindex set to -1 or 0 and aria-activedescendant set to the ID of the focused item.":
+      { skip: "the other approach is used: focus moves to each item (the next line)" },
+    "menu-and-menubar › One of the following approaches is used to enable scripts to move focus among items in a menu as described in the practice for Keyboard Navigation Inside Components: Each item in the menu has tabindex set to -1, except in a menubar, where the first item has tabindex set to 0.":
+      { tests: [[unit("dropdown-menu"), "keeps its items out of the page's Tab order: one roving tabindex, the rest -1"]] },
+    "menu-and-menubar › When a menuitemcheckbox or menuitemradio is checked, aria-checked is set to true.":
+      { tests: [[unit("dropdown-menu"), "holds menuitem, menuitemcheckbox and menuitemradio items inside the menu, aria-checked when checked"]] },
+    "menu-and-menubar › When a menu item is disabled, aria-disabled is set to true.":
+      { tests: [[unit("dropdown-menu"), "keeps a disabled item focusable but inert"]] },
+    "menu-and-menubar › Items in a menu may be divided into groups by placing an element with a role of separator between groups. For example, this technique should be used when a menu contains a set of menuitemradio items.":
+      { tests: [[unit("dropdown-menu"), "divides groups with a horizontal separator"]] },
+    "menu-and-menubar › All separators should have aria-orientation consistent with the separator's orientation.":
+      { tests: [[unit("dropdown-menu"), "divides groups with a horizontal separator"]] },
+    "menu-and-menubar › If a menubar has a visible label, the element with role menubar has aria-labelledby set to a value that refers to the labelling element. Otherwise, the menubar element has a label provided by aria-label.":
+      { tests: [[unit("menubar"), "is a menubar of menu items, named by aria-label, horizontal by default"], [unit("menubar"), "warns in development when nothing names the bar"]] },
+    "menu-and-menubar › If a menubar is vertically oriented, it has aria-orientation set to vertical. The default value of aria-orientation for a menubar is horizontal.":
+      { tests: [[unit("menubar"), "says vertical when the bar is a column"]] },
+    "menu-and-menubar › An element with role menu either has: aria-labelledby set to a value that refers to the menuitem or button that controls its display.":
+      { tests: [[unit("dropdown-menu"), "opens a vertical menu named by its trigger"], [unit("dropdown-menu"), "says its row opens a menu and whether it is open"]] },
+    "menu-and-menubar › An element with role menu either has: A label provided by aria-label.":
+      { skip: "the other way: each menu is named by its trigger or row (the line before)" },
+    "menu-and-menubar › If a menu is horizontally oriented, it has aria-orientation set to horizontal. The default value of aria-orientation for a menu is vertical.":
+      { tests: [[unit("dropdown-menu"), "opens a vertical menu named by its trigger"]] },
+    "menu-and-menubar › Note › If aria-owns is set on the menu container to include elements that are not DOM children of the container, those elements will appear in the reading order in the sequence they are referenced and after any items that are DOM children. Scripts that manage focus need to ensure the visual focus order matches this assistive technology reading order.":
+      { skip: "no aria-owns: a submenu is portaled and reached by focus, never owned" },
+  },
+  autocomplete: {
+    "combobox › Tab: The combobox is in the page Tab sequence.":
+      { tests: [[unit("autocomplete"), "keeps the × out of the Tab order: the field is one stop"]] },
+    "combobox › Note: The popup indicator icon or button (if present), the popup, and the popup descendants are excluded from the page Tab sequence.":
+      { tests: [[unit("autocomplete"), "keeps the × out of the Tab order: the field is one stop"]] },
+    "combobox › Combobox Keyboard Interaction › When focus is in the combobox:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "combobox › Combobox Keyboard Interaction › Down Arrow: If the popup is available, moves focus into the popup: If the autocomplete behavior automatically selected a suggestion before Down Arrow was pressed, focus is placed on the suggestion following the automatically selected suggestion.":
+      { tests: [[unit("autocomplete"), "lights the first match as you type with autoHighlight, so Enter picks it"]] },
+    "combobox › Combobox Keyboard Interaction › Down Arrow: If the popup is available, moves focus into the popup: Otherwise, places focus on the first focusable element in the popup.":
+      { tests: [[unit("autocomplete"), "lights the first item on Down Arrow, focus staying in the field"]] },
+    "combobox › Combobox Keyboard Interaction › Up Arrow (Optional): If the popup is available, places focus on the last focusable element in the popup.":
+      { tests: [[unit("autocomplete"), "lights the last item on Up Arrow"]] },
+    "combobox › Combobox Keyboard Interaction › Escape: Dismisses the popup if it is visible. Optionally, if the popup is hidden before Escape is pressed, clears the combobox.":
+      { tests: [[unit("autocomplete"), "closes on Escape and keeps what was typed"]] },
+    "combobox › Combobox Keyboard Interaction › Enter: If the combobox is editable and an autocomplete suggestion is selected in the popup, accepts the suggestion either by placing the input cursor at the end of the accepted value in the combobox or by performing a default action on the value. For example, in a messaging application, the default action may be to add the accepted value to a list of message recipients and then clear the combobox so the user can add another recipient.":
+      { tests: [[unit("autocomplete"), "picks the lit item with Enter: its text fills the field and the list closes"]] },
+    "combobox › Combobox Keyboard Interaction › Printable Characters: If the combobox is editable, type characters in the combobox. Note that some implementations may regard certain characters as invalid and prevent their input.":
+      { tests: [[unit("autocomplete"), "types into the field and filters the list by what is typed"]] },
+    "combobox › Combobox Keyboard Interaction › Printable Characters: If the combobox is not editable, optionally moves focus to a value that starts with the typed characters.":
+      { skip: "the field is editable" },
+    "combobox › Combobox Keyboard Interaction › If the combobox is editable, it supports standard single line text editing keys appropriate for the device platform (see note below).":
+      { tests: [[unit("autocomplete"), "moves the caret with Left and Right Arrow, the list staying open"], [unit("autocomplete"), "moves the caret to the start and the end with Home and End, the list staying open"]] },
+    "combobox › Combobox Keyboard Interaction › Alt + Down Arrow (Optional): If the popup is available but not displayed, displays the popup without moving focus.":
+      { skip: "optional and not tested here: the list opens as text is typed, and Down Arrow lights its first item (tested)" },
+    "combobox › Combobox Keyboard Interaction › Alt + Up Arrow (Optional): If the popup is displayed: If the popup contains focus, returns focus to the combobox.":
+      { skip: "optional; focus never leaves the field (aria-activedescendant), and Base UI treats Alt+Up Arrow as Up Arrow; Escape closes" },
+    "combobox › Combobox Keyboard Interaction › Alt + Up Arrow (Optional): If the popup is displayed: Closes the popup.":
+      { skip: "optional; focus never leaves the field (aria-activedescendant), and Base UI treats Alt+Up Arrow as Up Arrow; Escape closes" },
+    "combobox › Combobox Keyboard Interaction › Note › Standard single line text editing keys appropriate for the device platform:":
+      { skip: "keys a browser's text field handles itself; Base UI leaves them to it (Left, Right, Home, End, Backspace and Delete tested)" },
+    "combobox › Combobox Keyboard Interaction › Note › include keys for input, cursor movement, selection, and text manipulation.":
+      { skip: "keys a browser's text field handles itself; Base UI leaves them to it (Left, Right, Home, End, Backspace and Delete tested)" },
+    "combobox › Combobox Keyboard Interaction › Note › Standard key assignments for editing functions depend on the device operating system.":
+      { skip: "keys a browser's text field handles itself; Base UI leaves them to it (Left, Right, Home, End, Backspace and Delete tested)" },
+    "combobox › Combobox Keyboard Interaction › Note › The most robust approach for providing text editing functions is to rely on browsers, which supply them for HTML inputs with type text and for elements with the contenteditable HTML attribute.":
+      { tests: [[unit("autocomplete"), "types into the field and filters the list by what is typed"]] },
+    "combobox › Combobox Keyboard Interaction › Note › IMPORTANT: Ensure JavaScript does not interfere with browser-provided text editing functions by capturing key events for the keys used to perform them.":
+      { tests: [[unit("autocomplete"), "moves the caret with Left and Right Arrow, the list staying open"], [unit("autocomplete"), "deletes with Backspace and Delete while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › When focus is in a listbox popup:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "combobox › Listbox Popup Keyboard Interaction › Enter: Accepts the focused option in the listbox by closing the popup, placing the accepted value in the combobox, and if the combobox is editable, placing the input cursor at the end of the value.":
+      { tests: [[unit("autocomplete"), "picks the lit item with Enter: its text fills the field and the list closes"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Escape: Closes the popup and returns focus to the combobox. Optionally, if the combobox is editable, clears the contents of the combobox.":
+      { tests: [[unit("autocomplete"), "closes on Escape and keeps what was typed"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Down Arrow: Moves focus to and selects the next option. If focus is on the last option, either returns focus to the combobox or does nothing.":
+      { tests: [[unit("autocomplete"), "moves the lit item down and up with the arrow keys"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Up Arrow: Moves focus to and selects the previous option. If focus is on the first option, either returns focus to the combobox or does nothing.":
+      { tests: [[unit("autocomplete"), "moves the lit item down and up with the arrow keys"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Right Arrow: If the combobox is editable, returns focus to the combobox without closing the popup and moves the input cursor one character to the right. If the input cursor is on the right-most character, the cursor does not move.":
+      { tests: [[unit("autocomplete"), "moves the caret with Left and Right Arrow, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Left Arrow: If the combobox is editable, returns focus to the combobox without closing the popup and moves the input cursor one character to the left. If the input cursor is on the left-most character, the cursor does not move.":
+      { tests: [[unit("autocomplete"), "moves the caret with Left and Right Arrow, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Home (Optional): Either moves focus to and selects the first option or, if the combobox is editable, returns focus to the combobox and places the cursor on the first character.":
+      { tests: [[unit("autocomplete"), "moves the caret to the start and the end with Home and End, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › End (Optional): Either moves focus to the last option or, if the combobox is editable, returns focus to the combobox and places the cursor after the last character.":
+      { tests: [[unit("autocomplete"), "moves the caret to the start and the end with Home and End, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Any printable character: If the combobox is editable, returns the focus to the combobox without closing the popup and types the character.":
+      { tests: [[unit("autocomplete"), "keeps typing in the field while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Any printable character: Otherwise, moves focus to the next option with a name that starts with the characters typed.":
+      { skip: "the field is editable: a typed character goes into it (tested in \"keeps typing in the field while an item is lit, filtering again\")" },
+    "combobox › Listbox Popup Keyboard Interaction › Backspace (Optional): If the combobox is editable, returns focus to the combobox and deletes the character prior to the cursor.":
+      { tests: [[unit("autocomplete"), "deletes with Backspace and Delete while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Delete (Optional): If the combobox is editable, returns focus to the combobox, removes the selected state if a suggestion was selected, and removes the inline autocomplete string if present.":
+      { tests: [[unit("autocomplete"), "deletes with Backspace and Delete while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Note › DOM Focus is maintained on the combobox and the assistive technology focus is moved within the listbox using aria-activedescendant as described in Managing Focus in Composites Using aria-activedescendant.":
+      { tests: [[unit("autocomplete"), "keeps DOM focus in the field and points at the lit item with aria-activedescendant"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Note › Selection follows focus in the listbox; the listbox allows only one suggested value to be selected at a time for the combobox value.":
+      { skip: "the value changes on Enter, not as the highlight moves (no selection at all here: a suggestion only fills the text in), so Escape can leave it as it was" },
+    "combobox › Grid Popup Keyboard Interaction › In a grid popup, each suggested value may be represented by either a single cell or an entire row. See notes below for how this aspect of grid design effects the keyboard interaction design and the way that selection moves in response to focus movements.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Enter: Accepts the currently selected suggested value by closing the popup, placing the selected value in the combobox, and if the combobox is editable, placing the input cursor at the end of the value.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Escape: Closes the popup and returns focus to the combobox. Optionally, if the combobox is editable, clears the contents of the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Right Arrow: Moves focus one cell to the right. Optionally, if focus is on the right-most cell in the row, focus may move to the first cell in the following row. If focus is on the last cell in the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Left Arrow: Moves focus one cell to the left. Optionally, if focus is on the left-most cell in the row, focus may move to the last cell in the previous row. If focus is on the first cell in the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Down Arrow: Moves focus one cell down. If focus is in the last row of the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Up Arrow: Moves focus one cell up. If focus is in the first row of the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Page Down (Optional): Moves focus down an author-determined number of rows, typically scrolling so the bottom row in the currently visible set of rows becomes one of the first visible rows. If focus is in the last row of the grid, focus does not move.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Page Up (Optional): Moves focus up an author-determined number of rows, typically scrolling so the top row in the currently visible set of rows becomes one of the last visible rows. If focus is in the first row of the grid, focus does not move.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Home (Optional): Either: Moves focus to the first cell in the row that contains focus. Or, if the grid has fewer than three cells per row or multiple suggested values per row, focus may move to the first cell in the grid.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Home (Optional): Either: If the combobox is editable, returns focus to the combobox and places the cursor on the first character.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › End (Optional): Either: Moves focus to the last cell in the row that contains focus. Or, if the grid has fewer than three cells per row or multiple suggested values per row, focus may move to the last cell in the grid.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › End (Optional): Either: If the combobox is editable, returns focus to the combobox and places the cursor after the last character.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Control + Home (optional): moves focus to the first row.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Control + End (Optional): moves focus to the last row.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Any printable character: If the combobox is editable, returns the focus to the combobox without closing the popup and types the character.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Backspace (Optional): If the combobox is editable, returns focus to the combobox and deletes the character prior to the cursor.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Delete (Optional): If the combobox is editable, returns focus to the combobox, removes the selected state if a suggestion was selected, and removes the inline autocomplete string if present.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › DOM Focus is maintained on the combobox and the assistive technology focus is moved within the grid using aria-activedescendant as described in Managing Focus in Composites Using aria-activedescendant.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › The grid allows only one suggested value to be selected at a time for the combobox value.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If every cell contains a different suggested value: Selection follows focus so that the cell containing focus is selected.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If every cell contains a different suggested value: Horizontal arrow key navigation typically wraps from one row to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If every cell contains a different suggested value: Vertical arrow key navigation typically wraps from one column to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If all cells in a row contain information about the same suggested value: Either the row containing focus is selected or a cell containing a suggested value is selected when any cell in the same row contains focus.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If all cells in a row contain information about the same suggested value: Horizontal key navigation may wrap from one row to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If all cells in a row contain information about the same suggested value: Vertical arrow key navigation does not wrap from one column to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Tree Popup Keyboard Interaction › In some implementations of tree popups, some or all parent nodes may serve as suggestion category labels so may not be selectable values. See notes below for how this aspect of the design effects the way selection moves in response to focus movements.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › When focus is in a vertically oriented tree popup:":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Enter: Accepts the currently selected suggested value by closing the popup, placing the selected value in the combobox, and if the combobox is editable, placing the input cursor at the end of the value.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Escape: Closes the popup and returns focus to the combobox. Optionally, clears the contents of the combobox.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Right arrow: When focus is on a closed node, opens the node; focus and selection do not move.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Right arrow: When focus is on a open node, moves focus to the first child node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Right arrow: When focus is on an end node, does nothing.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Left arrow: When focus is on an open node, closes the node.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Left arrow: When focus is on a child node that is also either an end node or a closed node, moves focus to its parent node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Left arrow: When focus is on a root node that is also either an end node or a closed node, does nothing.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Down Arrow: Moves focus to the next node that is focusable without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Up Arrow: Moves focus to the previous node that is focusable without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Home: Moves focus to the first focusable node in the tree without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › End: Moves focus to the last focusable node in the tree without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Any printable character: If the combobox is editable, returns the focus to the combobox without closing the popup and types the character.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Any printable character: Otherwise, moves focus to the next suggested value with a name that starts with the characters typed.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › DOM Focus is maintained on the combobox and the assistive technology focus is moved within the tree using aria-activedescendant as described in Managing Focus in Composites Using aria-activedescendant.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › The tree allows only one suggested value to be selected at a time for the combobox value.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either: The previously selected node, if any, remains selected until focus moves to a node that is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either: There is no selected value.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either: In either case, focus is visually distinct from selection so users can readily see if a value is selected or not.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › If nodes in the tree are arranged horizontally (aria-orientation is set to horizontal): Down Arrow performs as Right Arrow is described above, and vice versa.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › If nodes in the tree are arranged horizontally (aria-orientation is set to horizontal): Up Arrow performs as Left Arrow is described above, and vice versa.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Dialog Popup Keyboard Interaction › When focus is in a dialog popup:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "combobox › Dialog Popup Keyboard Interaction › There are two ways to close the popup and return focus to the combobox: Perform an action in the dialog, such as activate a button, that specifies a value for the combobox.":
+      { skip: "the popup is always a listbox; Combobox's dialog popup has no counterpart here" },
+    "combobox › Dialog Popup Keyboard Interaction › There are two ways to close the popup and return focus to the combobox: Cancel out of the dialog, e.g., press Escape or activate the cancel button in the dialog. Canceling either returns focus to the text box without changing the combobox value or returns focus to the combobox and clears the combobox.":
+      { skip: "the popup is always a listbox; Combobox's dialog popup has no counterpart here" },
+    "combobox › Dialog Popup Keyboard Interaction › The dialog implements the keyboard interaction defined in the modal dialog pattern.":
+      { skip: "the popup is always a listbox; Combobox's dialog popup has no counterpart here" },
+    "combobox › Dialog Popup Keyboard Interaction › Note › Unlike other combobox popups, dialogs do not support aria-activedescendant so DOM focus moves into the dialog from the combobox.":
+      { skip: "the popup is always a listbox; Combobox's dialog popup has no counterpart here" },
+    "combobox › The element that serves as an input and displays the combobox value has role combobox.":
+      { tests: [[unit("autocomplete"), "is a combobox field on Input's surface"]] },
+    "combobox › The combobox element has aria-controls set to a value that refers to the element that serves as the popup. Note that aria-controls only needs to be set when the popup is visible. However, it is valid to reference an element that is not visible.":
+      { tests: [[unit("autocomplete"), "points the field at its open list with aria-controls, says it opens a listbox and whether it is open"]] },
+    "combobox › The popup is an element that has role listbox, tree, grid, or dialog.":
+      { tests: [[unit("autocomplete"), "points the field at its open list with aria-controls, says it opens a listbox and whether it is open"]] },
+    "combobox › If the popup has a role other than listbox, the element with role combobox has aria-haspopup set to a value that corresponds to the popup type. That is, aria-haspopup is set to grid, tree, or dialog. Note that elements with role combobox have an implicit aria-haspopup value of listbox.":
+      { skip: "the popup is always a listbox; Combobox's dialog popup has no counterpart here" },
+    "combobox › When the combobox popup is not visible, the element with role combobox has aria-expanded set to false. When the popup element is visible, aria-expanded is set to true. Note that elements with role combobox have a default value for aria-expanded of false.":
+      { tests: [[unit("autocomplete"), "points the field at its open list with aria-controls, says it opens a listbox and whether it is open"]] },
+    "combobox › When a combobox receives focus, DOM focus is placed on the combobox element.":
+      { tests: [[unit("autocomplete"), "lights the first item on Down Arrow, focus staying in the field"]] },
+    "combobox › When a descendant of a listbox, grid, or tree popup is focused, DOM focus remains on the combobox and the combobox has aria-activedescendant set to a value that refers to the focused element within the popup.":
+      { tests: [[unit("autocomplete"), "keeps DOM focus in the field and points at the lit item with aria-activedescendant"]] },
+    "combobox › For a combobox that controls a listbox, grid, or tree popup, when a suggested value is visually indicated as the currently selected value, the option, gridcell, row, or treeitem containing that value has aria-selected set to true.":
+      { skip: "an Autocomplete keeps no selection: a suggestion only fills the text in, and no option is ever aria-selected (\"holds every suggestion in the listbox as an option, none of them chosen\")" },
+    "combobox › If the combobox has a visible label and the combobox element is an HTML element that can be labelled using the HTML label element (e.g., the input element), it is labeled using the label element. Otherwise, if it has a visible label, the combobox element has aria-labelledby set to a value that refers to the labelling element. Otherwise, the combobox element has a label provided by aria-label.":
+      { tests: [[unit("autocomplete"), "is labelled by its FieldLabel, or by aria-label when it stands alone"]] },
+    "combobox › The combobox element has aria-autocomplete set to a value that corresponds to its autocomplete behavior: none: When the popup is displayed, the suggested values it contains are the same regardless of the characters typed in the combobox.":
+      { skip: "the list changes with what is typed, so it is list, not none (tested in \"says the list autocompletes from what is typed\")" },
+    "combobox › The combobox element has aria-autocomplete set to a value that corresponds to its autocomplete behavior: list: When the popup is triggered, it presents suggested values. If the combobox is editable, the values complete or logically correspond to the characters typed in the combobox.":
+      { tests: [[unit("autocomplete"), "says the list autocompletes from what is typed"]] },
+    "combobox › The combobox element has aria-autocomplete set to a value that corresponds to its autocomplete behavior: both: When the popup is triggered, it presents suggested values that complete or logically correspond to the characters typed in the combobox. In addition, the portion of the selected suggestion that has not been typed by the user, known as the completion string, appears inline after the input cursor in the combobox. The inline completion string is visually highlighted and has a selected state.":
+      { skip: "no inline completion: the field holds only what is typed" },
+    "combobox › Note › In ARIA 1.0, the combobox referenced its popup with aria-owns instead of aria-controls. While user agents might support comboboxes with aria-owns for backwards compatibility with legacy content, it is strongly recommended that authors use aria-controls.":
+      { tests: [[unit("autocomplete"), "points the field at its open list with aria-controls, says it opens a listbox and whether it is open"]] },
+    "combobox › Note › When referring to the roles, states, and properties documentation for the below list of patterns used for popups, keep in mind that a combobox is a single-select widget where selection follows focus in the popup.":
+      { skip: "selection follows Enter, not the highlight: see the listbox popup's selection line" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Listbox Roles, States, and Properties":
+      { skip: "the listbox lines below are mapped one by one" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Grid Roles, States, and Properties":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Tree Roles, States, and Properties":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Dialog Roles, States, and Properties":
+      { skip: "the dialog popup's lines above are mapped one by one" },
+  },
+  command: {
+    "combobox › Tab: The combobox is in the page Tab sequence.":
+      { tests: [[unit("command"), "takes one Tab stop: the field"]] },
+    "combobox › Note: The popup indicator icon or button (if present), the popup, and the popup descendants are excluded from the page Tab sequence.":
+      { tests: [[unit("command"), "takes one Tab stop: the field"]] },
+    "combobox › Combobox Keyboard Interaction › When focus is in the combobox:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "combobox › Combobox Keyboard Interaction › Down Arrow: If the popup is available, moves focus into the popup: If the autocomplete behavior automatically selected a suggestion before Down Arrow was pressed, focus is placed on the suggestion following the automatically selected suggestion.":
+      { tests: [[unit("command"), "keeps the first match lit as you type, so Enter runs it"]] },
+    "combobox › Combobox Keyboard Interaction › Down Arrow: If the popup is available, moves focus into the popup: Otherwise, places focus on the first focusable element in the popup.":
+      { tests: [[unit("command"), "moves the lit item down and up with the arrow keys, focus staying in the field"]] },
+    "combobox › Combobox Keyboard Interaction › Up Arrow (Optional): If the popup is available, places focus on the last focusable element in the popup.":
+      { tests: [[unit("command"), "wraps from the first item to the last with Up Arrow"]] },
+    "combobox › Combobox Keyboard Interaction › Escape: Dismisses the popup if it is visible. Optionally, if the popup is hidden before Escape is pressed, clears the combobox.":
+      { tests: [[unit("command"), "closes the dialog on Escape and returns focus to what opened it"]] },
+    "combobox › Combobox Keyboard Interaction › Enter: If the combobox is editable and an autocomplete suggestion is selected in the popup, accepts the suggestion either by placing the input cursor at the end of the accepted value in the combobox or by performing a default action on the value. For example, in a messaging application, the default action may be to add the accepted value to a list of message recipients and then clear the combobox so the user can add another recipient.":
+      { tests: [[unit("command"), "runs the lit item with Enter and keeps the text typed"]] },
+    "combobox › Combobox Keyboard Interaction › Printable Characters: If the combobox is editable, type characters in the combobox. Note that some implementations may regard certain characters as invalid and prevent their input.":
+      { tests: [[unit("command"), "types into the field and filters the list by what is typed"]] },
+    "combobox › Combobox Keyboard Interaction › Printable Characters: If the combobox is not editable, optionally moves focus to a value that starts with the typed characters.":
+      { skip: "the field is editable" },
+    "combobox › Combobox Keyboard Interaction › If the combobox is editable, it supports standard single line text editing keys appropriate for the device platform (see note below).":
+      { tests: [[unit("command"), "moves the caret with Left and Right Arrow, the list staying open"], [unit("command"), "moves the caret to the start and the end with Home and End, the list staying open"]] },
+    "combobox › Combobox Keyboard Interaction › Alt + Down Arrow (Optional): If the popup is available but not displayed, displays the popup without moving focus.":
+      { skip: "optional and not tested here: the list is always open" },
+    "combobox › Combobox Keyboard Interaction › Alt + Up Arrow (Optional): If the popup is displayed: If the popup contains focus, returns focus to the combobox.":
+      { skip: "optional; focus never leaves the field (aria-activedescendant), and Base UI treats Alt+Up Arrow as Up Arrow; Escape closes" },
+    "combobox › Combobox Keyboard Interaction › Alt + Up Arrow (Optional): If the popup is displayed: Closes the popup.":
+      { skip: "optional; focus never leaves the field (aria-activedescendant), and Base UI treats Alt+Up Arrow as Up Arrow; Escape closes" },
+    "combobox › Combobox Keyboard Interaction › Note › Standard single line text editing keys appropriate for the device platform:":
+      { skip: "keys a browser's text field handles itself; Base UI leaves them to it (Left, Right, Home, End, Backspace and Delete tested)" },
+    "combobox › Combobox Keyboard Interaction › Note › include keys for input, cursor movement, selection, and text manipulation.":
+      { skip: "keys a browser's text field handles itself; Base UI leaves them to it (Left, Right, Home, End, Backspace and Delete tested)" },
+    "combobox › Combobox Keyboard Interaction › Note › Standard key assignments for editing functions depend on the device operating system.":
+      { skip: "keys a browser's text field handles itself; Base UI leaves them to it (Left, Right, Home, End, Backspace and Delete tested)" },
+    "combobox › Combobox Keyboard Interaction › Note › The most robust approach for providing text editing functions is to rely on browsers, which supply them for HTML inputs with type text and for elements with the contenteditable HTML attribute.":
+      { tests: [[unit("command"), "types into the field and filters the list by what is typed"]] },
+    "combobox › Combobox Keyboard Interaction › Note › IMPORTANT: Ensure JavaScript does not interfere with browser-provided text editing functions by capturing key events for the keys used to perform them.":
+      { tests: [[unit("command"), "moves the caret with Left and Right Arrow, the list staying open"], [unit("command"), "deletes with Backspace and Delete while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › When focus is in a listbox popup:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "combobox › Listbox Popup Keyboard Interaction › Enter: Accepts the focused option in the listbox by closing the popup, placing the accepted value in the combobox, and if the combobox is editable, placing the input cursor at the end of the value.":
+      { tests: [[unit("command"), "runs the lit item with Enter and keeps the text typed"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Escape: Closes the popup and returns focus to the combobox. Optionally, if the combobox is editable, clears the contents of the combobox.":
+      { tests: [[unit("command"), "closes the dialog on Escape and returns focus to what opened it"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Down Arrow: Moves focus to and selects the next option. If focus is on the last option, either returns focus to the combobox or does nothing.":
+      { tests: [[unit("command"), "moves the lit item down and up with the arrow keys, focus staying in the field"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Up Arrow: Moves focus to and selects the previous option. If focus is on the first option, either returns focus to the combobox or does nothing.":
+      { tests: [[unit("command"), "moves the lit item down and up with the arrow keys, focus staying in the field"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Right Arrow: If the combobox is editable, returns focus to the combobox without closing the popup and moves the input cursor one character to the right. If the input cursor is on the right-most character, the cursor does not move.":
+      { tests: [[unit("command"), "moves the caret with Left and Right Arrow, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Left Arrow: If the combobox is editable, returns focus to the combobox without closing the popup and moves the input cursor one character to the left. If the input cursor is on the left-most character, the cursor does not move.":
+      { tests: [[unit("command"), "moves the caret with Left and Right Arrow, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Home (Optional): Either moves focus to and selects the first option or, if the combobox is editable, returns focus to the combobox and places the cursor on the first character.":
+      { tests: [[unit("command"), "moves the caret to the start and the end with Home and End, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › End (Optional): Either moves focus to the last option or, if the combobox is editable, returns focus to the combobox and places the cursor after the last character.":
+      { tests: [[unit("command"), "moves the caret to the start and the end with Home and End, the list staying open"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Any printable character: If the combobox is editable, returns the focus to the combobox without closing the popup and types the character.":
+      { tests: [[unit("command"), "keeps typing in the field while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Any printable character: Otherwise, moves focus to the next option with a name that starts with the characters typed.":
+      { skip: "the field is editable: a typed character goes into it (tested in \"keeps typing in the field while an item is lit, filtering again\")" },
+    "combobox › Listbox Popup Keyboard Interaction › Backspace (Optional): If the combobox is editable, returns focus to the combobox and deletes the character prior to the cursor.":
+      { tests: [[unit("command"), "deletes with Backspace and Delete while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Delete (Optional): If the combobox is editable, returns focus to the combobox, removes the selected state if a suggestion was selected, and removes the inline autocomplete string if present.":
+      { tests: [[unit("command"), "deletes with Backspace and Delete while an item is lit, filtering again"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Note › DOM Focus is maintained on the combobox and the assistive technology focus is moved within the listbox using aria-activedescendant as described in Managing Focus in Composites Using aria-activedescendant.":
+      { tests: [[unit("command"), "keeps DOM focus in the field and points at the lit item with aria-activedescendant"]] },
+    "combobox › Listbox Popup Keyboard Interaction › Note › Selection follows focus in the listbox; the listbox allows only one suggested value to be selected at a time for the combobox value.":
+      { skip: "the value changes on Enter, not as the highlight moves (no selection at all here: an item runs a command), so Escape can leave it as it was" },
+    "combobox › Grid Popup Keyboard Interaction › In a grid popup, each suggested value may be represented by either a single cell or an entire row. See notes below for how this aspect of grid design effects the keyboard interaction design and the way that selection moves in response to focus movements.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Enter: Accepts the currently selected suggested value by closing the popup, placing the selected value in the combobox, and if the combobox is editable, placing the input cursor at the end of the value.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Escape: Closes the popup and returns focus to the combobox. Optionally, if the combobox is editable, clears the contents of the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Right Arrow: Moves focus one cell to the right. Optionally, if focus is on the right-most cell in the row, focus may move to the first cell in the following row. If focus is on the last cell in the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Left Arrow: Moves focus one cell to the left. Optionally, if focus is on the left-most cell in the row, focus may move to the last cell in the previous row. If focus is on the first cell in the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Down Arrow: Moves focus one cell down. If focus is in the last row of the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Up Arrow: Moves focus one cell up. If focus is in the first row of the grid, either does nothing or returns focus to the combobox.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Page Down (Optional): Moves focus down an author-determined number of rows, typically scrolling so the bottom row in the currently visible set of rows becomes one of the first visible rows. If focus is in the last row of the grid, focus does not move.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Page Up (Optional): Moves focus up an author-determined number of rows, typically scrolling so the top row in the currently visible set of rows becomes one of the last visible rows. If focus is in the first row of the grid, focus does not move.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Home (Optional): Either: Moves focus to the first cell in the row that contains focus. Or, if the grid has fewer than three cells per row or multiple suggested values per row, focus may move to the first cell in the grid.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Home (Optional): Either: If the combobox is editable, returns focus to the combobox and places the cursor on the first character.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › End (Optional): Either: Moves focus to the last cell in the row that contains focus. Or, if the grid has fewer than three cells per row or multiple suggested values per row, focus may move to the last cell in the grid.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › End (Optional): Either: If the combobox is editable, returns focus to the combobox and places the cursor after the last character.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Control + Home (optional): moves focus to the first row.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Control + End (Optional): moves focus to the last row.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Any printable character: If the combobox is editable, returns the focus to the combobox without closing the popup and types the character.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Backspace (Optional): If the combobox is editable, returns focus to the combobox and deletes the character prior to the cursor.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Delete (Optional): If the combobox is editable, returns focus to the combobox, removes the selected state if a suggestion was selected, and removes the inline autocomplete string if present.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › DOM Focus is maintained on the combobox and the assistive technology focus is moved within the grid using aria-activedescendant as described in Managing Focus in Composites Using aria-activedescendant.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › The grid allows only one suggested value to be selected at a time for the combobox value.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If every cell contains a different suggested value: Selection follows focus so that the cell containing focus is selected.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If every cell contains a different suggested value: Horizontal arrow key navigation typically wraps from one row to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If every cell contains a different suggested value: Vertical arrow key navigation typically wraps from one column to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If all cells in a row contain information about the same suggested value: Either the row containing focus is selected or a cell containing a suggested value is selected when any cell in the same row contains focus.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If all cells in a row contain information about the same suggested value: Horizontal key navigation may wrap from one row to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Grid Popup Keyboard Interaction › Note › In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement: If all cells in a row contain information about the same suggested value: Vertical arrow key navigation does not wrap from one column to another.":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Tree Popup Keyboard Interaction › In some implementations of tree popups, some or all parent nodes may serve as suggestion category labels so may not be selectable values. See notes below for how this aspect of the design effects the way selection moves in response to focus movements.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › When focus is in a vertically oriented tree popup:":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Enter: Accepts the currently selected suggested value by closing the popup, placing the selected value in the combobox, and if the combobox is editable, placing the input cursor at the end of the value.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Escape: Closes the popup and returns focus to the combobox. Optionally, clears the contents of the combobox.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Right arrow: When focus is on a closed node, opens the node; focus and selection do not move.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Right arrow: When focus is on a open node, moves focus to the first child node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Right arrow: When focus is on an end node, does nothing.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Left arrow: When focus is on an open node, closes the node.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Left arrow: When focus is on a child node that is also either an end node or a closed node, moves focus to its parent node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Left arrow: When focus is on a root node that is also either an end node or a closed node, does nothing.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Down Arrow: Moves focus to the next node that is focusable without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Up Arrow: Moves focus to the previous node that is focusable without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Home: Moves focus to the first focusable node in the tree without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › End: Moves focus to the last focusable node in the tree without opening or closing a node and selects it if it is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Any printable character: If the combobox is editable, returns the focus to the combobox without closing the popup and types the character.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Any printable character: Otherwise, moves focus to the next suggested value with a name that starts with the characters typed.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › DOM Focus is maintained on the combobox and the assistive technology focus is moved within the tree using aria-activedescendant as described in Managing Focus in Composites Using aria-activedescendant.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › The tree allows only one suggested value to be selected at a time for the combobox value.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either: The previously selected node, if any, remains selected until focus moves to a node that is selectable.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either: There is no selected value.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either: In either case, focus is visually distinct from selection so users can readily see if a value is selected or not.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › If nodes in the tree are arranged horizontally (aria-orientation is set to horizontal): Down Arrow performs as Right Arrow is described above, and vice versa.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Tree Popup Keyboard Interaction › Note › If nodes in the tree are arranged horizontally (aria-orientation is set to horizontal): Up Arrow performs as Left Arrow is described above, and vice versa.":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Dialog Popup Keyboard Interaction › When focus is in a dialog popup:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "combobox › Dialog Popup Keyboard Interaction › There are two ways to close the popup and return focus to the combobox: Perform an action in the dialog, such as activate a button, that specifies a value for the combobox.":
+      { skip: "the list is always a listbox; a CommandDialog is a Dialog around the whole Command, under the dialog pattern" },
+    "combobox › Dialog Popup Keyboard Interaction › There are two ways to close the popup and return focus to the combobox: Cancel out of the dialog, e.g., press Escape or activate the cancel button in the dialog. Canceling either returns focus to the text box without changing the combobox value or returns focus to the combobox and clears the combobox.":
+      { skip: "the list is always a listbox; a CommandDialog is a Dialog around the whole Command, under the dialog pattern" },
+    "combobox › Dialog Popup Keyboard Interaction › The dialog implements the keyboard interaction defined in the modal dialog pattern.":
+      { skip: "the list is always a listbox; a CommandDialog is a Dialog around the whole Command, under the dialog pattern" },
+    "combobox › Dialog Popup Keyboard Interaction › Note › Unlike other combobox popups, dialogs do not support aria-activedescendant so DOM focus moves into the dialog from the combobox.":
+      { skip: "the list is always a listbox; a CommandDialog is a Dialog around the whole Command, under the dialog pattern" },
+    "combobox › The element that serves as an input and displays the combobox value has role combobox.":
+      { tests: [[unit("command"), "is a combobox field over a listbox of options in groups"]] },
+    "combobox › The combobox element has aria-controls set to a value that refers to the element that serves as the popup. Note that aria-controls only needs to be set when the popup is visible. However, it is valid to reference an element that is not visible.":
+      { tests: [[unit("command"), "points the field at its list with aria-controls and says the list is open"]] },
+    "combobox › The popup is an element that has role listbox, tree, grid, or dialog.":
+      { tests: [[unit("command"), "points the field at its list with aria-controls and says the list is open"]] },
+    "combobox › If the popup has a role other than listbox, the element with role combobox has aria-haspopup set to a value that corresponds to the popup type. That is, aria-haspopup is set to grid, tree, or dialog. Note that elements with role combobox have an implicit aria-haspopup value of listbox.":
+      { skip: "the list is always a listbox; a CommandDialog is a Dialog around the whole Command, under the dialog pattern" },
+    "combobox › When the combobox popup is not visible, the element with role combobox has aria-expanded set to false. When the popup element is visible, aria-expanded is set to true. Note that elements with role combobox have a default value for aria-expanded of false.":
+      { tests: [[unit("command"), "points the field at its list with aria-controls and says the list is open"]] },
+    "combobox › When a combobox receives focus, DOM focus is placed on the combobox element.":
+      { tests: [[unit("command"), "moves the lit item down and up with the arrow keys, focus staying in the field"]] },
+    "combobox › When a descendant of a listbox, grid, or tree popup is focused, DOM focus remains on the combobox and the combobox has aria-activedescendant set to a value that refers to the focused element within the popup.":
+      { tests: [[unit("command"), "keeps DOM focus in the field and points at the lit item with aria-activedescendant"]] },
+    "combobox › For a combobox that controls a listbox, grid, or tree popup, when a suggested value is visually indicated as the currently selected value, the option, gridcell, row, or treeitem containing that value has aria-selected set to true.":
+      { skip: "a Command runs its items and keeps no selection of its own; an item your code marks as the current choice takes aria-selected (the checked example)" },
+    "combobox › If the combobox has a visible label and the combobox element is an HTML element that can be labelled using the HTML label element (e.g., the input element), it is labeled using the label element. Otherwise, if it has a visible label, the combobox element has aria-labelledby set to a value that refers to the labelling element. Otherwise, the combobox element has a label provided by aria-label.":
+      { tests: [[unit("command"), "names the field and the list from label"]] },
+    "combobox › The combobox element has aria-autocomplete set to a value that corresponds to its autocomplete behavior: none: When the popup is displayed, the suggested values it contains are the same regardless of the characters typed in the combobox.":
+      { skip: "the list changes with what is typed, so it is list, not none (tested in \"says the list autocompletes from what is typed\")" },
+    "combobox › The combobox element has aria-autocomplete set to a value that corresponds to its autocomplete behavior: list: When the popup is triggered, it presents suggested values. If the combobox is editable, the values complete or logically correspond to the characters typed in the combobox.":
+      { tests: [[unit("command"), "says the list autocompletes from what is typed"]] },
+    "combobox › The combobox element has aria-autocomplete set to a value that corresponds to its autocomplete behavior: both: When the popup is triggered, it presents suggested values that complete or logically correspond to the characters typed in the combobox. In addition, the portion of the selected suggestion that has not been typed by the user, known as the completion string, appears inline after the input cursor in the combobox. The inline completion string is visually highlighted and has a selected state.":
+      { skip: "no inline completion: the field holds only what is typed" },
+    "combobox › Note › In ARIA 1.0, the combobox referenced its popup with aria-owns instead of aria-controls. While user agents might support comboboxes with aria-owns for backwards compatibility with legacy content, it is strongly recommended that authors use aria-controls.":
+      { tests: [[unit("command"), "points the field at its list with aria-controls and says the list is open"]] },
+    "combobox › Note › When referring to the roles, states, and properties documentation for the below list of patterns used for popups, keep in mind that a combobox is a single-select widget where selection follows focus in the popup.":
+      { skip: "selection follows Enter, not the highlight: see the listbox popup's selection line" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Listbox Roles, States, and Properties":
+      { skip: "the listbox lines below are mapped one by one" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Grid Roles, States, and Properties":
+      { skip: "the popup is a listbox; never a grid" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Tree Roles, States, and Properties":
+      { skip: "the popup is a listbox; never a tree" },
+    "combobox › Note › The roles, states, and properties for popup elements are defined in their respective design patterns: Dialog Roles, States, and Properties":
+      { skip: "the dialog popup's lines above are mapped one by one" },
   },
   toast: {
     "alert › Not applicable.":

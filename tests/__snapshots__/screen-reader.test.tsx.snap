@@ -374,6 +374,149 @@ exports[`what a screen reader says in every example > alert-tones 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > aspect-ratio-content 1`] = `
+[
+  "status",
+  "Video preview",
+  "Live",
+]
+`;
+
+exports[`what a screen reader says in every example > aspect-ratio-demo 1`] = `
+[
+  "status",
+  "image, People at a design systems meetup",
+]
+`;
+
+exports[`what a screen reader says in every example > aspect-ratio-grid 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "image, Opening talk",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "image, Workshop",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "image, Panel",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+]
+`;
+
+exports[`what a screen reader says in every example > aspect-ratio-portrait 1`] = `
+[
+  "status",
+  "image, People at a design systems meetup",
+]
+`;
+
+exports[`what a screen reader says in every example > aspect-ratio-rtl 1`] = `
+[
+  "status",
+  "image, أشخاص في لقاء عن أنظمة التصميم",
+  "مميز",
+]
+`;
+
+exports[`what a screen reader says in every example > aspect-ratio-square 1`] = `
+[
+  "status",
+  "image, People at a design systems meetup",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-async 1`] = `
+[
+  "status",
+  "Film",
+  "group",
+  "combobox, Film, has popup listbox, not expanded, autocomplete in list",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-demo 1`] = `
+[
+  "status",
+  "City",
+  "group",
+  "combobox, City, Where the order ships to., has popup listbox, not expanded, autocomplete in list",
+  "end of group",
+  "paragraph",
+  "Where the order ships to.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-groups 1`] = `
+[
+  "status",
+  "group",
+  "combobox, Component, has popup listbox, not expanded, autocomplete in list",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-icon 1`] = `
+[
+  "status",
+  "group",
+  "combobox, Search the docs, has popup listbox, not expanded, autocomplete in list",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-inline 1`] = `
+[
+  "status",
+  "group",
+  "combobox, Tag, has popup listbox, not expanded, autocomplete inlined and in list",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-rtl 1`] = `
+[
+  "status",
+  "المدينة",
+  "group",
+  "combobox, المدينة, has popup listbox, not expanded, autocomplete in list",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > autocomplete-states 1`] = `
+[
+  "status",
+  "City",
+  "group",
+  "combobox, City, Pick a country first., has popup listbox, not expanded, autocomplete in list, disabled",
+  "end of group",
+  "paragraph",
+  "Pick a country first.",
+  "end of paragraph",
+  "City",
+  "group",
+  "combobox, City, Lisbon, Set by your billing address., has popup listbox, not expanded, no autocomplete, read only",
+  "button, Clear, not disabled",
+  "end of group",
+  "paragraph",
+  "Set by your billing address.",
+  "end of paragraph",
+  "City",
+  "group",
+  "combobox, City, Atlantis, We do not ship to this city., has popup listbox, not expanded, autocomplete in list, invalid",
+  "button, Clear, not disabled",
+  "end of group",
+  "alert",
+  "We do not ship to this city.",
+  "end of alert",
+]
+`;
+
 exports[`what a screen reader says in every example > avatar-fallback 1`] = `
 [
   "image, Alan Turing",
@@ -1577,16 +1720,6 @@ exports[`what a screen reader says in every example > calendar-card 1`] = `
   "end of rowgroup",
   "end of grid, November 2026, not multi-selectable",
   "Pick a day.",
-]
-`;
-
-exports[`what a screen reader says in every example > calendar-date-picker 1`] = `
-[
-  "status",
-  "Delivery date",
-  "button, Delivery date Pick a date, not disabled, not expanded, has popup dialog",
-  "Pick a date",
-  "end of button, Delivery date Pick a date, not disabled, not expanded, has popup dialog",
 ]
 `;
 
@@ -3384,6 +3517,97 @@ exports[`what a screen reader says in every example > checkbox-read-only 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > collapsible-basic 1`] = `
+[
+  "status",
+  "button, Shipping details, not disabled, not expanded",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-controlled 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Design",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Engineering",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Research",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "button, Show 4 more teams, not disabled, not expanded",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-demo 1`] = `
+[
+  "status",
+  "heading, Installed packages, level 3",
+  "button, Show all packages, not disabled, not expanded",
+  "@base-ui/react",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-disabled 1`] = `
+[
+  "status",
+  "button, Audit log, Available on the Business plan, disabled, not expanded",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-file-tree 1`] = `
+[
+  "status",
+  "list, Project files",
+  "listitem, level 1, position 1, set size 3",
+  "button, components, 1 control, not disabled, expanded",
+  "list",
+  "listitem, level 2, position 1, set size 2",
+  "button, ui, not disabled, not expanded",
+  "end of listitem, level 2, position 1, set size 2",
+  "listitem, level 2, position 2, set size 2",
+  "button, login-form.tsx, not disabled",
+  "end of listitem, level 2, position 2, set size 2",
+  "end of list",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "button, lib, not disabled, not expanded",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "button, package.json, not disabled",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list, Project files",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-find 1`] = `
+[
+  "status",
+  "button, How we ship, not disabled, not expanded",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-rtl 1`] = `
+[
+  "status",
+  "button, تفاصيل الشحن, not disabled, not expanded",
+]
+`;
+
+exports[`what a screen reader says in every example > collapsible-settings 1`] = `
+[
+  "status",
+  "form",
+  "Project name",
+  "textbox, Project name, Website redesign",
+  "button, Advanced settings, not disabled, not expanded",
+  "end of form",
+]
+`;
+
 exports[`what a screen reader says in every example > combobox-auto-highlight 1`] = `
 [
   "status",
@@ -3550,6 +3774,98 @@ exports[`what a screen reader says in every example > combobox-sizes 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > command-checked 1`] = `
+[
+  "status",
+  "combobox, Time zone, has popup listbox, expanded, active descendant Berlin (CET), autocomplete in list, 1 control",
+  "status",
+  "No time zone found.",
+  "end of status",
+  "listbox, Time zone, orientated vertically, active descendant Berlin (CET)",
+  "group",
+  "option, Berlin (CET), not selected, position 1, set size 7",
+  "option, Chicago (CST), not selected, position 2, set size 7",
+  "option, London (GMT), selected, position 3, set size 7",
+  "option, Los Angeles (PST), not selected, position 4, set size 7",
+  "option, New York (EST), not selected, position 5, set size 7",
+  "option, Singapore (SGT), not selected, position 6, set size 7",
+  "option, Tokyo (JST), not selected, position 7, set size 7",
+  "end of group",
+  "end of listbox, Time zone, orientated vertically, active descendant Berlin (CET)",
+]
+`;
+
+exports[`what a screen reader says in every example > command-demo 1`] = `
+[
+  "status",
+  "combobox, Commands, has popup listbox, expanded, active descendant Calendar, autocomplete in list, 1 control",
+  "status",
+  "No command found.",
+  "end of status",
+  "listbox, Commands, orientated vertically, active descendant Calendar",
+  "group, Suggestions",
+  "option, Calendar, not selected, position 1, set size 3",
+  "option, Search emoji, not selected, position 2, set size 3",
+  "option, Calculator, not selected, disabled, position 3, set size 3",
+  "end of group, Suggestions",
+  "group, Settings",
+  "option, Profile⌘P, not selected, position 1, set size 3",
+  "Profile",
+  "⌘P",
+  "end of option, Profile⌘P, not selected, position 1, set size 3",
+  "option, Billing⌘B, not selected, position 2, set size 3",
+  "Billing",
+  "⌘B",
+  "end of option, Billing⌘B, not selected, position 2, set size 3",
+  "option, Settings⌘,, not selected, position 3, set size 3",
+  "Settings",
+  "⌘,",
+  "end of option, Settings⌘,, not selected, position 3, set size 3",
+  "end of group, Settings",
+  "end of listbox, Commands, orientated vertically, active descendant Calendar",
+  "status",
+  "Nothing run yet.",
+  "end of status",
+]
+`;
+
+exports[`what a screen reader says in every example > command-dialog 1`] = `
+[
+  "status",
+  "button, Open the command paletteCtrlJ, not disabled, key shortcuts Control+J Meta+J",
+  "Open the command palette",
+  "Ctrl",
+  "J",
+  "end of button, Open the command paletteCtrlJ, not disabled, key shortcuts Control+J Meta+J",
+  "status",
+  "Nothing run yet.",
+  "end of status",
+]
+`;
+
+exports[`what a screen reader says in every example > command-rtl 1`] = `
+[
+  "status",
+  "combobox, الأوامر, has popup listbox, expanded, active descendant التقويم, autocomplete in list, 1 control",
+  "status",
+  "لا يوجد أمر مطابق.",
+  "end of status",
+  "listbox, الأوامر, orientated vertically, active descendant التقويم",
+  "group, اقتراحات",
+  "option, التقويم, not selected, position 1, set size 3",
+  "option, الملف الشخصي⌘P, not selected, position 2, set size 3",
+  "الملف الشخصي",
+  "⌘P",
+  "end of option, الملف الشخصي⌘P, not selected, position 2, set size 3",
+  "option, الإعدادات⌘,, not selected, position 3, set size 3",
+  "الإعدادات",
+  "⌘,",
+  "end of option, الإعدادات⌘,, not selected, position 3, set size 3",
+  "end of group, اقتراحات",
+  "end of listbox, الأوامر, orientated vertically, active descendant التقويم",
+]
+`;
+
 exports[`what a screen reader says in every example > context-menu-demo 1`] = `
 [
   "status",
@@ -3577,6 +3893,462 @@ exports[`what a screen reader says in every example > context-menu-list 1`] = `
   "button, Actions for Brand guidelines.pdf, not disabled, not expanded, has popup menu",
   "end of listitem, level 1, position 3, set size 3",
   "end of list, Files",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-controlled 1`] = `
+[
+  "status",
+  "button, Christmas, not disabled",
+  "button, Clear, not disabled",
+  "Due date",
+  "group, Due date, The value is 2026-11-02.",
+  "spinbutton, month Due date, The value is 2026-11-02., max value 12, min value 1, current value 11, November",
+  "spinbutton, day Due date, max value 30, min value 1, current value 02",
+  "spinbutton, year Due date, max value 9999, min value 1, current value 2026",
+  "end of group, Due date, The value is 2026-11-02.",
+  "paragraph",
+  "The value is 2026-11-02.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-demo 1`] = `
+[
+  "status",
+  "Start date",
+  "group, Start date, Type the date, or step a part with the arrow keys.",
+  "spinbutton, month Start date, Type the date, or step a part with the arrow keys., max value 12, min value 1, current value Empty",
+  "spinbutton, day Start date, max value 31, min value 1, current value Empty",
+  "spinbutton, year Start date, max value 9999, min value 1, current value Empty",
+  "end of group, Start date, Type the date, or step a part with the arrow keys.",
+  "paragraph",
+  "Type the date, or step a part with the arrow keys.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-form 1`] = `
+[
+  "status",
+  "form",
+  "Check-in",
+  "group, Check-in",
+  "spinbutton, month Check-in, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Check-in, max value 30, min value 1, current value 02",
+  "spinbutton, year Check-in, max value 9999, min value 1, current value 2026",
+  "end of group, Check-in",
+  "Check-out",
+  "group, Check-out",
+  "spinbutton, month Check-out, max value 12, min value 1, current value Empty",
+  "spinbutton, day Check-out, max value 31, min value 1, current value Empty",
+  "spinbutton, year Check-out, max value 9999, min value 1, current value Empty",
+  "end of group, Check-out",
+  "button, Book, not disabled",
+  "button, Reset, not disabled",
+  "paragraph",
+  "end of form",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-locale 1`] = `
+[
+  "status",
+  "Date (en-GB)",
+  "group, Date (en-GB)",
+  "spinbutton, day Date (en-GB), max value 30, min value 1, current value 02",
+  "spinbutton, month Date (en-GB), max value 12, min value 1, current value 11, November",
+  "spinbutton, year Date (en-GB), max value 9999, min value 1, current value 2026",
+  "end of group, Date (en-GB)",
+  "Datum (de-DE)",
+  "group, Datum (de-DE)",
+  "spinbutton, Tag Datum (de-DE), max value 30, min value 1, current value 02",
+  "spinbutton, Monat Datum (de-DE), max value 12, min value 1, current value 11, November",
+  "spinbutton, Jahr Datum (de-DE), max value 9999, min value 1, current value 2026",
+  "end of group, Datum (de-DE)",
+  "日付 (ja-JP)",
+  "group, 日付 (ja-JP)",
+  "spinbutton, 年 日付 (ja-JP), max value 9999, min value 1, current value 2026",
+  "spinbutton, 月 日付 (ja-JP), max value 12, min value 1, current value 11, 11月",
+  "spinbutton, 日 日付 (ja-JP), max value 30, min value 1, current value 02",
+  "end of group, 日付 (ja-JP)",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-range 1`] = `
+[
+  "status",
+  "Check-in",
+  "group, Check-in, Any day in 2026.",
+  "spinbutton, month Check-in, Any day in 2026., max value 12, min value 1, current value 06, June",
+  "spinbutton, day Check-in, max value 30, min value 1, current value 15",
+  "spinbutton, year Check-in, max value 9999, min value 1, current value 2026",
+  "end of group, Check-in, Any day in 2026.",
+  "paragraph",
+  "Any day in 2026.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-rtl 1`] = `
+[
+  "status",
+  "تاريخ البدء",
+  "group, تاريخ البدء, اليوم ثم الشهر ثم السنة",
+  "spinbutton, يوم تاريخ البدء, اليوم ثم الشهر ثم السنة, max value 30, min value 1, current value 02",
+  "spinbutton, الشهر تاريخ البدء, max value 12, min value 1, current value 11, نوفمبر",
+  "spinbutton, السنة تاريخ البدء, max value 9999, min value 1, current value 2026",
+  "end of group, تاريخ البدء, اليوم ثم الشهر ثم السنة",
+  "paragraph",
+  "اليوم ثم الشهر ثم السنة",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-sizes 1`] = `
+[
+  "status",
+  "group, Extra small",
+  "spinbutton, month, Extra small, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Extra small, max value 30, min value 1, current value 02",
+  "spinbutton, year, Extra small, max value 9999, min value 1, current value 2026",
+  "end of group, Extra small",
+  "group, Small",
+  "spinbutton, month, Small, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Small, max value 30, min value 1, current value 02",
+  "spinbutton, year, Small, max value 9999, min value 1, current value 2026",
+  "end of group, Small",
+  "group, Default",
+  "spinbutton, month, Default, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Default, max value 30, min value 1, current value 02",
+  "spinbutton, year, Default, max value 9999, min value 1, current value 2026",
+  "end of group, Default",
+  "group, Large",
+  "spinbutton, month, Large, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Large, max value 30, min value 1, current value 02",
+  "spinbutton, year, Large, max value 9999, min value 1, current value 2026",
+  "end of group, Large",
+  "group, Pill",
+  "spinbutton, month, Pill, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Pill, max value 30, min value 1, current value 02",
+  "spinbutton, year, Pill, max value 9999, min value 1, current value 2026",
+  "end of group, Pill",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-states 1`] = `
+[
+  "status",
+  "Invalid",
+  "group, Invalid",
+  "spinbutton, month Invalid, invalid, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Invalid, invalid, max value 30, min value 1, current value 02",
+  "spinbutton, year Invalid, invalid, max value 9999, min value 1, current value 2026",
+  "end of group, Invalid",
+  "Signed on",
+  "group, Signed on, Set when the contract was signed.",
+  "spinbutton, month Signed on, Set when the contract was signed., read only, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Signed on, read only, max value 30, min value 1, current value 02",
+  "spinbutton, year Signed on, read only, max value 9999, min value 1, current value 2026",
+  "end of group, Signed on, Set when the contract was signed.",
+  "paragraph",
+  "Set when the contract was signed.",
+  "end of paragraph",
+  "Renewal date",
+  "group, Renewal date, Your plan sets the renewal date.",
+  "spinbutton, month Renewal date, Your plan sets the renewal date., disabled, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Renewal date, disabled, max value 30, min value 1, current value 02",
+  "spinbutton, year Renewal date, disabled, max value 9999, min value 1, current value 2027",
+  "end of group, Renewal date, Your plan sets the renewal date.",
+  "paragraph",
+  "Your plan sets the renewal date.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-time 1`] = `
+[
+  "status",
+  "Departure",
+  "group, Departure",
+  "spinbutton, month Departure, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Departure, max value 30, min value 1, current value 02",
+  "spinbutton, year Departure, max value 9999, min value 1, current value 2026",
+  "spinbutton, hour Departure, max value 12, min value 1, current value 02",
+  "spinbutton, minute Departure, max value 59, min value 0, current value 30",
+  "spinbutton, AM/PM Departure, current value PM",
+  "end of group, Departure",
+  "Arrival",
+  "group, Arrival",
+  "spinbutton, month Arrival, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Arrival, max value 30, min value 1, current value 02",
+  "spinbutton, year Arrival, max value 9999, min value 1, current value 2026",
+  "spinbutton, hour Arrival, max value 23, min value 0, current value 18",
+  "spinbutton, minute Arrival, max value 59, min value 0, current value 05",
+  "end of group, Arrival",
+]
+`;
+
+exports[`what a screen reader says in every example > date-input-unavailable 1`] = `
+[
+  "status",
+  "Delivery date",
+  "group, Delivery date, We deliver Monday to Friday.",
+  "spinbutton, month Delivery date, We deliver Monday to Friday., max value 12, min value 1, current value 11, November",
+  "spinbutton, day Delivery date, max value 30, min value 1, current value 02",
+  "spinbutton, year Delivery date, max value 9999, min value 1, current value 2026",
+  "end of group, Delivery date, We deliver Monday to Friday.",
+  "paragraph",
+  "We deliver Monday to Friday.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-controlled 1`] = `
+[
+  "status",
+  "button, Christmas, not disabled",
+  "button, Clear, not disabled",
+  "Due date",
+  "group, Due date, The value is 2026-11-02.",
+  "spinbutton, month Due date, The value is 2026-11-02., max value 12, min value 1, current value 11, November",
+  "spinbutton, day Due date, max value 30, min value 1, current value 02",
+  "spinbutton, year Due date, max value 9999, min value 1, current value 2026",
+  "button, Choose a date Due date, not disabled, not expanded, has popup dialog",
+  "end of group, Due date, The value is 2026-11-02.",
+  "paragraph",
+  "The value is 2026-11-02.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-date-range 1`] = `
+[
+  "status",
+  "Stay",
+  "group, Stay, Check-in, then check-out.",
+  "spinbutton, month, Start date Stay, Check-in, then check-out., max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Start date Stay, max value 30, min value 1, current value 02",
+  "spinbutton, year, Start date Stay, max value 9999, min value 1, current value 2026",
+  "spinbutton, month, End date Stay, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, End date Stay, max value 30, min value 1, current value 09",
+  "spinbutton, year, End date Stay, max value 9999, min value 1, current value 2026",
+  "button, Choose dates Stay, not disabled, not expanded, has popup dialog",
+  "end of group, Stay, Check-in, then check-out.",
+  "paragraph",
+  "Check-in, then check-out.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-date-range-form 1`] = `
+[
+  "status",
+  "form",
+  "Stay",
+  "group, Stay, One to 14 nights, in November or December 2026.",
+  "spinbutton, month, Start date Stay, One to 14 nights, in November or December 2026., max value 12, min value 1, current value Empty",
+  "spinbutton, day, Start date Stay, max value 31, min value 1, current value Empty",
+  "spinbutton, year, Start date Stay, max value 9999, min value 1, current value Empty",
+  "spinbutton, month, End date Stay, max value 12, min value 1, current value Empty",
+  "spinbutton, day, End date Stay, max value 31, min value 1, current value Empty",
+  "spinbutton, year, End date Stay, max value 9999, min value 1, current value Empty",
+  "button, Choose dates Stay, not disabled, not expanded, has popup dialog",
+  "end of group, Stay, One to 14 nights, in November or December 2026.",
+  "paragraph",
+  "One to 14 nights, in November or December 2026.",
+  "end of paragraph",
+  "button, Book, not disabled",
+  "paragraph",
+  "end of form",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-demo 1`] = `
+[
+  "status",
+  "Start date",
+  "group, Start date, Type it, or pick it from the calendar.",
+  "spinbutton, month Start date, Type it, or pick it from the calendar., max value 12, min value 1, current value Empty",
+  "spinbutton, day Start date, max value 31, min value 1, current value Empty",
+  "spinbutton, year Start date, max value 9999, min value 1, current value Empty",
+  "button, Choose a date Start date, not disabled, not expanded, has popup dialog",
+  "end of group, Start date, Type it, or pick it from the calendar.",
+  "paragraph",
+  "Type it, or pick it from the calendar.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-dropdown 1`] = `
+[
+  "status",
+  "Date of birth",
+  "group, Date of birth",
+  "spinbutton, month Date of birth, max value 12, min value 1, current value 05, May",
+  "spinbutton, day Date of birth, max value 31, min value 1, current value 12",
+  "spinbutton, year Date of birth, max value 9999, min value 1, current value 1990",
+  "button, Choose a date Date of birth, not disabled, not expanded, has popup dialog",
+  "end of group, Date of birth",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-form 1`] = `
+[
+  "status",
+  "form",
+  "Check-in",
+  "group, Check-in",
+  "spinbutton, month Check-in, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Check-in, max value 30, min value 1, current value 02",
+  "spinbutton, year Check-in, max value 9999, min value 1, current value 2026",
+  "button, Choose a date Check-in, not disabled, not expanded, has popup dialog",
+  "end of group, Check-in",
+  "Check-out",
+  "group, Check-out",
+  "spinbutton, month Check-out, max value 12, min value 1, current value Empty",
+  "spinbutton, day Check-out, max value 31, min value 1, current value Empty",
+  "spinbutton, year Check-out, max value 9999, min value 1, current value Empty",
+  "button, Choose a date Check-out, not disabled, not expanded, has popup dialog",
+  "end of group, Check-out",
+  "button, Book, not disabled",
+  "button, Reset, not disabled",
+  "paragraph",
+  "end of form",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-presets 1`] = `
+[
+  "status",
+  "Period",
+  "group, Period, All time.",
+  "spinbutton, month, Start date Period, All time., max value 12, min value 1, current value Empty",
+  "spinbutton, day, Start date Period, max value 31, min value 1, current value Empty",
+  "spinbutton, year, Start date Period, max value 9999, min value 1, current value Empty",
+  "spinbutton, month, End date Period, max value 12, min value 1, current value Empty",
+  "spinbutton, day, End date Period, max value 31, min value 1, current value Empty",
+  "spinbutton, year, End date Period, max value 9999, min value 1, current value Empty",
+  "button, Clear Period, not disabled",
+  "button, Choose dates Period, not disabled, not expanded, has popup dialog",
+  "end of group, Period, All time.",
+  "paragraph",
+  "All time.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-range 1`] = `
+[
+  "status",
+  "Delivery date",
+  "group, Delivery date, Monday to Friday, in November.",
+  "spinbutton, month Delivery date, Monday to Friday, in November., max value 12, min value 1, current value 11, November",
+  "spinbutton, day Delivery date, max value 30, min value 1, current value 02",
+  "spinbutton, year Delivery date, max value 9999, min value 1, current value 2026",
+  "button, Choose a date Delivery date, not disabled, not expanded, has popup dialog",
+  "end of group, Delivery date, Monday to Friday, in November.",
+  "paragraph",
+  "Monday to Friday, in November.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-rtl 1`] = `
+[
+  "status",
+  "تاريخ البدء",
+  "group, تاريخ البدء",
+  "spinbutton, يوم تاريخ البدء, max value 30, min value 1, current value 02",
+  "spinbutton, الشهر تاريخ البدء, max value 12, min value 1, current value 11, نوفمبر",
+  "spinbutton, السنة تاريخ البدء, max value 9999, min value 1, current value 2026",
+  "button, اختر تاريخًا تاريخ البدء, not disabled, not expanded, has popup dialog",
+  "end of group, تاريخ البدء",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-sizes 1`] = `
+[
+  "status",
+  "group, Extra small",
+  "spinbutton, month, Extra small, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Extra small, max value 30, min value 1, current value 02",
+  "spinbutton, year, Extra small, max value 9999, min value 1, current value 2026",
+  "button, Choose a date, Extra small, not disabled, not expanded, has popup dialog",
+  "end of group, Extra small",
+  "group, Small",
+  "spinbutton, month, Small, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Small, max value 30, min value 1, current value 02",
+  "spinbutton, year, Small, max value 9999, min value 1, current value 2026",
+  "button, Choose a date, Small, not disabled, not expanded, has popup dialog",
+  "end of group, Small",
+  "group, Default",
+  "spinbutton, month, Default, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Default, max value 30, min value 1, current value 02",
+  "spinbutton, year, Default, max value 9999, min value 1, current value 2026",
+  "button, Choose a date, Default, not disabled, not expanded, has popup dialog",
+  "end of group, Default",
+  "group, Large",
+  "spinbutton, month, Large, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Large, max value 30, min value 1, current value 02",
+  "spinbutton, year, Large, max value 9999, min value 1, current value 2026",
+  "button, Choose a date, Large, not disabled, not expanded, has popup dialog",
+  "end of group, Large",
+  "group, Pill",
+  "spinbutton, month, Pill, max value 12, min value 1, current value 11, November",
+  "spinbutton, day, Pill, max value 30, min value 1, current value 02",
+  "spinbutton, year, Pill, max value 9999, min value 1, current value 2026",
+  "button, Choose a date, Pill, not disabled, not expanded, has popup dialog",
+  "end of group, Pill",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-states 1`] = `
+[
+  "status",
+  "Invalid",
+  "group, Invalid",
+  "spinbutton, month Invalid, invalid, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Invalid, invalid, max value 30, min value 1, current value 02",
+  "spinbutton, year Invalid, invalid, max value 9999, min value 1, current value 2026",
+  "button, Choose a date Invalid, not disabled, not expanded, has popup dialog",
+  "end of group, Invalid",
+  "Signed on",
+  "group, Signed on, Set when the contract was signed.",
+  "spinbutton, month Signed on, Set when the contract was signed., read only, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Signed on, read only, max value 30, min value 1, current value 02",
+  "spinbutton, year Signed on, read only, max value 9999, min value 1, current value 2026",
+  "button, Choose a date Signed on, disabled, not expanded, has popup dialog",
+  "end of group, Signed on, Set when the contract was signed.",
+  "paragraph",
+  "Set when the contract was signed.",
+  "end of paragraph",
+  "Renewal date",
+  "group, Renewal date, Your plan sets the renewal date.",
+  "spinbutton, month Renewal date, Your plan sets the renewal date., disabled, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Renewal date, disabled, max value 30, min value 1, current value 02",
+  "spinbutton, year Renewal date, disabled, max value 9999, min value 1, current value 2027",
+  "button, Choose a date Renewal date, disabled, not expanded, has popup dialog",
+  "end of group, Renewal date, Your plan sets the renewal date.",
+  "paragraph",
+  "Your plan sets the renewal date.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > date-picker-time 1`] = `
+[
+  "status",
+  "Departure",
+  "group, Departure",
+  "spinbutton, month Departure, max value 12, min value 1, current value 11, November",
+  "spinbutton, day Departure, max value 30, min value 1, current value 02",
+  "spinbutton, year Departure, max value 9999, min value 1, current value 2026",
+  "spinbutton, hour Departure, max value 12, min value 1, current value 02",
+  "spinbutton, minute Departure, max value 59, min value 0, current value 30",
+  "spinbutton, AM/PM Departure, current value PM",
+  "button, Choose a date Departure, not disabled, not expanded, has popup dialog",
+  "end of group, Departure",
 ]
 `;
 
@@ -3687,6 +4459,72 @@ exports[`what a screen reader says in every example > dialog-tabs 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > drawer-demo 1`] = `
+[
+  "status",
+  "button, Set a goal, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-dialog 1`] = `
+[
+  "status",
+  "button, Edit profile, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-nested 1`] = `
+[
+  "status",
+  "button, Edit profile, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-non-modal 1`] = `
+[
+  "status",
+  "button, Open the inspector, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-rtl 1`] = `
+[
+  "status",
+  "button, فتح القائمة, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-scroll 1`] = `
+[
+  "status",
+  "button, What is new, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-sides 1`] = `
+[
+  "status",
+  "button, Top, not disabled, not expanded, has popup dialog",
+  "button, Right, not disabled, not expanded, has popup dialog",
+  "button, Bottom, not disabled, not expanded, has popup dialog",
+  "button, Left, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-snap-points 1`] = `
+[
+  "status",
+  "button, Show the route, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > drawer-swipe-handle 1`] = `
+[
+  "status",
+  "button, Share, not disabled, not expanded, has popup dialog",
+]
+`;
+
 exports[`what a screen reader says in every example > dropdown-menu-checkboxes 1`] = `
 [
   "status",
@@ -3727,6 +4565,92 @@ exports[`what a screen reader says in every example > dropdown-menu-toolbar 1`] 
   "separator, orientated vertically, max value 100, min value 0",
   "button, More formatting, not disabled, not expanded, has popup menu",
   "end of toolbar, Formatting, orientated horizontally",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-avatar 1`] = `
+[
+  "status",
+  "image, Ada Lovelace",
+  "AL",
+  "end of image, Ada Lovelace",
+  "heading, Ada is offline, level 3",
+  "She was last here two hours ago. Leave a message and she gets it when she is back.",
+  "button, Leave a message, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-avatar-group 1`] = `
+[
+  "status",
+  "heading, No team members, level 3",
+  "Invite your team to work on this project together.",
+  "button, Invite members, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-background 1`] = `
+[
+  "status",
+  "heading, No notifications, level 3",
+  "You are all caught up. New notifications show up here.",
+  "button, Refresh, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-demo 1`] = `
+[
+  "status",
+  "heading, No projects yet, level 3",
+  "You have not created a project. Start with a new one or bring one in from a file.",
+  "button, Create project, not disabled",
+  "button, Import project, not disabled",
+  "link, Learn more",
+  "Learn more",
+  "end of link, Learn more",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-input-group 1`] = `
+[
+  "status",
+  "heading, Page not found, level 3",
+  "The page you are looking for does not exist. Try a search.",
+  "group",
+  "searchbox, Search the site, placeholder Search pages…",
+  "end of group",
+  "Need help?",
+  "link, Contact support",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-loading 1`] = `
+[
+  "status",
+  "status",
+  "Processing your request",
+  "Please wait. Do not refresh the page.",
+  "end of status",
+  "button, Cancel, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-outline 1`] = `
+[
+  "status",
+  "heading, No files uploaded, level 3",
+  "Upload a file to share it with your team. PDF, PNG and CSV up to 20 MB.",
+  "button, Upload a file, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > empty-rtl 1`] = `
+[
+  "status",
+  "heading, لا توجد مشاريع بعد, level 3",
+  "لم تنشئ أي مشروع حتى الآن. ابدأ بمشروع جديد.",
+  "button, إنشاء مشروع, not disabled",
+  "button, استيراد مشروع, not disabled",
 ]
 `;
 
@@ -3780,6 +4704,62 @@ exports[`what a screen reader says in every example > field-validation 1`] = `
   "end of listitem, level 1, position 2, set size 2",
   "end of list",
   "end of alert",
+]
+`;
+
+exports[`what a screen reader says in every example > hover-card-delay 1`] = `
+[
+  "status",
+  "link, Release notes",
+  "Release notes",
+  "end of link, Release notes",
+]
+`;
+
+exports[`what a screen reader says in every example > hover-card-demo 1`] = `
+[
+  "status",
+  "link, @ada",
+  "@ada",
+  "end of link, @ada",
+]
+`;
+
+exports[`what a screen reader says in every example > hover-card-rtl 1`] = `
+[
+  "status",
+  "link, ملاحظات الإصدار",
+  "ملاحظات الإصدار",
+  "end of link, ملاحظات الإصدار",
+]
+`;
+
+exports[`what a screen reader says in every example > hover-card-sides 1`] = `
+[
+  "status",
+  "link, top",
+  "top",
+  "end of link, top",
+  "link, right",
+  "right",
+  "end of link, right",
+  "link, bottom",
+  "bottom",
+  "end of link, bottom",
+  "link, left",
+  "left",
+  "end of link, left",
+]
+`;
+
+exports[`what a screen reader says in every example > hover-card-text 1`] = `
+[
+  "status",
+  "paragraph",
+  "Every component is built on",
+  "link, Base UI",
+  ", which handles focus and the keyboard.",
+  "end of paragraph",
 ]
 `;
 
@@ -3923,6 +4903,174 @@ exports[`what a screen reader says in every example > input-group-sizes 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > input-otp-alphanumeric 1`] = `
+[
+  "status",
+  "Backup code",
+  "group, Backup code, Letters and digits, such as K7M2QX.",
+  "textbox, Backup code",
+  "textbox, Character 2 of 6",
+  "textbox, Character 3 of 6",
+  "textbox, Character 4 of 6",
+  "textbox, Character 5 of 6",
+  "textbox, Character 6 of 6",
+  "end of group, Backup code, Letters and digits, such as K7M2QX.",
+  "paragraph",
+  "Letters and digits, such as K7M2QX.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-controlled 1`] = `
+[
+  "status",
+  "Verification code",
+  "group, Verification code",
+  "textbox, Verification code",
+  "textbox, Character 2 of 6",
+  "textbox, Character 3 of 6",
+  "textbox, Character 4 of 6",
+  "textbox, Character 5 of 6",
+  "textbox, Character 6 of 6",
+  "end of group, Verification code",
+  "status",
+  "Enter your code.",
+  "end of status",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-demo 1`] = `
+[
+  "status",
+  "Verification code",
+  "group, Verification code, Enter the 6 digits we sent to your phone.",
+  "textbox, Verification code",
+  "textbox, Character 2 of 6",
+  "textbox, Character 3 of 6",
+  "textbox, Character 4 of 6",
+  "textbox, Character 5 of 6",
+  "textbox, Character 6 of 6",
+  "end of group, Verification code, Enter the 6 digits we sent to your phone.",
+  "paragraph",
+  "Enter the 6 digits we sent to your phone.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-form 1`] = `
+[
+  "status",
+  "form",
+  "Verification code",
+  "group, Verification code, We sent it to the number ending in 42.",
+  "textbox, Verification code, required",
+  "textbox, Character 2 of 6, required",
+  "textbox, Character 3 of 6, required",
+  "textbox, Character 4 of 6, required",
+  "textbox, Character 5 of 6, required",
+  "textbox, Character 6 of 6, required",
+  "end of group, Verification code, We sent it to the number ending in 42.",
+  "paragraph",
+  "We sent it to the number ending in 42.",
+  "end of paragraph",
+  "button, Verify, not disabled",
+  "status",
+  "end of form",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-four-digits 1`] = `
+[
+  "status",
+  "PIN",
+  "group, PIN",
+  "PIN",
+  "Character 2 of 4",
+  "Character 3 of 4",
+  "Character 4 of 4",
+  "end of group, PIN",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-rtl 1`] = `
+[
+  "status",
+  "رمز التحقق",
+  "group, رمز التحقق",
+  "textbox, رمز التحقق",
+  "textbox, الرقم 2 من 4",
+  "textbox, الرقم 3 من 4",
+  "textbox, الرقم 4 من 4",
+  "end of group, رمز التحقق",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-sizes 1`] = `
+[
+  "status",
+  "Code,",
+  "sm",
+  "group, Code, sm",
+  "textbox, Code, sm, 1",
+  "textbox, Character 2 of 4, 2",
+  "textbox, Character 3 of 4",
+  "textbox, Character 4 of 4",
+  "end of group, Code, sm",
+  "Code,",
+  "default",
+  "group, Code, default",
+  "textbox, Code, default, 1",
+  "textbox, Character 2 of 4, 2",
+  "textbox, Character 3 of 4",
+  "textbox, Character 4 of 4",
+  "end of group, Code, default",
+  "Code,",
+  "lg",
+  "group, Code, lg",
+  "textbox, Code, lg, 1",
+  "textbox, Character 2 of 4, 2",
+  "textbox, Character 3 of 4",
+  "textbox, Character 4 of 4",
+  "end of group, Code, lg",
+]
+`;
+
+exports[`what a screen reader says in every example > input-otp-states 1`] = `
+[
+  "status",
+  "Code",
+  "group, Code, Request a new code first.",
+  "textbox, Code, 4, disabled",
+  "textbox, Character 2 of 4, 8, disabled",
+  "textbox, Character 3 of 4, disabled",
+  "textbox, Character 4 of 4, disabled",
+  "end of group, Code, Request a new code first.",
+  "paragraph",
+  "Request a new code first.",
+  "end of paragraph",
+  "Your PIN",
+  "group, Your PIN, Set by your administrator.",
+  "textbox, Your PIN, 2, read only",
+  "textbox, Character 2 of 4, 7, read only",
+  "textbox, Character 3 of 4, 1, read only",
+  "textbox, Character 4 of 4, 8, read only",
+  "end of group, Your PIN, Set by your administrator.",
+  "paragraph",
+  "Set by your administrator.",
+  "end of paragraph",
+  "Code",
+  "group, Code, That code is not right. Try again.",
+  "textbox, Code, 0, invalid",
+  "textbox, Character 2 of 4, 0, invalid",
+  "textbox, Character 3 of 4, 0, invalid",
+  "textbox, Character 4 of 4, 0, invalid",
+  "end of group, Code, That code is not right. Try again.",
+  "alert",
+  "That code is not right. Try again.",
+  "end of alert",
+]
+`;
+
 exports[`what a screen reader says in every example > input-pill 1`] = `
 [
   "status",
@@ -3974,6 +5122,317 @@ exports[`what a screen reader says in every example > input-states 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > item-avatar 1`] = `
+[
+  "status",
+  "Ada Lovelace",
+  "paragraph",
+  "Last seen five months ago",
+  "end of paragraph",
+  "button, Invite Ada Lovelace, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > item-demo 1`] = `
+[
+  "status",
+  "Two-factor authentication",
+  "paragraph",
+  "Confirm each sign-in with a code from your phone.",
+  "end of paragraph",
+  "button, Turn on, not disabled",
+  "link, Your profile is verified",
+  "Your profile is verified",
+  "end of link, Your profile is verified",
+]
+`;
+
+exports[`what a screen reader says in every example > item-dropdown 1`] = `
+[
+  "status",
+  "button, Assign to, not disabled, not expanded, has popup menu",
+]
+`;
+
+exports[`what a screen reader says in every example > item-group 1`] = `
+[
+  "status",
+  "list, People you can invite",
+  "listitem, level 1, position 1, set size 3",
+  "Ada Lovelace",
+  "paragraph",
+  "ada@example.com",
+  "end of paragraph",
+  "button, Invite Ada Lovelace, not disabled",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Grace Hopper",
+  "paragraph",
+  "grace@example.com",
+  "end of paragraph",
+  "button, Invite Grace Hopper, not disabled",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Alan Kay",
+  "paragraph",
+  "alan@example.com",
+  "end of paragraph",
+  "button, Invite Alan Kay, not disabled",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list, People you can invite",
+]
+`;
+
+exports[`what a screen reader says in every example > item-header 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Starter",
+  "paragraph",
+  "One project, for trying things out.",
+  "end of paragraph",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Team",
+  "paragraph",
+  "Shared projects and roles.",
+  "end of paragraph",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Business",
+  "paragraph",
+  "Single sign-on and audit logs.",
+  "end of paragraph",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+]
+`;
+
+exports[`what a screen reader says in every example > item-icon 1`] = `
+[
+  "status",
+  "Security alert",
+  "paragraph",
+  "Someone signed in from a new device in Berlin.",
+  "end of paragraph",
+  "button, Review, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > item-image 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "link, Design systems meetup San Francisco November 14",
+  "Design systems meetup",
+  "paragraph",
+  "San Francisco",
+  "end of paragraph",
+  "paragraph",
+  "November 14",
+  "end of paragraph",
+  "end of link, Design systems meetup San Francisco November 14",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "link, Frontend summit Berlin December 2",
+  "Frontend summit",
+  "paragraph",
+  "Berlin",
+  "end of paragraph",
+  "paragraph",
+  "December 2",
+  "end of paragraph",
+  "end of link, Frontend summit Berlin December 2",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "link, Accessibility day Toronto January 20",
+  "Accessibility day",
+  "paragraph",
+  "Toronto",
+  "end of paragraph",
+  "paragraph",
+  "January 20",
+  "end of paragraph",
+  "end of link, Accessibility day Toronto January 20",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+]
+`;
+
+exports[`what a screen reader says in every example > item-link 1`] = `
+[
+  "status",
+  "link, Visit the documentation Learn how to install and use each component.",
+  "Visit the documentation",
+  "paragraph",
+  "Learn how to install and use each component.",
+  "end of paragraph",
+  "end of link, Visit the documentation Learn how to install and use each component.",
+  "link, Base UI (opens in a new tab) The primitives under every component.",
+  "Base UI",
+  "(opens in a new tab)",
+  "paragraph",
+  "The primitives under every component.",
+  "end of paragraph",
+  "end of link, Base UI (opens in a new tab) The primitives under every component.",
+]
+`;
+
+exports[`what a screen reader says in every example > item-rtl 1`] = `
+[
+  "status",
+  "تنبيه أمني",
+  "paragraph",
+  "تم تسجيل الدخول من جهاز جديد.",
+  "end of paragraph",
+  "button, مراجعة, not disabled",
+  "link, زيارة التوثيق",
+  "زيارة التوثيق",
+  "end of link, زيارة التوثيق",
+]
+`;
+
+exports[`what a screen reader says in every example > item-size 1`] = `
+[
+  "status",
+  "Default",
+  "paragraph",
+  "16 of padding around the content.",
+  "end of paragraph",
+  "Small",
+  "paragraph",
+  "12 above and below, for a denser list.",
+  "end of paragraph",
+  "Extra small",
+  "paragraph",
+  "8 above and below and 12px text, for a menu or a sidebar.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > item-variant 1`] = `
+[
+  "status",
+  "Default",
+  "paragraph",
+  "No edge and no fill: a row in a list or a card.",
+  "end of paragraph",
+  "button, Open the default item, not disabled",
+  "Open",
+  "end of button, Open the default item, not disabled",
+  "Outline",
+  "paragraph",
+  "A 1px border: a row that stands alone.",
+  "end of paragraph",
+  "button, Open the outline item, not disabled",
+  "Open",
+  "end of button, Open the outline item, not disabled",
+  "Muted",
+  "paragraph",
+  "A faint fill: a row that matters less.",
+  "end of paragraph",
+  "button, Open the muted item, not disabled",
+  "Open",
+  "end of button, Open the muted item, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-button 1`] = `
+[
+  "status",
+  "button, AcceptEnter, not disabled",
+  "Accept",
+  "Enter",
+  "end of button, AcceptEnter, not disabled",
+  "button, CancelEsc, not disabled",
+  "Cancel",
+  "Esc",
+  "end of button, CancelEsc, not disabled",
+  "button, SendCommand Enter, not disabled",
+  "Send",
+  "Command Enter",
+  "end of button, SendCommand Enter, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-demo 1`] = `
+[
+  "status",
+  "Command",
+  "Shift",
+  "Option",
+  "Control",
+  "Ctrl",
+  "+",
+  "B",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-group 1`] = `
+[
+  "status",
+  "paragraph",
+  "Press",
+  "Ctrl",
+  "+",
+  "K",
+  "to open search, then",
+  "G",
+  "S",
+  "to go to Settings.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-icons 1`] = `
+[
+  "status",
+  "Up",
+  "Down",
+  "Move",
+  "Enter",
+  "Open",
+  "Esc",
+  "Close",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-input-group 1`] = `
+[
+  "status",
+  "group",
+  "searchbox, Search, CtrlK, key shortcuts Control+K, placeholder Search…",
+  "Ctrl",
+  "K",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-rtl 1`] = `
+[
+  "status",
+  "paragraph",
+  "اضغط",
+  "Ctrl",
+  "+",
+  "K",
+  "لفتح البحث.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-tooltip 1`] = `
+[
+  "status",
+  "group, Text style",
+  "button, Bold, BoldCtrlB, not disabled",
+  "button, Italic, ItalicCtrlI, not disabled",
+  "end of group, Text style",
+]
+`;
+
 exports[`what a screen reader says in every example > label-checkbox 1`] = `
 [
   "status",
@@ -3995,6 +5454,153 @@ exports[`what a screen reader says in every example > label-demo 1`] = `
   "radio, Match the system, not checked, disabled, position 3, set size 3",
   "Match the system",
   "end of radiogroup, Appearance, orientated vertically",
+]
+`;
+
+exports[`what a screen reader says in every example > menubar-checkbox 1`] = `
+[
+  "status",
+  "menubar, Browser, orientated horizontally",
+  "menuitem, View, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "View",
+  "end of menuitem, View, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "menuitem, History, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "History",
+  "end of menuitem, History, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "end of menubar, Browser, orientated horizontally",
+]
+`;
+
+exports[`what a screen reader says in every example > menubar-demo 1`] = `
+[
+  "status",
+  "menubar, Document, orientated horizontally",
+  "menuitem, File, not disabled, not expanded, has popup menu, position 1, set size 3",
+  "File",
+  "end of menuitem, File, not disabled, not expanded, has popup menu, position 1, set size 3",
+  "menuitem, Edit, not disabled, not expanded, has popup menu, position 2, set size 3",
+  "Edit",
+  "end of menuitem, Edit, not disabled, not expanded, has popup menu, position 2, set size 3",
+  "menuitem, View, not disabled, not expanded, has popup menu, position 3, set size 3",
+  "View",
+  "end of menuitem, View, not disabled, not expanded, has popup menu, position 3, set size 3",
+  "end of menubar, Document, orientated horizontally",
+]
+`;
+
+exports[`what a screen reader says in every example > menubar-icons 1`] = `
+[
+  "status",
+  "menubar, Project, orientated horizontally",
+  "menuitem, File, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "File",
+  "end of menuitem, File, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "menuitem, More, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "More",
+  "end of menuitem, More, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "end of menubar, Project, orientated horizontally",
+]
+`;
+
+exports[`what a screen reader says in every example > menubar-radio 1`] = `
+[
+  "status",
+  "menubar, Window, orientated horizontally",
+  "menuitem, Profiles, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "Profiles",
+  "end of menuitem, Profiles, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "menuitem, Help, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "Help",
+  "end of menuitem, Help, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "end of menubar, Window, orientated horizontally",
+]
+`;
+
+exports[`what a screen reader says in every example > menubar-rtl 1`] = `
+[
+  "status",
+  "menubar, المستند, orientated horizontally",
+  "menuitem, ملف, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "ملف",
+  "end of menuitem, ملف, not disabled, not expanded, has popup menu, position 1, set size 2",
+  "menuitem, تحرير, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "تحرير",
+  "end of menuitem, تحرير, not disabled, not expanded, has popup menu, position 2, set size 2",
+  "end of menubar, المستند, orientated horizontally",
+]
+`;
+
+exports[`what a screen reader says in every example > meter-bar-only 1`] = `
+[
+  "status",
+  "meter, Battery, min value 0, max value 100, current value 64%",
+  "x",
+  "end of meter, Battery, min value 0, max value 100, current value 64%",
+]
+`;
+
+exports[`what a screen reader says in every example > meter-card 1`] = `
+[
+  "status",
+  "heading, Storage, level 3",
+  "Resets on December 1",
+  "Healthy",
+  "meter, Storage used, min value 0, max value 50, current value 18.4 GB of 50 GB",
+  "Storage used",
+  "x",
+  "end of meter, Storage used, min value 0, max value 50, current value 18.4 GB of 50 GB",
+]
+`;
+
+exports[`what a screen reader says in every example > meter-demo 1`] = `
+[
+  "status",
+  "meter, Storage used, min value 0, max value 100, current value 37%",
+  "Storage used",
+  "x",
+  "end of meter, Storage used, min value 0, max value 100, current value 37%",
+]
+`;
+
+exports[`what a screen reader says in every example > meter-format 1`] = `
+[
+  "status",
+  "meter, Storage, min value 0, max value 50, current value 18.4 of 50 GB",
+  "Storage",
+  "x",
+  "end of meter, Storage, min value 0, max value 50, current value 18.4 of 50 GB",
+]
+`;
+
+exports[`what a screen reader says in every example > meter-rtl 1`] = `
+[
+  "status",
+  "meter, المساحة المستخدمة, min value 0, max value 100, current value ٣٧٪؜",
+  "المساحة المستخدمة",
+  "x",
+  "end of meter, المساحة المستخدمة, min value 0, max value 100, current value ٣٧٪؜",
+]
+`;
+
+exports[`what a screen reader says in every example > meter-tones 1`] = `
+[
+  "status",
+  "meter, Photos, min value 0, max value 100, current value 42%",
+  "Photos",
+  "x",
+  "end of meter, Photos, min value 0, max value 100, current value 42%",
+  "meter, Backups, almost full, min value 0, max value 100, current value 81%",
+  "Backups",
+  ",",
+  "almost full",
+  "x",
+  "end of meter, Backups, almost full, min value 0, max value 100, current value 81%",
+  "meter, Mail, full, min value 0, max value 100, current value 96%",
+  "Mail",
+  ",",
+  "full",
+  "x",
+  "end of meter, Mail, full, min value 0, max value 100, current value 96%",
 ]
 `;
 
@@ -4371,6 +5977,185 @@ exports[`what a screen reader says in every example > navigation-menu-vertical 1
   "end of listitem, level 1, position 3, set size 3",
   "end of list",
   "end of navigation, Sidebar",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-demo 1`] = `
+[
+  "status",
+  "Guests",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Guests, 2, Up to 8 a table.",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "paragraph",
+  "Up to 8 a table.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-end 1`] = `
+[
+  "status",
+  "Quantity",
+  "group",
+  "group",
+  "Number field, Quantity, 1",
+  "end of group",
+  "button, Decrease, 1 control, disabled",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-format 1`] = `
+[
+  "status",
+  "Price",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Price, $49.00",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "Discount",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Discount, 15%",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "Weight",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Weight, 2.5 kg",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-rtl 1`] = `
+[
+  "status",
+  "الضيوف",
+  "group",
+  "button, إنقاص, 1 control, not disabled",
+  "group",
+  "Number field, الضيوف, ٢",
+  "end of group",
+  "button, زيادة, 1 control, not disabled",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-scrub 1`] = `
+[
+  "status",
+  "Opacity",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Opacity, 80",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-sizes 1`] = `
+[
+  "status",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Quantity, xs, 12",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Quantity, sm, 12",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Quantity, default, 12",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Quantity, lg, 12",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-states 1`] = `
+[
+  "status",
+  "Seats",
+  "group",
+  "button, Decrease, 1 control, disabled",
+  "group",
+  "Number field, Seats, 10, Your plan sets the seats., disabled",
+  "end of group",
+  "button, Increase, 1 control, disabled",
+  "end of group",
+  "paragraph",
+  "Your plan sets the seats.",
+  "end of paragraph",
+  "Order number",
+  "group",
+  "button, Decrease, 1 control, disabled",
+  "group",
+  "Number field, Order number, 4821, Set when the order was placed., read only",
+  "end of group",
+  "button, Increase, 1 control, disabled",
+  "end of group",
+  "paragraph",
+  "Set when the order was placed.",
+  "end of paragraph",
+  "Guests",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Guests, 12, A table seats 8 at most., invalid",
+  "end of group",
+  "button, Increase, 1 control, disabled",
+  "end of group",
+  "alert",
+  "A table seats 8 at most.",
+  "end of alert",
+]
+`;
+
+exports[`what a screen reader says in every example > number-field-step 1`] = `
+[
+  "status",
+  "Seats",
+  "group",
+  "button, Decrease, 1 control, not disabled",
+  "group",
+  "Number field, Seats, 10, Sold in packs of 5, from 5 to 100.",
+  "end of group",
+  "button, Increase, 1 control, not disabled",
+  "end of group",
+  "paragraph",
+  "Sold in packs of 5, from 5 to 100.",
+  "end of paragraph",
 ]
 `;
 
@@ -5358,6 +7143,138 @@ exports[`what a screen reader says in every example > radio-group-read-only 1`] 
 ]
 `;
 
+exports[`what a screen reader says in every example > scroll-area-both 1`] = `
+[
+  "status",
+  "region, tokens.ts",
+  "01 export const token1 = "var(--color-gray-100)" // used by 3 components 02 export const token2 = "var(--color-gray-200)" // used by 4 components 03 export const token3 = "var(--color-gray-300)" // used by 5 components 04 export const token4 = "var(--color-gray-400)" // used by 6 components 05 export const token5 = "var(--color-gray-500)" // used by 7 components 06 export const token6 = "var(--color-gray-600)" // used by 8 components 07 export const token7 = "var(--color-gray-700)" // used by 9 components 08 export const token8 = "var(--color-gray-800)" // used by 10 components 09 export const token9 = "var(--color-gray-900)" // used by 11 components 10 export const token10 = "var(--color-gray-100)" // used by 12 components 11 export const token11 = "var(--color-gray-200)" // used by 13 components 12 export const token12 = "var(--color-gray-300)" // used by 14 components 13 export const token13 = "var(--color-gray-400)" // used by 15 components 14 export const token14 = "var(--color-gray-500)" // used by 16 components 15 export const token15 = "var(--color-gray-600)" // used by 17 components 16 export const token16 = "var(--color-gray-700)" // used by 18 components 17 export const token17 = "var(--color-gray-800)" // used by 19 components 18 export const token18 = "var(--color-gray-900)" // used by 20 components 19 export const token19 = "var(--color-gray-100)" // used by 21 components 20 export const token20 = "var(--color-gray-200)" // used by 22 components 21 export const token21 = "var(--color-gray-300)" // used by 23 components 22 export const token22 = "var(--color-gray-400)" // used by 24 components 23 export const token23 = "var(--color-gray-500)" // used by 25 components 24 export const token24 = "var(--color-gray-600)" // used by 26 components",
+  "end of region, tokens.ts",
+]
+`;
+
+exports[`what a screen reader says in every example > scroll-area-demo 1`] = `
+[
+  "status",
+  "region, Versions",
+  "heading, Versions, level 3",
+  "v1.2.0-beta.40",
+  "v1.2.0-beta.39",
+  "v1.2.0-beta.38",
+  "v1.2.0-beta.37",
+  "v1.2.0-beta.36",
+  "v1.2.0-beta.35",
+  "v1.2.0-beta.34",
+  "v1.2.0-beta.33",
+  "v1.2.0-beta.32",
+  "v1.2.0-beta.31",
+  "v1.2.0-beta.30",
+  "v1.2.0-beta.29",
+  "v1.2.0-beta.28",
+  "v1.2.0-beta.27",
+  "v1.2.0-beta.26",
+  "v1.2.0-beta.25",
+  "v1.2.0-beta.24",
+  "v1.2.0-beta.23",
+  "v1.2.0-beta.22",
+  "v1.2.0-beta.21",
+  "v1.2.0-beta.20",
+  "v1.2.0-beta.19",
+  "v1.2.0-beta.18",
+  "v1.2.0-beta.17",
+  "v1.2.0-beta.16",
+  "v1.2.0-beta.15",
+  "v1.2.0-beta.14",
+  "v1.2.0-beta.13",
+  "v1.2.0-beta.12",
+  "v1.2.0-beta.11",
+  "v1.2.0-beta.10",
+  "v1.2.0-beta.9",
+  "v1.2.0-beta.8",
+  "v1.2.0-beta.7",
+  "v1.2.0-beta.6",
+  "v1.2.0-beta.5",
+  "v1.2.0-beta.4",
+  "v1.2.0-beta.3",
+  "v1.2.0-beta.2",
+  "v1.2.0-beta.1",
+  "end of region, Versions",
+]
+`;
+
+exports[`what a screen reader says in every example > scroll-area-fade 1`] = `
+[
+  "status",
+  "region, About design systems",
+  "paragraph",
+  "A design system is a set of decisions made once, so nobody makes them again on every screen.",
+  "end of paragraph",
+  "paragraph",
+  "Tokens come first: color, type, space and radius, each with a name that says what it is for.",
+  "end of paragraph",
+  "paragraph",
+  "Components come next. Each one settles how a control looks, how it moves and what a screen reader says.",
+  "end of paragraph",
+  "paragraph",
+  "Then come the rules that hold between components: one focus outline, one disabled state, one set of sizes.",
+  "end of paragraph",
+  "paragraph",
+  "The last part is the one people skip: writing down why, so the next person does not undo it by accident.",
+  "end of paragraph",
+  "paragraph",
+  "None of it is finished. A system that stops changing stops matching the product it serves.",
+  "end of paragraph",
+  "end of region, About design systems",
+]
+`;
+
+exports[`what a screen reader says in every example > scroll-area-horizontal 1`] = `
+[
+  "status",
+  "region, Talks",
+  "list",
+  "listitem, level 1, position 1, set size 5",
+  "Opening talk",
+  "Ada Lovelace",
+  "end of listitem, level 1, position 1, set size 5",
+  "listitem, level 1, position 2, set size 5",
+  "Tokens that last",
+  "Grace Hopper",
+  "end of listitem, level 1, position 2, set size 5",
+  "listitem, level 1, position 3, set size 5",
+  "Focus, traced",
+  "Margaret Hamilton",
+  "end of listitem, level 1, position 3, set size 5",
+  "listitem, level 1, position 4, set size 5",
+  "Small components",
+  "Alan Kay",
+  "end of listitem, level 1, position 4, set size 5",
+  "listitem, level 1, position 5, set size 5",
+  "Closing panel",
+  "The team",
+  "end of listitem, level 1, position 5, set size 5",
+  "end of list",
+  "end of region, Talks",
+]
+`;
+
+exports[`what a screen reader says in every example > scroll-area-rtl 1`] = `
+[
+  "status",
+  "region, الفرق",
+  "التصميم",
+  "الهندسة",
+  "البحث",
+  "التسويق",
+  "المبيعات",
+  "الدعم",
+  "المالية",
+  "الشؤون القانونية",
+  "العمليات",
+  "المنتج",
+  "end of region, الفرق",
+]
+`;
+
 exports[`what a screen reader says in every example > segmented-control-demo 1`] = `
 [
   "status",
@@ -5646,6 +7563,177 @@ exports[`what a screen reader says in every example > select-variants 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > separator-demo 1`] = `
+[
+  "status",
+  "YolkUI",
+  "Components you copy into your project and own.",
+  "separator, orientated horizontally, max value 100, min value 0",
+  "Built on Base UI and Tailwind CSS v4.",
+]
+`;
+
+exports[`what a screen reader says in every example > separator-list 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Plan",
+  "Team",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Seats",
+  "12 of 20",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Renews",
+  "March 1, 2027",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+]
+`;
+
+exports[`what a screen reader says in every example > separator-menu 1`] = `
+[
+  "status",
+  "Settings",
+  "Manage preferences",
+  "separator, orientated vertically, max value 100, min value 0",
+  "Account",
+  "Profile and security",
+  "separator, orientated vertically, max value 100, min value 0",
+  "Help",
+  "Support and docs",
+]
+`;
+
+exports[`what a screen reader says in every example > separator-rtl 1`] = `
+[
+  "status",
+  "حسابك",
+  "separator, orientated horizontally, max value 100, min value 0",
+  "الإعدادات",
+  "separator, orientated vertically, max value 100, min value 0",
+  "الفواتير",
+  "separator, orientated vertically, max value 100, min value 0",
+  "المساعدة",
+]
+`;
+
+exports[`what a screen reader says in every example > separator-vertical 1`] = `
+[
+  "status",
+  "Blog",
+  "separator, orientated vertically, max value 100, min value 0",
+  "Docs",
+  "separator, orientated vertically, max value 100, min value 0",
+  "Source",
+]
+`;
+
+exports[`what a screen reader says in every example > sheet-demo 1`] = `
+[
+  "status",
+  "button, Edit profile, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > sheet-no-close-button 1`] = `
+[
+  "status",
+  "button, Review terms, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > sheet-rtl 1`] = `
+[
+  "status",
+  "button, تعديل الملف الشخصي, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > sheet-scroll 1`] = `
+[
+  "status",
+  "button, Activity, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > sheet-side 1`] = `
+[
+  "status",
+  "button, Top, not disabled, not expanded, has popup dialog",
+  "button, Right, not disabled, not expanded, has popup dialog",
+  "button, Bottom, not disabled, not expanded, has popup dialog",
+  "button, Left, not disabled, not expanded, has popup dialog",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-card 1`] = `
+[
+  "status",
+  "busy",
+  "Loading project",
+  "end, busy",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-demo 1`] = `
+[
+  "status",
+  "busy",
+  "Loading profile",
+  "end, busy",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-form 1`] = `
+[
+  "status",
+  "busy",
+  "Loading form",
+  "end, busy",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-loaded 1`] = `
+[
+  "status",
+  "busy",
+  "status",
+  "Loading profile",
+  "end of status",
+  "button, Show the content, not disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-rtl 1`] = `
+[
+  "status",
+  "busy",
+  "جارٍ تحميل الملف الشخصي",
+  "end, busy",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-table 1`] = `
+[
+  "status",
+  "busy",
+  "Loading invoices",
+  "end, busy",
+]
+`;
+
+exports[`what a screen reader says in every example > skeleton-text 1`] = `
+[
+  "status",
+  "busy",
+  "Loading article",
+  "end, busy",
+]
+`;
+
 exports[`what a screen reader says in every example > slider-demo 1`] = `
 [
   "status",
@@ -5754,6 +7842,76 @@ exports[`what a screen reader says in every example > slider-vertical 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > spinner-alone 1`] = `
+[
+  "status",
+  "status, Loading comments",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-badge 1`] = `
+[
+  "status",
+  "Syncing",
+  "Deploying",
+  "Retrying",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-button 1`] = `
+[
+  "status",
+  "button, Save changes, not disabled",
+  "button, Refresh, busy, disabled",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-color 1`] = `
+[
+  "status",
+  "status, Loading",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-demo 1`] = `
+[
+  "status",
+  "status",
+  "Processing payment…",
+  "end of status",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-input-group 1`] = `
+[
+  "status",
+  "Username",
+  "group",
+  "textbox, Username, maya.chen, Letters, numbers and dots.",
+  "status, Checking the username",
+  "end of group",
+  "paragraph",
+  "Letters, numbers and dots.",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-rtl 1`] = `
+[
+  "status",
+  "status",
+  "جارٍ معالجة الدفع…",
+  "end of status",
+]
+`;
+
+exports[`what a screen reader says in every example > spinner-size 1`] = `
+[
+  "status",
+  "status, Loading",
+]
+`;
+
 exports[`what a screen reader says in every example > switch-controlled 1`] = `
 [
   "status",
@@ -5833,6 +7991,302 @@ exports[`what a screen reader says in every example > switch-sizes 1`] = `
   "Wi-Fi",
   "switch, Bluetooth, checked",
   "Bluetooth",
+]
+`;
+
+exports[`what a screen reader says in every example > table-actions 1`] = `
+[
+  "status",
+  "table, Products",
+  "rowgroup",
+  "row, Product Price Actions",
+  "columnheader, Product",
+  "columnheader, Price",
+  "columnheader, Actions",
+  "Actions",
+  "end of columnheader, Actions",
+  "end of row, Product Price Actions",
+  "end of rowgroup",
+  "rowgroup",
+  "row, Wireless mouse $29.99",
+  "cell, Wireless mouse",
+  "cell, $29.99",
+  "cell",
+  "button, Actions for Wireless mouse, not disabled, not expanded, has popup menu",
+  "end of cell",
+  "end of row, Wireless mouse $29.99",
+  "row, Mechanical keyboard $129.99",
+  "cell, Mechanical keyboard",
+  "cell, $129.99",
+  "cell",
+  "button, Actions for Mechanical keyboard, not disabled, not expanded, has popup menu",
+  "end of cell",
+  "end of row, Mechanical keyboard $129.99",
+  "row, USB-C hub $49.99",
+  "cell, USB-C hub",
+  "cell, $49.99",
+  "cell",
+  "button, Actions for USB-C hub, not disabled, not expanded, has popup menu",
+  "end of cell",
+  "end of row, USB-C hub $49.99",
+  "end of rowgroup",
+  "end of table, Products",
+]
+`;
+
+exports[`what a screen reader says in every example > table-demo 1`] = `
+[
+  "status",
+  "table, Your invoices from this year.",
+  "caption, Your invoices from this year.",
+  "rowgroup",
+  "row, Invoice Status Method Amount",
+  "columnheader, Invoice",
+  "columnheader, Status",
+  "columnheader, Method",
+  "columnheader, Amount",
+  "end of row, Invoice Status Method Amount",
+  "end of rowgroup",
+  "rowgroup",
+  "row, INV-001 Paid Card $250.00",
+  "cell, INV-001",
+  "cell, Paid",
+  "Paid",
+  "end of cell, Paid",
+  "cell, Card",
+  "cell, $250.00",
+  "end of row, INV-001 Paid Card $250.00",
+  "row, INV-002 Pending Bank transfer $150.00",
+  "cell, INV-002",
+  "cell, Pending",
+  "Pending",
+  "end of cell, Pending",
+  "cell, Bank transfer",
+  "cell, $150.00",
+  "end of row, INV-002 Pending Bank transfer $150.00",
+  "row, INV-003 Unpaid Card $350.00",
+  "cell, INV-003",
+  "cell, Unpaid",
+  "Unpaid",
+  "end of cell, Unpaid",
+  "cell, Card",
+  "cell, $350.00",
+  "end of row, INV-003 Unpaid Card $350.00",
+  "row, INV-004 Paid PayPal $450.00",
+  "cell, INV-004",
+  "cell, Paid",
+  "Paid",
+  "end of cell, Paid",
+  "cell, PayPal",
+  "cell, $450.00",
+  "end of row, INV-004 Paid PayPal $450.00",
+  "end of rowgroup",
+  "end of table, Your invoices from this year.",
+]
+`;
+
+exports[`what a screen reader says in every example > table-footer 1`] = `
+[
+  "status",
+  "table, Invoice lines",
+  "rowgroup",
+  "row, Item Quantity Amount",
+  "columnheader, Item",
+  "columnheader, Quantity",
+  "columnheader, Amount",
+  "end of row, Item Quantity Amount",
+  "end of rowgroup",
+  "rowgroup",
+  "row, Team plan 12 $240.00",
+  "cell, Team plan",
+  "cell, 12",
+  "cell, $240.00",
+  "end of row, Team plan 12 $240.00",
+  "row, Extra storage 1 $20.00",
+  "cell, Extra storage",
+  "cell, 1",
+  "cell, $20.00",
+  "end of row, Extra storage 1 $20.00",
+  "row, Priority support 1 $50.00",
+  "cell, Priority support",
+  "cell, 1",
+  "cell, $50.00",
+  "end of row, Priority support 1 $50.00",
+  "end of rowgroup",
+  "rowgroup",
+  "row, Total $310.00",
+  "cell, Total, column span 2",
+  "cell, $310.00",
+  "end of row, Total $310.00",
+  "end of rowgroup",
+  "end of table, Invoice lines",
+]
+`;
+
+exports[`what a screen reader says in every example > table-rtl 1`] = `
+[
+  "status",
+  "table, فاتورة هذا الشهر.",
+  "caption, فاتورة هذا الشهر.",
+  "rowgroup",
+  "row, البند المبلغ",
+  "columnheader, البند",
+  "columnheader, المبلغ",
+  "end of row, البند المبلغ",
+  "end of rowgroup",
+  "rowgroup",
+  "row, خطة الفريق ٢٤٠ دولارًا",
+  "cell, خطة الفريق",
+  "cell, ٢٤٠ دولارًا",
+  "end of row, خطة الفريق ٢٤٠ دولارًا",
+  "row, مساحة تخزين إضافية ٢٠ دولارًا",
+  "cell, مساحة تخزين إضافية",
+  "cell, ٢٠ دولارًا",
+  "end of row, مساحة تخزين إضافية ٢٠ دولارًا",
+  "row, دعم ذو أولوية ٥٠ دولارًا",
+  "cell, دعم ذو أولوية",
+  "cell, ٥٠ دولارًا",
+  "end of row, دعم ذو أولوية ٥٠ دولارًا",
+  "end of rowgroup",
+  "end of table, فاتورة هذا الشهر.",
+]
+`;
+
+exports[`what a screen reader says in every example > table-scroll 1`] = `
+[
+  "status",
+  "table, Servers and their load.",
+  "caption, Servers and their load.",
+  "rowgroup",
+  "row, Server Region CPU Memory Disk Uptime",
+  "columnheader, Server",
+  "columnheader, Region",
+  "columnheader, CPU",
+  "columnheader, Memory",
+  "columnheader, Disk",
+  "columnheader, Uptime",
+  "end of row, Server Region CPU Memory Disk Uptime",
+  "end of rowgroup",
+  "rowgroup",
+  "row, api-east-1 US East (Virginia) 42% 6.1 of 16 GB 120 of 500 GB 41 days",
+  "cell, api-east-1",
+  "cell, US East (Virginia)",
+  "cell, 42%",
+  "cell, 6.1 of 16 GB",
+  "cell, 120 of 500 GB",
+  "cell, 41 days",
+  "end of row, api-east-1 US East (Virginia) 42% 6.1 of 16 GB 120 of 500 GB 41 days",
+  "row, api-west-2 US West (Oregon) 18% 3.4 of 16 GB 96 of 500 GB 12 days",
+  "cell, api-west-2",
+  "cell, US West (Oregon)",
+  "cell, 18%",
+  "cell, 3.4 of 16 GB",
+  "cell, 96 of 500 GB",
+  "cell, 12 days",
+  "end of row, api-west-2 US West (Oregon) 18% 3.4 of 16 GB 96 of 500 GB 12 days",
+  "row, worker-eu-1 Europe (Frankfurt) 77% 13.2 of 16 GB 310 of 500 GB 88 days",
+  "cell, worker-eu-1",
+  "cell, Europe (Frankfurt)",
+  "cell, 77%",
+  "cell, 13.2 of 16 GB",
+  "cell, 310 of 500 GB",
+  "cell, 88 days",
+  "end of row, worker-eu-1 Europe (Frankfurt) 77% 13.2 of 16 GB 310 of 500 GB 88 days",
+  "end of rowgroup",
+  "end of table, Servers and their load.",
+]
+`;
+
+exports[`what a screen reader says in every example > table-selection 1`] = `
+[
+  "status",
+  "table, Files",
+  "rowgroup",
+  "row, Select every file Name Changed Size",
+  "columnheader, Select every file",
+  "checkbox, Select every file, partially checked",
+  "end of columnheader, Select every file",
+  "columnheader, Name",
+  "columnheader, Changed",
+  "columnheader, Size",
+  "end of row, Select every file Name Changed Size",
+  "end of rowgroup",
+  "rowgroup",
+  "row, Select brand-guidelines.pdf brand-guidelines.pdf March 3 2.4 MB, not selected",
+  "cell, Select brand-guidelines.pdf",
+  "checkbox, Select brand-guidelines.pdf, not checked",
+  "end of cell, Select brand-guidelines.pdf",
+  "cell, brand-guidelines.pdf",
+  "cell, March 3",
+  "cell, 2.4 MB",
+  "end of row, Select brand-guidelines.pdf brand-guidelines.pdf March 3 2.4 MB, not selected",
+  "row, Select homepage.fig homepage.fig March 9 18 MB, selected",
+  "cell, Select homepage.fig",
+  "checkbox, Select homepage.fig, checked",
+  "end of cell, Select homepage.fig",
+  "cell, homepage.fig",
+  "cell, March 9",
+  "cell, 18 MB",
+  "end of row, Select homepage.fig homepage.fig March 9 18 MB, selected",
+  "row, Select launch-plan.docx launch-plan.docx March 12 86 KB, not selected",
+  "cell, Select launch-plan.docx",
+  "checkbox, Select launch-plan.docx, not checked",
+  "end of cell, Select launch-plan.docx",
+  "cell, launch-plan.docx",
+  "cell, March 12",
+  "cell, 86 KB",
+  "end of row, Select launch-plan.docx launch-plan.docx March 12 86 KB, not selected",
+  "end of rowgroup",
+  "end of table, Files",
+  "status",
+  "1",
+  "of",
+  "3",
+  "files selected.",
+  "end of status",
+]
+`;
+
+exports[`what a screen reader says in every example > table-sort 1`] = `
+[
+  "status",
+  "table, Team members",
+  "rowgroup",
+  "row, Name Role Projects",
+  "columnheader, Name, sorted in ascending order",
+  "button, Name, not disabled",
+  "end of columnheader, Name, sorted in ascending order",
+  "columnheader, Role",
+  "button, Role, not disabled",
+  "end of columnheader, Role",
+  "columnheader, Projects",
+  "button, Projects, not disabled",
+  "end of columnheader, Projects",
+  "end of row, Name Role Projects",
+  "end of rowgroup",
+  "rowgroup",
+  "row, Ada Lovelace Owner 12",
+  "cell, Ada Lovelace",
+  "cell, Owner",
+  "cell, 12",
+  "end of row, Ada Lovelace Owner 12",
+  "row, Alan Kay Viewer 3",
+  "cell, Alan Kay",
+  "cell, Viewer",
+  "cell, 3",
+  "end of row, Alan Kay Viewer 3",
+  "row, Grace Hopper Editor 7",
+  "cell, Grace Hopper",
+  "cell, Editor",
+  "cell, 7",
+  "end of row, Grace Hopper Editor 7",
+  "row, Margaret Hamilton Editor 9",
+  "cell, Margaret Hamilton",
+  "cell, Editor",
+  "cell, 9",
+  "end of row, Margaret Hamilton Editor 9",
+  "end of rowgroup",
+  "end of table, Team members",
 ]
 `;
 

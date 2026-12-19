@@ -37,6 +37,29 @@ const components: Record<string, Coverage> = {
       navLayout: "react-day-picker's arrow placement; the default is ours, after is mirrored (tested)",
     },
   },
+  "date-picker": {
+    parts: [],
+    own: ["value", "defaultValue", "onValueChange", "open", "defaultOpen", "onOpenChange", "closeOnSelect", "calendar", "messages", "granularity", "min", "max", "unavailable", "locale", "disabled", "readOnly", "required", "name", "size", "shape", "startName", "endName", "minDays", "maxDays", "clearable", "presets", "error"],
+    skip: {
+      error: "a problem only the app can find (nights already taken), with nothing to trigger it in an example; named in the API table (tested)",
+      open: "wiring for code: the calendar held open from outside; named in the Controlled text (tested)",
+      defaultOpen: "a calendar open as the page loads would cover the example beside it; named in the API table (tested through open)",
+      onOpenChange: "the same as open",
+      closeOnSelect: "a calendar that stays open after a pick, for a page that confirms with its own button; named in the Controlled text (tested)",
+    },
+  },
+  "date-input": {
+    parts: [],
+    own: ["value", "defaultValue", "onValueChange", "granularity", "hourCycle", "min", "max", "unavailable", "locale", "disabled", "readOnly", "required", "name", "form", "messages", "size", "shape", "trailing", "error", "onProblemChange", "nested"],
+    skip: {
+      trailing: "the slot Date Picker fills with its calendar button; a page uses Date Picker (tested there)",
+      error: "shown on Date Picker's page, where a range sets it; here it is wiring for code (tested)",
+      onProblemChange: "wiring for code that draws two dates as one field, as DateRangePicker does (tested there)",
+      nested: "the same: a second date inside another's trailing, as DateRangePicker's end (tested there)",
+      form: "wiring for code: the id of a form elsewhere on the page; named in the API table",
+      messages: "words to translate (two errors and a reader's word for an empty part), nothing to see in English; named in the API table (tested)",
+    },
+  },
   progress: {
     parts: ["Root", "Value", "Label", "Track", "Indicator"],
     own: ["tone"],
@@ -391,7 +414,7 @@ const components: Record<string, Coverage> = {
       openOnHover: "a popup that opens on hover is a hover card, its own pattern; a popover opens on a click",
       delay: "the same as openOnHover",
       closeDelay: "the same as openOnHover",
-      initialFocus: "the date picker on the Calendar page sets it (focus on the picked day)",
+      initialFocus: "Date Picker sets it, so focus starts on the picked day (tested there)",
       finalFocus: "focus returns to the trigger, as the dialog pattern wants",
       children: "every example has children; not a feature to show",
       nativeButton: "only for a render that is not a button; ours always is",
