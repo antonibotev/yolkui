@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Code, Contrast, Keyboard, Languages, Package, Palette } from "lucide-react"
-import { BaseUIMark, iconProps, PaperIcon, ReactMark, TailwindMark } from "@/components/docs/icons"
+import { BaseUIMark, ElyxIcon, iconProps, PaperIcon, ReactMark, TailwindMark } from "@/components/docs/icons"
 import { JsonLd } from "@/components/docs/json-ld"
 import { LandingBoard } from "@/components/docs/landing-board"
 import { pageBackground, siteTokens } from "@/components/docs/page-background"
@@ -53,6 +53,7 @@ const madeWith = [
   { name: "React", Mark: ReactMark },
   { name: "Base UI", Mark: BaseUIMark },
   { name: "Paper", Mark: PaperIcon },
+  { name: "Elyx", Mark: ElyxIcon },
 ]
 
 /** A section's small mono label and its heading, as the sidebar's group titles and a page title. */

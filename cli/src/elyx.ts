@@ -56,7 +56,100 @@ input[type="range"] {
 }
 [data-slot="slider"][data-orientation="horizontal"] > :is([data-slot="slider-control"], [data-slot="slider-marks"]) {
   grid-column: 1 / -1;
-}`
+}
+
+/* A table cell's text sat in the middle of its cell whatever its text-align, short
+   of end. As flex boxes the cells start their text, and text-end still ends it.
+   Calendar's weekdays keep their centred names. */
+[data-slot="table"] :is(th, td) {
+  display: flex;
+  align-items: center;
+}
+[data-slot="table"] :is(th, td).text-end {
+  justify-content: flex-end;
+}
+[data-slot="table"] :is(th, td).text-center {
+  justify-content: center;
+}
+
+/* Elyx ignores caption-side, so the caption sat above the table. */
+[data-slot="table"]:has(> caption) {
+  position: relative;
+  margin-bottom: 2.25rem;
+}
+[data-slot="table"] > caption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+/* A label too long for its Badge was cut at both ends, and Elyx draws no
+   ellipsis. Started at the badge's start, it is cut at the end. A badge given a
+   max width of its own (so not max-w-full) lays an ellipsis over the cut, in its
+   own fill and with the end of its ring. Counts stay centred. */
+[data-slot="badge"]:not(.min-w-5) {
+  justify-content: flex-start;
+}
+[data-slot="badge"] > .truncate {
+  display: block;
+}
+[data-slot="badge"]:not([class*="max-w-full"]) {
+  position: relative;
+}
+[data-slot="badge"]:not([class*="max-w-full"])::after {
+  content: "…";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 2px 8px;
+  border-radius: 0 6px 6px 0;
+  background: inherit;
+  --edge: color-mix(in oklab, var(--tone-subtle-foreground) 7%, transparent);
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge);
+}
+
+/* Tabs place their sliding indicator by measuring the selected tab, and Elyx
+   measures nothing, so it came out wider than the tab. The selected tab wears the
+   same surface itself. */
+[data-slot="tabs-indicator"] {
+  display: none;
+}
+[data-slot="tabs-list"]:not([data-variant="line"]) > [data-slot="tabs-trigger"][data-active] {
+  background-color: var(--color-segment-indicator);
+  box-shadow: var(--shadow-soft);
+}
+[data-slot="tabs-list"][data-variant="line"] > [data-slot="tabs-trigger"][data-active] {
+  box-shadow: inset 0 -1px 0 var(--color-foreground);
+}
+
+/* A Button Group separator before a field overlaps the field's first pixel and
+   draws above it with z-index. Elyx paints in document order, so the field hid it
+   (Number Field's line between minus and the value). Beside the field instead. */
+[data-slot="button-group-separator"]:has(+ :is([data-slot="input"], [data-slot="input-group"])) {
+  margin-inline-end: 0;
+}
+
+/* Calendar's months sit in a row from md up. In that row a month's w-full came out
+   as no width, and the arrows fell onto the month's name. A month is seven days wide. */
+[data-slot="calendar"] .md\\:flex-row > .w-full {
+  width: calc(var(--cell-size) * 7);
+}
+
+/* Each Date Input part is an input laid over invisible copies of its widest text.
+   Elyx placed the absolute input after the copies instead of over them, so every
+   placeholder sat one part to the right. In the copies' grid cell, at no width of
+   its own, the input covers them as in a browser. */
+span.inline-grid > [data-slot="date-input-segment"] {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  width: 0;
+  min-width: 100%;
+}
+`
 
 /** The fonts a Next app loads through next/font/google: its CSS variable and family. */
 export function nextFonts(cwd: string): Record<string, string> {

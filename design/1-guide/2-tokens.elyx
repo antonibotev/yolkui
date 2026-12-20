@@ -1,0 +1,160 @@
+// Written by scripts/elyx-foundations.ts from the guide topics. Run npm run elyx:foundations after a topic changes.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "elyx/guide.tsx" as guide
+
+tokens = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Tokens", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "How the tokens fit together: where a value comes from, how a name reads, and where each group lives. The values themselves sit on the foundation boards. This page is the map, so you know which token to reach for.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = frame {
+      width: 1280px,
+      layout: {direction: .row, item-gap: 16px, align-items: .center},
+      children: [name, fact],
+
+      name = text { contents: "Map", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+      fact = text { contents: "5 topics", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+    }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [threeLayers, namesInElyxAndInCode, suffixes, whereEachGroupLives, changingATheme],
+
+      threeLayers = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Three layers", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "A Tailwind primitive holds the color. A semantic token names its job and points to the primitive. Tailwind turns the semantic token into a utility class, and the components use only those classes.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.LayersSample {}
+        }
+      }
+      namesInElyxAndInCode = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Names in Elyx and in code", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "In code a token has one name, and the dark theme gives it a second value. Elyx does the same: design/tokens/colors.elyx holds the light values and colors-dark.elyx the dark ones, under the same names. A board reads --primary as colors.colors.primary.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.NamesSample {}
+        }
+      }
+      suffixes = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Suffixes", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "A fill comes as a family. The base name is the fill at rest. -foreground is the text on it, -hover and -active are the pointer states, -subtle is the quiet version for badges and alerts, and -separator splits two buttons in a group.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.SuffixesSample {}
+        }
+      }
+      whereEachGroupLives = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Where each group lives", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Every group has a board in design/2-foundations with its values. Start there when you need a number or a color.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.GroupsSample {}
+        }
+      }
+      changingATheme = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Changing a theme", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "A project changes the semantic tokens, never the components. --radius sets every corner at once, and each color token takes one line for light and one for dark. The names match shadcn/ui, so a theme from there pastes in.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.ThemeCodeSample {}
+        }
+      }
+    }
+  }
+}

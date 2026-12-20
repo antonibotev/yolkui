@@ -9,7 +9,7 @@ import { Button, ButtonLink } from "@/components/ui/button"
 import { DocsSidebarNav, DocsTopNav } from "@/components/docs/docs-nav-links"
 import { DocsSearch, SearchField, SearchIconButton } from "@/components/docs/docs-search"
 import { GITHUB_URL, PAPER_OPEN, PAPER_URL } from "@/lib/docs-nav"
-import { GitHubIcon, iconProps, PaperIcon } from "@/components/docs/icons"
+import { ElyxIcon, GitHubIcon, iconProps, PaperIcon } from "@/components/docs/icons"
 import { ThemeButton, ThemeSwitch } from "@/components/docs/theme-button"
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { authorPhoto } from "@/components/docs/author-photo"
@@ -89,6 +89,15 @@ function PaperLink() {
   )
 }
 
+/** The page that sets up Elyx, the design editor that draws YolkUI's components. */
+function ElyxLink() {
+  return (
+    <ButtonLink href="/docs/elyx" variant="ghost" size="icon-sm" shape="pill" aria-label="YolkUI in Elyx">
+      <ElyxIcon />
+    </ButtonLink>
+  )
+}
+
 // Phone and tablet bar buttons: a 24px icon (Lucide's own 2px line at 24) in a 48px
 // target, the size a thumb needs. Important, as Button sizes its own icons.
 const touchIcon = "size-12 [&_svg]:size-6! [&_svg]:[stroke-width:2]!"
@@ -141,7 +150,7 @@ export function SiteHeader() {
         <div className={styles.blur4} />
         <div className={styles.tint} />
       </div>
-      {/* lg and up: logo, links, search, GitHub, Paper, the author, theme. */}
+      {/* lg and up: logo, links, search, GitHub, Paper, Elyx, the author, theme. */}
       <div className="hidden h-16 items-center justify-between px-6 lg:flex">
         <div className="flex items-center gap-6">
           <Wordmark />
@@ -151,6 +160,7 @@ export function SiteHeader() {
           <SearchField />
           <GitHubLink />
           <PaperLink />
+          <ElyxLink />
           <AuthorLink />
           <ThemeSwitch />
         </div>

@@ -33,6 +33,7 @@ const columns = [
       { title: "Accessibility", href: "/docs/accessibility" },
       { title: "Playground", href: "/playground" },
       { title: "Paper", href: PAPER_URL },
+      { title: "Elyx", href: "/docs/elyx" },
       { title: "llms.txt", href: "/llms.txt" },
     ],
   },

@@ -3,8 +3,8 @@ use "elyx/fonts/InterVariable.ttf"
 use "app/fonts/PaperMono-Variable.woff2"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
-import "design/foundations/checker.svg" as checker
-import "design/foundations/checker-dark.svg" as checkerDark
+import "design/2-foundations/checker.svg" as checker
+import "design/2-foundations/checker-dark.svg" as checkerDark
 
 palette = frame {
   left: 0px,

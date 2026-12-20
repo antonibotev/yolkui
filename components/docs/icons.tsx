@@ -1,4 +1,5 @@
 import type { LucideProps } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 /**
  * Site icons are Lucide's at 16 with a 1.5px line (2.25 on its 24 grid), as every
@@ -40,6 +41,22 @@ export function PaperIcon(props: React.SVGProps<SVGSVGElement>) {
     <svg viewBox="-1.5 -1.5 24 24" width={16} height={16} fill="currentColor" aria-hidden {...props}>
       <path d="M3 0H21V13H13V3H3ZM0 3H3V13H13V21H0Z" />
     </svg>
+  )
+}
+
+/**
+ * Elyx's mark, the icon on elyx.design. Its halftone dots make it a long path, so it
+ * loads as a file and paints through a mask in the text color, as the icons beside it.
+ * The mask fills 7/8 of the box, as Paper's mark does, so the filled mark weighs
+ * about as much as the stroked icons. Square: a height alone sizes it.
+ */
+export function ElyxIcon({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      className={cn("block aspect-square size-4 shrink-0 bg-current [mask:url(/marks/elyx.svg)_center/87.5%_no-repeat]", className)}
+    />
   )
 }
 

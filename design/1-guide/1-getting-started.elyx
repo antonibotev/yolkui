@@ -1,0 +1,252 @@
+// Written by scripts/elyx-foundations.ts from the guide topics. Run npm run elyx:foundations after a topic changes.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "elyx/guide.tsx" as guide
+
+gettingStarted = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Getting started", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "YolkUI is a set of accessible React components on Base UI and Tailwind CSS v4. Elyx draws the real components from components/ui, so every board shows the code as it is. This page covers what you need before you start: how to get the code, how to read a board, the tokens, the two themes, the fonts and the icons.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = frame {
+      width: 1280px,
+      layout: {direction: .row, item-gap: 16px, align-items: .center},
+      children: [name, fact],
+
+      name = text { contents: "Guide", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+      fact = text { contents: "9 topics", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+    }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [about, getTheCode, usingComponents, readingABoard, tokens, lightAndDark, accessibility, fontsAndIcons, feedbackAndLicense],
+
+      about = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "About", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Each YolkUI component is a file you copy into your project and own. The code is the source of truth: a change starts there, then the boards follow.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.AboutSample {}
+        }
+      }
+      getTheCode = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Get the code", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Run init once, then add a component by name. The CLI copies its file into components/ui and installs what it needs. init --elyx sets up Elyx in your own project, so it draws your copies.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.CodeSample {}
+        }
+      }
+      usingComponents = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Using components", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Place a component from the Components window and set its props, such as variant, size and shape. Elyx reads them from the component's types. Don't draw over a component. If you need a look that no prop gives, ask for it on GitHub.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.PropsSample {}
+        }
+      }
+      readingABoard = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Reading a board", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Every component board runs in the same order: Parts, Variants, Sizes, Layout, Content, States, In context, On a phone. Each section holds an example from the component's docs page, drawn from its code.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.BoardSample {}
+        }
+      }
+      tokens = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Tokens", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Use a token for every color, size, radius and shadow, never a raw value. A semantic token such as --primary points to a Tailwind primitive such as --color-gray-900, so a theme changes in one place.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.TokenSample {}
+        }
+      }
+      lightAndDark = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Light and dark", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Every component board has a light and a dark frame, side by side. A token keeps one name in both. @with-context(appearance=dark) above a frame draws it with the dark values, as the dark theme does in code.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.ThemesSample {}
+        }
+      }
+      accessibility = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Accessibility", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Every color pair passes WCAG AA in both themes. Focus shows as a 2px outline at once. A disabled control stays focusable, so a Tooltip can say why. Color is never the only signal, and every layout works right to left.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.AccessibilitySample {}
+        }
+      }
+      fontsAndIcons = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Fonts and icons", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "Inter sets the text. Paper Mono sets code and token names, nothing else. The icons are Lucide's, with a 1.5px line at every size below 24px.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.FontsSample {}
+        }
+      }
+      feedbackAndLicense = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [words, panel],
+
+        words = frame {
+          width: 400px,
+          layout: {direction: .column, item-gap: 8px},
+          children: [name, body],
+
+          name = text { contents: "Feedback and license", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+          body = text { contents: "If a board and the code disagree, the code wins. Open an issue on GitHub or write to @Sinote on X. YolkUI is free under the MIT license.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+        }
+        panel = frame {
+          width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
+          layout: {direction: .row, align-items: .center, justify-content: .center},
+          children: [sample],
+
+          sample = frame : guide.FeedbackSample {}
+        }
+      }
+    }
+  }
+}

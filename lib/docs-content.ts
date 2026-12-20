@@ -5171,7 +5171,6 @@ export default function App({ children }) {
       text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.2 on 19 December 2026. Components draw as they do in a browser, in light and dark mode, an open Dialog, menu or Popover included, and Elyx reads props such as `variant` and `size` from their types. A few things still draw differently.",
       points: [
         "A Slider's thumb sits in the middle whatever its value. The thumb places itself by measuring the track, and Elyx measures nothing yet.",
-        "A long Badge label is cut at both ends instead of ending in an ellipsis.",
         "Text in Arabic, or in another script your font has no letters for, draws as boxes.",
         "An image from the `public` folder does not draw. Elyx draws an image that the file imports.",
       ],
@@ -5185,7 +5184,7 @@ export default function App({ children }) {
     {
       id: "build-the-css",
       title: "Build the CSS",
-      text: "The steps below are what `init --elyx` writes, for a project you set up by hand. Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The rules after the fonts fix what Elyx 1.0.2 still draws apart from a browser: a field's text ran past its edge, Slider showed its hidden input and squeezed its track beside the label, the last outline button in a Button Group lost its end edge, and a grid stretched a Button Group across the row. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
+      text: "The steps below are what `init --elyx` writes, for a project you set up by hand. Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The rules after the fonts fix what Elyx 1.0.2 still draws apart from a browser: a field's text ran past its edge, Slider showed its hidden input and squeezed its track beside the label, the last outline button in a Button Group lost its end edge, a grid stretched a Button Group across the row, a long Badge label lost its ellipsis, table cells centered their text and the caption sat above the table, the selected tab's surface came out too wide, Number Field lost a separator, Calendar's arrows fell onto the month's name, and Date Input's placeholders slid one part to the right. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
       shell: "npm install -D @tailwindcss/cli\nnpx @tailwindcss/cli -i elyx/elyx.css -o elyx/app.css",
       code: `/* elyx/elyx.css */
 @import "../app/globals.css";
@@ -5231,6 +5230,98 @@ input[type="range"] {
 }
 [data-slot="slider"][data-orientation="horizontal"] > :is([data-slot="slider-control"], [data-slot="slider-marks"]) {
   grid-column: 1 / -1;
+}
+
+/* A table cell's text sat in the middle of its cell whatever its text-align, short
+   of end. As flex boxes the cells start their text, and text-end still ends it.
+   Calendar's weekdays keep their centred names. */
+[data-slot="table"] :is(th, td) {
+  display: flex;
+  align-items: center;
+}
+[data-slot="table"] :is(th, td).text-end {
+  justify-content: flex-end;
+}
+[data-slot="table"] :is(th, td).text-center {
+  justify-content: center;
+}
+
+/* Elyx ignores caption-side, so the caption sat above the table. */
+[data-slot="table"]:has(> caption) {
+  position: relative;
+  margin-bottom: 2.25rem;
+}
+[data-slot="table"] > caption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+/* A label too long for its Badge was cut at both ends, and Elyx draws no
+   ellipsis. Started at the badge's start, it is cut at the end. A badge given a
+   max width of its own (so not max-w-full) lays an ellipsis over the cut, in its
+   own fill and with the end of its ring. Counts stay centred. */
+[data-slot="badge"]:not(.min-w-5) {
+  justify-content: flex-start;
+}
+[data-slot="badge"] > .truncate {
+  display: block;
+}
+[data-slot="badge"]:not([class*="max-w-full"]) {
+  position: relative;
+}
+[data-slot="badge"]:not([class*="max-w-full"])::after {
+  content: "…";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 2px 8px;
+  border-radius: 0 6px 6px 0;
+  background: inherit;
+  --edge: color-mix(in oklab, var(--tone-subtle-foreground) 7%, transparent);
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge);
+}
+
+/* Tabs place their sliding indicator by measuring the selected tab, and Elyx
+   measures nothing, so it came out wider than the tab. The selected tab wears the
+   same surface itself. */
+[data-slot="tabs-indicator"] {
+  display: none;
+}
+[data-slot="tabs-list"]:not([data-variant="line"]) > [data-slot="tabs-trigger"][data-active] {
+  background-color: var(--color-segment-indicator);
+  box-shadow: var(--shadow-soft);
+}
+[data-slot="tabs-list"][data-variant="line"] > [data-slot="tabs-trigger"][data-active] {
+  box-shadow: inset 0 -1px 0 var(--color-foreground);
+}
+
+/* A Button Group separator before a field overlaps the field's first pixel and
+   draws above it with z-index. Elyx paints in document order, so the field hid it
+   (Number Field's line between minus and the value). Beside the field instead. */
+[data-slot="button-group-separator"]:has(+ :is([data-slot="input"], [data-slot="input-group"])) {
+  margin-inline-end: 0;
+}
+
+/* Calendar's months sit in a row from md up. In that row a month's w-full came out
+   as no width, and the arrows fell onto the month's name. A month is seven days wide. */
+[data-slot="calendar"] .md\\:flex-row > .w-full {
+  width: calc(var(--cell-size) * 7);
+}
+
+/* Each Date Input part is an input laid over invisible copies of its widest text.
+   Elyx placed the absolute input after the copies instead of over them, so every
+   placeholder sat one part to the right. In the copies' grid cell, at no width of
+   its own, the input covers them as in a browser. */
+span.inline-grid > [data-slot="date-input-segment"] {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  width: 0;
+  min-width: 100%;
 }`,
     },
     {

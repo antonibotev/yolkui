@@ -1,24 +1,29 @@
 /**
  * Writes YolkUI's foundation boards for Elyx from the theme and the components:
  *
- *   design/foundations/colors.elyx      Tailwind's palette, every color token with its contrast, and
- *                                       every token on the row of the Tailwind color it uses
- *   design/foundations/typography.elyx  Tailwind's type scales, then the text roles components use
- *   design/foundations/spacing-radius.elyx  the spacing steps, then the radius steps and who uses each
- *   design/foundations/shadows.elyx     the shadow tokens, light and dark
- *   design/foundations/icons.elyx       every Lucide glyph a component draws, at every size
+ *   design/1-guide/1-getting-started.elyx      how to get the code and read a board
+ *   design/1-guide/2-tokens.elyx               how the tokens fit together
+ *   design/1-guide/3-changelog.elyx            what changed in the boards
+ *   design/2-foundations/1-colors.elyx         Tailwind's palette, every color token with its contrast,
+ *                                              and every token on the row of the Tailwind color it uses
+ *   design/2-foundations/2-typography.elyx     Tailwind's type scales, then the text roles components use
+ *   design/2-foundations/3-spacing-radius.elyx the spacing steps, then the radius steps and who uses each
+ *   design/2-foundations/4-shadows.elyx        the shadow tokens, light and dark
+ *   design/2-foundations/5-icons.elyx          every Lucide glyph a component draws, at every size
+ *
+ * The numbers keep the files in the order a reader needs them, since Elyx lists them by name.
  *
  *   npm run elyx:foundations
  *
  * tests/elyx.test.ts fails while a board is stale.
  */
-import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import { docsGroups } from "@/lib/docs-nav"
 import { camel, header, quote, roleText } from "./elyx-shared"
 import { type Color, colorNames, dark, elyxColor, inline, light, number, palette, px, resolve, round, splitArgs, type } from "./elyx-tokens"
 
-export const FOUNDATIONS_DIR = "design/foundations"
+export const FOUNDATIONS_DIR = "design/2-foundations"
 const PAD = 80
 const RUN = "npm run elyx:foundations after a token or a component's glyphs change"
 
@@ -602,10 +607,10 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
     return stack(family, "row", 8, ["name", ...STEPS.map((step) => `step${step}`)], [`width: 100%`], [name, ...swatches])
   })
   const list = stack("families", "column", 20, families, [`width: 100%`], rows)
-  foundationFiles["colors.elyx"] = [
+  foundationFiles["1-colors.elyx"] = [
     ...header("scripts/elyx-foundations.ts", "app/globals.css, Tailwind's theme.css and Button's resting text", RUN, [
-      `import "design/foundations/checker.svg" as checker`,
-      `import "design/foundations/checker-dark.svg" as checkerDark`,
+      `import "design/2-foundations/checker.svg" as checker`,
+      `import "design/2-foundations/checker-dark.svg" as checkerDark`,
     ]),
     "",
     board(
@@ -766,7 +771,7 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
     { left: WIDTH + BETWEEN },
   )
 
-  foundationFiles["typography.elyx"] = [...header("scripts/elyx-foundations.ts", "app/globals.css and Tailwind's theme.css", RUN), "", scales, "", roles, ""].join("\n")
+  foundationFiles["2-typography.elyx"] = [...header("scripts/elyx-foundations.ts", "app/globals.css and Tailwind's theme.css", RUN), "", scales, "", roles, ""].join("\n")
 }
 
 // Spacing and radius: Tailwind's spacing steps, then the radius steps as multiples of
@@ -869,7 +874,7 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
     [[`Scale|${steps.length + 1} steps · --radius = ${round(base, 2)}px`, radiusTable]],
     { left: WIDTH + BETWEEN },
   )
-  foundationFiles["spacing-radius.elyx"] = [
+  foundationFiles["3-spacing-radius.elyx"] = [
     ...header("scripts/elyx-foundations.ts", "app/globals.css and Tailwind's theme.css", RUN, [`import "design/tokens/radius.elyx" as radii`]),
     "",
     spacingBoard,
@@ -969,7 +974,7 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
       { left: isDark ? WIDTH + PAD : 0, dark: isDark },
     )
   }
-  foundationFiles["shadows.elyx"] = [...header("scripts/elyx-foundations.ts", "app/globals.css", RUN, [`import "design/tokens/radius.elyx" as radii`]), "", side(false), "", side(true), ""].join("\n")
+  foundationFiles["4-shadows.elyx"] = [...header("scripts/elyx-foundations.ts", "app/globals.css", RUN, [`import "design/tokens/radius.elyx" as radii`]), "", side(false), "", side(true), ""].join("\n")
 }
 
 // Icons: every Lucide glyph a component draws, at each size with the line YolkUI gives it.
@@ -1085,7 +1090,7 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
     cell("note", "Faded: more detail than this size can hold. Use the next size up.", "note"),
   ])
   const allSizes = stack("allSizes", "column", 0, ["table", "legend"], [`width: 100%`], [iconTable, legend])
-  foundationFiles["icons.elyx"] = [
+  foundationFiles["5-icons.elyx"] = [
     ...header("scripts/elyx-foundations.ts", "the glyphs in components/ui", RUN, [`import "elyx/glyph.tsx" as glyph`]),
     "",
     board(
@@ -1099,8 +1104,103 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
   ].join("\n")
 }
 
+// The guide boards: how to start, how the tokens fit together and what changed. Their words are
+// written here by hand; each sample beside a topic is a component in elyx/guide.tsx.
+
+export const GUIDE_DIR = "design/1-guide"
+export const guideFiles: Record<string, string> = {}
+{
+  const WIDTH = 1440
+  const GUIDE_RUN = "npm run elyx:foundations after a topic changes"
+  const topic = ([title, body, sample]: [string, string, string]) =>
+    stack(camel(title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")), "row", 48, ["words", "panel"], [TOP, `width: 100%`, `padding: [32px, 0px]`, `border: {color: colors.colors.border, width: 1px, sides: [.top]}`], [
+      stack("words", "column", 8, ["name", "body"], [`width: 400px`], [text("name", title, { size: 16, style: "Medium", width: 400 }), text("body", body, { size: 14, color: "muted-foreground", width: 400, extra: "line-height: 1.5" })]),
+      [
+        `panel = frame {`,
+        `  width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,`,
+        `  layout: {direction: .row, align-items: .center, justify-content: .center},`,
+        `  children: [sample],`,
+        ``,
+        `  sample = frame : guide.${sample} {}`,
+        `}`,
+      ].join("\n"),
+    ])
+  const topics = (rows: [string, string, string][]) => stack("topics", "column", 0, rows.map(([title]) => camel(title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""))), [`width: 100%`], rows.map(topic))
+  const file = (name: string, title: string, lead: string, label: string, body: string) =>
+    [...header("scripts/elyx-foundations.ts", "the guide topics", GUIDE_RUN, [`import "elyx/guide.tsx" as guide`]), "", board(name, title, lead, WIDTH, [[label, body]]), ""].join("\n")
+
+  const started: [string, string, string][] = [
+    ["About", "Each YolkUI component is a file you copy into your project and own. The code is the source of truth: a change starts there, then the boards follow.", "AboutSample"],
+    ["Get the code", "Run init once, then add a component by name. The CLI copies its file into components/ui and installs what it needs. init --elyx sets up Elyx in your own project, so it draws your copies.", "CodeSample"],
+    ["Using components", "Place a component from the Components window and set its props, such as variant, size and shape. Elyx reads them from the component's types. Don't draw over a component. If you need a look that no prop gives, ask for it on GitHub.", "PropsSample"],
+    ["Reading a board", "Every component board runs in the same order: Parts, Variants, Sizes, Layout, Content, States, In context, On a phone. Each section holds an example from the component's docs page, drawn from its code.", "BoardSample"],
+    ["Tokens", "Use a token for every color, size, radius and shadow, never a raw value. A semantic token such as --primary points to a Tailwind primitive such as --color-gray-900, so a theme changes in one place.", "TokenSample"],
+    ["Light and dark", "Every component board has a light and a dark frame, side by side. A token keeps one name in both. @with-context(appearance=dark) above a frame draws it with the dark values, as the dark theme does in code.", "ThemesSample"],
+    ["Accessibility", "Every color pair passes WCAG AA in both themes. Focus shows as a 2px outline at once. A disabled control stays focusable, so a Tooltip can say why. Color is never the only signal, and every layout works right to left.", "AccessibilitySample"],
+    ["Fonts and icons", "Inter sets the text. Paper Mono sets code and token names, nothing else. The icons are Lucide's, with a 1.5px line at every size below 24px.", "FontsSample"],
+    ["Feedback and license", "If a board and the code disagree, the code wins. Open an issue on GitHub or write to @Sinote on X. YolkUI is free under the MIT license.", "FeedbackSample"],
+  ]
+  guideFiles["1-getting-started.elyx"] = file(
+    "gettingStarted",
+    "Getting started",
+    "YolkUI is a set of accessible React components on Base UI and Tailwind CSS v4. Elyx draws the real components from components/ui, so every board shows the code as it is. This page covers what you need before you start: how to get the code, how to read a board, the tokens, the two themes, the fonts and the icons.",
+    `Guide|${started.length} topics`,
+    topics(started),
+  )
+
+  const map: [string, string, string][] = [
+    ["Three layers", "A Tailwind primitive holds the color. A semantic token names its job and points to the primitive. Tailwind turns the semantic token into a utility class, and the components use only those classes.", "LayersSample"],
+    ["Names in Elyx and in code", "In code a token has one name, and the dark theme gives it a second value. Elyx does the same: design/tokens/colors.elyx holds the light values and colors-dark.elyx the dark ones, under the same names. A board reads --primary as colors.colors.primary.", "NamesSample"],
+    ["Suffixes", "A fill comes as a family. The base name is the fill at rest. -foreground is the text on it, -hover and -active are the pointer states, -subtle is the quiet version for badges and alerts, and -separator splits two buttons in a group.", "SuffixesSample"],
+    ["Where each group lives", "Every group has a board in design/2-foundations with its values. Start there when you need a number or a color.", "GroupsSample"],
+    ["Changing a theme", "A project changes the semantic tokens, never the components. --radius sets every corner at once, and each color token takes one line for light and one for dark. The names match shadcn/ui, so a theme from there pastes in.", "ThemeCodeSample"],
+  ]
+  guideFiles["2-tokens.elyx"] = file(
+    "tokens",
+    "Tokens",
+    "How the tokens fit together: where a value comes from, how a name reads, and where each group lives. The values themselves sit on the foundation boards. This page is the map, so you know which token to reach for.",
+    `Map|${map.length} topics`,
+    topics(map),
+  )
+
+  const releases: [string, [string, string][]][] = [
+    ["2026-12-20", [
+      ["Foundations.", "Colors, Typography, Spacing and radius, Shadows and Icons, each with its values and where YolkUI uses them."],
+      ["Guide.", "Getting started, Tokens and this page."],
+      ["Sidebar.", "A new board, and its panel-left glyph on the Icons board."],
+    ]],
+    ["2026-12-19", [["Components.", "A board for every component, each drawn from its docs examples in light and dark."]]],
+    ["2026-12-18", [["Fixes.", "Calendar's arrows sit at each side of the month, a Button Group keeps its end edge, and links and headings look as they do in a browser."]]],
+    ["2026-12-17", [["First boards.", "The tokens, a board per component and one board with every component on it."]]],
+  ]
+  const entries = releases.map(([date, items]) =>
+    stack(`release${date.replace(/-/g, "")}`, "row", 48, ["date", "items"], [TOP, `width: 100%`, `padding: [32px, 0px]`, `border: {color: colors.colors.border, width: 1px, sides: [.top]}`], [
+      text("date", date, { size: 16, style: "Medium", width: 200 }),
+      stack("items", "column", 12, items.map((_, i) => `item${i + 1}`), [`width: 720px`], items.map(([name, words], i) =>
+        stack(`item${i + 1}`, "column", 2, ["name", "words"], [`width: 720px`], [text("name", name, { size: 14, style: "Medium", width: 720 }), text("words", words, { size: 14, color: "muted-foreground", width: 720, extra: "line-height: 1.5" })]),
+      )),
+    ]),
+  )
+  guideFiles["3-changelog.elyx"] = [
+    ...header("scripts/elyx-foundations.ts", "the guide topics", GUIDE_RUN),
+    "",
+    board(
+      "changelog",
+      "Changelog",
+      "What changed in these boards, newest first. A change to a component starts in the code, and the boards follow it.",
+      WIDTH,
+      [[`Releases|${releases.length} entries`, stack("releases", "column", 0, releases.map(([date]) => `release${date.replace(/-/g, "")}`), [`width: 100%`], entries)]],
+    ),
+    "",
+  ].join("\n")
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   for (const file of readdirSync(FOUNDATIONS_DIR).filter((name) => !foundationFiles[name])) rmSync(`${FOUNDATIONS_DIR}/${file}`)
   for (const [file, content] of Object.entries(foundationFiles)) writeFileSync(`${FOUNDATIONS_DIR}/${file}`, content)
   console.log(`${FOUNDATIONS_DIR}: ${Object.keys(foundationFiles).join(", ")}`)
+  mkdirSync(GUIDE_DIR, { recursive: true })
+  for (const file of readdirSync(GUIDE_DIR).filter((name) => !guideFiles[name])) rmSync(`${GUIDE_DIR}/${file}`)
+  for (const [file, content] of Object.entries(guideFiles)) writeFileSync(`${GUIDE_DIR}/${file}`, content)
+  console.log(`${GUIDE_DIR}: ${Object.keys(guideFiles).join(", ")}`)
 }

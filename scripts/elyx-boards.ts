@@ -1,11 +1,13 @@
 /**
  * Writes YolkUI's Elyx boards from the docs pages:
  *
- *   design/components/<name>.elyx  one board per component, light on the left and
- *                                  dark on the right: the demo, then the page's
- *                                  examples sorted into Parts, Variants, Sizes,
- *                                  Layout, Content, States, In context, On a phone
- *   design/all-components.elyx     every component's demo on one board
+ *   design/3-components/0-all-components.elyx  every component's demo on one board,
+ *                                              first in the folder
+ *   design/3-components/<name>.elyx            one board per component, light on the left
+ *                                              and dark on the right: the demo, then the
+ *                                              page's examples sorted into Parts, Variants,
+ *                                              Sizes, Layout, Content, States, In context,
+ *                                              On a phone
  *
  * The examples are the real components, so a board changes with the code and only
  * needs writing again when a page gains, loses or reorders an example.
@@ -20,8 +22,8 @@ import { componentContent } from "@/lib/docs-content"
 import { docsGroups } from "@/lib/docs-nav"
 import { camel, header, roleText } from "./elyx-shared"
 
-export const BOARDS_DIR = "design/components"
-export const COVER_FILE = "design/all-components.elyx"
+export const BOARDS_DIR = "design/3-components"
+export const COVER_FILE = `${BOARDS_DIR}/0-all-components.elyx`
 const WIDTH = 960
 const PAD = 80
 const INNER = WIDTH - 2 * PAD
@@ -154,7 +156,8 @@ function board(title: string, lead: string, demo: string, sections: Section[]) {
 
 /** Every component's demo, three to a row, each under its name. */
 function cover(entries: { slug: string; title: string; demo: string }[]) {
-  const CELL = 400
+  // Wide enough for the widest demo, Toolbar's row, which a browser scrolls when cut.
+  const CELL = 448
   const cell = ({ slug, title, demo }: (typeof entries)[number]) =>
     [
       `  ${camel(slug)}Cell = frame {`,
@@ -187,7 +190,7 @@ function cover(entries: { slug: string; title: string; demo: string }[]) {
     `    children: [title, lead],`,
     ``,
     `    ${textLayer("title", "YolkUI", "h1", "foreground", width - 2 * PAD)}`,
-    `    ${textLayer("lead", "Every component, drawn from the code. Each has a board of its own in design/components, light beside dark.", "body", "muted-foreground", width - 2 * PAD)}`,
+    `    ${textLayer("lead", "Every component, drawn from the code. Each has a board of its own in this folder, light beside dark.", "body", "muted-foreground", width - 2 * PAD)}`,
     `  }`,
     ``,
     `  grid = frame {`,
@@ -229,7 +232,7 @@ for (const page of pages) {
 export const coverFile = cover(covered)
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  for (const file of readdirSync(BOARDS_DIR).filter((name) => name.endsWith(".elyx") && !boardFiles[name])) rmSync(`${BOARDS_DIR}/${file}`)
+  for (const file of readdirSync(BOARDS_DIR).filter((name) => name.endsWith(".elyx") && !boardFiles[name] && `${BOARDS_DIR}/${name}` !== COVER_FILE)) rmSync(`${BOARDS_DIR}/${file}`)
   for (const [file, text] of Object.entries(boardFiles)) writeFileSync(`${BOARDS_DIR}/${file}`, text)
   writeFileSync(COVER_FILE, coverFile)
   console.log(`${BOARDS_DIR}: ${Object.keys(boardFiles).length} boards, and ${COVER_FILE}`)
