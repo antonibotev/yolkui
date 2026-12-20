@@ -1,6 +1,6 @@
 {
   "name": "@yolkui/cli",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Add YolkUI components to your project: the code is copied in and becomes yours.",
   "license": "MIT",
   "author": "Antoni Botev (https://antonibotev.com)",
