@@ -1,0 +1,234 @@
+// Written by scripts/elyx-boards.ts from the Carousel docs page. Run npm run elyx:boards after the examples change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "components/examples/carousel-demo.tsx" as carouselDemo
+import "components/examples/carousel-size.tsx" as carouselSize
+import "components/examples/carousel-spacing.tsx" as carouselSpacing
+import "components/examples/carousel-orientation.tsx" as carouselOrientation
+import "components/examples/carousel-indicators.tsx" as carouselIndicators
+import "components/examples/carousel-loop.tsx" as carouselLoop
+import "components/examples/carousel-api.tsx" as carouselApi
+import "components/examples/carousel-autoplay.tsx" as carouselAutoplay
+
+light = frame {
+  left: 0px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, sizesGroup, layoutGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Carousel", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Slides that move one step at a time, by buttons, a swipe or the arrow keys, on Embla Carousel.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : carouselDemo.CarouselDemo { width: 100% }
+  }
+
+  sizesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, sizesSection],
+
+    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    sizesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [note, example],
+
+      note = text { contents: "A slide fills the carousel.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselSize.CarouselSize { width: 100% }
+    }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, orientationSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    orientationSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Orientation", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "orientation=\"vertical\" stacks the slides and moves them up and down.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselOrientation.CarouselOrientation { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, spacingSection, indicatorsSection, loopPartSection, emblaApiSection, autoplaySection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    spacingSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Spacing", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "The space between slides is padding at the start of each slide and the same negative margin on the row.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselSpacing.CarouselSpacing { width: 100% }
+    }
+
+    indicatorsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Indicators", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "CarouselIndicators draws a dot for each stop of the carousel.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselIndicators.CarouselIndicators { width: 100% }
+    }
+
+    loopPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Loop", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "opts takes Embla's options.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselLoop.CarouselLoop { width: 100% }
+    }
+
+    emblaApiSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Embla's API", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "setApi hands you Embla's API once the carousel is ready.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselApi.CarouselApiDemo { width: 100% }
+    }
+
+    autoplaySection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Autoplay", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "plugins takes Embla's plugins.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselAutoplay.CarouselAutoplay { width: 100% }
+    }
+  }
+}
+
+@with-context(appearance=dark)
+dark = frame {
+  left: 1040px,
+  top: 0px,
+  width: 960px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, sizesGroup, layoutGroup, inContextGroup],
+
+  intro = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead, demo],
+
+    title = text { contents: "Carousel", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Slides that move one step at a time, by buttons, a swipe or the arrow keys, on Embla Carousel.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    demo = frame : carouselDemo.CarouselDemo { width: 100% }
+  }
+
+  sizesGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, sizesSection],
+
+    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    sizesSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [note, example],
+
+      note = text { contents: "A slide fills the carousel.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselSize.CarouselSize { width: 100% }
+    }
+  }
+
+  layoutGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, orientationSection],
+
+    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    orientationSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Orientation", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "orientation=\"vertical\" stacks the slides and moves them up and down.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselOrientation.CarouselOrientation { width: 100% }
+    }
+  }
+
+  inContextGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, spacingSection, indicatorsSection, loopPartSection, emblaApiSection, autoplaySection],
+
+    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    spacingSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Spacing", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "The space between slides is padding at the start of each slide and the same negative margin on the row.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselSpacing.CarouselSpacing { width: 100% }
+    }
+
+    indicatorsSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Indicators", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "CarouselIndicators draws a dot for each stop of the carousel.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselIndicators.CarouselIndicators { width: 100% }
+    }
+
+    loopPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Loop", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "opts takes Embla's options.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselLoop.CarouselLoop { width: 100% }
+    }
+
+    emblaApiSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Embla's API", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "setApi hands you Embla's API once the carousel is ready.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselApi.CarouselApiDemo { width: 100% }
+    }
+
+    autoplaySection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Autoplay", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "plugins takes Embla's plugins.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : carouselAutoplay.CarouselAutoplay { width: 100% }
+    }
+  }
+}

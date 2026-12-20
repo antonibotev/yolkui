@@ -58,7 +58,7 @@ describe("search results", () => {
   })
 
   it("lists page groups in the sidebar's order, then sections", () => {
-    expect(labels("color")).toEqual(["Foundations", SECTIONS_LABEL])
+    expect(labels("color")).toEqual(["Foundations", "Components", SECTIONS_LABEL])
     expect(labels("menu").at(-1)).toBe(SECTIONS_LABEL)
   })
 

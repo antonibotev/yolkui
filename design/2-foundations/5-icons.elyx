@@ -33,7 +33,7 @@ icons = frame {
       children: [name, fact],
 
       name = text { contents: "All sizes", width: 1324px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
-      fact = text { contents: "21 glyphs · no component uses 32 or 48 yet", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+      fact = text { contents: "23 glyphs · no component uses 32 or 48 yet", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
     }
     part1 = frame {
       width: 100%,
@@ -43,7 +43,7 @@ icons = frame {
       table = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 0px},
-        children: [head, glyphChevronDown, glyphChevronUp, glyphChevronRight, glyphChevronLeft, glyphEllipsis, glyphCheck, glyphMinus, glyphX, glyphPlus, glyphSearch, glyphEye, glyphEyeOff, glyphCircleCheck, glyphTriangleAlert, glyphCircleAlert, glyphInfo, glyphLoaderCircle, glyphUser, glyphCalendar, glyphMoveHorizontal, glyphPanelLeft],
+        children: [head, glyphChevronDown, glyphChevronUp, glyphChevronRight, glyphChevronLeft, glyphEllipsis, glyphCheck, glyphMinus, glyphX, glyphPlus, glyphSearch, glyphEye, glyphEyeOff, glyphCircleCheck, glyphTriangleAlert, glyphCircleAlert, glyphInfo, glyphLoaderCircle, glyphUser, glyphCalendar, glyphCopy, glyphMoveHorizontal, glyphPanelLeft, glyphStar],
 
         head = frame {
           width: 100%,
@@ -2702,6 +2702,145 @@ icons = frame {
             content = text { contents: "Date Picker", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
           }
         }
+        glyphCopy = frame {
+          width: 100%,
+          padding: [24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 16px, align-items: .center},
+          children: [cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9, cell10],
+
+          cell1 = frame {
+            width: 200px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = text { contents: "Copy", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          }
+          cell2 = frame {
+            width: 200px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [chip],
+
+              chip = text { contents: "copy", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+            }
+          }
+          cell3 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 12} }
+            }
+          }
+          cell4 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 14} }
+            }
+          }
+          cell5 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 16} }
+            }
+          }
+          cell6 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 20} }
+            }
+          }
+          cell7 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 24} }
+            }
+          }
+          cell8 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 32} }
+            }
+          }
+          cell9 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Copy", size: 48} }
+            }
+          }
+          cell10 = frame {
+            width: 100%,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = text { contents: "Code Block", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+          }
+        }
         glyphMoveHorizontal = frame {
           width: 100%,
           padding: [24px, 0px],
@@ -2978,6 +3117,145 @@ icons = frame {
             children: [content],
 
             content = text { contents: "Sidebar", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+          }
+        }
+        glyphStar = frame {
+          width: 100%,
+          padding: [24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 16px, align-items: .center},
+          children: [cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9, cell10],
+
+          cell1 = frame {
+            width: 200px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = text { contents: "Star", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          }
+          cell2 = frame {
+            width: 200px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [chip],
+
+              chip = text { contents: "star", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+            }
+          }
+          cell3 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 12} }
+            }
+          }
+          cell4 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 14} }
+            }
+          }
+          cell5 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 16} }
+            }
+          }
+          cell6 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 20} }
+            }
+          }
+          cell7 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 24} }
+            }
+          }
+          cell8 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 32} }
+            }
+          }
+          cell9 = frame {
+            width: 96px,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = frame {
+              width: 64px, height: 64px, corner-radius: 8px, fill: colors.colors.muted,
+              layout: {direction: .row, align-items: .center, justify-content: .center},
+              children: [mark],
+
+              mark = frame : glyph.Glyph { props: {name: "Star", size: 48} }
+            }
+          }
+          cell10 = frame {
+            width: 100%,
+            min-height: 64px,
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [content],
+
+            content = text { contents: "Rating", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
           }
         }
       }

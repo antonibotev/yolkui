@@ -177,7 +177,15 @@ const inPage: [role: string, pattern: Pattern][] = [
 ]
 
 // Settled per example, with the reason above.
+// Color Picker's area is one thumb for two channels. A slider has one value, so
+// aria-valuenow is the saturation (ArrowLeft and ArrowRight) and ArrowUp and ArrowDown
+// change the brightness, which only aria-valuetext can say. ARIA has no slider with two axes.
+const colorArea = [/div\[role=slider\]: Arrow(Up|Down) should (raise|lower) the value/]
+
 const knownIn: Partial<Record<ExampleName, RegExp[]>> = {
+  "color-picker-demo": colorArea,
+  "color-picker-alpha": colorArea,
+  "color-picker-rtl": colorArea,
   "slider-range": rangeThumbs,
   "slider-progress": rangeThumbs,
   "combobox-multiple": chipRemove,

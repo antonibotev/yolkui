@@ -54,6 +54,6 @@ describe("Copy code", () => {
     mockClipboard(() => Promise.resolve())
     await user.click(screen.getByRole("button", { name: "Copy code" }))
     expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument()
-    expect(copyStatus()).toHaveTextContent("Copied")
+    expect(document.querySelector("[data-slot=code-block-copy-status]")).toHaveTextContent("Copied")
   })
 })

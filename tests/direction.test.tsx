@@ -40,7 +40,16 @@ function widgets(container: HTMLElement) {
 }
 
 // Settled per example, with the reason.
-const knownIn: Partial<Record<ExampleName, RegExp[]>> = {}
+const knownIn: Partial<Record<ExampleName, RegExp[]>> = {
+  // A disabled rating changes nothing on any key, on purpose: its checked star holds the one Tab stop.
+  "rating-disabled": [/ArrowRight changes nothing left to right/],
+  // Color Picker's area does not mirror: a color has no reading direction, so ArrowRight
+  // is more saturation on every page (the area is dir="ltr"). Its hue and alpha sliders do mirror.
+  "color-picker-demo": [/slider "Saturation and brightness"/],
+  "color-picker-alpha": [/slider "Saturation and brightness"/],
+  // A disabled picker changes nothing on any key, on purpose.
+  "color-picker-disabled": [/ArrowRight changes nothing left to right/],
+}
 
 // Which examples hold a widget, and how many: counted once, left to right.
 const cases = (Object.keys(examples) as ExampleName[]).flatMap((name) => {

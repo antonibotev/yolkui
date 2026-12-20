@@ -382,6 +382,87 @@ import CommandDemoExample from "./command-demo"
 import CommandDialogExample from "./command-dialog"
 import CommandCheckedExample from "./command-checked"
 import CommandRtlExample from "./command-rtl"
+import CodeBlockDemoExample from "./code-block-demo"
+import CodeBlockBasicExample from "./code-block-basic"
+import CodeBlockHeaderExample from "./code-block-header"
+import CodeBlockActionsExample from "./code-block-actions"
+import CodeBlockFloatingActionsExample from "./code-block-floating-actions"
+import CodeBlockLineNumbersExample from "./code-block-line-numbers"
+import CodeBlockStartLineExample from "./code-block-start-line"
+import CodeBlockWrapExample from "./code-block-wrap"
+import CodeBlockHighlightedLinesExample from "./code-block-highlighted-lines"
+import CodeBlockDiffExample from "./code-block-diff"
+import CodeBlockHeightExample from "./code-block-height"
+import CodeBlockShowMoreExample from "./code-block-show-more"
+import CodeBlockSizeExample from "./code-block-size"
+import CodeBlockDestructiveExample from "./code-block-destructive"
+import CodeBlockTabsExample from "./code-block-tabs"
+import CodeBlockHighlightingExample from "./code-block-highlighting"
+import CodeBlockRtlExample from "./code-block-rtl"
+import ResizableDemoExample from "./resizable-demo"
+import ResizableVerticalExample from "./resizable-vertical"
+import ResizableHandleExample from "./resizable-handle"
+import ResizableSizesExample from "./resizable-sizes"
+import ResizableCollapsibleExample from "./resizable-collapsible"
+import ResizableDisabledExample from "./resizable-disabled"
+import ResizableRtlExample from "./resizable-rtl"
+import TreeDemoExample from "./tree-demo"
+import TreeBasicExample from "./tree-basic"
+import TreeControlledExample from "./tree-controlled"
+import TreeLinksExample from "./tree-links"
+import TreeDisabledExample from "./tree-disabled"
+import TreeRtlExample from "./tree-rtl"
+import RatingDemoExample from "./rating-demo"
+import RatingSizesExample from "./rating-sizes"
+import RatingHalfExample from "./rating-half"
+import RatingReadOnlyExample from "./rating-read-only"
+import RatingDeselectableExample from "./rating-deselectable"
+import RatingDisabledExample from "./rating-disabled"
+import RatingFormExample from "./rating-form"
+import RatingRtlExample from "./rating-rtl"
+import TimelineDemoExample from "./timeline-demo"
+import TimelineStatusExample from "./timeline-status"
+import TimelineIconsExample from "./timeline-icons"
+import TimelineHorizontalExample from "./timeline-horizontal"
+import TimelineHeadingsExample from "./timeline-headings"
+import TimelineRtlExample from "./timeline-rtl"
+import ListboxDemoExample from "./listbox-demo"
+import ListboxMultipleExample from "./listbox-multiple"
+import ListboxGroupsExample from "./listbox-groups"
+import ListboxIconsExample from "./listbox-icons"
+import ListboxScrollExample from "./listbox-scroll"
+import ListboxDisabledExample from "./listbox-disabled"
+import ListboxFormExample from "./listbox-form"
+import ListboxRtlExample from "./listbox-rtl"
+import TokenInputDemoExample from "./token-input-demo"
+import TokenInputSizesExample from "./token-input-sizes"
+import TokenInputValidateExample from "./token-input-validate"
+import TokenInputMaxExample from "./token-input-max"
+import TokenInputDisabledExample from "./token-input-disabled"
+import TokenInputFormExample from "./token-input-form"
+import TokenInputRtlExample from "./token-input-rtl"
+import ColorPickerDemoExample from "./color-picker-demo"
+import ColorPickerAlphaExample from "./color-picker-alpha"
+import ColorPickerPresetsExample from "./color-picker-presets"
+import ColorPickerPopoverExample from "./color-picker-popover"
+import ColorPickerDisabledExample from "./color-picker-disabled"
+import ColorPickerFormExample from "./color-picker-form"
+import ColorPickerRtlExample from "./color-picker-rtl"
+import ImageCropperDemoExample from "./image-cropper-demo"
+import ImageCropperAspectRatioExample from "./image-cropper-aspect-ratio"
+import ImageCropperHandlesExample from "./image-cropper-handles"
+import ImageCropperResultExample from "./image-cropper-result"
+import ImageCropperDisabledExample from "./image-cropper-disabled"
+import ImageCropperRtlExample from "./image-cropper-rtl"
+import CarouselDemoExample from "./carousel-demo"
+import CarouselSizeExample from "./carousel-size"
+import CarouselSpacingExample from "./carousel-spacing"
+import CarouselOrientationExample from "./carousel-orientation"
+import CarouselIndicatorsExample from "./carousel-indicators"
+import CarouselLoopExample from "./carousel-loop"
+import CarouselApiExample from "./carousel-api"
+import CarouselAutoplayExample from "./carousel-autoplay"
+import CarouselRtlExample from "./carousel-rtl"
 import SidebarDemoExample from "./sidebar-demo"
 import SidebarOffcanvasExample from "./sidebar-offcanvas"
 import SidebarIconExample from "./sidebar-icon"
@@ -777,6 +858,87 @@ export const examples = {
   "command-dialog": CommandDialogExample,
   "command-checked": CommandCheckedExample,
   "command-rtl": CommandRtlExample,
+  "code-block-demo": CodeBlockDemoExample,
+  "code-block-basic": CodeBlockBasicExample,
+  "code-block-header": CodeBlockHeaderExample,
+  "code-block-actions": CodeBlockActionsExample,
+  "code-block-floating-actions": CodeBlockFloatingActionsExample,
+  "code-block-line-numbers": CodeBlockLineNumbersExample,
+  "code-block-start-line": CodeBlockStartLineExample,
+  "code-block-wrap": CodeBlockWrapExample,
+  "code-block-highlighted-lines": CodeBlockHighlightedLinesExample,
+  "code-block-diff": CodeBlockDiffExample,
+  "code-block-height": CodeBlockHeightExample,
+  "code-block-show-more": CodeBlockShowMoreExample,
+  "code-block-size": CodeBlockSizeExample,
+  "code-block-destructive": CodeBlockDestructiveExample,
+  "code-block-tabs": CodeBlockTabsExample,
+  "code-block-highlighting": CodeBlockHighlightingExample,
+  "code-block-rtl": CodeBlockRtlExample,
+  "resizable-demo": ResizableDemoExample,
+  "resizable-vertical": ResizableVerticalExample,
+  "resizable-handle": ResizableHandleExample,
+  "resizable-sizes": ResizableSizesExample,
+  "resizable-collapsible": ResizableCollapsibleExample,
+  "resizable-disabled": ResizableDisabledExample,
+  "resizable-rtl": ResizableRtlExample,
+  "tree-demo": TreeDemoExample,
+  "tree-basic": TreeBasicExample,
+  "tree-controlled": TreeControlledExample,
+  "tree-links": TreeLinksExample,
+  "tree-disabled": TreeDisabledExample,
+  "tree-rtl": TreeRtlExample,
+  "rating-demo": RatingDemoExample,
+  "rating-sizes": RatingSizesExample,
+  "rating-half": RatingHalfExample,
+  "rating-read-only": RatingReadOnlyExample,
+  "rating-deselectable": RatingDeselectableExample,
+  "rating-disabled": RatingDisabledExample,
+  "rating-form": RatingFormExample,
+  "rating-rtl": RatingRtlExample,
+  "timeline-demo": TimelineDemoExample,
+  "timeline-status": TimelineStatusExample,
+  "timeline-icons": TimelineIconsExample,
+  "timeline-horizontal": TimelineHorizontalExample,
+  "timeline-headings": TimelineHeadingsExample,
+  "timeline-rtl": TimelineRtlExample,
+  "listbox-demo": ListboxDemoExample,
+  "listbox-multiple": ListboxMultipleExample,
+  "listbox-groups": ListboxGroupsExample,
+  "listbox-icons": ListboxIconsExample,
+  "listbox-scroll": ListboxScrollExample,
+  "listbox-disabled": ListboxDisabledExample,
+  "listbox-form": ListboxFormExample,
+  "listbox-rtl": ListboxRtlExample,
+  "token-input-demo": TokenInputDemoExample,
+  "token-input-sizes": TokenInputSizesExample,
+  "token-input-validate": TokenInputValidateExample,
+  "token-input-max": TokenInputMaxExample,
+  "token-input-disabled": TokenInputDisabledExample,
+  "token-input-form": TokenInputFormExample,
+  "token-input-rtl": TokenInputRtlExample,
+  "color-picker-demo": ColorPickerDemoExample,
+  "color-picker-alpha": ColorPickerAlphaExample,
+  "color-picker-presets": ColorPickerPresetsExample,
+  "color-picker-popover": ColorPickerPopoverExample,
+  "color-picker-disabled": ColorPickerDisabledExample,
+  "color-picker-form": ColorPickerFormExample,
+  "color-picker-rtl": ColorPickerRtlExample,
+  "image-cropper-demo": ImageCropperDemoExample,
+  "image-cropper-aspect-ratio": ImageCropperAspectRatioExample,
+  "image-cropper-handles": ImageCropperHandlesExample,
+  "image-cropper-result": ImageCropperResultExample,
+  "image-cropper-disabled": ImageCropperDisabledExample,
+  "image-cropper-rtl": ImageCropperRtlExample,
+  "carousel-demo": CarouselDemoExample,
+  "carousel-size": CarouselSizeExample,
+  "carousel-spacing": CarouselSpacingExample,
+  "carousel-orientation": CarouselOrientationExample,
+  "carousel-indicators": CarouselIndicatorsExample,
+  "carousel-loop": CarouselLoopExample,
+  "carousel-api": CarouselApiExample,
+  "carousel-autoplay": CarouselAutoplayExample,
+  "carousel-rtl": CarouselRtlExample,
   "sidebar-demo": SidebarDemoExample,
   "sidebar-offcanvas": SidebarOffcanvasExample,
   "sidebar-icon": SidebarIconExample,

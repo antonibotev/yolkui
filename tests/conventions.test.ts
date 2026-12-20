@@ -69,7 +69,7 @@ describe("conventions", () => {
   })
 
   it("imports only React, Base UI, our own files and the registry's packages", () => {
-    const allowed = /^(react|react-dom|@\/.+|@base-ui\/react\/(internals\/)?[\w-]+|class-variance-authority|react-day-picker(\/.+)?)$/
+    const allowed = /^(react|react-dom|@\/.+|@base-ui\/react\/(internals\/)?[\w-]+|class-variance-authority|react-day-picker(\/.+)?|react-resizable-panels|embla-carousel-react)$/
     const imports = components.flatMap(({ file, source }) =>
       [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]).filter((path) => !allowed.test(path)).map((path) => `${file} ${path}`),
     )

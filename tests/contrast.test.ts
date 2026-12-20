@@ -311,8 +311,72 @@ describe("toggle contrast", () => {
   }
 })
 
-// Docs code blocks: the syntax colours (components/docs/code-block.module.css) are
-// tokens used as text on --background, the panel's fill in both themes. --warning and
+// Rating: the empty star's outline (--input) and the filled star (--foreground) are
+// graphics, 3:1 against the page and a card.
+describe("rating contrast", () => {
+  for (const [themeName, theme] of Object.entries(themes)) {
+    const get = (name: string) => resolve(theme[name], theme)
+    for (const surface of ["--background", "--card"]) {
+      for (const star of ["--input", "--foreground"]) {
+        it(`${themeName}: ${star} on ${surface} keeps 3:1`, () => {
+          expect(ratio(get(surface)!, get(star)!)).toBeGreaterThanOrEqual(3)
+        })
+      }
+    }
+  }
+})
+
+// Chart: the five series colours are graphics, so each keeps 3:1 (WCAG 1.4.11) against
+// the page, a card and the tooltip's popover fill.
+describe("chart contrast", () => {
+  for (const [themeName, theme] of Object.entries(themes)) {
+    const get = (name: string) => resolve(theme[name], theme)
+    for (const surface of ["--background", "--card", "--popover"]) {
+      for (const index of [1, 2, 3, 4, 5]) {
+        it(`${themeName}: --chart-${index} on ${surface} keeps 3:1`, () => {
+          expect(ratio(get(surface)!, get(`--chart-${index}`)!)).toBeGreaterThanOrEqual(3)
+        })
+      }
+    }
+    it(`${themeName}: the tooltip's muted names on --popover keep 4.5:1`, () => {
+      expect(ratio(get("--popover")!, get("--muted-foreground")!)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+})
+
+// Code Block: its text, its numbers and the syntax colours it hands to Shiki, on the
+// card's fill; a line's text and its number on the highlighted, added and removed fills;
+// the + and − on their own fills.
+describe("code block contrast", () => {
+  const pairs: [string, string][] = [
+    ["--card-foreground", "--card"],
+    ["--muted-foreground", "--card"],
+    ["--destructive", "--card"],
+    ["--info", "--card"],
+    ["--success", "--card"],
+    ["--card-foreground", "--muted"],
+    ["--muted-foreground", "--muted"],
+    ["--card-foreground", "--success-subtle"],
+    ["--muted-foreground", "--success-subtle"],
+    ["--success-subtle-foreground", "--success-subtle"],
+    ["--card-foreground", "--destructive-subtle"],
+    ["--muted-foreground", "--destructive-subtle"],
+    ["--destructive-subtle-foreground", "--destructive-subtle"],
+  ]
+  for (const [themeName, theme] of Object.entries(themes)) {
+    const get = (name: string) => resolve(theme[name], theme)
+    for (const [text, fill] of pairs) {
+      it(`${themeName}: ${text} on ${fill} keeps 4.5:1`, () => {
+        expect(get(fill), `${fill} resolves to an opaque colour`).not.toBeNull()
+        expect(ratio(get(fill)!, get(text)!)).toBeGreaterThanOrEqual(4.5)
+      })
+    }
+  }
+})
+
+// Code on a docs panel: the syntax colours are tokens used as text on --background,
+// the preview and table panels' fill in both themes (the Code Block's own fill is
+// --card, checked above). --warning and
 // --accent-primary are left out: the first case shows why.
 describe("docs code contrast", () => {
   const syntax = ["--foreground", "--muted-foreground", "--destructive", "--info", "--success"]

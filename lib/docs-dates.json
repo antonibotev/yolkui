@@ -44,7 +44,7 @@
     "date": "2026-12-06"
   },
   "/docs/components": {
-    "hash": "47046bb60a95fe96",
+    "hash": "c52278a797ef0ebd",
     "date": "2026-12-20"
   },
   "/docs/components/accordion": {
@@ -95,13 +95,25 @@
     "hash": "3bc3dfbe757b8680",
     "date": "2026-12-10"
   },
+  "/docs/components/carousel": {
+    "hash": "09d5a7e178297cbf",
+    "date": "2026-12-20"
+  },
   "/docs/components/checkbox": {
     "hash": "d52273c219793870",
     "date": "2026-12-10"
   },
+  "/docs/components/code-block": {
+    "hash": "116a723e81af7fa3",
+    "date": "2026-12-20"
+  },
   "/docs/components/collapsible": {
     "hash": "30376385d5a930b5",
     "date": "2026-12-17"
+  },
+  "/docs/components/color-picker": {
+    "hash": "f9796d7745966156",
+    "date": "2026-12-20"
   },
   "/docs/components/combobox": {
     "hash": "0541481844aa1f48",
@@ -147,6 +159,10 @@
     "hash": "77583bd416e15b5c",
     "date": "2026-12-17"
   },
+  "/docs/components/image-cropper": {
+    "hash": "08b049abf2355576",
+    "date": "2026-12-20"
+  },
   "/docs/components/input": {
     "hash": "94fe9023b1754fd5",
     "date": "2026-12-11"
@@ -170,6 +186,10 @@
   "/docs/components/label": {
     "hash": "a10fbb76e66c1319",
     "date": "2026-12-10"
+  },
+  "/docs/components/listbox": {
+    "hash": "837718ab176382bb",
+    "date": "2026-12-20"
   },
   "/docs/components/menubar": {
     "hash": "be29aa72ff16843b",
@@ -206,6 +226,14 @@
   "/docs/components/radio-group": {
     "hash": "57ee3b3d425c9bf8",
     "date": "2026-12-10"
+  },
+  "/docs/components/rating": {
+    "hash": "aa28bf65ba38d9d7",
+    "date": "2026-12-20"
+  },
+  "/docs/components/resizable": {
+    "hash": "b6863d5cbd1f7f20",
+    "date": "2026-12-20"
   },
   "/docs/components/scroll-area": {
     "hash": "41e4700012c72559",
@@ -259,6 +287,10 @@
     "hash": "d52b6d55604b19cd",
     "date": "2026-12-10"
   },
+  "/docs/components/timeline": {
+    "hash": "f0091b37a4f47cfa",
+    "date": "2026-12-20"
+  },
   "/docs/components/toast": {
     "hash": "f61bd1b25a345ffa",
     "date": "2026-12-10"
@@ -275,8 +307,16 @@
     "hash": "ef2df127d5a73f60",
     "date": "2026-12-10"
   },
+  "/docs/components/token-input": {
+    "hash": "b7820daa4a3b0b1a",
+    "date": "2026-12-20"
+  },
   "/docs/components/tooltip": {
     "hash": "802fd38d1b501432",
     "date": "2026-12-10"
+  },
+  "/docs/components/tree": {
+    "hash": "36b2edc84416e9e7",
+    "date": "2026-12-20"
   }
 }

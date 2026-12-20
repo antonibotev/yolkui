@@ -14,7 +14,7 @@ const components = docsGroups
   .map((page) => page.href.split("/").pop()!)
 
 // Nothing to press: a picture, a label or a frame, so no Keyboard table.
-const noKeyboard = new Set(["avatar", "badge", "card", "label", "progress", "field", "separator", "skeleton", "spinner", "kbd", "aspect-ratio", "empty", "item", "meter", "table"])
+const noKeyboard = new Set(["avatar", "badge", "card", "label", "progress", "field", "separator", "skeleton", "spinner", "kbd", "aspect-ratio", "empty", "item", "meter", "table", "timeline"])
 
 // Separate controls in one file (Input, PasswordInput, SearchInput, FileInput), not parts of one.
 const noParts = new Set(["input"])

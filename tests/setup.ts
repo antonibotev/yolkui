@@ -22,3 +22,42 @@ if (typeof window !== "undefined" && !window.matchMedia) {
       dispatchEvent: () => false,
     }) as MediaQueryList
 }
+
+// jsdom has no ResizeObserver, and Resizable's engine builds one as it mounts.
+// Nothing has a size in jsdom, so this one never reports.
+if (typeof window !== "undefined" && !window.ResizeObserver) {
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+}
+
+// jsdom has no IntersectionObserver, and Carousel's engine builds one to learn which
+// slides show. Nothing has a place in jsdom, so this one never reports.
+if (typeof window !== "undefined" && !window.IntersectionObserver) {
+  window.IntersectionObserver = class {
+    root = null
+    rootMargin = ""
+    thresholds = []
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+  }
+}
+
+// With a ResizeObserver in place, Base UI's Scroll Area goes on to ask its viewport
+// for running animations, which jsdom does not have. Only that viewport gets the
+// method: Base UI waits for animations wherever an element has it, and every other
+// component's tests count on jsdom having none.
+if (typeof Element !== "undefined" && !("getAnimations" in Element.prototype)) {
+  Object.defineProperty(Element.prototype, "getAnimations", {
+    configurable: true,
+    get(this: Element) {
+      return this.matches("[data-slot=scroll-area-viewport]") ? () => [] : undefined
+    },
+  })
+}

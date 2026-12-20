@@ -76,7 +76,9 @@ test("every component page fits 320px and logs no errors", async ({ page }) => {
 /**
  * Tabs from the first example to past the last and reports every stop inside an
  * example that shows no outline on itself or on the box that draws its focus (an
- * InputGroup, a Slider's thumb wrapper): within three ancestors.
+ * InputGroup, a Slider's thumb wrapper): within three ancestors. A stop that holds
+ * more than its own row (a Tree's item holds its whole branch) draws it on that row,
+ * a direct child.
  */
 async function unfocusedStops(page: Page) {
   const previews = page.locator("[data-preview]")
@@ -109,6 +111,10 @@ async function unfocusedStops(page: Page) {
           const style = getComputedStyle(box, pseudo)
           if (style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2) return { ok: true, checked: true }
         }
+      }
+      for (const row of el.children) {
+        const style = getComputedStyle(row)
+        if (style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2) return { ok: true, checked: true }
       }
       const name = el.getAttribute("aria-label") ?? el.textContent?.trim().slice(0, 40) ?? ""
       return { checked: true, miss: `${el.tagName.toLowerCase()}${el.getAttribute("role") ? `[role=${el.getAttribute("role")}]` : ""} "${name}"` }

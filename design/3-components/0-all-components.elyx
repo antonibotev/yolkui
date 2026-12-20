@@ -15,8 +15,11 @@ import "components/examples/button-demo.tsx" as buttonDemo
 import "components/examples/button-group-demo.tsx" as buttonGroupDemo
 import "components/examples/calendar-demo.tsx" as calendarDemo
 import "components/examples/card-demo.tsx" as cardDemo
+import "components/examples/carousel-demo.tsx" as carouselDemo
 import "components/examples/checkbox-demo.tsx" as checkboxDemo
+import "components/examples/code-block-demo.tsx" as codeBlockDemo
 import "components/examples/collapsible-demo.tsx" as collapsibleDemo
+import "components/examples/color-picker-demo.tsx" as colorPickerDemo
 import "components/examples/combobox-demo.tsx" as comboboxDemo
 import "components/examples/command-demo.tsx" as commandDemo
 import "components/examples/context-menu-demo.tsx" as contextMenuDemo
@@ -28,12 +31,14 @@ import "components/examples/dropdown-menu-demo.tsx" as dropdownMenuDemo
 import "components/examples/empty-demo.tsx" as emptyDemo
 import "components/examples/field-demo.tsx" as fieldDemo
 import "components/examples/hover-card-demo.tsx" as hoverCardDemo
+import "components/examples/image-cropper-demo.tsx" as imageCropperDemo
 import "components/examples/input-addons.tsx" as inputAddons
 import "components/examples/input-form.tsx" as inputForm
 import "components/examples/input-otp-demo.tsx" as inputOtpDemo
 import "components/examples/item-demo.tsx" as itemDemo
 import "components/examples/kbd-demo.tsx" as kbdDemo
 import "components/examples/label-demo.tsx" as labelDemo
+import "components/examples/listbox-demo.tsx" as listboxDemo
 import "components/examples/menubar-demo.tsx" as menubarDemo
 import "components/examples/meter-demo.tsx" as meterDemo
 import "components/examples/native-select-demo.tsx" as nativeSelectDemo
@@ -43,6 +48,8 @@ import "components/examples/pagination-demo.tsx" as paginationDemo
 import "components/examples/popover-demo.tsx" as popoverDemo
 import "components/examples/progress-demo.tsx" as progressDemo
 import "components/examples/radio-group-demo.tsx" as radioGroupDemo
+import "components/examples/rating-demo.tsx" as ratingDemo
+import "components/examples/resizable-demo.tsx" as resizableDemo
 import "components/examples/scroll-area-demo.tsx" as scrollAreaDemo
 import "components/examples/segmented-control-demo.tsx" as segmentedControlDemo
 import "components/examples/select-demo.tsx" as selectDemo
@@ -56,11 +63,14 @@ import "components/examples/switch-demo.tsx" as switchDemo
 import "components/examples/table-demo.tsx" as tableDemo
 import "components/examples/tabs-demo.tsx" as tabsDemo
 import "components/examples/textarea-demo.tsx" as textareaDemo
+import "components/examples/timeline-demo.tsx" as timelineDemo
 import "components/examples/toast-demo.tsx" as toastDemo
 import "components/examples/toggle-demo.tsx" as toggleDemo
 import "components/examples/toggle-group-demo.tsx" as toggleGroupDemo
 import "components/examples/toolbar-demo.tsx" as toolbarDemo
+import "components/examples/token-input-demo.tsx" as tokenInputDemo
 import "components/examples/tooltip-demo.tsx" as tooltipDemo
+import "components/examples/tree-demo.tsx" as treeDemo
 
 allComponents = frame {
   left: 0px,
@@ -83,7 +93,7 @@ allComponents = frame {
   grid = frame {
     width: 1472px,
     layout: {grid: {columns: [1fr, 1fr, 1fr], column-gap: 64px, row-gap: 64px}},
-    children: [accordionCell, alertCell, alertDialogCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, checkboxCell, collapsibleCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tooltipCell],
+    children: [accordionCell, alertCell, alertDialogCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, carouselCell, checkboxCell, codeBlockCell, collapsibleCell, colorPickerCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, imageCropperCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, listboxCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, ratingCell, resizableCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, timelineCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tokenInputCell, tooltipCell, treeCell],
 
   accordionCell = frame {
     width: 448px,
@@ -193,6 +203,15 @@ allComponents = frame {
     demo = frame : cardDemo.CardDemo { width: 100% }
   }
 
+  carouselCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Carousel", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : carouselDemo.CarouselDemo { width: 100% }
+  }
+
   checkboxCell = frame {
     width: 448px,
     layout: {direction: .column, item-gap: 16px},
@@ -202,6 +221,15 @@ allComponents = frame {
     demo = frame : checkboxDemo.CheckboxDemo { width: 100% }
   }
 
+  codeBlockCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Code Block", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : codeBlockDemo.CodeBlockDemo { width: 100% }
+  }
+
   collapsibleCell = frame {
     width: 448px,
     layout: {direction: .column, item-gap: 16px},
@@ -209,6 +237,15 @@ allComponents = frame {
 
     name = text { contents: "Collapsible", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : collapsibleDemo.CollapsibleDemo { width: 100% }
+  }
+
+  colorPickerCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Color Picker", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : colorPickerDemo.ColorPickerDemo { width: 100% }
   }
 
   comboboxCell = frame {
@@ -310,6 +347,15 @@ allComponents = frame {
     demo = frame : hoverCardDemo.HoverCardDemo { width: 100% }
   }
 
+  imageCropperCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Image Cropper", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : imageCropperDemo.ImageCropperDemo { width: 100% }
+  }
+
   inputCell = frame {
     width: 448px,
     layout: {direction: .column, item-gap: 16px},
@@ -362,6 +408,15 @@ allComponents = frame {
 
     name = text { contents: "Label", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : labelDemo.LabelDemo { width: 100% }
+  }
+
+  listboxCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Listbox", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : listboxDemo.ListboxDemo { width: 100% }
   }
 
   menubarCell = frame {
@@ -443,6 +498,24 @@ allComponents = frame {
 
     name = text { contents: "Radio Group", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : radioGroupDemo.RadioGroupDemo { width: 100% }
+  }
+
+  ratingCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Rating", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : ratingDemo.RatingDemo { width: 100% }
+  }
+
+  resizableCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Resizable", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : resizableDemo.ResizableDemo { width: 100% }
   }
 
   scrollAreaCell = frame {
@@ -562,6 +635,15 @@ allComponents = frame {
     demo = frame : textareaDemo.TextareaDemo { width: 100% }
   }
 
+  timelineCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Timeline", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : timelineDemo.TimelineDemo { width: 100% }
+  }
+
   toastCell = frame {
     width: 448px,
     layout: {direction: .column, item-gap: 16px},
@@ -598,6 +680,15 @@ allComponents = frame {
     demo = frame : toolbarDemo.ToolbarDemo { width: 100% }
   }
 
+  tokenInputCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Token Input", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : tokenInputDemo.TokenInputDemo { width: 100% }
+  }
+
   tooltipCell = frame {
     width: 448px,
     layout: {direction: .column, item-gap: 16px},
@@ -605,6 +696,15 @@ allComponents = frame {
 
     name = text { contents: "Tooltip", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : tooltipDemo.TooltipDemo { width: 100% }
+  }
+
+  treeCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Tree", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : treeDemo.TreeDemo { width: 100% }
   }
   }
 }

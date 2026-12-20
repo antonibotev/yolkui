@@ -97,6 +97,16 @@ const toc: TocItem[] = [
   { id: "table", title: "Table" },
   { id: "command", title: "Command" },
   { id: "sidebar", title: "Sidebar" },
+  { id: "code-block", title: "Code Block" },
+  { id: "resizable", title: "Resizable" },
+  { id: "tree", title: "Tree" },
+  { id: "rating", title: "Rating" },
+  { id: "timeline", title: "Timeline" },
+  { id: "listbox", title: "Listbox" },
+  { id: "token-input", title: "Token Input" },
+  { id: "color-picker", title: "Color Picker" },
+  { id: "image-cropper", title: "Image Cropper" },
+  { id: "carousel", title: "Carousel" },
   { id: "theming", title: "Theming" },
   { id: "colors", title: "Colors" },
   { id: "surfaces", title: "Surfaces" },
@@ -1015,6 +1025,147 @@ export default function Playground() {
           <ex.SidebarControlled />
           <ex.SidebarDisabled />
           <ex.SidebarRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="code-block" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Code Block</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.CodeBlockDemo />
+          <ex.CodeBlockBasic />
+          <ex.CodeBlockHeader />
+          <ex.CodeBlockActions />
+          <ex.CodeBlockFloatingActions />
+          <ex.CodeBlockLineNumbers />
+          <ex.CodeBlockStartLine />
+          <ex.CodeBlockWrap />
+          <ex.CodeBlockHighlightedLines />
+          <ex.CodeBlockDiff />
+          <ex.CodeBlockHeight />
+          <ex.CodeBlockShowMore />
+          <ex.CodeBlockSize />
+          <ex.CodeBlockDestructive />
+          <ex.CodeBlockTabs />
+          <ex.CodeBlockHighlighting />
+          <ex.CodeBlockRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="resizable" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Resizable</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.ResizableDemo />
+          <ex.ResizableVertical />
+          <ex.ResizableHandle />
+          <ex.ResizableSizes />
+          <ex.ResizableCollapsible />
+          <ex.ResizableDisabled />
+          <ex.ResizableRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="tree" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Tree</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.TreeDemo />
+          <ex.TreeBasic />
+          <ex.TreeControlled />
+          <ex.TreeLinks />
+          <ex.TreeDisabled />
+          <ex.TreeRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="rating" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Rating</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.RatingDemo />
+          <ex.RatingSizes />
+          <ex.RatingHalf />
+          <ex.RatingReadOnly />
+          <ex.RatingDeselectable />
+          <ex.RatingDisabled />
+          <ex.RatingForm />
+          <ex.RatingRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="timeline" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Timeline</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.TimelineDemo />
+          <ex.TimelineStatus />
+          <ex.TimelineIcons />
+          <ex.TimelineHorizontal />
+          <ex.TimelineHeadings />
+          <ex.TimelineRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="listbox" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Listbox</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.ListboxDemo />
+          <ex.ListboxMultiple />
+          <ex.ListboxGroups />
+          <ex.ListboxIcons />
+          <ex.ListboxScroll />
+          <ex.ListboxDisabled />
+          <ex.ListboxForm />
+          <ex.ListboxRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="token-input" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Token Input</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.TokenInputDemo />
+          <ex.TokenInputSizes />
+          <ex.TokenInputValidate />
+          <ex.TokenInputMax />
+          <ex.TokenInputDisabled />
+          <ex.TokenInputForm />
+          <ex.TokenInputRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="color-picker" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Color Picker</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.ColorPickerDemo />
+          <ex.ColorPickerAlpha />
+          <ex.ColorPickerPresets />
+          <ex.ColorPickerPopover />
+          <ex.ColorPickerDisabled />
+          <ex.ColorPickerForm />
+          <ex.ColorPickerRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="image-cropper" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Image Cropper</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.ImageCropperDemo />
+          <ex.ImageCropperAspectRatio />
+          <ex.ImageCropperHandles />
+          <ex.ImageCropperResult />
+          <ex.ImageCropperDisabled />
+          <ex.ImageCropperRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="carousel" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Carousel</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.CarouselDemo />
+          <ex.CarouselSize />
+          <ex.CarouselSpacing />
+          <ex.CarouselOrientation />
+          <ex.CarouselIndicators />
+          <ex.CarouselLoop />
+          <ex.CarouselApi />
+          <ex.CarouselAutoplay />
+          <ex.CarouselRtl />
         </div>
       </section>
 
