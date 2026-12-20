@@ -28,6 +28,8 @@ npm run test:e2e   # browser tests (Playwright) against a production build
 - `components/examples/`: the docs examples, which the playground and the browser tests also use
 - `app/globals.css`: the design tokens for light and dark mode
 - `cli/`: the `@yolkui/cli` package
+- `design/`: the design files for [Elyx](https://elyx.design), one board per component ([design/README.md](design/README.md))
+- `elyx/`: what Elyx needs to draw the components on its canvas
 - `tests/`, `e2e/`: unit and browser tests
 
 ## Credits
