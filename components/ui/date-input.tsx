@@ -544,6 +544,28 @@ function DateInput({
     reportProblem()
   }, [problem, value, min, max, required, readOnly, disabled])
 
+  // A form that stops on this date points at the hidden input, and focus goes on to a part.
+  const focusPart = () => {
+    const parts = [...(rootRef.current?.querySelectorAll<HTMLInputElement>("input[data-type]") ?? [])]
+    // A problem from outside is the nested date's when there is one: focus goes there.
+    const theirs = parts.filter((part) => !isOwn(part))
+    const pool = error && problem === error && theirs.length ? theirs : parts.filter(isOwn)
+    ;(pool.find((part) => part.dataset.empty !== undefined) ?? pool[0])?.focus()
+  }
+  // Firefox keeps its message up, over what is below the field, until the input it points
+  // at blurs or turns valid. That input lost focus before Firefox began to listen, so it
+  // hears of neither: tell it once the date is right, or focus leaves the field.
+  const pointedAt = React.useRef(false)
+  const letGo = React.useEffectEvent((always: boolean) => {
+    const hidden = hiddenRef.current
+    if (!pointedAt.current || !hidden || !(always || hidden.validity.valid)) return
+    pointedAt.current = false
+    hidden.dispatchEvent(new Event("blur"))
+  })
+  React.useEffect(() => {
+    letGo(false)
+  }, [problem, value, min, max, required, readOnly, disabled])
+
   const filled = value !== null
   const { setFilled, setDirty, setTouched, setFocused, validityData, validationMode } = field
   React.useLayoutEffect(() => {
@@ -883,6 +905,7 @@ function DateInput({
         onBlur?.(event)
         if (event.currentTarget.contains(event.relatedTarget)) return
         finish(event.nativeEvent)
+        letGo(true)
         setTouched(true)
         setFocused(false)
         if (validationMode === "onBlur") void validation.commit(live.current.value ?? "")
@@ -899,12 +922,13 @@ function DateInput({
       <input
         ref={setHidden}
         // The browser focuses it to show what is wrong: the first empty part takes that focus, or the first one.
-        onFocus={() => {
-          const parts = [...(rootRef.current?.querySelectorAll<HTMLInputElement>("input[data-type]") ?? [])]
-          // A problem from outside is the nested date's when there is one: focus goes there.
-          const theirs = parts.filter((part) => !isOwn(part))
-          const pool = error && problem === error && theirs.length ? theirs : parts.filter(isOwn)
-          ;(pool.find((part) => part.dataset.empty !== undefined) ?? pool[0])?.focus()
+        onFocus={focusPart}
+        onInvalid={() => {
+          pointedAt.current = true
+          // WebKit focuses it without a focus event: look once the browser is done.
+          setTimeout(() => {
+            if (document.activeElement === hiddenRef.current) focusPart()
+          })
         }}
         aria-invalid={invalid || undefined}
         type={granularity === "day" ? "date" : "datetime-local"}

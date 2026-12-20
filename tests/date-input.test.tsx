@@ -437,6 +437,47 @@ describe("DateInput", () => {
       expect(part("day")).toHaveFocus()
     })
 
+    it("takes focus back when the browser left it on the hidden input without a focus event, as WebKit does", { tags: ["@enhancement"] }, async () => {
+      vi.useFakeTimers()
+      const { container } = render(<DateInput aria-label="Start date" locale="en-US" required />)
+      const input = hidden(container)
+      // Focus lands there with no focus event, then the form reports the field.
+      Object.defineProperty(document, "activeElement", { configurable: true, get: () => input })
+      fireEvent.invalid(input)
+      // Only the lookup after the browser's own focus is under test: hand activeElement back first.
+      const focus = vi.spyOn(part("month"), "focus")
+      act(() => vi.runAllTimers())
+      delete (document as unknown as { activeElement?: Element }).activeElement
+      vi.useRealTimers()
+      expect(focus).toHaveBeenCalled()
+    })
+
+    it("tells the browser its message can go once the date is right or focus leaves the field", { tags: ["@enhancement"] }, async () => {
+      const user = userEvent.setup()
+      const { container } = render(
+        <>
+          <DateInput aria-label="Start date" locale="en-US" required />
+          <button type="button">Next</button>
+        </>,
+      )
+      const blurred = vi.fn()
+      hidden(container).addEventListener("blur", blurred)
+      // A form stopped on the empty date, and focus went on to a part.
+      fireEvent.invalid(hidden(container))
+      await user.click(part("month"))
+      await user.keyboard("11")
+      expect(blurred).not.toHaveBeenCalled()
+      await user.keyboard("042026")
+      expect(blurred).toHaveBeenCalledTimes(1)
+      // A date still wrong when focus leaves: the message goes then.
+      await user.click(part("year"))
+      await user.keyboard("{Backspace}")
+      fireEvent.invalid(hidden(container))
+      expect(blurred).toHaveBeenCalledTimes(1)
+      await user.click(screen.getByRole("button", { name: "Next" }))
+      expect(blurred).toHaveBeenCalledTimes(2)
+    })
+
     it("stops a form with a required date left empty", async () => {
       const user = userEvent.setup()
       const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())

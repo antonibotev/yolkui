@@ -26,11 +26,15 @@ const expectedErrors = [
   { page: "/docs/components/avatar", error: /status of 404/ },
 ]
 
+// WebKit logs a prefetch of a link's page as failed when the test leaves the page
+// before it ends. Nothing on the page is wrong: leaving the page ends the request.
+const droppedPrefetch = /[?&]_rsc=\S+ due to access control checks/
+
 /** Opens a page in a theme set before the first paint, collecting console errors. */
 async function visit(page: Page, href: string, theme: "light" | "dark" = "light") {
   const errors: string[] = []
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text())
+    if (message.type() === "error" && !droppedPrefetch.test(message.text())) errors.push(message.text())
   })
   page.on("pageerror", (error) => errors.push(error.message))
   await page.addInitScript((t) => localStorage.setItem("theme", t), theme)

@@ -40,7 +40,7 @@ test.describe("Date Picker", () => {
     expect(button.width).toBe(20)
     expect(button.height).toBe(20)
     // 8 from the field's end, 6 after the year's box, in the middle of its height.
-    expect(surface.x + surface.width - (button.x + button.width)).toBe(8)
+    expect(Math.round(surface.x + surface.width - (button.x + button.width))).toBe(8)
     expect(Math.round(button.x - (year.x + year.width))).toBe(6)
     expect(Math.abs(button.y + button.height / 2 - (surface.y + surface.height / 2))).toBeLessThanOrEqual(0.5)
     expect((await box(triggerOf(field).locator("svg"))).width).toBe(14)
@@ -82,7 +82,8 @@ test.describe("Date Picker", () => {
       const seen = new Set<number>()
       ;(window as unknown as { widths: Set<number> }).widths = seen
       const watch = () => {
-        seen.add(el.getBoundingClientRect().width)
+        // To a hundredth of a pixel: Firefox gives the same width back with a different last digit.
+        seen.add(Math.round(el.getBoundingClientRect().width * 100))
         requestAnimationFrame(watch)
       }
       watch()
@@ -90,7 +91,7 @@ test.describe("Date Picker", () => {
     const dialog = await openCalendar(page, field)
     await triggerOf(field).click()
     await expect(dialog).toBeHidden()
-    expect(await page.evaluate(() => [...(window as unknown as { widths: Set<number> }).widths])).toEqual([closed.width])
+    expect(await page.evaluate(() => [...(window as unknown as { widths: Set<number> }).widths])).toEqual([Math.round(closed.width * 100)])
   })
 
   test("typing and picking write the same date: type it, see it in the calendar, pick another, see it in the field", async ({ page }) => {
@@ -142,15 +143,17 @@ test.describe("Date Picker", () => {
     expect(await dialog.getByRole("combobox").count()).toBe(2)
   })
 
-  test("a read-only field's button opens nothing, and a disabled field takes no Tab stop", async ({ page }) => {
+  test("a read-only field's button opens nothing, and a disabled field takes no Tab stop", async ({ page, browserName }) => {
+    // Safari's Tab goes past buttons unless the system setting says otherwise; Option with it stops on each.
+    const tab = browserName === "webkit" ? "Alt+Tab" : "Tab"
     await openSink(page)
     const states = variant(page, "states")
     await triggerOf(fieldOf(states, 1)).click({ force: true })
     await expect(page.getByRole("dialog")).toBeHidden()
     await fieldOf(states, 1).getByRole("spinbutton").last().focus()
-    await page.keyboard.press("Tab")
+    await page.keyboard.press(tab)
     await expect(triggerOf(fieldOf(states, 1))).toBeFocused()
-    await page.keyboard.press("Tab")
+    await page.keyboard.press(tab)
     expect(await fieldOf(states, 2).evaluate((el) => el.contains(document.activeElement))).toBe(false)
   })
 
@@ -262,7 +265,8 @@ test.describe("Date Range Picker", () => {
     expect([await css(field, "outline-style"), await css(field, "outline-width"), await css(field, "outline-color")]).toEqual(onStart)
   })
 
-  test("the calendar opens under the field's start with two months side by side", async ({ page }) => {
+  test("the calendar opens under the field's start with two months side by side", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on a phone the months stack")
     await openSink(page)
     const field = fieldOf(variant(page, "date-range"))
     await field.evaluate((el) => el.scrollIntoView({ block: "start" }))
@@ -360,7 +364,8 @@ test.describe("Date Range Picker", () => {
       const seen = new Set<number>()
       ;(window as unknown as { widths: Set<number> }).widths = seen
       const watch = () => {
-        seen.add(el.getBoundingClientRect().width)
+        // To a hundredth of a pixel: Firefox gives the same width back with a different last digit.
+        seen.add(Math.round(el.getBoundingClientRect().width * 100))
         requestAnimationFrame(watch)
       }
       watch()
@@ -368,7 +373,7 @@ test.describe("Date Range Picker", () => {
     const dialog = await openCalendar(page, field)
     await page.keyboard.press("Escape")
     await expect(dialog).toBeHidden()
-    expect(await page.evaluate(() => [...(window as unknown as { widths: Set<number> }).widths])).toEqual([closed.width])
+    expect(await page.evaluate(() => [...(window as unknown as { widths: Set<number> }).widths])).toEqual([Math.round(closed.width * 100)])
   })
 
   test("on a phone the two months stack and the calendar stays on the screen", async ({ page }) => {
@@ -430,7 +435,8 @@ test.describe("Date Picker · clearing and presets", () => {
     await expect(clearOf(field)).toBeVisible()
   })
 
-  test("the presets are a column before the months, as tall as the calendar", async ({ page }) => {
+  test("the presets are a column before the months, as tall as the calendar", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on a phone the presets are a row, in the test below")
     await openSink(page)
     const field = outer(variant(page, "clearable")).nth(4)
     await field.evaluate((el) => el.scrollIntoView({ block: "start" }))
