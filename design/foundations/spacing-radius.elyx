@@ -1,0 +1,1816 @@
+// Written by scripts/elyx-foundations.ts from app/globals.css and Tailwind's theme.css. Run npm run elyx:foundations after a token or a component's glyphs change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "design/tokens/radius.elyx" as radii
+
+spacing = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Spacing", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Tailwind's spacing scale: one base of 4px, and every padding, gap, width and height is a multiple of it. p-4 is 16px, h-9 is 36px. The board lists 21 steps. Code is not limited to these steps: Badge also uses 5 and 7px.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = frame {
+      width: 1280px,
+      layout: {direction: .row, item-gap: 16px, align-items: .center},
+      children: [name, fact],
+
+      name = text { contents: "Scale", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+      fact = text { contents: "21 steps · 1 step = 4px", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+    }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [head, spacing05, spacing1, spacing15, spacing2, spacing25, spacing3, spacing35, spacing4, spacing45, spacing5, spacing6, spacing7, spacing8, spacing9, spacing10, spacing12, spacing14, spacing16, spacing18, spacing20, spacing24],
+
+      head = frame {
+        width: 100%,
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [column1, column2, column3, column4, column5],
+
+        column1 = text { contents: "Step", width: 150px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column2 = text { contents: "Token", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column3 = text { contents: "Value", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column4 = text { contents: "Size", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column5 = text { contents: "Where YolkUI uses it", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+      }
+      spacing05 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.5", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 0.5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.125rem · 2px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 2px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Toast title to description; Avatar badge offset", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing1 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.25rem · 4px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 4px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button gap at xs; popup padding", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing15 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.5", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 1.5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.375rem · 6px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 6px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button gap at sm; Badge padding at sm", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing2 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 2", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.5rem · 8px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 8px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button gap; Button icon side at xs; Badge padding; menu row padding", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing25 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2.5", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 2.5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.625rem · 10px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 10px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button gap at lg; Button padding at xs; Button icon side at sm", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing3 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 3", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.75rem · 12px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 12px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button icon side", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing35 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3.5", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 3.5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.875rem · 14px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 14px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button padding at sm", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing4 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 4", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1rem · 16px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 16px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button padding; Button icon side at lg; Dialog gap", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing45 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4.5", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 4.5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.125rem · 18px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 18px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Badge height at sm", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing5 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "5", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.25rem · 20px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 20px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Badge count; Switch height; in-field icon button", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing6 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "6", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 6", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.5rem · 24px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 24px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button padding at lg; Dialog padding; Avatar sm", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing7 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "7", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 7", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.75rem · 28px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 28px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Control height at xs: Button, Input, Select", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing8 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "8", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 8", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2rem · 32px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 32px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Control height at sm; Avatar", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing9 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "9", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 9", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2.25rem · 36px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 36px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Control height", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing10 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "10", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 10", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2.5rem · 40px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 40px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Control height at lg; Avatar lg", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing12 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "12", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 12", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3rem · 48px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 48px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Avatar xl", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing14 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "14", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 14", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3.5rem · 56px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 56px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing16 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "16", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 16", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4rem · 64px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 64px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Avatar 2xl", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing18 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "18", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 18", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4.5rem · 72px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 72px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing20 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "20", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 20", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "5rem · 80px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 80px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Textarea minimum height", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      spacing24 = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "24", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--spacing × 24", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "6rem · 96px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 8px, corner-radius: radii.radius.radius-xs, fill: colors.colors.foreground }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 40px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+    }
+  }
+}
+
+radius = frame {
+  left: 1600px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Radius", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Tailwind's radius scale, written as multiples of one value, --radius. Change it and every corner in YolkUI follows in proportion. The px values below assume the 8px default. Controls round at 8, popup rows at 4, Badge at 6.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = frame {
+      width: 1280px,
+      layout: {direction: .row, item-gap: 16px, align-items: .center},
+      children: [name, fact],
+
+      name = text { contents: "Scale", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+      fact = text { contents: "9 steps · --radius = 8px", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+    }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [head, radiusXs, radiusSm, radiusMd, radiusLg, radiusXl, radius2xl, radius3xl, radius4xl, radiusFull],
+
+      head = frame {
+        width: 100%,
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [column1, column2, column3, column4, column5],
+
+        column1 = text { contents: "Step", width: 150px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column2 = text { contents: "Token", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column3 = text { contents: "Multiple of --radius · px", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column4 = text { contents: "Shape", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column5 = text { contents: "Where YolkUI uses it", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+      }
+      radiusXs = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "xs", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-xs", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 0.25 · 2px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-xs, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Links inside an Alert", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radiusSm = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "sm", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 0.5 · 4px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-sm, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Popup rows; Checkbox", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radiusMd = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "md", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-md", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 0.75 · 6px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-md, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Badge; Tooltip; Button at xs; square Avatar sm", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radiusLg = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "lg", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-lg", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 1 · 8px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-lg, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Button, Input, Select, Textarea, popups; square Avatar", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radiusXl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "xl", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-xl", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 1.5 · 12px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-xl, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Card; Toast; Toolbar; square Avatar lg and xl", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radius2xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2xl", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-2xl", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 2 · 16px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-2xl, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Dialog; Alert Dialog; square Avatar 2xl", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radius3xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3xl", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-3xl", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 3 · 24px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-3xl, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radius4xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4xl", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "--radius-4xl", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "× 4 · 32px", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: radii.radius.radius-4xl, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+      radiusFull = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4, cell5],
+
+        cell1 = frame {
+          width: 150px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "full", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+            layout: {direction: .row, item-gap: 0px, align-items: .center},
+            children: [chip],
+
+            chip = text { contents: "rounded-full", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+          }
+        }
+        cell3 = frame {
+          width: 200px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "always round", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 160px,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = frame { width: 96px, height: 64px, fill: colors.colors.muted, corner-radius: 999px, border: {color: colors.colors.border, width: 1px, position: .inside} }
+        }
+        cell5 = frame {
+          width: 100%,
+          min-height: 80px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "pill Button and Input; Avatar; Switch; Radio; Badge count", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+        }
+      }
+    }
+  }
+}

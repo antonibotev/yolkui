@@ -48,6 +48,9 @@ function contains(value: string, search: string, keywords: string[] = []) {
 
 type CommandFilter = (value: string, search: string, keywords?: string[]) => boolean | number
 
+// True under CommandDialog, where the box draws no focus outline of its own.
+const InDialogContext = React.createContext(false)
+
 const CommandContext = React.createContext<{ search: string; label: string; matches: (value: string, keywords?: string[]) => boolean }>({
   search: "",
   label: "Command menu",
@@ -73,6 +76,7 @@ type CommandProps = Omit<React.ComponentProps<"div">, "onChange"> & {
 function Command({ className, label = "Command menu", shouldFilter = true, filter, search: searchProp, onSearchChange, children, ...props }: CommandProps) {
   const [own, setOwn] = React.useState("")
   const search = searchProp ?? own
+  const inDialog = React.useContext(InDialogContext)
   const context = React.useMemo(
     () => ({
       search,
@@ -136,7 +140,14 @@ function Command({ className, label = "Command menu", shouldFilter = true, filte
           ref={frameRef}
           data-slot="command"
           data-searching={search.trim() ? "" : undefined}
-          className={cn("flex w-full flex-col overflow-hidden rounded-lg bg-popover font-sans text-body-sm text-popover-foreground", className)}
+          className={cn(
+            "flex w-full flex-col overflow-hidden rounded-lg bg-popover font-sans text-body-sm text-popover-foreground",
+            // Focus stays in the field while the arrow keys move through the list, so the whole box shows it, as a field does.
+            // In a dialog the palette is all there is, and the dialog holds the focus.
+            !inDialog &&
+              "outline-ring outline-none has-[[data-slot=command-input]:focus-visible]:outline-2 has-[[data-slot=command-input]:focus-visible]:-outline-offset-1 has-[[data-slot=command-input]:focus-visible]:outline-solid",
+            className,
+          )}
           {...props}
         >
           {children}
@@ -179,7 +190,7 @@ function CommandDialog({
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
-        {children}
+        <InDialogContext.Provider value={true}>{children}</InDialogContext.Provider>
       </DialogContent>
     </Dialog>
   )
@@ -232,7 +243,8 @@ function CommandList({ className, children, ...props }: AutocompletePrimitive.Li
   const { label } = React.useContext(CommandContext)
   const [emptySlot, setEmptySlot] = React.useState<HTMLElement | null>(null)
   return (
-    <div data-slot="command-list" className={cn("max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain p-1", className)}>
+    // The arrow keys in the field scroll the list, so the box itself is not a Tab stop.
+    <div data-slot="command-list" tabIndex={-1} className={cn("max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain p-1", className)}>
       <div ref={setEmptySlot} data-slot="command-empty-slot" />
       <EmptySlotContext.Provider value={emptySlot}>
         <AutocompletePrimitive.List data-slot="command-listbox" aria-label={label} className="flex flex-col outline-none" {...props}>

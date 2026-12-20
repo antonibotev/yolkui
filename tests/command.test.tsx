@@ -380,6 +380,22 @@ describe("Command", () => {
       expect(slot("command-shortcut")).toHaveClass("ms-auto", "text-caption", "text-muted-foreground")
     })
 
+    it("shows the field's focus as an outline on the whole box", () => {
+      render(<Menu />)
+      expect(slot("command")).toHaveClass(
+        "outline-none",
+        "outline-ring",
+        "has-[[data-slot=command-input]:focus-visible]:outline-2",
+        "has-[[data-slot=command-input]:focus-visible]:outline-solid",
+        "has-[[data-slot=command-input]:focus-visible]:-outline-offset-1",
+      )
+    })
+
+    it("keeps the scrolling box out of the Tab order: the arrow keys in the field scroll it", () => {
+      render(<Menu />)
+      expect(slot("command-list")).toHaveAttribute("tabindex", "-1")
+    })
+
     it("merges a className on every part", () => {
       render(
         <Command label="Commands" className="max-w-sm">
@@ -443,6 +459,14 @@ describe("Command", () => {
       await waitFor(() => expect(field()).toHaveFocus())
       expect(within(dialog).queryByRole("button", { name: "Close" })).toBeNull()
       expect(dialog).toHaveClass("top-[20%]", "translate-y-0", "p-0", "overflow-hidden")
+    })
+
+    it("draws no outline on the box in a dialog, where the dialog holds the focus", async () => {
+      const user = userEvent.setup()
+      render(<Palette />)
+      await user.click(screen.getByRole("button", { name: "Open" }))
+      await screen.findByRole("dialog", { name: "Command palette" })
+      expect(slot("command").className).not.toContain("outline")
     })
 
     it("runs an item, closes, and returns focus to what opened it", async () => {

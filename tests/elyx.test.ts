@@ -1,9 +1,10 @@
 import { readFileSync, readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { BOARDS_DIR, boardFiles, COVER_FILE, coverFile } from "../scripts/elyx-boards"
+import { FOUNDATIONS_DIR, foundationFiles } from "../scripts/elyx-foundations"
 import { TOKENS_DIR, tokenFiles } from "../scripts/elyx-tokens"
 
-// Two scripts write the Elyx design files from the theme and the docs pages. These fail
+// Three scripts write the Elyx design files from the theme, the components and the docs pages. These fail
 // when one has fallen behind, so the boards never show an old token or example.
 
 const read = (path: string) => {
@@ -26,6 +27,14 @@ describe("Elyx design files", () => {
     expect(current.sort(), "a board is missing or left over: run npm run elyx:boards").toEqual(Object.keys(boardFiles).sort())
     for (const [file, text] of Object.entries(boardFiles)) {
       expect(read(`${BOARDS_DIR}/${file}`), `${BOARDS_DIR}/${file} is stale: run npm run elyx:boards`).toBe(text)
+    }
+  })
+
+  it("hold current foundation boards and no other", () => {
+    const current = readdirSync(FOUNDATIONS_DIR)
+    expect(current.sort(), "a foundation board is missing or left over: run npm run elyx:foundations").toEqual(Object.keys(foundationFiles).sort())
+    for (const [file, text] of Object.entries(foundationFiles)) {
+      expect(read(`${FOUNDATIONS_DIR}/${file}`), `${FOUNDATIONS_DIR}/${file} is stale: run npm run elyx:foundations`).toBe(text)
     }
   })
 

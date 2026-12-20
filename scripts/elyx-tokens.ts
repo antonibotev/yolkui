@@ -29,14 +29,14 @@ function block(source: string, selector: string): [string, string][] {
   return [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.replace(/\s+/g, " ").trim()])
 }
 
-const palette: Record<string, string> = Object.fromEntries(block(tailwind, "@theme default"))
+export const palette: Record<string, string> = Object.fromEntries(block(tailwind, "@theme default"))
 const lightList = block(globals, ":root,")
-const light = Object.fromEntries(lightList)
-const dark = { ...light, ...Object.fromEntries(block(globals, ".dark,")) }
-const inline = Object.fromEntries(block(globals, "@theme inline"))
+export const light = Object.fromEntries(lightList)
+export const dark = { ...light, ...Object.fromEntries(block(globals, ".dark,")) }
+export const inline = Object.fromEntries(block(globals, "@theme inline"))
 
 // Colors, in OKLab with an alpha, so mixes and alphas compute as the browser does.
-type Color = { L: number; a: number; b: number; alpha: number }
+export type Color = { L: number; a: number; b: number; alpha: number }
 
 function fromHex(hex: string): Color {
   const digits = hex.length === 4 ? [...hex.slice(1)].map((d) => d + d) : hex.slice(1).match(/../g)!
@@ -63,7 +63,7 @@ function mixPart(part: string, theme: Record<string, string>) {
 }
 
 /** Splits at the commas that are not inside brackets. */
-function splitArgs(text: string) {
+export function splitArgs(text: string) {
   const parts: string[] = []
   let depth = 0
   let start = 0
@@ -79,7 +79,7 @@ function splitArgs(text: string) {
 }
 
 /** A token's color, or null when the value is not a color (a shadow, a length). */
-function resolve(value: string, theme: Record<string, string>): Color | null {
+export function resolve(value: string, theme: Record<string, string>): Color | null {
   value = value.trim()
   if (value === "transparent") return { L: 0, a: 0, b: 0, alpha: 0 }
   const ref = value.match(/^var\((--[\w-]+)\)$/)
@@ -88,9 +88,10 @@ function resolve(value: string, theme: Record<string, string>): Color | null {
     return next ? resolve(next, theme) : null
   }
   if (/^#[0-9a-f]{3}$|^#[0-9a-f]{6}$/i.test(value)) return fromHex(value)
-  const oklch = value.match(/^oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)$/)
+  // A hue of `none` (a gray) counts as 0.
+  const oklch = value.match(/^oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+|none)\)$/)
   if (oklch) {
-    const [L, C, H] = [Number(oklch[1]) / 100, Number(oklch[2]), (Number(oklch[3]) * Math.PI) / 180]
+    const [L, C, H] = [Number(oklch[1]) / 100, Number(oklch[2]), ((oklch[3] === "none" ? 0 : Number(oklch[3])) * Math.PI) / 180]
     return { L, a: C * Math.cos(H), b: C * Math.sin(H), alpha: 1 }
   }
   const alpha = value.match(/^--alpha\((.+)\s\/\s([\d.]+)%\)$/)
@@ -114,10 +115,10 @@ function resolve(value: string, theme: Record<string, string>): Color | null {
   return null
 }
 
-const round = (value: number, places: number) => Number(value.toFixed(places)).toString()
+export const round = (value: number, places: number) => Number(value.toFixed(places)).toString()
 
 /** Elyx writes OKLCH with commas, lightness and alpha as percentages. */
-function elyxColor({ L, a, b, alpha }: Color) {
+export function elyxColor({ L, a, b, alpha }: Color) {
   const C = Math.hypot(a, b)
   const H = C < 0.0001 ? 0 : ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360
   const parts = [`${round(L * 100, 2)}%`, round(C, 4), round(H, 2)]
@@ -127,7 +128,7 @@ function elyxColor({ L, a, b, alpha }: Color) {
 
 const name = (token: string) => token.replace(/^--/, "")
 
-const colorNames = lightList.map(([token]) => token).filter((token) => resolve(light[token], light))
+export const colorNames = lightList.map(([token]) => token).filter((token) => resolve(light[token], light))
 const lightColors = colorNames.map((token) => [token, elyxColor(resolve(light[token], light)!)] as const)
 const darkColors = colorNames
   .map((token) => [token, elyxColor(resolve(dark[token], dark)!)] as const)
@@ -158,8 +159,9 @@ ${members(darkColors)}
 `
 
 // Lengths: rem at 16px, calc() of one variable times a number.
-function px(value: string, theme: Record<string, string>): number {
+export function px(value: string, theme: Record<string, string>): number {
   value = value.trim()
+  if (value === "0") return 0
   const ref = value.match(/^var\((--[\w-]+)\)$/)
   if (ref) return px(theme[ref[1]] ?? palette[ref[1]], theme)
   const rem = value.match(/^([\d.]+)rem$/)
@@ -185,7 +187,7 @@ ${radii.map(([token, value]) => `  ${name(token)}: ${round(value, 2)}px`).join("
 // Text roles. Elyx sets a size as a number, the line height as a multiple of the
 // size, letter spacing as a percent of the size and the weight as a style name.
 const theme = { ...palette, ...inline }
-function number(value: string): number {
+export function number(value: string): number {
   value = value.trim()
   const ref = value.match(/^var\((--[\w-]+)\)$/)
   if (ref) {
@@ -203,7 +205,7 @@ const styles: Record<number, string> = { 400: "Regular", 500: "Medium", 600: "Se
 const roles = Object.keys(inline)
   .map((token) => token.match(/^--text-([\w-]+?)$/)?.[1])
   .filter((role): role is string => Boolean(role) && !role!.includes("--"))
-const type = roles.map((role) => {
+export const type = roles.map((role) => {
   const size = number(inline[`--text-${role}`])
   const lineHeight = inline[`--text-${role}--line-height`]
   const height = !lineHeight ? 1.5 : /rem$/.test(lineHeight) ? px(lineHeight, theme) / size : number(lineHeight)

@@ -1,0 +1,2353 @@
+// Written by scripts/elyx-foundations.ts from app/globals.css and Tailwind's theme.css. Run npm run elyx:foundations after a token or a component's glyphs change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+
+typography = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1, section2, section3, section4],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Typography", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Tailwind's type scale: 13 sizes with their paired line heights, 9 weights, 6 tracking and 5 leading steps, and three families. Every YolkUI text role uses one of them. Samples use Inter, the font of the site and the components. Paper Mono sets code only.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = text { contents: "Font size", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [head, sizeXs, sizeSm, sizeBase, sizeLg, sizeXl, size2xl, size3xl, size4xl, size5xl, size6xl, size7xl, size8xl, size9xl],
+
+      head = frame {
+        width: 100%,
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [column1, column2, column3, column4],
+
+        column1 = text { contents: "Step", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column2 = text { contents: "Size", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column3 = text { contents: "Line height", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column4 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+      }
+      sizeXs = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "xs", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.75rem · 12px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "16px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", line-height: 1.3333 }
+        }
+      }
+      sizeSm = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "sm", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "0.875rem · 14px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "20px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.4286 }
+        }
+      }
+      sizeBase = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "base", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1rem · 16px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "24px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Regular", line-height: 1.5 }
+        }
+      }
+      sizeLg = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "lg", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.125rem · 18px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "28px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 18, font-style: "Regular", line-height: 1.5556 }
+        }
+      }
+      sizeXl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.25rem · 20px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "28px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", line-height: 1.4 }
+        }
+      }
+      size2xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.5rem · 24px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "32px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Regular", line-height: 1.3333 }
+        }
+      }
+      size3xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1.875rem · 30px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "36px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 30, font-style: "Regular", line-height: 1.2 }
+        }
+      }
+      size4xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "2.25rem · 36px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "40px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 36, font-style: "Regular", line-height: 1.1111 }
+        }
+      }
+      size5xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "5xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3rem · 48px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1 · 48px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 48, font-style: "Regular", line-height: 1 }
+        }
+      }
+      size6xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "6xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "3.75rem · 60px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1 · 60px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 60, font-style: "Regular", line-height: 1 }
+        }
+      }
+      size7xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "7xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "4.5rem · 72px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1 · 72px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 72, font-style: "Regular", line-height: 1 }
+        }
+      }
+      size8xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "8xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "6rem · 96px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1 · 96px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy Yolk", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 96, font-style: "Regular", line-height: 1 }
+        }
+      }
+      size9xl = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "9xl", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "8rem · 128px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "1 · 128px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "YolkUI", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 128, font-style: "Regular", line-height: 1 }
+        }
+      }
+    }
+  }
+  section2 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = text { contents: "Font weight", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [head, weightThin, weightExtralight, weightLight, weightNormal, weightMedium, weightSemibold, weightBold, weightExtrabold, weightBlack],
+
+      head = frame {
+        width: 100%,
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [column1, column2, column3],
+
+        column1 = text { contents: "Step", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column2 = text { contents: "Value", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column3 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+      }
+      weightThin = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "thin", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "100", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Thin" }
+        }
+      }
+      weightExtralight = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "extralight", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "200", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "ExtraLight" }
+        }
+      }
+      weightLight = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "light", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "300", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Light" }
+        }
+      }
+      weightNormal = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Regular" }
+        }
+      }
+      weightMedium = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "medium", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "500", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Medium" }
+        }
+      }
+      weightSemibold = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "semibold", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "SemiBold" }
+        }
+      }
+      weightBold = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "bold", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "700", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Bold" }
+        }
+      }
+      weightExtrabold = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "extrabold", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "800", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "ExtraBold" }
+        }
+      }
+      weightBlack = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "black", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "900", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 100%,
+          min-height: 56px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Black" }
+        }
+      }
+    }
+  }
+  section3 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = text { contents: "Tracking and leading", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .row, item-gap: 48px, align-items: .start},
+      children: [tracking, leading],
+
+      tracking = frame {
+        width: 616px,
+        layout: {direction: .column, item-gap: 16px},
+        children: [title, table],
+
+        title = text { contents: "Tracking", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, trackingTighter, trackingTight, trackingNormal, trackingWide, trackingWider, trackingWidest],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3],
+
+            column1 = text { contents: "Step", width: 110px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Value", width: 110px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          trackingTighter = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "tighter", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "−0.05em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Yolk design system", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", letter-spacing: -5% }
+            }
+          }
+          trackingTight = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "tight", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "−0.025em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Yolk design system", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", letter-spacing: -2.5% }
+            }
+          }
+          trackingNormal = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "0em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Yolk design system", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", letter-spacing: 0% }
+            }
+          }
+          trackingWide = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "wide", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "0.025em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Yolk design system", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", letter-spacing: 2.5% }
+            }
+          }
+          trackingWider = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "wider", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "0.05em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Yolk design system", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", letter-spacing: 5% }
+            }
+          }
+          trackingWidest = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "widest", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "0.1em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Yolk design system", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular", letter-spacing: 10% }
+            }
+          }
+        }
+      }
+      leading = frame {
+        width: 616px,
+        layout: {direction: .column, item-gap: 16px},
+        children: [title, table],
+
+        title = text { contents: "Leading", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, leadingTight, leadingSnug, leadingNormal, leadingRelaxed, leadingLoose],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3],
+
+            column1 = text { contents: "Step", width: 110px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Value", width: 110px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          leadingTight = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "tight", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.25", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.25 }
+            }
+          }
+          leadingSnug = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "snug", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.375", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.375 }
+            }
+          }
+          leadingNormal = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.5", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+            }
+          }
+          leadingRelaxed = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "relaxed", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.625", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.625 }
+            }
+          }
+          leadingLoose = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3],
+
+            cell1 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "loose", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 110px,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "2", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 100%,
+              min-height: 80px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 2 }
+            }
+          }
+        }
+      }
+    }
+  }
+  section4 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = text { contents: "Font family", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 0px},
+      children: [head, familySans, familyMono, familySerif],
+
+      head = frame {
+        width: 100%,
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [column1, column2, column3, column4],
+
+        column1 = text { contents: "Family", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column2 = text { contents: "Token", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column3 = text { contents: "Set to", width: 240px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        column4 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+      }
+      familySans = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "sans", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "--font-sans", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 240px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Inter · site and components", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew 0123", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 24, font-style: "Regular" }
+        }
+      }
+      familyMono = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "mono", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "--font-mono", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 240px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Paper Mono · code only", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards brew 0123", width: 100%, fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 24, font-style: "Regular" }
+        }
+      }
+      familySerif = frame {
+        width: 100%,
+        padding: [8px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 16px, align-items: .center},
+        children: [cell1, cell2, cell3, cell4],
+
+        cell1 = frame {
+          width: 160px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "serif", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell2 = frame {
+          width: 200px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "--font-serif", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+        }
+        cell3 = frame {
+          width: 240px,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Tailwind default · not used", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        cell4 = frame {
+          width: 100%,
+          min-height: 72px,
+          layout: {direction: .row, item-gap: 0px, align-items: .center},
+          children: [content],
+
+          content = text { contents: "Grumpy wizards make a toxic brew 0123", width: 100%, fill: colors.colors.foreground, font-family: "Georgia", font-size: 24, font-style: "Regular" }
+        }
+      }
+    }
+  }
+}
+
+textRoles = frame {
+  left: 1600px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Text roles", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "The text styles components use. Each role points at a Tailwind size and carries its own line height, weight and tracking, so one utility sets all four. The roles are tokens in design/tokens/type.elyx.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = text { contents: "Roles", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 48px},
+      children: [headings, body, labelsAndSmallText, code],
+
+      headings = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 12px},
+        children: [heading, table],
+
+        heading = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 12px, align-items: .center},
+          children: [title, note],
+
+          title = text { contents: "Headings", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 18, font-style: "Regular" }
+          note = text { contents: "Page and section titles, from the largest down.", width: 900px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, roleDisplay, roleH1, roleH2, roleH3, roleH4, roleH5, roleH6],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3, column4, column5],
+
+            column1 = text { contents: "Utility", width: 220px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Size · line height", width: 180px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Weight", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column4 = text { contents: "Tracking", width: 120px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column5 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          roleDisplay = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-display", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "5xl · 48 / 52px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "bold · 700", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "tight", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.display, line-height: roles.line-heights.display, letter-spacing: roles.letter-spacings.display, font-style: roles.font-styles.display }
+            }
+          }
+          roleH1 = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-h1", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "4xl · 36 / 40px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "bold · 700", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "tight", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards make a brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h1, line-height: roles.line-heights.h1, letter-spacing: roles.letter-spacings.h1, font-style: roles.font-styles.h1 }
+            }
+          }
+          roleH2 = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-h2", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "3xl · 30 / 36px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "semibold · 600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "tight", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: roles.letter-spacings.h2, font-style: roles.font-styles.h2 }
+            }
+          }
+          roleH3 = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-h3", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "2xl · 24 / 32px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "semibold · 600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, line-height: roles.line-heights.h3, letter-spacing: roles.letter-spacings.h3, font-style: roles.font-styles.h3 }
+            }
+          }
+          roleH4 = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-h4", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "xl · 20 / 28px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "semibold · 600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: roles.letter-spacings.h4, font-style: roles.font-styles.h4 }
+            }
+          }
+          roleH5 = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-h5", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "lg · 18 / 28px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "semibold · 600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h5, line-height: roles.line-heights.h5, letter-spacing: roles.letter-spacings.h5, font-style: roles.font-styles.h5 }
+            }
+          }
+          roleH6 = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-h6", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "base · 16 / 24px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "semibold · 600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Grumpy wizards make a toxic brew", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, line-height: roles.line-heights.h6, letter-spacing: roles.letter-spacings.h6, font-style: roles.font-styles.h6 }
+            }
+          }
+        }
+      }
+      body = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 12px},
+        children: [heading, table],
+
+        heading = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 12px, align-items: .center},
+          children: [title, note],
+
+          title = text { contents: "Body", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 18, font-style: "Regular" }
+          note = text { contents: "Running text: paragraphs, descriptions, cells.", width: 900px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, roleBodyLg, roleBody, roleBodySm],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3, column4, column5],
+
+            column1 = text { contents: "Utility", width: 220px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Size · line height", width: 180px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Weight", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column4 = text { contents: "Tracking", width: 120px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column5 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          roleBodyLg = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-body-lg", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "lg · 18 / 28px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal · 400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-lg, line-height: roles.line-heights.body-lg, letter-spacing: roles.letter-spacings.body-lg, font-style: roles.font-styles.body-lg }
+            }
+          }
+          roleBody = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-body", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "base · 16 / 24px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal · 400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: roles.letter-spacings.body, font-style: roles.font-styles.body }
+            }
+          }
+          roleBodySm = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-body-sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "sm · 14 / 20px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal · 400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Copy-paste components you own. Nothing hides in a package you cannot edit.", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: roles.letter-spacings.body-sm, font-style: roles.font-styles.body-sm }
+            }
+          }
+        }
+      }
+      labelsAndSmallText = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 12px},
+        children: [heading, table],
+
+        heading = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 12px, align-items: .center},
+          children: [title, note],
+
+          title = text { contents: "Labels and small text", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 18, font-style: "Regular" }
+          note = text { contents: "Controls, field labels, captions and group titles. The mono overline adds the mono face and capitals; the text itself stays in normal case, so screen readers and copying get it as written.", width: 900px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, roleLabel, roleLabelSm, roleCaption, roleOverline, roleOverlineMono],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3, column4, column5],
+
+            column1 = text { contents: "Utility", width: 220px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Size · line height", width: 180px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Weight", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column4 = text { contents: "Tracking", width: 120px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column5 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          roleLabel = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-label", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "sm · 14 / 20px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "medium · 500", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Email address", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: roles.letter-spacings.label, font-style: roles.font-styles.label }
+            }
+          }
+          roleLabelSm = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-label-sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "xs · 12 / 16px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "medium · 500", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Email address", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label-sm, line-height: roles.line-heights.label-sm, letter-spacing: roles.letter-spacings.label-sm, font-style: roles.font-styles.label-sm }
+            }
+          }
+          roleCaption = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-caption", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "xs · 12 / 16px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal · 400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Updated 2 minutes ago", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: roles.letter-spacings.caption, font-style: roles.font-styles.caption }
+            }
+          }
+          roleOverline = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-overline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "xs · 12 / 16px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "semibold · 600", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "0.06em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Getting started", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, line-height: roles.line-heights.overline, letter-spacing: roles.letter-spacings.overline, font-style: roles.font-styles.overline }
+            }
+          }
+          roleOverlineMono = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-overline-mono", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "xs · 12 / 16px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal · 400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "0.06em", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "GETTING STARTED", width: 100%, fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.overline-mono, line-height: roles.line-heights.overline-mono, letter-spacing: roles.letter-spacings.overline-mono, font-style: roles.font-styles.overline-mono }
+            }
+          }
+        }
+      }
+      code = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 12px},
+        children: [heading, table],
+
+        heading = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 12px, align-items: .center},
+          children: [title, note],
+
+          title = text { contents: "Code", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 18, font-style: "Regular" }
+          note = text { contents: "Code blocks and code inside text, in the mono face.", width: 900px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+        }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, roleCode],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3, column4, column5],
+
+            column1 = text { contents: "Utility", width: 220px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Size · line height", width: 180px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Weight", width: 160px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column4 = text { contents: "Tracking", width: 120px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column5 = text { contents: "Sample", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          roleCode = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 220px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "text-code", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 13, font-style: "Regular" }
+            }
+            cell2 = frame {
+              width: 180px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "sm · 14 / 20px", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell3 = frame {
+              width: 160px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal · 400", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 120px,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "normal", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 56px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "npx @yolkui/cli add button", width: 100%, fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: roles.letter-spacings.code, font-style: roles.font-styles.code }
+            }
+          }
+        }
+      }
+    }
+  }
+}

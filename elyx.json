@@ -4,7 +4,7 @@
     "include": ["design", "elyx", "elyx/app.css", "components/ui", "components/examples", "app/fonts"]
   },
   "fonts": { "include": ["elyx/fonts", "app/fonts"] },
-  "code": { "include": ["components/ui", "components/examples"] },
+  "code": { "include": ["components/ui", "components/examples", "elyx/glyph.tsx"] },
   "color": { "space": "p3", "encoding": "oklch" },
   "exports": {
     "./tokens/": "./design/tokens/"

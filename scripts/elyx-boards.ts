@@ -18,24 +18,13 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import { componentContent } from "@/lib/docs-content"
 import { docsGroups } from "@/lib/docs-nav"
+import { camel, header, roleText } from "./elyx-shared"
 
 export const BOARDS_DIR = "design/components"
 export const COVER_FILE = "design/all-components.elyx"
 const WIDTH = 960
 const PAD = 80
 const INNER = WIDTH - 2 * PAD
-
-// Elyx's reserved words cannot name a layer or an import.
-const reserved = new Set(
-  "and as asset async await board boolean case catch children component const data else export finally fn frame group icon if import in let loop match mod not or priv ref rescue return self shape static struct super text then this throw trait try type use when where".split(
-    " ",
-  ),
-)
-
-const camel = (slug: string) => {
-  const name = slug.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
-  return reserved.has(name) ? `${name}Part` : name
-}
 
 /** Markdown in the docs text, as plain words: links keep their text, code its name. */
 const plain = (text: string) =>
@@ -50,8 +39,6 @@ const firstSentence = (text: string) => {
   const end = words.search(/[.;:](\s|$)/)
   return (end > 0 ? words.slice(0, end) : words).trim() + "."
 }
-
-const quote = (text: string) => JSON.stringify(text)
 
 /** The name Elyx gives a default export: its function's name. */
 function exportName(example: string) {
@@ -87,17 +74,10 @@ const groupOf = (id: string): Group => (Object.keys(byId) as (keyof typeof byId)
 
 type Section = { id: string; title: string; text?: string; example: string }
 
-const HEADER = (from: string) =>
-  [
-    `// Written by scripts/elyx-boards.ts from ${from}. Run npm run elyx:boards after the examples change.`,
-    `use "elyx/fonts/InterVariable.ttf"`,
-    `use "app/fonts/PaperMono-Variable.woff2"`,
-    `import "design/tokens/colors.elyx" as colors`,
-    `import "design/tokens/type.elyx" as roles`,
-  ]
+const HEADER = (from: string) => header("scripts/elyx-boards.ts", from, "npm run elyx:boards after the examples change")
 
 const textLayer = (name: string, contents: string, role: string, color: "foreground" | "muted-foreground", width = INNER) =>
-  `${name} = text { contents: ${quote(contents)}, width: ${width}px, fill: colors.colors.${color}, font-family: "Inter Variable", font-size: roles.font-sizes.${role}, font-style: roles.font-styles.${role} }`
+  roleText(name, contents, role, color, width)
 
 function board(title: string, lead: string, demo: string, sections: Section[]) {
   const examples = [...new Set([demo, ...sections.map((section) => section.example)])]

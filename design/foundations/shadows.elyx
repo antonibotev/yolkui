@@ -1,0 +1,1741 @@
+// Written by scripts/elyx-foundations.ts from app/globals.css. Run npm run elyx:foundations after a token or a component's glyphs change.
+use "elyx/fonts/InterVariable.ttf"
+use "app/fonts/PaperMono-Variable.woff2"
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/type.elyx" as roles
+import "design/tokens/radius.elyx" as radii
+
+shadows = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Shadows", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Two kinds. Elevation lifts what floats over the page: menus and popups take --popover-shadow, Dialog a deeper --dialog-shadow. The soft shadows give a control its edge and a faint lift. Each theme has its own values, so a dark page gets a denser shadow. Elyx has no shadow tokens, so each value uses color tokens directly.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = frame {
+      width: 1280px,
+      layout: {direction: .row, item-gap: 16px, align-items: .center},
+      children: [name, fact],
+
+      name = text { contents: "Light", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+      fact = text { contents: "8 shadows · samples on --popover", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+    }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 40px},
+      children: [elevation, softSurfaces],
+
+      elevation = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 16px},
+        children: [title, table],
+
+        title = text { contents: "Elevation", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, popoverShadow, dialogShadow],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3, column4],
+
+            column1 = text { contents: "Sample", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Token", width: 260px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Value", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column4 = text { contents: "Used by", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          popoverShadow = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 64px, fill: colors.colors.popover, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.hairline}}, {drop-shadow: {offset: [0px, 12px], blur-radius: 28px, spread: -4px, color: oklch(21%, 0.034, 264.66, 12%)}}, {drop-shadow: {offset: [0px, 2px], blur-radius: 6px, spread: -1px, color: oklch(21%, 0.034, 264.66, 6%)}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--popover-shadow", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Shadow", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 12px 28px -4px gray-900 / 12%", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Anchor", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 2px 6px -1px gray-900 / 6%", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "ring-1 --hairline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Dropdown Menu, Context Menu, Select, Combobox, Popover, Navigation Menu, Toast", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          dialogShadow = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 80px, fill: colors.colors.popover, corner-radius: radii.radius.radius-2xl, shadow: [{drop-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.hairline}}, {drop-shadow: {offset: [0px, 16px], blur-radius: 40px, spread: -8px, color: oklch(21%, 0.034, 264.66, 20%)}}, {drop-shadow: {offset: [0px, 2px], blur-radius: 6px, spread: -1px, color: oklch(21%, 0.034, 264.66, 6%)}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--dialog-shadow", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Shadow", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 16px 40px -8px gray-900 / 20%", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Anchor", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 2px 6px -1px gray-900 / 6%", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "ring-1 --hairline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Dialog, Alert Dialog", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+        }
+      }
+      softSurfaces = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 16px},
+        children: [title, table],
+
+        title = text { contents: "Soft surfaces", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [shadowSoft, shadowSoftHover, shadowSoftInvalid, shadowSoftInvalidHover, shadowAccentSoft, shadowBrandSoft],
+
+          shadowSoft = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, -1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.soft-ring}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 -1px --soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --soft-ring", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Soft Button, Input, Textarea, Select, Combobox, Checkbox, Radio, Tabs, Segmented Control, Toolbar", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowSoftHover = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, -1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge-hover}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.soft-ring-hover}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 -1px --soft-edge-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --soft-ring-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "A field on hover: Input, Textarea, Select, Checkbox, Radio", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowSoftInvalid = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, -1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.destructive}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft-invalid", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 -1px --soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "An invalid field: Input, Textarea, Select, Combobox, Checkbox, Radio", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowSoftInvalidHover = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, -1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge-hover}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.destructive}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft-invalid-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 -1px --soft-edge-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "An invalid field on hover", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowAccentSoft = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.accent-primary, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, -1px], blur-radius: 0px, spread: 0px, color: colors.colors.accent-soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.accent-soft-ring}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-accent-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 -1px --accent-soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --accent-soft-ring", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Accent Button", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowBrandSoft = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.brand, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, -1px], blur-radius: 0px, spread: 0px, color: colors.colors.brand-soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.brand-soft-ring}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-brand-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 -1px --brand-soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --brand-soft-ring", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Brand Button", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@with-context(appearance=dark)
+shadowsDark = frame {
+  left: 1520px,
+  top: 0px,
+  width: 1440px,
+  fill: colors.colors.background,
+  padding: [80px, 80px],
+  layout: {direction: .column, item-gap: 80px},
+  children: [intro, section1],
+
+  intro = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 12px},
+    children: [title, lead],
+
+    title = text { contents: "Shadows, dark", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
+    lead = text { contents: "Each theme has its own values, so a dark page gets a denser shadow, and the soft surface's lit edge moves to the top.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+  }
+  section1 = frame {
+    width: 1280px,
+    layout: {direction: .column, item-gap: 24px},
+    children: [label, part1],
+
+    label = frame {
+      width: 1280px,
+      layout: {direction: .row, item-gap: 16px, align-items: .center},
+      children: [name, fact],
+
+      name = text { contents: "Dark", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+      fact = text { contents: "8 shadows · samples on --popover", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+    }
+    part1 = frame {
+      width: 100%,
+      layout: {direction: .column, item-gap: 40px},
+      children: [elevation, softSurfaces],
+
+      elevation = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 16px},
+        children: [title, table],
+
+        title = text { contents: "Elevation", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [head, popoverShadow, dialogShadow],
+
+          head = frame {
+            width: 100%,
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [column1, column2, column3, column4],
+
+            column1 = text { contents: "Sample", width: 200px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column2 = text { contents: "Token", width: 260px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column3 = text { contents: "Value", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+            column4 = text { contents: "Used by", width: 100%, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          }
+          popoverShadow = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 64px, fill: colors.colors.popover, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.hairline}}, {drop-shadow: {offset: [0px, 12px], blur-radius: 32px, spread: -6px, color: oklch(0%, 0, 0, 50%)}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--popover-shadow", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Shadow", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 12px 32px -6px black / 50%", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "ring-1 --hairline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Dropdown Menu, Context Menu, Select, Combobox, Popover, Navigation Menu, Toast", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          dialogShadow = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 80px, fill: colors.colors.popover, corner-radius: radii.radius.radius-2xl, shadow: [{drop-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.hairline}}, {drop-shadow: {offset: [0px, 16px], blur-radius: 48px, spread: -8px, color: oklch(0%, 0, 0, 60%)}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--dialog-shadow", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Shadow", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 16px 48px -8px black / 60%", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "ring-1 --hairline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Dialog, Alert Dialog", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+        }
+      }
+      softSurfaces = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 16px},
+        children: [title, table],
+
+        title = text { contents: "Soft surfaces", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        table = frame {
+          width: 100%,
+          layout: {direction: .column, item-gap: 0px},
+          children: [shadowSoft, shadowSoftHover, shadowSoftInvalid, shadowSoftInvalidHover, shadowAccentSoft, shadowBrandSoft],
+
+          shadowSoft = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, 1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.soft-ring}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 1px --soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --soft-ring", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Soft Button, Input, Textarea, Select, Combobox, Checkbox, Radio, Tabs, Segmented Control, Toolbar", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowSoftHover = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, 1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge-hover}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.soft-ring-hover}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 1px --soft-edge-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --soft-ring-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "A field on hover: Input, Textarea, Select, Checkbox, Radio", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowSoftInvalid = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, 1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.destructive}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft-invalid", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 1px --soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "An invalid field: Input, Textarea, Select, Combobox, Checkbox, Radio", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowSoftInvalidHover = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.soft, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, 1px], blur-radius: 0px, spread: 0px, color: colors.colors.soft-edge-hover}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.destructive}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-soft-invalid-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 1px --soft-edge-hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "An invalid field on hover", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowAccentSoft = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.accent-primary, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, 1px], blur-radius: 0px, spread: 0px, color: colors.colors.accent-soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.accent-soft-ring}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-accent-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 1px --accent-soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --accent-soft-ring", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Accent Button", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+          shadowBrandSoft = frame {
+            width: 100%,
+            padding: [24px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4],
+
+            cell1 = frame {
+              width: 200px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame { width: 200px, height: 36px, fill: colors.colors.brand, corner-radius: radii.radius.radius-lg, shadow: [{drop-shadow: {offset: [0px, 1px], blur-radius: 3px, spread: 0px, color: colors.colors.soft-lift}}, {inner-shadow: {offset: [0px, 1px], blur-radius: 0px, spread: 0px, color: colors.colors.brand-soft-edge}}, {inner-shadow: {offset: [0px, 0px], blur-radius: 0px, spread: 1px, color: colors.colors.brand-soft-ring}}] }
+            }
+            cell2 = frame {
+              width: 260px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [2px, 6px],
+                corner-radius: 4px,
+                fill: colors.colors.muted,
+                border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [chip],
+
+                chip = text { contents: "--shadow-brand-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+              }
+            }
+            cell3 = frame {
+              width: 400px,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                layout: {direction: .column, item-gap: 6px},
+                children: [line1, line2, line3],
+
+                line1 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Lift", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "0 1px 3px --soft-lift", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line2 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Edge", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 0 1px --brand-soft-edge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+                line3 = frame {
+                  layout: {direction: .row, item-gap: 12px, align-items: .center},
+                  children: [label, value],
+
+                  label = text { contents: "Ring", width: 56px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+                  value = frame {
+                    padding: [2px, 6px],
+                    corner-radius: 4px,
+                    fill: colors.colors.muted,
+                    border: {color: opacity(colors.colors.foreground, 6%), width: 1px, position: .inside},
+                    layout: {direction: .row, item-gap: 0px, align-items: .center},
+                    children: [chip],
+
+                    chip = text { contents: "inset 1px --brand-soft-ring", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: 12, font-style: "Regular" }
+                  }
+                }
+              }
+            }
+            cell4 = frame {
+              width: 100%,
+              min-height: 64px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "Brand Button", width: 100%, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
