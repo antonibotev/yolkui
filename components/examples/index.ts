@@ -382,6 +382,20 @@ import CommandDemoExample from "./command-demo"
 import CommandDialogExample from "./command-dialog"
 import CommandCheckedExample from "./command-checked"
 import CommandRtlExample from "./command-rtl"
+import SidebarDemoExample from "./sidebar-demo"
+import SidebarOffcanvasExample from "./sidebar-offcanvas"
+import SidebarIconExample from "./sidebar-icon"
+import SidebarFloatingExample from "./sidebar-floating"
+import SidebarInsetExample from "./sidebar-inset"
+import SidebarRightExample from "./sidebar-right"
+import SidebarStaticExample from "./sidebar-static"
+import SidebarHeaderFooterExample from "./sidebar-header-footer"
+import SidebarActionsExample from "./sidebar-actions"
+import SidebarSubmenuExample from "./sidebar-submenu"
+import SidebarSkeletonExample from "./sidebar-skeleton"
+import SidebarControlledExample from "./sidebar-controlled"
+import SidebarDisabledExample from "./sidebar-disabled"
+import SidebarRtlExample from "./sidebar-rtl"
 
 export const examples = {
   "avatar-fallback": AvatarFallbackExample,
@@ -763,6 +777,20 @@ export const examples = {
   "command-dialog": CommandDialogExample,
   "command-checked": CommandCheckedExample,
   "command-rtl": CommandRtlExample,
+  "sidebar-demo": SidebarDemoExample,
+  "sidebar-offcanvas": SidebarOffcanvasExample,
+  "sidebar-icon": SidebarIconExample,
+  "sidebar-floating": SidebarFloatingExample,
+  "sidebar-inset": SidebarInsetExample,
+  "sidebar-right": SidebarRightExample,
+  "sidebar-static": SidebarStaticExample,
+  "sidebar-header-footer": SidebarHeaderFooterExample,
+  "sidebar-actions": SidebarActionsExample,
+  "sidebar-submenu": SidebarSubmenuExample,
+  "sidebar-skeleton": SidebarSkeletonExample,
+  "sidebar-controlled": SidebarControlledExample,
+  "sidebar-disabled": SidebarDisabledExample,
+  "sidebar-rtl": SidebarRtlExample,
   "theming-dark-section": ThemingDarkSectionExample,
 }
 

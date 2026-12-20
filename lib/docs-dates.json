@@ -44,8 +44,8 @@
     "date": "2026-12-06"
   },
   "/docs/components": {
-    "hash": "1685268ee1218a58",
-    "date": "2026-12-17"
+    "hash": "47046bb60a95fe96",
+    "date": "2026-12-20"
   },
   "/docs/components/accordion": {
     "hash": "4aa554e426873420",
@@ -226,6 +226,10 @@
   "/docs/components/sheet": {
     "hash": "31a843880ffe6cdb",
     "date": "2026-12-17"
+  },
+  "/docs/components/sidebar": {
+    "hash": "bb2a789acdedf7bf",
+    "date": "2026-12-20"
   },
   "/docs/components/skeleton": {
     "hash": "2d4f852f469b018d",

@@ -106,6 +106,9 @@ const pairs = [
   ["--card", "--muted-foreground"] as const,
   ["--muted", "--muted-foreground"] as const,
   ["--secondary", "--muted-foreground"] as const,
+  // Sidebar: a group's label and a row's second line on the panel and on a lit row.
+  ["--sidebar", "--muted-foreground"] as const,
+  ["--sidebar-accent", "--muted-foreground"] as const,
 ]
 
 /** `color-mix(in oklab, a, b p%)`: b at p, a at the rest. */

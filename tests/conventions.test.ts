@@ -59,6 +59,7 @@ describe("conventions", () => {
         /^(left|right)-full$/, // Base UI's side="left" | "right", physical by definition
         /^(left|right)-0$/, // Drawer: Base UI's swipeDirection "left" | "right" is a side of the screen
         /^rounded-(l|r)-2xl$/, // Drawer: the corners on the open side of a left or right drawer
+        /^border-(l|r)$/, // Sidebar: the line on the edge that faces the page; side is a side of the screen
       ]),
     ).toEqual([])
   })

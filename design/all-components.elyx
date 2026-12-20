@@ -48,6 +48,7 @@ import "components/examples/segmented-control-demo.tsx" as segmentedControlDemo
 import "components/examples/select-demo.tsx" as selectDemo
 import "components/examples/separator-demo.tsx" as separatorDemo
 import "components/examples/sheet-demo.tsx" as sheetDemo
+import "components/examples/sidebar-demo.tsx" as sidebarDemo
 import "components/examples/skeleton-demo.tsx" as skeletonDemo
 import "components/examples/slider-demo.tsx" as sliderDemo
 import "components/examples/spinner-demo.tsx" as spinnerDemo
@@ -82,7 +83,7 @@ allComponents = frame {
   grid = frame {
     width: 1328px,
     layout: {grid: {columns: [1fr, 1fr, 1fr], column-gap: 64px, row-gap: 64px}},
-    children: [accordionCell, alertCell, alertDialogCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, checkboxCell, collapsibleCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, skeletonCell, sliderCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tooltipCell],
+    children: [accordionCell, alertCell, alertDialogCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, checkboxCell, collapsibleCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tooltipCell],
 
   accordionCell = frame {
     width: 400px,
@@ -487,6 +488,15 @@ allComponents = frame {
 
     name = text { contents: "Sheet", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : sheetDemo.SheetDemo { width: 100% }
+  }
+
+  sidebarCell = frame {
+    width: 400px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Sidebar", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : sidebarDemo.SidebarDemo { width: 100% }
   }
 
   skeletonCell = frame {

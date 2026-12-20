@@ -69,6 +69,7 @@ export const patternsOf: Record<string, string[] | { none: string }> = {
   meter: ["meter"],
   "number-field": ["spinbutton"],
   table: { none: "a native table with native rows and cells; the APG's table pattern is for ARIA tables built from divs" },
+  sidebar: { none: "a region of links and buttons, each its own Tab stop; its trigger is a button with aria-expanded, and on a phone the panel is a Sheet (a modal dialog, mapped there)" },
   "scroll-area": { none: "a native scroll container with drawn scrollbars; the browser's own keys" },
 }
 

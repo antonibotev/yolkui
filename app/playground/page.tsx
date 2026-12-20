@@ -96,6 +96,7 @@ const toc: TocItem[] = [
   { id: "autocomplete", title: "Autocomplete" },
   { id: "table", title: "Table" },
   { id: "command", title: "Command" },
+  { id: "sidebar", title: "Sidebar" },
   { id: "theming", title: "Theming" },
   { id: "colors", title: "Colors" },
   { id: "surfaces", title: "Surfaces" },
@@ -994,6 +995,26 @@ export default function Playground() {
           <ex.CommandDialog />
           <ex.CommandChecked />
           <ex.CommandRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="sidebar" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Sidebar</h2>
+        <div className="flex flex-col items-start gap-8">
+          <ex.SidebarDemo />
+          <ex.SidebarOffcanvas />
+          <ex.SidebarIcon />
+          <ex.SidebarFloating />
+          <ex.SidebarInset />
+          <ex.SidebarRight />
+          <ex.SidebarStatic />
+          <ex.SidebarHeaderFooter />
+          <ex.SidebarActions />
+          <ex.SidebarSubmenu />
+          <ex.SidebarSkeleton />
+          <ex.SidebarControlled />
+          <ex.SidebarDisabled />
+          <ex.SidebarRtl />
         </div>
       </section>
 
