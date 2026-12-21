@@ -159,20 +159,28 @@ test.describe("Rating", () => {
         return `valid=${(form as HTMLFormElement).checkValidity()} ${inputs.join(" | ")}`
       })
     await expect.poll(state, { timeout: 5000 }).toMatch(/^valid=true/)
-    // DIAGNOSTIC: count how many presses it takes, and whether a submit event fires.
+    // DIAGNOSTIC
     await section.locator("form").evaluate((form) => {
-      ;(window as unknown as { __submits: number }).__submits = 0
-      form.addEventListener("submit", () => (window as unknown as { __submits: number }).__submits++, true)
-      form.querySelector("button[type=submit]")!.addEventListener("click", () => document.body.setAttribute("data-clicks", String(Number(document.body.getAttribute("data-clicks") ?? 0) + 1)), true)
+      const w = window as unknown as { __log: string[] }
+      w.__log = []
+      for (const type of ["submit", "invalid", "click", "pointerdown", "pointerup", "mousedown", "mouseup"]) {
+        form.addEventListener(type, (event) => w.__log.push(`${type}@${(event.target as HTMLElement).tagName}${(event.target as HTMLElement).getAttribute("type") ?? ""}${event.defaultPrevented ? "!" : ""}`), true)
+      }
     })
-    let presses = 0
-    await expect(async () => {
-      presses++
-      await section.getByRole("button", { name: "Send review" }).click()
-      await expect(section).toContainText("Sent stay=3", { timeout: 1500 })
-    }).toPass({ timeout: 12_000 })
-    const seen = await page.evaluate(() => `clicks=${document.body.getAttribute("data-clicks")} submits=${(window as unknown as { __submits: number }).__submits} active=${document.activeElement?.tagName}:${document.activeElement?.getAttribute("type")}`)
-    expect(`presses=${presses} ${seen}`).toBe("presses=1 clicks=1 submits=1 active=BUTTON:submit")
+    const button = section.getByRole("button", { name: "Send review" })
+    await button.click()
+    await page.waitForTimeout(800)
+    await button.click()
+    await page.waitForTimeout(800)
+    const seen = await page.evaluate(() => {
+      const w = window as unknown as { __log: string[] }
+      const form = document.querySelector('section[data-variant="form"] form') as HTMLFormElement
+      const b = form.querySelector("button[type=submit]") as HTMLButtonElement
+      const r = b.getBoundingClientRect()
+      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) as HTMLElement | null
+      return `log=[${w.__log.join(",")}] valid=${form.checkValidity()} novalidate=${form.noValidate} buttonDisabled=${b.disabled} aria=${b.getAttribute("aria-disabled")} hit=${top?.tagName}.${top?.getAttribute("data-slot")} text=${(form.parentElement?.textContent ?? "").slice(-30)}`
+    })
+    expect(seen).toBe("DIAGNOSTIC")
   })
 
   test("in RTL fills from the right and Arrow Left raises the score", async ({ page, isMobile }) => {
