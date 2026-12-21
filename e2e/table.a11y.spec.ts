@@ -24,6 +24,9 @@ for (const theme of ["light", "dark"] as const) {
 }
 
 test("the tree a screen reader gets", async ({ page }) => {
+  // Wide enough that every table fits: on a narrow screen one that overflows by a hair
+  // gets its scroll region, which is right and is tested in table.spec.ts.
+  await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(sink)
   await expect(variant(page, "demo")).toMatchAriaSnapshot(`
     - region "demo":
