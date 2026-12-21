@@ -146,7 +146,8 @@ test.describe("Sheet", () => {
         expect(await sheet.evaluate((el) => el.scrollHeight <= el.clientHeight), side).toBe(true)
       } else {
         expect(Math.round(area.height), side).toBe(size.height)
-        expect(Math.round(area.width), side).toBe(384)
+        // 384 from sm up, three quarters of a narrower screen.
+        expect(Math.round(area.width), side).toBe(size.width >= 640 ? 384 : Math.round(size.width * 0.75))
       }
       await sheet.getByRole("button", { name: "Done" }).click()
       await expect(sheet).toBeHidden()

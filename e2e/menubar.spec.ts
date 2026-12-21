@@ -219,8 +219,9 @@ test.describe("Menubar", () => {
     await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))))
     const area = await box(rtl)
     const menuBox = await box(menu)
-    expect(Math.round(menuBox.x + menuBox.width)).toBe(Math.round(area.x + area.width))
     expect(Math.round(menuBox.y - (area.y + area.height))).toBe(6)
+    // On a phone the menu is moved to stay on the screen, so its edge is measured on a wide one.
+    if (!isMobile) expect(Math.round(menuBox.x + menuBox.width)).toBe(Math.round(area.x + area.width))
     await page.keyboard.press("Escape")
     await expect(menu).toBeHidden()
     if (isMobile) return

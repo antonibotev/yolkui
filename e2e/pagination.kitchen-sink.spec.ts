@@ -11,6 +11,8 @@ test("every page button becomes current on a click, links point at their pages, 
   await page.goto("/fixtures/pagination/kitchen-sink")
 
   expect(await page.locator("section[data-variant]").count()).toBe(11)
+  // The lists below are read once, with no waiting: wait here for the rows to be drawn.
+  await expect(page.getByRole("navigation").last().locator("button[aria-label]:visible").first()).toBeVisible()
   let chosen = 0
   for (const nav of await page.getByRole("navigation").all()) {
     for (const link of await nav.locator("a[href]:visible").all()) expect(await link.getAttribute("href")).toMatch(/page=\d+|^#$/)

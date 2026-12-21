@@ -124,6 +124,7 @@ test.describe("Pagination", () => {
   test("in RTL the row starts at the right and the chevrons point the other way", async ({ page }) => {
     await openSink(page)
     const nav = variant(page, "rtl").getByRole("navigation")
+    await expect(visibleButtons(nav).first()).toBeVisible()
     const items = await visibleButtons(nav).all()
     expect((await box(items[0])).x).toBeGreaterThan((await box(items[1])).x)
     expect(await css(items[0].locator("svg"), "scale")).toBe("-1 1")

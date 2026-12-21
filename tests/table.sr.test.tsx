@@ -1,0 +1,158 @@
+import * as React from "react"
+import { describe, expect, it } from "vitest"
+
+import TableDemo from "@/components/examples/table-demo"
+import TableSort from "@/components/examples/table-sort"
+import TableSelection from "@/components/examples/table-selection"
+import { readThrough } from "./screen-reader"
+
+describe("Table, what a screen reader says", () => {
+  it("says the table by its caption, the headings as column headers and each row with its cells", async () => {
+    expect(await readThrough(<TableDemo />)).toMatchInlineSnapshot(`
+      [
+        "table, Your invoices from this year.",
+        "caption, Your invoices from this year.",
+        "rowgroup",
+        "row, Invoice Status Method Amount",
+        "columnheader, Invoice",
+        "columnheader, Status",
+        "columnheader, Method",
+        "columnheader, Amount",
+        "end of row, Invoice Status Method Amount",
+        "end of rowgroup",
+        "rowgroup",
+        "row, INV-001 Paid Card $250.00",
+        "cell, INV-001",
+        "cell, Paid",
+        "Paid",
+        "end of cell, Paid",
+        "cell, Card",
+        "cell, $250.00",
+        "end of row, INV-001 Paid Card $250.00",
+        "row, INV-002 Pending Bank transfer $150.00",
+        "cell, INV-002",
+        "cell, Pending",
+        "Pending",
+        "end of cell, Pending",
+        "cell, Bank transfer",
+        "cell, $150.00",
+        "end of row, INV-002 Pending Bank transfer $150.00",
+        "row, INV-003 Unpaid Card $350.00",
+        "cell, INV-003",
+        "cell, Unpaid",
+        "Unpaid",
+        "end of cell, Unpaid",
+        "cell, Card",
+        "cell, $350.00",
+        "end of row, INV-003 Unpaid Card $350.00",
+        "row, INV-004 Paid PayPal $450.00",
+        "cell, INV-004",
+        "cell, Paid",
+        "Paid",
+        "end of cell, Paid",
+        "cell, PayPal",
+        "cell, $450.00",
+        "end of row, INV-004 Paid PayPal $450.00",
+        "end of rowgroup",
+        "end of table, Your invoices from this year.",
+      ]
+    `)
+  })
+
+  it("says a sortable heading as a button inside its column header", async () => {
+    expect(await readThrough(<TableSort />)).toMatchInlineSnapshot(`
+      [
+        "table, Team members",
+        "rowgroup",
+        "row, Name Role Projects",
+        "columnheader, Name, sorted in ascending order",
+        "button, Name, not disabled",
+        "end of columnheader, Name, sorted in ascending order",
+        "columnheader, Role",
+        "button, Role, not disabled",
+        "end of columnheader, Role",
+        "columnheader, Projects",
+        "button, Projects, not disabled",
+        "end of columnheader, Projects",
+        "end of row, Name Role Projects",
+        "end of rowgroup",
+        "rowgroup",
+        "row, Ada Lovelace Owner 12",
+        "cell, Ada Lovelace",
+        "cell, Owner",
+        "cell, 12",
+        "end of row, Ada Lovelace Owner 12",
+        "row, Alan Kay Viewer 3",
+        "cell, Alan Kay",
+        "cell, Viewer",
+        "cell, 3",
+        "end of row, Alan Kay Viewer 3",
+        "row, Grace Hopper Editor 7",
+        "cell, Grace Hopper",
+        "cell, Editor",
+        "cell, 7",
+        "end of row, Grace Hopper Editor 7",
+        "row, Margaret Hamilton Editor 9",
+        "cell, Margaret Hamilton",
+        "cell, Editor",
+        "cell, 9",
+        "end of row, Margaret Hamilton Editor 9",
+        "end of rowgroup",
+        "end of table, Team members",
+        "status",
+      ]
+    `)
+  })
+
+  it("says each row's checkbox by the row it selects", async () => {
+    expect(await readThrough(<TableSelection />)).toMatchInlineSnapshot(`
+      [
+        "status",
+        "table, Files",
+        "rowgroup",
+        "row, Select every file Name Changed Size",
+        "columnheader, Select every file",
+        "checkbox, Select every file, partially checked",
+        "end of columnheader, Select every file",
+        "columnheader, Name",
+        "columnheader, Changed",
+        "columnheader, Size",
+        "end of row, Select every file Name Changed Size",
+        "end of rowgroup",
+        "rowgroup",
+        "row, Select brand-guidelines.pdf brand-guidelines.pdf March 3 2.4 MB, not selected",
+        "cell, Select brand-guidelines.pdf",
+        "checkbox, Select brand-guidelines.pdf, not checked",
+        "end of cell, Select brand-guidelines.pdf",
+        "cell, brand-guidelines.pdf",
+        "cell, March 3",
+        "cell, 2.4 MB",
+        "end of row, Select brand-guidelines.pdf brand-guidelines.pdf March 3 2.4 MB, not selected",
+        "row, Select homepage.fig homepage.fig March 9 18 MB, selected",
+        "cell, Select homepage.fig",
+        "checkbox, Select homepage.fig, checked",
+        "end of cell, Select homepage.fig",
+        "cell, homepage.fig",
+        "cell, March 9",
+        "cell, 18 MB",
+        "end of row, Select homepage.fig homepage.fig March 9 18 MB, selected",
+        "row, Select launch-plan.docx launch-plan.docx March 12 86 KB, not selected",
+        "cell, Select launch-plan.docx",
+        "checkbox, Select launch-plan.docx, not checked",
+        "end of cell, Select launch-plan.docx",
+        "cell, launch-plan.docx",
+        "cell, March 12",
+        "cell, 86 KB",
+        "end of row, Select launch-plan.docx launch-plan.docx March 12 86 KB, not selected",
+        "end of rowgroup",
+        "end of table, Files",
+        "status",
+        "1",
+        "of",
+        "3",
+        "files selected.",
+        "end of status",
+      ]
+    `)
+  })
+})

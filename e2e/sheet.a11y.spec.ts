@@ -57,8 +57,9 @@ for (const theme of ["light", "dark"] as const) {
     const save = sheet.getByRole("button", { name: /Save/ })
     await save.click()
     await expect(save).toHaveAttribute("aria-busy", "true")
+    // The work takes three seconds, so axe has read the sheet before it starts to fade out.
     expect(await axe(page), "saving").toEqual([])
-    await expect(sheet).toBeHidden()
+    await expect(sheet).toBeHidden({ timeout: 10_000 })
   })
 }
 

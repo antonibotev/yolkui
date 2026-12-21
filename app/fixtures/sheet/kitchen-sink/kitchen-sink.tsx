@@ -72,7 +72,7 @@ function Saving() {
           <SheetTitle>Saving</SheetTitle>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />} onClick={() => new Promise<void>((resolve) => setTimeout(resolve, 600))}>
+          <SheetClose render={<Button />} onClick={() => new Promise<void>((resolve) => setTimeout(resolve, 3000))}>
             Save
           </SheetClose>
         </SheetFooter>
