@@ -150,6 +150,15 @@ test.describe("Rating", () => {
     // By its role, not by a place on the screen: the stopped form may have scrolled or grown an error line.
     await rating.getByRole("radio", { name: "3 stars" }).click()
     await expect(rating.getByRole("radio", { name: "3 stars" })).toBeChecked()
+    // The browser lets the form go once the score has reached its hidden field.
+    const state = () =>
+      section.locator("form").evaluate((form) => {
+        const inputs = [...(form as HTMLFormElement).querySelectorAll("input")].map(
+          (input) => `${input.type}:${input.value}:checked=${input.checked}:required=${input.required}:disabled=${input.disabled}:valid=${input.validity.valid}:message=${input.validationMessage}`,
+        )
+        return `valid=${(form as HTMLFormElement).checkValidity()} ${inputs.join(" | ")}`
+      })
+    await expect.poll(state, { timeout: 5000 }).toMatch(/^valid=true/)
     await section.getByRole("button", { name: "Send review" }).click()
     await expect(section).toContainText("Sent stay=3")
   })
