@@ -20,7 +20,9 @@ export default function DocsLayout({ children }: LayoutProps<"/docs">) {
         <aside className="sticky top-0 -mt-16 hidden h-dvh w-60 shrink-0 scroll-pt-28 overflow-y-auto [scrollbar-width:none] px-3 pt-28 pb-6 lg:block [&::-webkit-scrollbar]:hidden">
           <DocsSidebarNav />
         </aside>
-        <main className="min-w-0 flex-1">{children}</main>
+        {/* A long name with no spaces in a sentence (a constant, a prop with its value)
+            breaks where the line ends; Firefox would let it widen the page on a phone. */}
+        <main className="min-w-0 flex-1 wrap-break-word">{children}</main>
       </div>
     </div>
   )

@@ -47,6 +47,9 @@ for (const theme of ["light", "dark"] as const) {
       // The arrow keys light an item, so the highlighted colours are checked too.
       await page.keyboard.press("ArrowDown")
       await page.waitForTimeout(200)
+      // The list fades in. On a slow machine axe caught it half way and read every
+      // item's text as too faint.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))))
       const variantName = await variant.getAttribute("data-variant")
       expect(await axe(page), `${variantName} open`).toEqual([])
       await page.keyboard.press("Escape")

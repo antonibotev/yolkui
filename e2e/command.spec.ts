@@ -246,10 +246,13 @@ test.describe("CommandDialog", () => {
     const dialog = page.getByRole("dialog", { name: "Command palette" })
     await opener(page).click()
     await settled(dialog)
-    await page.mouse.move(200, 400)
-    await page.mouse.wheel(0, 400)
-    await page.waitForTimeout(200)
-    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    // A phone has no wheel; its scroll lock is the same one.
+    if (!isMobile) {
+      await page.mouse.move(200, 400)
+      await page.mouse.wheel(0, 400)
+      await page.waitForTimeout(200)
+      expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    }
     await page.mouse.click(5, 5)
     await expect(dialog).toBeHidden()
     if (isMobile) return

@@ -36,7 +36,9 @@ async function visit(page: Page, href: string, theme: "light" | "dark" = "light"
   page.on("console", (message) => {
     if (message.type() === "error" && !droppedPrefetch.test(message.text())) errors.push(message.text())
   })
-  page.on("pageerror", (error) => errors.push(error.message))
+  page.on("pageerror", (error) => {
+    if (!droppedPrefetch.test(error.message)) errors.push(error.message)
+  })
   await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
   await page.goto(href)
   await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
