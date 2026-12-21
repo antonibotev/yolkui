@@ -52,7 +52,7 @@ describe("ScrollArea", () => {
   it("adds no role when nothing names it", () => {
     const { container } = render(<ScrollArea>Text</ScrollArea>)
     expect(screen.queryByRole("region")).toBeNull()
-    expect(slot(container, "scroll-area-viewport")).toHaveAttribute("role", "presentation")
+    expect(slot(container, "scroll-area-viewport")).not.toHaveAttribute("role")
   })
 
   it("draws the focus outline inside the box, where it is not clipped", () => {

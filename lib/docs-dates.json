@@ -48,116 +48,116 @@
     "date": "2026-12-20"
   },
   "/docs/components/accordion": {
-    "hash": "4aa554e426873420",
-    "date": "2026-12-10"
+    "hash": "efdafbc080df9f92",
+    "date": "2026-12-21"
   },
   "/docs/components/alert": {
-    "hash": "1a16862cc3a2dab3",
-    "date": "2026-12-10"
+    "hash": "a2f18a41f1664c74",
+    "date": "2026-12-21"
   },
   "/docs/components/alert-dialog": {
-    "hash": "4714914f9c08b74c",
-    "date": "2026-12-10"
+    "hash": "9b43f0c9c37f2108",
+    "date": "2026-12-21"
   },
   "/docs/components/aspect-ratio": {
     "hash": "98f1ec34f4a671a4",
     "date": "2026-12-17"
   },
   "/docs/components/autocomplete": {
-    "hash": "fd8b9d8b95659c78",
-    "date": "2026-12-17"
+    "hash": "e69b92bd3147804e",
+    "date": "2026-12-21"
   },
   "/docs/components/avatar": {
-    "hash": "7e7306599be9f114",
-    "date": "2026-12-10"
+    "hash": "22008bb199342c4f",
+    "date": "2026-12-21"
   },
   "/docs/components/badge": {
-    "hash": "108d5086ade57d86",
-    "date": "2026-12-10"
+    "hash": "730a3db6b2656771",
+    "date": "2026-12-21"
   },
   "/docs/components/breadcrumb": {
-    "hash": "34dbe01645b26036",
-    "date": "2026-12-10"
+    "hash": "6c051854c9616de1",
+    "date": "2026-12-21"
   },
   "/docs/components/button": {
-    "hash": "29f6617e85082273",
-    "date": "2026-12-10"
+    "hash": "50024caff900f5df",
+    "date": "2026-12-21"
   },
   "/docs/components/button-group": {
     "hash": "fb181ec6089d0ee8",
     "date": "2026-12-10"
   },
   "/docs/components/calendar": {
-    "hash": "d27922556b1ccae8",
-    "date": "2026-12-17"
+    "hash": "98f1c9d5675e8c38",
+    "date": "2026-12-21"
   },
   "/docs/components/card": {
-    "hash": "3bc3dfbe757b8680",
-    "date": "2026-12-10"
+    "hash": "de77bfa9d4483c94",
+    "date": "2026-12-21"
   },
   "/docs/components/carousel": {
-    "hash": "09d5a7e178297cbf",
-    "date": "2026-12-20"
+    "hash": "58303e2a192f6743",
+    "date": "2026-12-21"
   },
   "/docs/components/checkbox": {
-    "hash": "d52273c219793870",
-    "date": "2026-12-10"
+    "hash": "ba98ab00200aae09",
+    "date": "2026-12-21"
   },
   "/docs/components/code-block": {
     "hash": "116a723e81af7fa3",
     "date": "2026-12-20"
   },
   "/docs/components/collapsible": {
-    "hash": "30376385d5a930b5",
-    "date": "2026-12-17"
+    "hash": "be46432aa62bee4d",
+    "date": "2026-12-21"
   },
   "/docs/components/color-picker": {
-    "hash": "f9796d7745966156",
-    "date": "2026-12-20"
+    "hash": "d0681d28299a8b05",
+    "date": "2026-12-21"
   },
   "/docs/components/combobox": {
-    "hash": "0541481844aa1f48",
-    "date": "2026-12-10"
+    "hash": "e3a95c0b394442eb",
+    "date": "2026-12-21"
   },
   "/docs/components/command": {
-    "hash": "004d79fad0753860",
-    "date": "2026-12-17"
+    "hash": "820e9640020ae7ed",
+    "date": "2026-12-21"
   },
   "/docs/components/context-menu": {
-    "hash": "684aa431c9d78b3e",
-    "date": "2026-12-11"
+    "hash": "d335cf34222254f3",
+    "date": "2026-12-21"
   },
   "/docs/components/date-input": {
-    "hash": "6ed818e6eec98757",
-    "date": "2026-12-16"
+    "hash": "51585ad85a683e43",
+    "date": "2026-12-21"
   },
   "/docs/components/date-picker": {
-    "hash": "e3b8b5b8a81b4b02",
-    "date": "2026-12-17"
+    "hash": "843b61bb337935b1",
+    "date": "2026-12-21"
   },
   "/docs/components/dialog": {
-    "hash": "e6b38ce061fb0b66",
-    "date": "2026-12-10"
+    "hash": "a768a75e206f15e3",
+    "date": "2026-12-21"
   },
   "/docs/components/drawer": {
-    "hash": "e70d037fc5aba2ed",
-    "date": "2026-12-17"
+    "hash": "5849e3d0223a2a88",
+    "date": "2026-12-21"
   },
   "/docs/components/dropdown-menu": {
-    "hash": "97a03d32720b11a3",
-    "date": "2026-12-10"
+    "hash": "e3b87c18d0e3b990",
+    "date": "2026-12-21"
   },
   "/docs/components/empty": {
-    "hash": "be47570cc3e30105",
-    "date": "2026-12-17"
+    "hash": "b9f2ee14ac55811c",
+    "date": "2026-12-21"
   },
   "/docs/components/field": {
-    "hash": "04e86fd6033bd1ba",
-    "date": "2026-12-10"
+    "hash": "19bc54a0b22dcef1",
+    "date": "2026-12-21"
   },
   "/docs/components/hover-card": {
-    "hash": "77583bd416e15b5c",
-    "date": "2026-12-17"
+    "hash": "5016b4c5a3114c10",
+    "date": "2026-12-21"
   },
   "/docs/components/image-cropper": {
     "hash": "08b049abf2355576",
@@ -168,16 +168,16 @@
     "date": "2026-12-11"
   },
   "/docs/components/input-group": {
-    "hash": "56ccd52ac6a08fee",
-    "date": "2026-12-11"
+    "hash": "59790f8e1ca1992c",
+    "date": "2026-12-21"
   },
   "/docs/components/input-otp": {
-    "hash": "603c4a74eacf0fd6",
-    "date": "2026-12-17"
+    "hash": "2f13725c079f96e0",
+    "date": "2026-12-21"
   },
   "/docs/components/item": {
-    "hash": "81f4bfb13abbb42a",
-    "date": "2026-12-17"
+    "hash": "6e32111be7ca0832",
+    "date": "2026-12-21"
   },
   "/docs/components/kbd": {
     "hash": "18725d9f30545ccb",
@@ -188,135 +188,135 @@
     "date": "2026-12-10"
   },
   "/docs/components/listbox": {
-    "hash": "837718ab176382bb",
-    "date": "2026-12-20"
+    "hash": "6cc7dcab9c3e13e9",
+    "date": "2026-12-21"
   },
   "/docs/components/menubar": {
-    "hash": "be29aa72ff16843b",
-    "date": "2026-12-17"
+    "hash": "50570c84a02d75b1",
+    "date": "2026-12-21"
   },
   "/docs/components/meter": {
-    "hash": "b43f32074bfde0a0",
-    "date": "2026-12-17"
+    "hash": "7c7c200135b54fc1",
+    "date": "2026-12-21"
   },
   "/docs/components/native-select": {
-    "hash": "87066baea6312220",
-    "date": "2026-12-10"
+    "hash": "780df354e8bfbc03",
+    "date": "2026-12-21"
   },
   "/docs/components/navigation-menu": {
-    "hash": "a2291a56be70e7d5",
-    "date": "2026-12-10"
+    "hash": "0446b0c4f234d8a6",
+    "date": "2026-12-21"
   },
   "/docs/components/number-field": {
-    "hash": "36b9d38e0a523f7f",
-    "date": "2026-12-17"
+    "hash": "b27227ec2551f6af",
+    "date": "2026-12-21"
   },
   "/docs/components/pagination": {
     "hash": "60ff7994d018bdf1",
     "date": "2026-12-10"
   },
   "/docs/components/popover": {
-    "hash": "8671195c2921a0b8",
-    "date": "2026-12-17"
+    "hash": "c546b2f7f28fe903",
+    "date": "2026-12-21"
   },
   "/docs/components/progress": {
-    "hash": "e88c79f60696c4b9",
-    "date": "2026-12-10"
+    "hash": "494b1ca5f18ee04a",
+    "date": "2026-12-21"
   },
   "/docs/components/radio-group": {
-    "hash": "57ee3b3d425c9bf8",
-    "date": "2026-12-10"
+    "hash": "9d7b49eb51c5a8ca",
+    "date": "2026-12-21"
   },
   "/docs/components/rating": {
-    "hash": "aa28bf65ba38d9d7",
-    "date": "2026-12-20"
+    "hash": "e6aac51025d795c4",
+    "date": "2026-12-21"
   },
   "/docs/components/resizable": {
     "hash": "b6863d5cbd1f7f20",
     "date": "2026-12-20"
   },
   "/docs/components/scroll-area": {
-    "hash": "41e4700012c72559",
-    "date": "2026-12-17"
+    "hash": "b0b1846e0c5d585f",
+    "date": "2026-12-21"
   },
   "/docs/components/segmented-control": {
-    "hash": "74370ceb5ee64917",
-    "date": "2026-12-10"
+    "hash": "132248b293cc23ff",
+    "date": "2026-12-21"
   },
   "/docs/components/select": {
-    "hash": "24580f5dbde53741",
-    "date": "2026-12-09"
+    "hash": "c9592ce5f57c937e",
+    "date": "2026-12-21"
   },
   "/docs/components/separator": {
-    "hash": "2fec81be26ce898d",
-    "date": "2026-12-17"
+    "hash": "ed6ed4fd41807245",
+    "date": "2026-12-21"
   },
   "/docs/components/sheet": {
-    "hash": "31a843880ffe6cdb",
-    "date": "2026-12-17"
+    "hash": "515689e82b634b3e",
+    "date": "2026-12-21"
   },
   "/docs/components/sidebar": {
-    "hash": "bb2a789acdedf7bf",
-    "date": "2026-12-20"
+    "hash": "cd20b08fa6fbebc6",
+    "date": "2026-12-21"
   },
   "/docs/components/skeleton": {
     "hash": "2d4f852f469b018d",
     "date": "2026-12-17"
   },
   "/docs/components/slider": {
-    "hash": "72e6207205136afb",
-    "date": "2026-12-10"
+    "hash": "b187acb792fc05b3",
+    "date": "2026-12-21"
   },
   "/docs/components/spinner": {
     "hash": "299293fb72029032",
     "date": "2026-12-17"
   },
   "/docs/components/switch": {
-    "hash": "c0ede7093b0ec15f",
-    "date": "2026-12-10"
+    "hash": "13110e493861c04f",
+    "date": "2026-12-21"
   },
   "/docs/components/table": {
     "hash": "c37039e5f5dc20b2",
     "date": "2026-12-17"
   },
   "/docs/components/tabs": {
-    "hash": "bdab529420da699f",
-    "date": "2026-12-10"
+    "hash": "9920f39ab3f23d0a",
+    "date": "2026-12-21"
   },
   "/docs/components/textarea": {
-    "hash": "d52b6d55604b19cd",
-    "date": "2026-12-10"
+    "hash": "485a9a10de4e8d87",
+    "date": "2026-12-21"
   },
   "/docs/components/timeline": {
-    "hash": "f0091b37a4f47cfa",
-    "date": "2026-12-20"
+    "hash": "5c656457a9a61876",
+    "date": "2026-12-21"
   },
   "/docs/components/toast": {
-    "hash": "f61bd1b25a345ffa",
-    "date": "2026-12-10"
+    "hash": "e1be216f50606d81",
+    "date": "2026-12-21"
   },
   "/docs/components/toggle": {
-    "hash": "bf54ae5de48fd135",
-    "date": "2026-12-10"
+    "hash": "03562200a5aa988e",
+    "date": "2026-12-21"
   },
   "/docs/components/toggle-group": {
-    "hash": "6d82414e068111fa",
-    "date": "2026-12-10"
+    "hash": "b9370bac571581f3",
+    "date": "2026-12-21"
   },
   "/docs/components/toolbar": {
-    "hash": "ef2df127d5a73f60",
-    "date": "2026-12-10"
+    "hash": "666855510ef888b1",
+    "date": "2026-12-21"
   },
   "/docs/components/token-input": {
-    "hash": "b7820daa4a3b0b1a",
-    "date": "2026-12-20"
+    "hash": "33c9640021b7a980",
+    "date": "2026-12-21"
   },
   "/docs/components/tooltip": {
-    "hash": "802fd38d1b501432",
-    "date": "2026-12-10"
+    "hash": "97118f41f54e0dca",
+    "date": "2026-12-21"
   },
   "/docs/components/tree": {
-    "hash": "36b2edc84416e9e7",
-    "date": "2026-12-20"
+    "hash": "ca91c17608002dae",
+    "date": "2026-12-21"
   }
 }

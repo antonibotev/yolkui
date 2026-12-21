@@ -364,13 +364,14 @@ describe("Context Menu", () => {
   })
 
   describe("submenus", () => {
-    it("closes on ArrowLeft in the top menu, focus back on the area, as a submenu closes", { tags: ["@enhancement"] }, async () => {
+    it("stays open on ArrowLeft in the top menu, which has no menu to go back to", async () => {
       const user = userEvent.setup()
       render(<Menu />)
       await openByKeyboard("Area")
+      const lit = focused()
       await press(user, "{ArrowLeft}")
-      await closed()
-      expect(screen.getByText("Area")).toHaveFocus()
+      expect(menus()).toHaveLength(1)
+      expect(focused()).toBe(lit)
     })
 
     it("opens a submenu with ArrowRight on its first item, and closes it with ArrowLeft", async () => {

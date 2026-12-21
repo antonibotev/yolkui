@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { css, hoverItem, pressMenuKey, resolveColor } from "./helpers"
+import { css, hoverItem, hydrated, pressMenuKey, resolveColor } from "./helpers"
 
 // Context Menu in a real browser, what jsdom cannot do or measure: where the menu opens
 // at the pointer and from the Menu key, flipping and scrolling at the screen's edge,
@@ -225,6 +225,21 @@ test.describe("Context Menu", () => {
     const lit = menu.getByRole("menuitem", { name: "Back" })
     await expect(lit).toBeFocused()
     expect(await css(lit, "background-color")).toBe(await resolveColor(page, "Highlight"))
+  })
+
+  test("in forced colors the focused item's icon takes HighlightText", async ({ page, browserName, isMobile }) => {
+    test.skip(browserName !== "chromium", "forced colors emulation is Chromium only")
+    test.skip(isMobile, "keyboard focus")
+    await page.emulateMedia({ forcedColors: "active" })
+    await page.goto("/fixtures/context-menu/kitchen-sink")
+    const row = page.locator('[data-variant="list"] [data-slot=context-menu-trigger]').first()
+    await hydrated(row)
+    await row.click({ button: "right", position: { x: 40, y: 20 } })
+    await expect(page.getByRole("menu")).toBeVisible()
+    await page.keyboard.press("ArrowDown")
+    const lit = page.getByRole("menuitem").first()
+    await expect(lit).toBeFocused()
+    expect(await css(lit.locator("svg").first(), "color")).toBe(await resolveColor(page, "HighlightText"))
   })
 
   test("on dark points --accent at --muted, so the highlight shows on the menu", { tag: "@enhancement" }, async ({ page, isMobile }) => {

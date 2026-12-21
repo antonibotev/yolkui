@@ -5,6 +5,7 @@ import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { useDirection } from "@base-ui/react/direction-provider"
+import { FieldRootContext, useFieldRootContext } from "@base-ui/react/internals/field-root-context"
 
 import { cn } from "@/lib/utils"
 
@@ -92,6 +93,11 @@ function useGroupNameWarning(ref: React.RefObject<HTMLElement | null>, component
 const itemSelector = "[data-slot=radio-group-item]"
 const isDisabled = (item: HTMLElement) => item.getAttribute("aria-disabled") === "true"
 
+// A disabled group reaches its items through this, not through Base UI's `disabled`:
+// Base UI takes a disabled group out of the Tab order, and here a disabled control
+// stays focusable.
+const GroupDisabledContext = React.createContext(false)
+
 interface RadioGroupProps extends Omit<RadioGroupPrimitive.Props<string>, "className"> {
   className?: string
   /** vertical (the default) stacks the items; horizontal puts them in a row, 24 apart, the legend above. */
@@ -103,8 +109,18 @@ interface RadioGroupProps extends Omit<RadioGroupPrimitive.Props<string>, "class
  * one value (a string) is shared by its items. Arrow keys move and select; a
  * disabled item is reached but never selected.
  */
-function RadioGroup({ className, orientation = "vertical", onKeyDownCapture, ...props }: RadioGroupProps) {
+function RadioGroup({ className, orientation = "vertical", disabled: disabledProp, onKeyDownCapture, onFocus, onPointerDownCapture, ...props }: RadioGroupProps) {
   const rootRef = React.useRef<HTMLElement>(null)
+  const pointerDown = React.useRef(false)
+  // A disabled Field disables the group too, and Base UI would take it out of the Tab
+  // order. Base UI's group sees a Field that is not disabled and the group marks its
+  // items itself; what is inside (labels, descriptions) still sees the Field as it is.
+  const field = useFieldRootContext(true)
+  const disabled = !!disabledProp || !!field.disabled
+  const enabledField = React.useMemo(
+    () => (field.disabled ? { ...field, disabled: false, state: { ...field.state, disabled: false } } : field),
+    [field],
+  )
   const direction = useDirection()
   useGroupNameWarning(rootRef, "RadioGroup")
 
@@ -129,37 +145,68 @@ function RadioGroup({ className, orientation = "vertical", onKeyDownCapture, ...
     if (!isDisabled(target)) target.click()
   }
 
+  // Tab enters on the checked radio even when it is disabled. Base UI moves the group's
+  // Tab stop off a disabled radio, so the group sends focus that arrives from outside to
+  // the checked one. It never redirects a pointer.
+  const handleFocus: NonNullable<RadioGroupPrimitive.Props<string>["onFocus"]> = (event) => {
+    onFocus?.(event)
+    const root = rootRef.current
+    if (!root || pointerDown.current || root.contains(event.relatedTarget as Node | null)) return
+    const checked = root.querySelector<HTMLElement>(`${itemSelector}[aria-checked=true]`)
+    if (!checked || checked === event.target || !isDisabled(checked)) return
+    checked.focus()
+    // This event still names the radio Base UI chose: left alone it would undo the move.
+    event.preventBaseUIHandler()
+  }
+
   return (
-    // Fieldset.Root gives FieldLegend its context and names the group with it; it
-    // renders the radio group itself, so a reader hears one group, not a fieldset
-    // around a radiogroup.
-    // The group's own props go on the render element: Fieldset.Root would keep
-    // `disabled` for itself.
-    <FieldsetPrimitive.Root
-      ref={rootRef}
-      // Base UI also lists the Field's description and error on the group, and every
-      // radio already has them, so VoiceOver read the error twice on entry ("Email
-      // Choose how…, Contact me by Choose how…"). The group keeps only an
-      // aria-describedby passed to it.
-      render={
-        <RadioGroupPrimitive<string>
-          {...props}
-          onKeyDownCapture={handleKeyDown}
-          render={(groupProps) => <div {...groupProps} aria-describedby={props["aria-describedby"]} />}
-        />
-      }
-      data-slot="radio-group"
-      data-orientation={orientation}
-      aria-orientation={orientation}
-      className={cn(
-        "flex min-w-0 flex-col gap-3",
-        // A description under the labels: 16 between items instead of 12.
-        "has-[[data-slot=field-description]]:gap-4",
-        // A row 24 apart, the legend on a line of its own above it.
-        "data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-6",
-        className,
-      )}
-    />
+    <FieldRootContext.Provider value={enabledField}>
+      {/* Fieldset.Root gives FieldLegend its context and names the group with it; it
+          renders the radio group itself, so a reader hears one group, not a fieldset
+          around a radiogroup. The group's own props go on the render element:
+          Fieldset.Root would keep `disabled` for itself. */}
+      <FieldsetPrimitive.Root
+        ref={rootRef}
+        // Base UI also lists the Field's description and error on the group, and every
+        // radio already has them, so VoiceOver read the error twice on entry ("Email
+        // Choose how…, Contact me by Choose how…"). The group keeps only an
+        // aria-describedby passed to it.
+        render={
+          <RadioGroupPrimitive<string>
+            {...props}
+            onKeyDownCapture={handleKeyDown}
+            onFocus={handleFocus}
+            onPointerDownCapture={(event) => {
+              onPointerDownCapture?.(event)
+              pointerDown.current = true
+              requestAnimationFrame(() => (pointerDown.current = false))
+            }}
+            render={(groupProps) => (
+              <FieldRootContext.Provider value={field}>
+                <GroupDisabledContext.Provider value={disabled}>
+                  <div
+                    {...groupProps}
+                    aria-describedby={props["aria-describedby"]}
+                    {...(disabled && { "aria-disabled": true, "data-disabled": "" })}
+                  />
+                </GroupDisabledContext.Provider>
+              </FieldRootContext.Provider>
+            )}
+          />
+        }
+        data-slot="radio-group"
+        data-orientation={orientation}
+        aria-orientation={orientation}
+        className={cn(
+          "flex min-w-0 flex-col gap-3",
+          // A description under the labels: 16 between items instead of 12.
+          "has-[[data-slot=field-description]]:gap-4",
+          // A row 24 apart, the legend on a line of its own above it.
+          "data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-6",
+          className,
+        )}
+      />
+    </FieldRootContext.Provider>
   )
 }
 
@@ -193,7 +240,8 @@ function setRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
  * it is Base UI's readOnly (never selected) with aria-disabled, so a tooltip on it
  * can say why, on hover and on keyboard focus.
  */
-function RadioGroupItem({ className, ref, disabled, readOnly, inputRef, ...props }: RadioGroupItemProps) {
+function RadioGroupItem({ className, ref, disabled: disabledProp, readOnly, inputRef, ...props }: RadioGroupItemProps) {
+  const disabled = React.useContext(GroupDisabledContext) || disabledProp
   const radioRef = React.useRef<HTMLElement>(null)
   const hiddenInputRef = React.useRef<HTMLInputElement>(null)
 

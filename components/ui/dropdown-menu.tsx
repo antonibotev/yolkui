@@ -177,7 +177,8 @@ const itemClassName = cn(
   "data-disabled:cursor-not-allowed data-disabled:opacity-60",
   // Forced colors: the highlighted item is the system's selection colour.
   "forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none",
-  "forced-colors:data-highlighted:[&_svg]:text-[HighlightText]",
+  // Important: the muted icon colour above is as specific and comes later in the stylesheet.
+  "forced-colors:data-highlighted:[&_svg]:text-[HighlightText]!",
   "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
 )
 

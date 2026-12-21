@@ -914,7 +914,7 @@ export const linesOf: Record<string, Record<string, Covered>> = {
     "combobox › Dialog Popup Keyboard Interaction › When focus is in a dialog popup:":
       { skip: "introduces the lines under it, each mapped on its own" },
     "combobox › Dialog Popup Keyboard Interaction › There are two ways to close the popup and return focus to the combobox: Perform an action in the dialog, such as activate a button, that specifies a value for the combobox.":
-      { tests: [[unit("combobox"), "toggles the lit item with Enter in the dialog and stays open; Space types into the search"]] },
+      { tests: [[unit("combobox"), "toggles the lit item with Enter or Space in the dialog and stays open; Space after a letter types into the search"]] },
     "combobox › Dialog Popup Keyboard Interaction › There are two ways to close the popup and return focus to the combobox: Cancel out of the dialog, e.g., press Escape or activate the cancel button in the dialog. Canceling either returns focus to the text box without changing the combobox value or returns focus to the combobox and clears the combobox.":
       { tests: [[unit("combobox"), "returns focus to the + button when Escape closes the list"]] },
     "combobox › Dialog Popup Keyboard Interaction › The dialog implements the keyboard interaction defined in the modal dialog pattern.":
@@ -980,9 +980,9 @@ export const linesOf: Record<string, Record<string, Covered>> = {
     "listbox › Type-ahead is recommended for all listboxes, especially those with more than seven options: Type multiple characters in rapid succession: focus moves to the next item with a name that starts with the string of characters typed.":
       { skip: "typing filters the list instead (tested in \"types into the field and filters the list by what is typed\")" },
     "listbox › Multiple Selection: Authors may implement either of two interaction models to support multiple selection: a recommended model that does not require the user to hold a modifier key, such as Shift or Control, while navigating the list or an alternative model that does require modifier keys to be held while navigating in order to avoid losing selection states.":
-      { tests: [[unit("combobox"), "toggles the lit item with Enter in the dialog and stays open; Space types into the search"]] },
+      { tests: [[unit("combobox"), "toggles the lit item with Enter or Space in the dialog and stays open; Space after a letter types into the search"]] },
     "listbox › Recommended selection model -- holding modifier keys is not necessary: Space: changes the selection state of the focused option.":
-      { skip: "Space types into the search field; Enter toggles the lit item (tested in \"toggles the lit item with Enter in the dialog and stays open; Space types into the search\")" },
+      { tests: [[unit("combobox"), "toggles the lit item with Enter or Space in the dialog and stays open; Space after a letter types into the search"]] },
     "listbox › Recommended selection model -- holding modifier keys is not necessary: Shift + Down Arrow (Optional): Moves focus to and toggles the selected state of the next option.":
       { skip: "optional; Base UI has no range or select-all keys, and Shift and Control edit the search text" },
     "listbox › Recommended selection model -- holding modifier keys is not necessary: Shift + Up Arrow (Optional): Moves focus to and toggles the selected state of the previous option.":

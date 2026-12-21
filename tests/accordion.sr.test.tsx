@@ -11,16 +11,16 @@ describe("Accordion, what a screen reader says", () => {
   it("reads each heading, its button and whether it is open, then the open section named by its heading", async () => {
     expect(await readThrough(<AccordionDemo />)).toEqual([
       "heading, How long does shipping take?, level 3",
-      "button, How long does shipping take?, 1 control, not disabled, expanded",
+      "button, How long does shipping take?, 1 control, expanded",
       "end of heading, How long does shipping take?, level 3",
       "region, How long does shipping take?",
       "Orders leave our warehouse the next working day and arrive in three to five working days.",
       "end of region, How long does shipping take?",
       "heading, What is your return policy?, level 3",
-      "button, What is your return policy?, not disabled, not expanded",
+      "button, What is your return policy?, not expanded",
       "end of heading, What is your return policy?, level 3",
       "heading, How do I reach support?, level 3",
-      "button, How do I reach support?, not disabled, not expanded",
+      "button, How do I reach support?, not expanded",
       "end of heading, How do I reach support?, level 3",
     ])
   })
@@ -29,9 +29,9 @@ describe("Accordion, what a screen reader says", () => {
     expect(await listen(<AccordionDisabled />, async (user) => {
       for (let i = 0; i < 3; i++) await user.tab()
     })).toEqual([
-      "button, Plan and billing, not disabled, not expanded",
+      "button, Plan and billing, not expanded",
       "button, Single sign-on, Available on the Business plan, disabled, not expanded",
-      "button, Export data, not disabled, not expanded",
+      "button, Export data, not expanded",
     ])
   })
 
@@ -43,6 +43,6 @@ describe("Accordion, what a screen reader says", () => {
   it("reads nothing of a section that is closed until found", async () => {
     const said = await readThrough(<AccordionFind />)
     expect(said.some((phrase) => phrase.startsWith("region,"))).toBe(false)
-    expect(said).toContain("button, Can I exchange an item?, 1 control, not disabled, not expanded")
+    expect(said).toContain("button, Can I exchange an item?, 1 control, not expanded")
   })
 })

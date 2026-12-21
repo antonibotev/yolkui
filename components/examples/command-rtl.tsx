@@ -26,12 +26,12 @@ export default function CommandRtl() {
             <CommandItem>
               <User />
               الملف الشخصي
-              <CommandShortcut dir="ltr">⌘P</CommandShortcut>
+              <CommandShortcut>⌘P</CommandShortcut>
             </CommandItem>
             <CommandItem>
               <Settings />
               الإعدادات
-              <CommandShortcut dir="ltr">⌘,</CommandShortcut>
+              <CommandShortcut>⌘,</CommandShortcut>
             </CommandItem>
           </CommandGroup>
         </CommandList>

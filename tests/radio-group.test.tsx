@@ -454,6 +454,58 @@ describe("RadioGroup, disabled and read-only", () => {
     expect(radio("B")).toHaveFocus()
   })
 
+  it("keeps a disabled group in reach of Tab, its arrows moving without choosing", { tags: ["@enhancement"] }, async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(
+      <RadioGroup aria-label="Letters" disabled defaultValue="b" onValueChange={onValueChange}>
+        <RadioGroupItem value="a" aria-label="A" />
+        <RadioGroupItem value="b" aria-label="B" />
+        <RadioGroupItem value="c" aria-label="C" />
+      </RadioGroup>,
+    )
+    await user.tab()
+    expect(radio("B")).toHaveFocus()
+    await user.keyboard("{ArrowDown}")
+    expect(radio("C")).toHaveFocus()
+    await user.keyboard(" ")
+    expect(radio("B")).toBeChecked()
+    expect(onValueChange).not.toHaveBeenCalled()
+  })
+
+  it("keeps a group in a disabled Field in reach of Tab, never chosen and left out of the form", { tags: ["@enhancement"] }, async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <form>
+        <Field disabled name="letter">
+          <RadioGroup defaultValue="b" aria-label="Letters">
+            <FieldItem>
+              <FieldLabel>
+                <RadioGroupItem value="a" />A
+              </FieldLabel>
+            </FieldItem>
+            <FieldItem>
+              <FieldLabel>
+                <RadioGroupItem value="b" />B
+              </FieldLabel>
+            </FieldItem>
+          </RadioGroup>
+        </Field>
+      </form>,
+    )
+    expect(screen.getByRole("radiogroup")).toHaveAttribute("aria-disabled", "true")
+    await user.tab()
+    expect(radio("B")).toHaveFocus()
+    await user.keyboard("{ArrowUp}")
+    expect(radio("A")).toHaveFocus()
+    await user.keyboard(" ")
+    await user.click(radio("A"))
+    expect(radio("B")).toBeChecked()
+    // The labels still fade with the Field.
+    expect(container.querySelector("[data-slot=field-label]")).toHaveAttribute("data-disabled")
+    expect([...new FormData(container.querySelector("form")!).keys()]).toEqual([])
+  })
+
   it("leaves a disabled radio out of the form, even when it is the checked one", () => {
     const { container } = render(
       <form>

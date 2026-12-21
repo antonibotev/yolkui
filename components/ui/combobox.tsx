@@ -695,19 +695,9 @@ function ComboboxChip({
       data-slot="combobox-chip"
       aria-description={showRemove ? defaultChipDescription : undefined}
       // The hint to remove it is dropped where it cannot be removed (read-only, disabled).
-      // Base UI marks a read-only chip aria-readonly, which a chip (no role) may not carry
-      // (axe: aria-allowed-attr), so it becomes data-readonly; the + already says read-only.
-      render={composeRender(render, <div />, (chipProps) => {
-        const readOnly = chipProps["aria-readonly"] === "true" || chipProps["aria-readonly"] === true
-        const disabled = chipProps["aria-disabled"] === "true" || chipProps["aria-disabled"] === true
-        if (!readOnly && !disabled) return chipProps
-        return {
-          ...chipProps,
-          "aria-readonly": undefined,
-          "data-readonly": readOnly ? "" : undefined,
-          "aria-description": undefined,
-        }
-      })}
+      render={composeRender(render, <div />, (chipProps, state) =>
+        state.readOnly || state.disabled ? { ...chipProps, "aria-description": undefined } : chipProps,
+      )}
       className={mergeClassName(
         cn(
           "relative flex h-6 max-w-full min-w-0 items-stretch overflow-hidden rounded-sm bg-secondary text-caption font-medium text-secondary-foreground",

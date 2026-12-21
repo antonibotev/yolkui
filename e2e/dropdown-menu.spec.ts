@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { css, hoverItem, resolveColor } from "./helpers"
+import { css, hoverItem, hydrated, resolveColor } from "./helpers"
 
 // Dropdown Menu in a real browser, what jsdom cannot do or measure: where the menu and
 // a submenu open and how they line up, row heights and radii, the highlight under the
@@ -232,6 +232,22 @@ test.describe("Dropdown Menu", () => {
     const lit = menu.getByRole("menuitem", { name: "Rename" })
     await expect(lit).toBeFocused()
     expect(await css(lit, "background-color")).toBe(await resolveColor(page, "Highlight"))
+  })
+
+  test("in forced colors the highlighted item's icon and shortcut take HighlightText", async ({ page, browserName, isMobile }) => {
+    test.skip(browserName !== "chromium", "forced colors emulation is Chromium only")
+    test.skip(isMobile, "keyboard focus")
+    await page.emulateMedia({ forcedColors: "active" })
+    await page.goto("/fixtures/dropdown-menu/kitchen-sink")
+    const trigger = page.locator('[data-variant="demo"]').getByRole("button", { name: "Options" })
+    await hydrated(trigger)
+    await trigger.focus()
+    await page.keyboard.press("Enter")
+    const lit = page.getByRole("menuitem").first()
+    await expect(lit).toBeFocused()
+    const text = await resolveColor(page, "HighlightText")
+    expect(await css(lit.locator("svg").first(), "color")).toBe(text)
+    expect(await css(lit.locator("[data-slot=dropdown-menu-shortcut]"), "color")).toBe(text)
   })
 
   test("on dark points --accent at --muted, so the highlight shows on the menu", { tag: "@enhancement" }, async ({ page }) => {

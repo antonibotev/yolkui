@@ -3,7 +3,7 @@
 // Command (the parts and props we keep) and Base UI's Autocomplete, the engine. The
 // matching, the empty state and the groups that leave are ours, so they are tested
 // most. What needs a real browser (scrolling the lit item into view, the dialog's
-// place on the screen) is owed to e2e/command.spec.ts.
+// place on the screen) is in e2e/command.spec.ts.
 import * as React from "react"
 import { act, render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
@@ -101,7 +101,9 @@ describe("Command", () => {
       const user = userEvent.setup()
       render(<Menu />)
       await settled()
-      expect(slot("command-empty")).toHaveClass("[[data-slot=command-list]:has([data-slot=command-item])_&]:hidden")
+      // The status waits empty, so its words are news to a screen reader when they come.
+      expect(slot("command-empty")).toBeEmptyDOMElement()
+      expect(slot("command-empty")).toHaveClass("empty:hidden")
       expect(slot("command-empty")).toHaveAttribute("role", "status")
       // Beside the list box, not in it: a list box may hold only options and groups.
       expect(slot("command-list")).toContainElement(slot("command-empty"))
@@ -109,6 +111,9 @@ describe("Command", () => {
       await type(user, "zzz")
       expect(items()).toEqual([])
       expect(slot("command-empty")).toHaveTextContent("No command found.")
+      await user.clear(field())
+      await settled()
+      expect(slot("command-empty")).toBeEmptyDOMElement()
     })
 
     it("drops a group with no match, heading and all, and the separators while searching", async () => {
@@ -125,6 +130,42 @@ describe("Command", () => {
       await user.clear(field())
       await settled()
       expect(groups[0]).toBeVisible()
+    })
+
+    it("keeps the items in the order they were written, however well each matches", { tags: ["@enhancement"] }, async () => {
+      const user = userEvent.setup()
+      render(
+        <Command label="Commands">
+          <CommandInput />
+          <CommandList>
+            <CommandItem>Open settings file</CommandItem>
+            <CommandItem>Settings</CommandItem>
+            <CommandItem>Reset settings</CommandItem>
+          </CommandList>
+        </Command>,
+      )
+      await type(user, "settings")
+      expect(items()).toEqual(["Open settings file", "Settings", "Reset settings"])
+      await waitFor(() => expect(lit()).toHaveTextContent("Open settings file"))
+    })
+
+    it("matches an item by its own words when it holds an icon and a shortcut", async () => {
+      const user = userEvent.setup()
+      render(
+        <Command label="Commands">
+          <CommandInput />
+          <CommandList>
+            <CommandItem>
+              <svg aria-hidden="true" />
+              Billing
+              <CommandShortcut>⌘B</CommandShortcut>
+            </CommandItem>
+            <CommandItem>Profile</CommandItem>
+          </CommandList>
+        </Command>,
+      )
+      await type(user, "bill")
+      expect(items()).toEqual(["Billing⌘B"])
     })
 
     it("shows every item with shouldFilter={false}", async () => {
@@ -252,6 +293,32 @@ describe("Command", () => {
       await user.click(screen.getByRole("option", { name: "Calendar" }))
       expect(onSelect).toHaveBeenCalledWith("Calendar")
       expect(field()).toHaveValue("")
+    })
+
+    it("runs nothing when the item's own onClick prevents it", { tags: ["@enhancement"] }, async () => {
+      const user = userEvent.setup()
+      const onSelect = vi.fn()
+      render(
+        <Command label="Commands">
+          <CommandInput />
+          <CommandList>
+            <CommandItem onSelect={onSelect} onClick={(event) => event.preventDefault()}>
+              Calendar
+            </CommandItem>
+          </CommandList>
+        </Command>,
+      )
+      await user.click(screen.getByRole("option", { name: "Calendar" }))
+      expect(onSelect).not.toHaveBeenCalled()
+    })
+
+    it("says CommandEmpty's text as a status, outside the list box", { tags: ["@enhancement"] }, async () => {
+      const user = userEvent.setup()
+      render(<Menu />)
+      await type(user, "zzz")
+      const empty = screen.getByRole("status")
+      expect(empty).toHaveTextContent("No command found.")
+      expect(list()).not.toContainElement(empty)
     })
 
     it("lights a disabled item with the arrow keys and never runs it", { tags: ["@enhancement"] }, async () => {

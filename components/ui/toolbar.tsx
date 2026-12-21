@@ -210,6 +210,9 @@ function Toolbar({
       const first = stops().find((item) => !isInactive(item))
       if (first) {
         first.focus()
+        // Base UI moves its roving stop to the item a focus event names. This event still
+        // names the disabled item, so left alone it would undo the move just made.
+        event.preventBaseUIHandler()
         return
       }
     }

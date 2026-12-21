@@ -259,21 +259,31 @@ function CommandList({ className, children, ...props }: AutocompletePrimitive.Li
  * Shown while no item matches, and said by a screen reader when it appears. Put
  * it inside CommandList; it lands beside the list box, not in it.
  */
-function CommandEmpty({ className, ...props }: React.ComponentProps<"div">) {
+function CommandEmpty({ className, children, ...props }: React.ComponentProps<"div">) {
   const slot = React.useContext(EmptySlotContext)
+  // The status is always on the page and its words arrive when the last item
+  // leaves: a screen reader says text that enters a status it already knows, and
+  // may say nothing of a status that only comes into view.
+  const subscribe = React.useCallback(
+    (changed: () => void) => {
+      const box = slot?.parentElement
+      if (!box) return () => {}
+      const observer = new MutationObserver(changed)
+      observer.observe(box, { subtree: true, childList: true })
+      return () => observer.disconnect()
+    },
+    [slot],
+  )
+  const empty = React.useSyncExternalStore(
+    subscribe,
+    () => (slot?.parentElement ? !slot.parentElement.querySelector("[data-slot=command-item]") : false),
+    () => false,
+  )
   if (!slot) return null
   return createPortal(
-    <div
-      data-slot="command-empty"
-      role="status"
-      className={cn(
-        "py-6 text-center text-body-sm text-muted-foreground",
-        // In view only while the list holds no item.
-        "[[data-slot=command-list]:has([data-slot=command-item])_&]:hidden",
-        className,
-      )}
-      {...props}
-    />,
+    <div data-slot="command-empty" role="status" className={cn("py-6 text-center text-body-sm text-muted-foreground empty:hidden", className)} {...props}>
+      {empty ? children : null}
+    </div>,
     slot,
   )
 }
@@ -348,6 +358,8 @@ function CommandItem({ className, children, value, keywords, onSelect, onClick, 
         "data-disabled:cursor-not-allowed data-disabled:opacity-60",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] [&_svg:not([class*='text-'])]:text-muted-foreground",
         "forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none",
+        // Important: the muted icon colour above is as specific and comes later in the stylesheet.
+        "forced-colors:data-highlighted:[&_svg]:text-[HighlightText]!",
         "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
         className,
       )}
@@ -373,7 +385,18 @@ function CommandItem({ className, children, value, keywords, onSelect, onClick, 
 
 /** The keys a command answers to, at the item's end. A hint: your code listens for the keys. */
 function CommandShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="command-shortcut" className={cn("ms-auto shrink-0 ps-2 text-caption tracking-wider text-muted-foreground", className)} {...props} />
+  return (
+    <span
+      data-slot="command-shortcut"
+      className={cn(
+        // Keys read left to right in a right-to-left row too (⌘P, never P⌘), while the row's direction still places them at its end.
+        "ms-auto shrink-0 ps-2 text-caption tracking-wider text-muted-foreground [unicode-bidi:plaintext]",
+        "forced-colors:in-data-highlighted:text-[HighlightText]",
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 export { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator }

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
+import { mergeProps } from "@base-ui/react/merge-props"
 
 import { cn } from "@/lib/utils"
 
@@ -77,6 +78,39 @@ function useNameWarning(ref: React.RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
+type TriggerRender<State> =
+  | React.ReactElement
+  | ((props: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }, state: State) => React.ReactElement)
+  | undefined
+
+/**
+ * Base UI puts the native `disabled` on its trigger, which takes it out of the Tab
+ * order, so a Tooltip could never say why. This render function swaps it for
+ * `aria-disabled` (Base UI still ignores the press), then hands the props to the
+ * consumer's `render`, merged as Base UI merges them, refs joined.
+ */
+function focusableWhenDisabled<State extends { disabled: boolean }>(render: TriggerRender<State>) {
+  return (props: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }, state: State) => {
+    const next: typeof props & { disabled?: boolean } = { ...props }
+    delete next.disabled
+    if (state.disabled) next["aria-disabled"] = true
+    if (typeof render === "function") return render(next, state)
+    const element = (render ?? <button />) as React.ReactElement<Record<string, unknown> & { ref?: React.Ref<HTMLElement> }>
+    const ownRef = element.props.ref
+    const nextRef = next.ref
+    const ref =
+      ownRef && nextRef
+        ? (node: HTMLElement | null) => {
+            for (const each of [nextRef, ownRef]) {
+              if (typeof each === "function") each(node)
+              else each.current = node
+            }
+          }
+        : (ownRef ?? nextRef)
+    return React.cloneElement(element, { ...mergeProps(next as never, element.props as never), ref })
+  }
+}
+
 type AccordionTriggerProps = AccordionPrimitive.Trigger.Props & {
   /** The heading level around the button (`h3` by default, Base UI's). Match the page's outline. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
@@ -93,6 +127,7 @@ function AccordionTrigger({
   className,
   children,
   headingLevel,
+  render,
   ref,
   ...props
 }: AccordionTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) {
@@ -134,6 +169,7 @@ function AccordionTrigger({
         )}
         {...(panelId ? { "aria-controls": panelId } : {})}
         {...props}
+        render={focusableWhenDisabled(render as TriggerRender<AccordionPrimitive.Trigger.State>)}
       >
         {children}
         <svg

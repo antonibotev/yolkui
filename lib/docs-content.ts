@@ -4438,7 +4438,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
       {
         id: "rtl",
         title: "Right to left",
-        text: "Under dir=\"rtl\" the icons sit on the right and the shortcuts on the left. A CommandShortcut keeps dir=\"ltr\", so ⌘P reads in the order of the keys.",
+        text: "Under dir=\"rtl\" the icons sit on the right and the shortcuts on the left. A CommandShortcut reads left to right by itself, so ⌘P stays in the order of the keys.",
         example: "command-rtl",
       },
       {

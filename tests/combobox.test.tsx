@@ -435,7 +435,7 @@ describe("Combobox", () => {
       expect(within(dialog).getByRole("listbox")).toHaveAttribute("aria-multiselectable", "true")
     })
 
-    it("toggles the lit item with Enter in the dialog and stays open; Space types into the search", async () => {
+    it("toggles the lit item with Enter or Space in the dialog and stays open; Space after a letter types into the search", async () => {
       const user = userEvent.setup()
       render(<ComboboxMultipleExample />)
       screen.getByRole("combobox", { name: /Frameworks/ }).focus()
@@ -449,10 +449,17 @@ describe("Combobox", () => {
       await act(settle)
       expect(chips()).toEqual(["Next.js", "Astro", "Remix"])
       expect(screen.getByRole("dialog")).toBeInTheDocument()
+      // In an empty search Space toggles the lit item, as Enter does.
       await user.keyboard(" ")
       await act(settle)
-      expect(within(screen.getByRole("dialog")).getByRole("combobox")).toHaveValue(" ")
-      expect(chips()).toEqual(["Next.js", "Astro", "Remix"])
+      expect(within(screen.getByRole("dialog")).getByRole("combobox")).toHaveValue("")
+      expect(chips()).toEqual(["Next.js", "Astro"])
+      expect(screen.getByRole("dialog")).toBeInTheDocument()
+      // After a letter it is a character of the search.
+      await user.keyboard("re ")
+      await act(settle)
+      expect(within(screen.getByRole("dialog")).getByRole("combobox")).toHaveValue("re ")
+      expect(chips()).toEqual(["Next.js", "Astro"])
     })
 
     it("lights the first item as the dialog opens", async () => {
@@ -723,7 +730,7 @@ describe("Combobox", () => {
         </>,
       )
       const chip = document.querySelector("[data-slot=combobox-chip]")!
-      // Base UI's aria-readonly is not allowed on a chip (no role): ours is data-readonly.
+      // A chip has no role, so it may not carry aria-readonly: read-only is data-readonly.
       expect(chip).toHaveAttribute("data-readonly")
       expect(chip).not.toHaveAttribute("aria-readonly")
       // No hint to remove what cannot be removed, and its × is hidden.
