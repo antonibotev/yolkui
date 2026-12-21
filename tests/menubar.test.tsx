@@ -104,6 +104,19 @@ describe("Menubar", () => {
       expect(screen.getByRole("menu")).toHaveAccessibleName("File")
     })
 
+    it("says each name's place among the names, and keeps it while a menu is open", { tags: ["@enhancement"] }, async () => {
+      const user = userEvent.setup()
+      render(<Bar />)
+      const places = () => ["File", "Edit", "View"].map((name) => `${menu(name).getAttribute("aria-posinset")} of ${menu(name).getAttribute("aria-setsize")}`)
+      expect(places()).toEqual(["1 of 3", "2 of 3", "3 of 3"])
+      await user.click(menu("File"))
+      await act(settle)
+      expect(openMenus()).toHaveLength(1)
+      // Base UI's helpers are beside the name now; the count does not take them in.
+      expect(bar().children.length).toBeGreaterThan(3)
+      expect(places()).toEqual(["1 of 3", "2 of 3", "3 of 3"])
+    })
+
     it("says vertical when the bar is a column", () => {
       render(<Bar orientation="vertical" />)
       expect(bar()).toHaveAttribute("aria-orientation", "vertical")

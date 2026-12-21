@@ -143,6 +143,26 @@ function Menubar({
   // A disabled menu stays reachable by the arrow keys (it is focusable, so a tooltip
   // can say why), but Base UI's roving focus skips anything with aria-disabled. The
   // moves in the bar that touch one are ours; every other move stays Base UI's.
+  // Each name says its place among the names ("1 of 3"). Left to count for itself, a
+  // screen reader also counts the hidden helpers Base UI puts beside an open menu's
+  // name, and VoiceOver in Safari then says "1 of 6".
+  React.useLayoutEffect(() => {
+    const bar = barRef.current
+    if (!bar) return
+    const number = () => {
+      const names = bar.querySelectorAll<HTMLElement>("[data-menubar-trigger]")
+      names.forEach((name, index) => {
+        const place = String(index + 1)
+        const size = String(names.length)
+        if (name.getAttribute("aria-posinset") !== place) name.setAttribute("aria-posinset", place)
+        if (name.getAttribute("aria-setsize") !== size) name.setAttribute("aria-setsize", size)
+      })
+    }
+    number()
+    const observer = new MutationObserver(number)
+    observer.observe(bar, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [])
   const handleKeyDown: NonNullable<MenubarPrimitive.Props["onKeyDownCapture"]> = (event) => {
     onKeyDownCapture?.(event)
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
