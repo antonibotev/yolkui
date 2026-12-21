@@ -87,6 +87,330 @@ const unit = (name: string) => `tests/${name}.test.tsx`
 
 /** Each line of a component's patterns, mapped. A component appears here when it is tested. */
 export const linesOf: Record<string, Record<string, Covered>> = {
+  tree: {
+    "treeview › For a vertically oriented tree:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "treeview › When a single-select tree receives focus: If none of the nodes are selected before the tree receives focus, focus is set on the first node.":
+      { tests: [[unit("tree"), "is one Tab stop, on the first item"]] },
+    "treeview › When a single-select tree receives focus: If a node is selected before the tree receives focus, focus is set on the selected node.":
+      { tests: [[unit("tree"), "lands on the selected item when Tab enters the tree"], [unit("tree"), "marks the current page and lands on it when Tab enters the tree"]] },
+    "treeview › When a multi-select tree receives focus: If none of the nodes are selected before the tree receives focus, focus is set on the first node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › When a multi-select tree receives focus: If one or more nodes are selected before the tree receives focus, focus is set on the first selected node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Right arrow: When focus is on a closed node, opens the node; focus does not move.":
+      { tests: [[unit("tree"), "opens a shut branch on ArrowRight, then moves to its first item"]] },
+    "treeview › Right arrow: When focus is on a open node, moves focus to the first child node.":
+      { tests: [[unit("tree"), "opens a shut branch on ArrowRight, then moves to its first item"]] },
+    "treeview › Right arrow: When focus is on an end node, does nothing.":
+      { tests: [[unit("tree"), "does nothing on ArrowRight at an item with nothing under it"]] },
+    "treeview › Left arrow: When focus is on an open node, closes the node.":
+      { tests: [[unit("tree"), "closes an open branch on ArrowLeft, and moves from a child to its parent"]] },
+    "treeview › Left arrow: When focus is on a child node that is also either an end node or a closed node, moves focus to its parent node.":
+      { tests: [[unit("tree"), "closes an open branch on ArrowLeft, and moves from a child to its parent"]] },
+    "treeview › Left arrow: When focus is on a root node that is also either an end node or a closed node, does nothing.":
+      { tests: [[unit("tree"), "closes an open branch on ArrowLeft, and moves from a child to its parent"]] },
+    "treeview › Down Arrow: Moves focus to the next node that is focusable without opening or closing a node.":
+      { tests: [[unit("tree"), "moves through the visible items with ArrowDown and ArrowUp, in and out of open branches"]] },
+    "treeview › Up Arrow: Moves focus to the previous node that is focusable without opening or closing a node.":
+      { tests: [[unit("tree"), "moves through the visible items with ArrowDown and ArrowUp, in and out of open branches"]] },
+    "treeview › Home: Moves focus to the first node in the tree without opening or closing a node.":
+      { tests: [[unit("tree"), "goes to the first item on Home and the last visible one on End"]] },
+    "treeview › End: Moves focus to the last node in the tree that is focusable without opening a node.":
+      { tests: [[unit("tree"), "goes to the first item on Home and the last visible one on End"]] },
+    "treeview › Enter: activates a node, i.e., performs its default action. For parent nodes, one possible default action is to open or close the node. In single-select trees where selection does not follow focus (see note below), the default action is typically to select the focused node.":
+      { tests: [[unit("tree"), "selects on a press, on Enter and on Space, one item at a time"], [unit("tree"), "opens and closes a branch on Enter when there is nothing to select"], [unit("tree"), "follows the focused link on Enter"]] },
+    "treeview › Type-ahead is recommended for all trees, especially for trees with more than 7 root nodes: Type a character: focus moves to the next node with a name that starts with the typed character.":
+      { tests: [[unit("tree"), "jumps to the next item that starts with a typed letter, and to a longer match when letters come quickly"]] },
+    "treeview › Type-ahead is recommended for all trees, especially for trees with more than 7 root nodes: Type multiple characters in rapid succession: focus moves to the next node with a name that starts with the string of characters typed.":
+      { tests: [[unit("tree"), "jumps to the next item that starts with a typed letter, and to a longer match when letters come quickly"]] },
+    "treeview › * (Optional): Expands all siblings that are at the same level as the current node.":
+      { tests: [[unit("tree"), "opens every branch beside the focused item on an asterisk"]] },
+    "treeview › Selection in multi-select trees: Authors may implement either of two interaction models to support multiple selection: a recommended model that does not require the user to hold a modifier key, such as Shift or Control, while navigating the list or an alternative model that does require modifier keys to be held while navigating in order to avoid losing selection states.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Space: Toggles the selection state of the focused node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Shift + Down Arrow (Optional): Moves focus to and toggles the selection state of the next node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Shift + Up Arrow (Optional): Moves focus to and toggles the selection state of the previous node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Shift + Space (Optional): Selects contiguous nodes from the most recently selected node to the current node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Control + Shift + Home (Optional): Selects the node with focus and all nodes up to the first node. Optionally, moves focus to the first node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Control + Shift + End (Optional): Selects the node with focus and all nodes down to the last node. Optionally, moves focus to the last node.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Recommended selection model -- holding a modifier key while moving focus is not necessary: Control + A (Optional): Selects all nodes in the tree. Optionally, if all nodes are selected, it can also unselect all nodes.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Shift + Down Arrow: Moves focus to and toggles the selection state of the next node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Shift + Up Arrow: Moves focus to and toggles the selection state of the previous node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Control + Down Arrow: Without changing the selection state, moves focus to the next node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Control + Up Arrow: Without changing the selection state, moves focus to the previous node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Control + Space: Toggles the selection state of the focused node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Shift + Space (Optional): Selects contiguous nodes from the most recently selected node to the current node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Control + Shift + Home (Optional): Selects the node with focus and all nodes up to the first node. Optionally, moves focus to the first node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Control + Shift + End (Optional): Selects the node with focus and all nodes down to the last node. Optionally, moves focus to the last node.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Alternative selection model -- Moving focus without holding the Shift or Control modifier unselects all selected nodes except for the focused node: Control + A (Optional): Selects all nodes in the tree. Optionally, if all nodes are selected, it can also unselect all nodes.":
+      { skip: "a model for multiple selection, which the tree does not have" },
+    "treeview › Note › DOM focus (the active element) is functionally distinct from the selected state. For more details, see this description of differences between focus and selection.":
+      { tests: [[unit("tree"), "does not select as the arrow keys move"]] },
+    "treeview › Note › The tree role supports the aria-activedescendant property, which provides an alternative to moving DOM focus among treeitem elements when implementing keyboard navigation. For details, see Managing Focus in Composites Using aria-activedescendant.":
+      { skip: "an alternative we do not use: focus itself moves between the items (one Tab stop, tested)" },
+    "treeview › Note › In a single-select tree, moving focus may optionally unselect the previously selected node and select the newly focused node. This model of selection is known as \"selection follows focus\". Having selection follow focus can be very helpful in some circumstances and can severely degrade accessibility in others. For additional guidance, see Deciding When to Make Selection Automatically Follow Focus.":
+      { tests: [[unit("tree"), "does not select as the arrow keys move"]] },
+    "treeview › Note › If selecting or unselecting all nodes is an important function, implementing separate controls for these actions, such as buttons for \"Select All\" and \"Unselect All\", significantly improves accessibility.":
+      { skip: "a tree selects one item at a time (or none): there is no multiple selection to move through" },
+    "treeview › Note › If the nodes in a tree are arranged horizontally: Down Arrow performs as Right Arrow is described above, and vice versa.":
+      { skip: "the tree is vertical only" },
+    "treeview › Note › If the nodes in a tree are arranged horizontally: Up Arrow performs as Left Arrow is described above, and vice versa.":
+      { skip: "the tree is vertical only" },
+    "treeview › All tree nodes are contained in or owned by an element with role tree.":
+      { tests: [[unit("tree"), "is a named tree of items, each with its level, in a list"], [unit("tree"), "passes the WAI-ARIA tree view pattern"]] },
+    "treeview › Each element serving as a tree node has role treeitem.":
+      { tests: [[unit("tree"), "is a named tree of items, each with its level, in a list"]] },
+    "treeview › Each root node is contained in the element with role tree or referenced by an aria-owns property set on the tree element.":
+      { tests: [[unit("tree"), "is a named tree of items, each with its level, in a list"]] },
+    "treeview › Each parent node contains or owns an element with role group.":
+      { tests: [[unit("tree"), "keeps a shut branch's items out of the page, behind an empty hidden group"], [unit("tree"), "says which items are branches and whether each is open"]] },
+    "treeview › Each child node is contained in or owned by an element with role group that is contained in or owned by the node that serves as the parent of that child.":
+      { tests: [[unit("tree"), "is a named tree of items, each with its level, in a list"]] },
+    "treeview › Each element with role treeitem that serves as a parent node has aria-expanded set to false when the node is in a closed state and set to true when the node is in an open state. End nodes do not have the aria-expanded attribute because, if they were to have it, they would be incorrectly described to assistive technologies as parent nodes.":
+      { tests: [[unit("tree"), "says which items are branches and whether each is open"]] },
+    "treeview › If the tree supports selection of more than one node, the element with role tree has aria-multiselectable set to true. Otherwise, aria-multiselectable is either set to false or the default value of false is implied.":
+      { skip: "one item at a time: the attribute is left out, which is its false" },
+    "treeview › The selection state of each selectable node is indicated with either aria-selected or aria-checked: If the selection state is indicated with aria-selected, then aria-checked is not specified for any nodes. Alternatively, if the selection state is indicated with aria-checked, then aria-selected is not specified for any nodes. See notes below regarding considerations for which property to use and for details of the unusual conditions that might allow for both properties in the same tree.":
+      { tests: [[unit("tree"), "selects on a press, on Enter and on Space, one item at a time"]] },
+    "treeview › The selection state of each selectable node is indicated with either aria-selected or aria-checked: If any nodes are selected, each selected node has either aria-selected or aria-checked set to true. No more than one node is selected at a time if the element with role tree does not have aria-multiselectable set to true.":
+      { skip: "one item at a time: the attribute is left out, which is its false" },
+    "treeview › The selection state of each selectable node is indicated with either aria-selected or aria-checked: All nodes that are selectable but not selected have either aria-selected or aria-checked set to false.":
+      { tests: [[unit("tree"), "selects on a press, on Enter and on Space, one item at a time"]] },
+    "treeview › The selection state of each selectable node is indicated with either aria-selected or aria-checked: If the tree contains nodes that are not selectable, neither aria-selected nor aria-checked is present on those nodes.":
+      { tests: [[unit("tree"), "has no selection at all with mode none"], [unit("tree"), "cannot be selected or opened, by pointer or by keyboard"]] },
+    "treeview › The selection state of each selectable node is indicated with either aria-selected or aria-checked: Note that except in trees where selection follows focus, the selected state is distinct from focus. For more details, see this description of differences between focus and selection and Deciding When to Make Selection Automatically Follow Focus.":
+      { tests: [[unit("tree"), "does not select as the arrow keys move"]] },
+    "treeview › The element with role tree has either a visible label referenced by aria-labelledby or a value specified for aria-label.":
+      { tests: [[unit("tree"), "is a named tree of items, each with its level, in a list"], [unit("tree"), "warns when nothing names the tree, and not when aria-label or aria-labelledby does"]] },
+    "treeview › If the complete set of available nodes is not present in the DOM due to dynamic loading as the user moves focus in or scrolls the tree, each node has aria-level, aria-setsize, and aria-posinset specified.":
+      { skip: "a shut branch's items are not in the page, and every open one's are: nothing loads as the tree scrolls, so level, set size and position come from the markup" },
+    "treeview › If the tree element is horizontally oriented, it has aria-orientation set to horizontal. The default value of aria-orientation for a tree is vertical.":
+      { skip: "the tree is vertical, the role's default, so the attribute is left out" },
+    "treeview › Note › Some factors to consider when choosing whether to indicate selection with aria-selected or aria-checked are: Some design systems use aria-selected for single-select widgets and aria-checked for multi-select widgets. In the absence of factors that would make an alternative convention more appropriate, this is a recommended convention.":
+      { skip: "advice on choosing aria-selected or aria-checked; ours uses aria-selected, and aria-current for the page a link tree is on" },
+    "treeview › Note › Some factors to consider when choosing whether to indicate selection with aria-selected or aria-checked are: The language of instructions and the appearance of the interface might suggest one attribute is more appropriate than the other. For instance, do instructions say to select items? Or, is the visual indicator of selection a check mark?":
+      { skip: "advice on choosing aria-selected or aria-checked; ours uses aria-selected, and aria-current for the page a link tree is on" },
+    "treeview › Note › Some factors to consider when choosing whether to indicate selection with aria-selected or aria-checked are: It is important to adopt a consistent convention for selection models across a site or app.":
+      { skip: "advice on choosing aria-selected or aria-checked; ours uses aria-selected, and aria-current for the page a link tree is on" },
+    "treeview › Note › Conditions that would permit a tree to include both aria-selected and aria-checked are extremely rare. It is strongly recommended to avoid designing a tree widget that would have the need for more than one type of state. If both states were to be used within a tree, all the following conditions need to be satisfied: The meaning and purpose of aria-selected is different from the meaning and purpose of aria-checked in the user interface.":
+      { skip: "ours never mixes the two: aria-selected only" },
+    "treeview › Note › Conditions that would permit a tree to include both aria-selected and aria-checked are extremely rare. It is strongly recommended to avoid designing a tree widget that would have the need for more than one type of state. If both states were to be used within a tree, all the following conditions need to be satisfied: The user interface makes the meaning and purpose of each state apparent.":
+      { skip: "ours never mixes the two: aria-selected only" },
+    "treeview › Note › Conditions that would permit a tree to include both aria-selected and aria-checked are extremely rare. It is strongly recommended to avoid designing a tree widget that would have the need for more than one type of state. If both states were to be used within a tree, all the following conditions need to be satisfied: The user interface provides a separate method for controlling each state.":
+      { skip: "ours never mixes the two: aria-selected only" },
+    "treeview › Note › If aria-owns is set on the tree container to include elements that are not DOM children of the container, those elements will appear in the reading order in the sequence they are referenced and after any items that are DOM children. Scripts that manage focus need to ensure the visual focus order matches this assistive technology reading order.":
+      { skip: "aria-owns is not used: every item is a DOM child of the tree or of its branch's group" },
+  },
+  listbox: {
+    "listbox › For a vertically oriented listbox:":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "listbox › When a single-select listbox receives focus: If none of the options are selected before the listbox receives focus, the first option receives focus. Optionally, the first option may be automatically selected.":
+      { tests: [[unit("listbox"), "is one Tab stop: the chosen option, or the first"]] },
+    "listbox › When a single-select listbox receives focus: If an option is selected before the listbox receives focus, focus is set on the selected option.":
+      { tests: [[unit("listbox"), "is one Tab stop: the chosen option, or the first"]] },
+    "listbox › When a multi-select listbox receives focus: If none of the options are selected before the listbox receives focus, focus is set on the first option and there is no automatic change in the selection state.":
+      { tests: [[unit("listbox"), "enters a multiple list on the first option with nothing chosen, choosing nothing, and on its first chosen one otherwise"]] },
+    "listbox › When a multi-select listbox receives focus: If one or more options are selected before the listbox receives focus, focus is set on the first option in the list that is selected.":
+      { tests: [[unit("listbox"), "enters a multiple list on the first option with nothing chosen, choosing nothing, and on its first chosen one otherwise"]] },
+    "listbox › Down Arrow: Moves focus to the next option. Optionally, in a single-select listbox, selection may also move with focus.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"], [unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Up Arrow: Moves focus to the previous option. Optionally, in a single-select listbox, selection may also move with focus.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"], [unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Home (Optional): Moves focus to first option. Optionally, in a single-select listbox, selection may also move with focus. Supporting this key is strongly recommended for lists with more than five options.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"], [unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › End (Optional): Moves focus to last option. Optionally, in a single-select listbox, selection may also move with focus. Supporting this key is strongly recommended for lists with more than five options.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"], [unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Type-ahead is recommended for all listboxes, especially those with more than seven options: Type a character: focus moves to the next item with a name that starts with the typed character.":
+      { tests: [[unit("listbox"), "jumps to the option that starts with a typed letter, and chooses it"]] },
+    "listbox › Type-ahead is recommended for all listboxes, especially those with more than seven options: Type multiple characters in rapid succession: focus moves to the next item with a name that starts with the string of characters typed.":
+      { tests: [[unit("listbox"), "jumps to the option that starts with a typed letter, and chooses it"]] },
+    "listbox › Multiple Selection: Authors may implement either of two interaction models to support multiple selection: a recommended model that does not require the user to hold a modifier key, such as Shift or Control, while navigating the list or an alternative model that does require modifier keys to be held while navigating in order to avoid losing selection states.":
+      { tests: [[unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Space: changes the selection state of the focused option.":
+      { tests: [[unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Shift + Down Arrow (Optional): Moves focus to and toggles the selected state of the next option.":
+      { skip: "optional; not built yet: Shift with a press chooses a range (tested), Shift with the keys does not. The docs page says so" },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Shift + Up Arrow (Optional): Moves focus to and toggles the selected state of the previous option.":
+      { skip: "optional; not built yet: Shift with a press chooses a range (tested), Shift with the keys does not. The docs page says so" },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Shift + Space (Optional): Selects contiguous items from the most recently selected item to the focused item.":
+      { skip: "optional; not built yet: Shift with a press chooses a range (tested), Shift with the keys does not. The docs page says so" },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Control + Shift + Home (Optional): Selects the focused option and all options up to the first option. Optionally, moves focus to the first option.":
+      { skip: "optional; not built yet: Shift with a press chooses a range (tested), Shift with the keys does not. The docs page says so" },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Control + Shift + End (Optional): Selects the focused option and all options down to the last option. Optionally, moves focus to the last option.":
+      { skip: "optional; not built yet: Shift with a press chooses a range (tested), Shift with the keys does not. The docs page says so" },
+    "listbox › Recommended selection model -- holding modifier keys is not necessary: Control + A (Optional): Selects all options in the list. Optionally, if all options are selected, it may also unselect all options.":
+      { tests: [[unit("listbox"), "chooses every option on Ctrl or Command with A, and none when all are chosen"]] },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Shift + Down Arrow: Moves focus to and toggles the selection state of the next option.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Shift + Up Arrow: Moves focus to and toggles the selection state of the previous option.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Control + Down Arrow: Moves focus to the next option without changing its selection state.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"], [unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Control + Up Arrow: Moves focus to the previous option without changing its selection state.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"], [unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Control + Space Changes the selection state of the focused option.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Shift + Space (Optional): Selects contiguous items from the most recently selected item to the focused item.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Control + Shift + Home (Optional): Selects the focused option and all options up to the first option. Optionally, moves focus to the first option.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Control + Shift + End (Optional): Selects the focused option and all options down to the last option. Optionally, moves focus to the last option.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Alternative selection model -- moving focus without holding a Shift or Control modifier unselects all selected options except the focused option: Control + A (Optional): Selects all options in the list. Optionally, if all options are selected, it may also unselect all options.":
+      { skip: "the other of the two models the pattern offers; ours is the recommended one, where no modifier is needed to move without losing the choices" },
+    "listbox › Note › DOM focus (the active element) is functionally distinct from the selected state. For more details, see this description of differences between focus and selection.":
+      { tests: [[unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"], [unit("listbox"), "keeps a disabled option on the arrows' path and never chooses it"]] },
+    "listbox › Note › The listbox role supports the aria-activedescendant property, which provides an alternative to moving DOM focus among option elements when implementing keyboard navigation. For details, see Managing Focus in Composites Using aria-activedescendant.":
+      { skip: "an alternative we do not use: focus itself moves between the options (one Tab stop, tested)" },
+    "listbox › Note › In a single-select listbox, moving focus may optionally unselect the previously selected option and select the newly focused option. This model of selection is known as \"selection follows focus\". Having selection follow focus can be very helpful in some circumstances and can severely degrade accessibility in others. For additional guidance, see Deciding When to Make Selection Automatically Follow Focus.":
+      { tests: [[unit("listbox"), "chooses as the arrow keys, Home and End move"]] },
+    "listbox › Note › If selecting or unselecting all options is an important function, implementing separate controls for these actions, such as buttons for \"Select All\" and \"Unselect All\", significantly improves accessibility.":
+      { skip: "advice for a page; Ctrl or Command with A is built and tested, a Select all button is the page's" },
+    "listbox › Note › If the options in a listbox are arranged horizontally: Down Arrow performs as Right Arrow is described above, and vice versa.":
+      { skip: "the list is vertical only; a row of choices is a Toggle Group or a Segmented Control" },
+    "listbox › Note › If the options in a listbox are arranged horizontally: Up Arrow performs as Left Arrow is described above, and vice versa.":
+      { skip: "the list is vertical only; a row of choices is a Toggle Group or a Segmented Control" },
+    "listbox › An element that contains or owns all the listbox options has role listbox.":
+      { tests: [[unit("listbox"), "is a named list box of options, each saying whether it is chosen"], [unit("listbox"), "passes the WAI-ARIA listbox pattern, single and multiple"]] },
+    "listbox › Each option in the listbox has role option and is contained in or owned by either: The element with role listbox.":
+      { tests: [[unit("listbox"), "is a named list box of options, each saying whether it is chosen"]] },
+    "listbox › Each option in the listbox has role option and is contained in or owned by either: An element with role group that is contained in or owned by the element with role listbox.":
+      { tests: [[unit("listbox"), "names a group by its label"]] },
+    "listbox › Options contained in a group are referred to as grouped options and form what is called an option group. If a listbox contains grouped options, then: All option groups contain at least one option.":
+      { tests: [[unit("listbox"), "names a group by its label"]] },
+    "listbox › Options contained in a group are referred to as grouped options and form what is called an option group. If a listbox contains grouped options, then: Each option group has an accessible name provided via aria-label or aria-labelledby.":
+      { tests: [[unit("listbox"), "names a group by its label"]] },
+    "listbox › If the element with role listbox is not part of another widget, such as a combobox, then it has either a visible label referenced by aria-labelledby or a value specified for aria-label.":
+      { tests: [[unit("listbox"), "is a named list box of options, each saying whether it is chosen"], [unit("listbox"), "warns when nothing names the list, and not when something does"]] },
+    "listbox › If the listbox supports selection of more than one option, the element with role listbox has aria-multiselectable set to true. Otherwise, aria-multiselectable is either set to false or the default value of false is implied.":
+      { tests: [[unit("listbox"), "says it takes several choices"]] },
+    "listbox › The selection state of each selectable option is indicated with either aria-selected or aria-checked: If the selection state is indicated with aria-selected, then aria-checked is not specified for any options. Alternatively, if the selection state is indicated with aria-checked, then aria-selected is not specified for any options. See notes below regarding considerations for which property to use and for details of the unusual conditions that might allow for both properties in the same listbox.":
+      { tests: [[unit("listbox"), "is a named list box of options, each saying whether it is chosen"]] },
+    "listbox › The selection state of each selectable option is indicated with either aria-selected or aria-checked: If any options are selected, each selected option has either aria-selected or aria-checked set to true. No more than one option is selected at a time if the element with role listbox does not have aria-multiselectable set to true.":
+      { tests: [[unit("listbox"), "says it takes several choices"]] },
+    "listbox › The selection state of each selectable option is indicated with either aria-selected or aria-checked: All options that are selectable but not selected have either aria-selected or aria-checked set to false.":
+      { tests: [[unit("listbox"), "is a named list box of options, each saying whether it is chosen"]] },
+    "listbox › The selection state of each selectable option is indicated with either aria-selected or aria-checked: Note that except in listboxes where selection follows focus, the selected state is distinct from focus. For more details, see this description of differences between focus and selection and Deciding When to Make Selection Automatically Follow Focus.":
+      { tests: [[unit("listbox"), "turns an option on and off with a press and with Space, while the arrow keys only move"]] },
+    "listbox › If the complete set of available options is not present in the DOM due to dynamic loading as the user scrolls, their aria-setsize and aria-posinset attributes are set appropriately.":
+      { skip: "every option is in the page; there is no loading as the list scrolls" },
+    "listbox › If options are arranged horizontally, the element with role listbox has aria-orientation set to horizontal. The default value of aria-orientation for listbox is vertical.":
+      { skip: "the list is vertical only; a row of choices is a Toggle Group or a Segmented Control" },
+    "listbox › Note › Some factors to consider when choosing whether to indicate selection with aria-selected or aria-checked are: Some design systems use aria-selected for single-select widgets and aria-checked for multi-select widgets. In the absence of factors that would make an alternative convention more appropriate, this is a recommended convention.":
+      { skip: "advice on choosing aria-selected or aria-checked; ours uses aria-selected throughout, as Select and Combobox" },
+    "listbox › Note › Some factors to consider when choosing whether to indicate selection with aria-selected or aria-checked are: The language of instructions and the appearance of the interface might suggest one attribute is more appropriate than the other. For instance, do instructions say to select items? Or, is the visual indicator of selection a check mark?":
+      { skip: "advice on choosing aria-selected or aria-checked; ours uses aria-selected throughout, as Select and Combobox" },
+    "listbox › Note › Some factors to consider when choosing whether to indicate selection with aria-selected or aria-checked are: It is important to adopt a consistent convention for selection models across a site or app.":
+      { skip: "advice on choosing aria-selected or aria-checked; ours uses aria-selected throughout, as Select and Combobox" },
+    "listbox › Note › Conditions that would permit a listbox to include both aria-selected and aria-checked are extremely rare. It is strongly recommended to avoid designing a listbox widget that would have the need for more than one type of state. If both states were to be used within a listbox, all the following conditions need to be satisfied: The meaning and purpose of aria-selected is different from the meaning and purpose of aria-checked in the user interface.":
+      { skip: "ours never mixes the two: aria-selected only" },
+    "listbox › Note › Conditions that would permit a listbox to include both aria-selected and aria-checked are extremely rare. It is strongly recommended to avoid designing a listbox widget that would have the need for more than one type of state. If both states were to be used within a listbox, all the following conditions need to be satisfied: The user interface makes the meaning and purpose of each state apparent.":
+      { skip: "ours never mixes the two: aria-selected only" },
+    "listbox › Note › Conditions that would permit a listbox to include both aria-selected and aria-checked are extremely rare. It is strongly recommended to avoid designing a listbox widget that would have the need for more than one type of state. If both states were to be used within a listbox, all the following conditions need to be satisfied: The user interface provides a separate method for controlling each state.":
+      { skip: "ours never mixes the two: aria-selected only" },
+    "listbox › Note › If aria-owns is set on the listbox element to include elements that are not DOM children of the container, those elements will appear in the reading order in the sequence they are referenced and after any items that are DOM children. Scripts that manage focus need to ensure the visual focus order matches this assistive technology reading order.":
+      { skip: "aria-owns is not used: every option is a DOM child of the list or of its group" },
+  },
+  resizable: {
+    "windowsplitter › Left Arrow: Moves a vertical splitter to the left.":
+      { tests: [[unit("resizable"), "moves the line with the arrow keys along its axis"]] },
+    "windowsplitter › Right Arrow: Moves a vertical splitter to the right.":
+      { tests: [[unit("resizable"), "moves the line with the arrow keys along its axis"]] },
+    "windowsplitter › Up Arrow: Moves a horizontal splitter up.":
+      { tests: [[unit("resizable"), "moves a stacked line with ArrowUp and ArrowDown"]] },
+    "windowsplitter › Down Arrow: Moves a horizontal splitter down.":
+      { tests: [[unit("resizable"), "moves a stacked line with ArrowUp and ArrowDown"]] },
+    "windowsplitter › Enter: If the primary pane is not collapsed, collapses the pane. If the pane is collapsed, restores the splitter to its previous position.":
+      { tests: [[unit("resizable"), "closes a collapsible panel on Enter and opens it again"]] },
+    "windowsplitter › Home (Optional): Moves splitter to the position that gives the primary pane its smallest allowed size. This may completely collapse the primary pane.":
+      { tests: [[unit("resizable"), "takes the panel to its smallest size on Home and its largest on End"]] },
+    "windowsplitter › End (Optional): Moves splitter to the position that gives the primary pane its largest allowed size. This may completely collapse the secondary pane.":
+      { tests: [[unit("resizable"), "takes the panel to its smallest size on Home and its largest on End"]] },
+    "windowsplitter › F6 (Optional): Cycle through window panes.":
+      { tests: [["e2e/resizable.spec.ts", "moves focus to the next line with F6, round from the last to the first"]] },
+    "windowsplitter › Note › A fixed size splitter omits implementation of the arrow keys.":
+      { skip: "every handle of ours moves; a line that never moves is a Separator" },
+    "windowsplitter › The element that serves as the focusable splitter has role separator.":
+      { tests: [[unit("resizable"), "is a named separator with a value between the first panel's smallest and largest size"]] },
+    "windowsplitter › The separator element has the aria-valuenow property set to a decimal value representing the current position of the separator.":
+      { tests: [[unit("resizable"), "is a named separator with a value between the first panel's smallest and largest size"]] },
+    "windowsplitter › The separator element has the aria-valuemin property set to a decimal value that represents the position where the primary pane has its minimum size. This is typically 0.":
+      { tests: [[unit("resizable"), "is a named separator with a value between the first panel's smallest and largest size"]] },
+    "windowsplitter › The separator element has the aria-valuemax property set to a decimal value that represents the position where the primary pane has its maximum size. This is typically 100.":
+      { tests: [[unit("resizable"), "is a named separator with a value between the first panel's smallest and largest size"]] },
+    "windowsplitter › If the primary pane has a visible label, it is referenced by aria-labelledby on the separator element. Otherwise, the separator element has a label provided by aria-label.":
+      { tests: [[unit("resizable"), "warns when nothing names a handle, and not when aria-label or aria-labelledby does"], [unit("resizable"), "is a named separator with a value between the first panel's smallest and largest size"]] },
+    "windowsplitter › The separator element has aria-controls referring to the primary pane.":
+      { tests: [["e2e/resizable.spec.ts", "points each line at the panel before it with aria-controls"]] },
+  },
+  rating: {
+    "radio-group › For Radio Groups Not Contained in a Toolbar › This section describes the keyboard interaction implemented for most radio groups. For the special case of a radio group nested inside a toolbar, use the keyboard interaction described in the following section.":
+      { skip: "introduces the lines under it, each mapped on its own" },
+    "radio-group › For Radio Groups Not Contained in a Toolbar › Tab and Shift + Tab: Move focus into and out of the radio group. When focus moves into a radio group: If a radio button is checked, focus is set on the checked button.":
+      { tests: [[unit("rating"), "is one Tab stop, on the checked star"]] },
+    "radio-group › For Radio Groups Not Contained in a Toolbar › Tab and Shift + Tab: Move focus into and out of the radio group. When focus moves into a radio group: If none of the radio buttons are checked, focus is set on the first radio button in the group.":
+      { tests: [[unit("rating"), "enters on the first star when there is no score, and Shift+Tab comes back to the star left"]] },
+    "radio-group › For Radio Groups Not Contained in a Toolbar › Space: checks the focused radio button if it is not already checked.":
+      { tests: [[unit("rating"), "checks the focused star with Space when there is no score"]] },
+    "radio-group › For Radio Groups Not Contained in a Toolbar › Right Arrow and Down Arrow: move focus to the next radio button in the group, uncheck the previously focused button, and check the newly focused button. If focus is on the last button, focus moves to the first button.":
+      { tests: [[unit("rating"), "raises and lowers the score with the arrow keys"], [unit("rating"), "goes round at the ends: past the last star to the first, and back from the first to the last"]] },
+    "radio-group › For Radio Groups Not Contained in a Toolbar › Left Arrow and Up Arrow: move focus to the previous radio button in the group, uncheck the previously focused button, and check the newly focused button. If focus is on the first button, focus moves to the last button.":
+      { tests: [[unit("rating"), "raises and lowers the score with the arrow keys"], [unit("rating"), "goes round at the ends: past the last star to the first, and back from the first to the last"]] },
+    "radio-group › For Radio Groups Not Contained in a Toolbar › Note › The initial focus behavior described above differs slightly from the behavior provided by some browsers for native HTML radio groups. In some browsers, if none of the radio buttons are selected, moving focus into the radio group with Shift + Tab will place focus on the last radio button instead of the first radio button.":
+      { tests: [[unit("rating"), "enters on the first star when there is no score, and Shift+Tab comes back to the star left"]] },
+    "radio-group › For Radio Group Contained in a Toolbar › Because arrow keys are used to navigate among elements of a toolbar and the Tab key moves focus in and out of a toolbar, when a radio group is nested inside a toolbar, the keyboard interaction of the radio group is slightly different from that of a radio group that is not inside of a toolbar. For instance, users need to be able to navigate among all toolbar elements, including the radio buttons, without changing which radio button is checked. So, when navigating through a radio group in a toolbar with arrow keys, the button that is checked does not change. The keyboard interaction of a radio group nested in a toolbar is as follows.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Space: If the focused radio button is not checked, unchecks the currently checked radio button and checks the focused radio button. Otherwise, does nothing.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Enter (optional): If the focused radio button is not checked, unchecks the currently checked radio button and checks the focused radio button. Otherwise, does nothing.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Right Arrow: When focus is on a radio button and that radio button is not the last radio button in the radio group, moves focus to the next radio button.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Right Arrow: When focus is on the last radio button in the radio group and that radio button is not the last element in the toolbar, moves focus to the next element in the toolbar.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Right Arrow: When focus is on the last radio button in the radio group and that radio button is also the last element in the toolbar, moves focus to the first element in the toolbar.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Left Arrow: When focus is on a radio button and that radio button is not the first radio button in the radio group, moves focus to the previous radio button.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Left Arrow: When focus is on the first radio button in the radio group and that radio button is not the first element in the toolbar, moves focus to the previous element in the toolbar.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Left Arrow: When focus is on the first radio button in the radio group and that radio button is also the first element in the toolbar, moves focus to the last element in the toolbar.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Down Arrow (optional): Moves focus to the next radio button in the radio group. If focus is on the last radio button in the radio group, moves focus to the first radio button in the group.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Up Arrow (optional): Moves focus to the previous radio button in the radio group. If focus is on the first radio button in the radio group, moves focus to the last radio button in the group.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › For Radio Group Contained in a Toolbar › Note › Radio buttons in a toolbar are frequently styled in a manner that appears more like toggle buttons. For an example, See the Simple Editor Toolbar Example.":
+      { skip: "Rating is never placed in a Toolbar; a set of toggles there is ToggleGroup, tested against the toolbar pattern" },
+    "radio-group › The radio buttons are contained in or owned by an element with role radiogroup.":
+      { tests: [[unit("rating"), "is a named radio group with one radio per star, named by its score"]] },
+    "radio-group › Each radio button element has role radio.":
+      { tests: [[unit("rating"), "is a named radio group with one radio per star, named by its score"]] },
+    "radio-group › If a radio button is checked, the radio element has aria-checked set to true. If it is not checked, it has aria-checked set to false.":
+      { tests: [[unit("rating"), "fills every star up to the score and marks them"], [unit("rating"), "starts with nothing checked when there is no score"]] },
+    "radio-group › Each radio element is labelled by its content, has a visible label referenced by aria-labelledby, or has a label specified with aria-label.":
+      { tests: [[unit("rating"), "is a named radio group with one radio per star, named by its score"], [unit("rating"), "splits each star into two radios, named by their scores"]] },
+    "radio-group › The radiogroup element has a visible label referenced by aria-labelledby or has a label specified with aria-label.":
+      { tests: [[unit("rating"), "takes its name from a FieldLabel"], [unit("rating"), "warns when nothing names it, and never for a read-only rating, which names itself"]] },
+    "radio-group › If elements providing additional information about either the radio group or each radio button are present, those elements are referenced by the radiogroup element or radio elements with the aria-describedby property.":
+      { skip: "a rating has no description part of its own; a Field around it describes the group, which is Field's to test" },
+  },
   "date-input": {
     "spinbutton › Up Arrow: Increases the value.":
       { tests: [[unit("date-input"), "steps a part with ArrowUp and ArrowDown and wraps around"]] },

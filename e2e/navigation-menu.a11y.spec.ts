@@ -30,6 +30,8 @@ async function axe(page: Page) {
 
 async function settled(page: Page) {
   for (const panel of await popup(page).all()) await expect.poll(() => panel.evaluate((el) => getComputedStyle(el).opacity)).toBe("1")
+  // The content inside fades and slides on its own clock: wait for that too, or axe reads its text half way.
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))))
 }
 
 // The first trigger of each variant that has one.

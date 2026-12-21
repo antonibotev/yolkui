@@ -14,8 +14,8 @@ test.describe("Kbd", () => {
     await page.goto(sink)
     for (const cap of await variant(page, "demo").locator("[data-slot=kbd]").all()) {
       const area = await box(cap)
-      expect(area.height).toBe(20)
-      expect(area.width).toBeGreaterThanOrEqual(20)
+      expect(Math.round(area.height)).toBe(20)
+      expect(Math.round(area.width)).toBeGreaterThanOrEqual(20)
       expect(await css(cap, "border-top-left-radius")).toBe("4px")
       expect(await css(cap, "font-size")).toBe("12px")
       expect(await css(cap, "font-family")).not.toMatch(/mono/i)

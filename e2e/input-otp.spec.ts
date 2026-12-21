@@ -61,8 +61,9 @@ test.describe("Input OTP", () => {
     await expect(slots.nth(0)).toBeFocused()
   })
 
-  test("fills every box from one paste and leaves out what the pattern refuses", async ({ page, isMobile }) => {
+  test("fills every box from one paste and leaves out what the pattern refuses", async ({ page, isMobile, browserName }) => {
     test.skip(isMobile, "pasted through a keyboard event")
+    test.skip(browserName === "firefox", "Firefox gives a paste event made in a test no clipboard data")
     await openIn(page)
     const slots = boxes(page, "demo")
     await slots.nth(0).focus()

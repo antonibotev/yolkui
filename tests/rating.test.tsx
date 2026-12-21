@@ -117,6 +117,53 @@ describe("Rating", () => {
     })
   })
 
+  describe("keyboard, with no score yet", () => {
+    it("enters on the first star when there is no score, and Shift+Tab comes back to the star left", async () => {
+      const user = userEvent.setup()
+      render(
+        <>
+          <button type="button">Before</button>
+          <Rating aria-label="Your rating" />
+          <button type="button">After</button>
+        </>,
+      )
+      await user.tab()
+      await user.tab()
+      expect(radio("1 star")).toHaveFocus()
+      expect(screen.getAllByRole("radio").every((star) => star.getAttribute("aria-checked") === "false")).toBe(true)
+      await user.keyboard("{ArrowRight}")
+      await user.tab()
+      expect(screen.getByRole("button", { name: "After" })).toHaveFocus()
+      await user.tab({ shift: true })
+      expect(radio("2 stars")).toHaveFocus()
+    })
+
+    it("checks the focused star with Space when there is no score", async () => {
+      const user = userEvent.setup()
+      const onValueChange = vi.fn()
+      render(<Rating aria-label="Your rating" onValueChange={onValueChange} />)
+      await user.tab()
+      await user.keyboard(" ")
+      expect(radio("1 star")).toBeChecked()
+      expect(onValueChange).toHaveBeenCalledExactlyOnceWith(1)
+    })
+
+    it("goes round at the ends: past the last star to the first, and back from the first to the last", async () => {
+      const user = userEvent.setup()
+      render(<Rating aria-label="Your rating" defaultValue={5} />)
+      await user.tab()
+      await user.keyboard("{ArrowRight}")
+      expect(radio("1 star")).toHaveFocus()
+      expect(radio("1 star")).toBeChecked()
+      expect(radio("5 stars")).not.toBeChecked()
+      await user.keyboard("{ArrowDown}")
+      expect(radio("2 stars")).toBeChecked()
+      await user.keyboard("{ArrowUp}{ArrowLeft}")
+      expect(radio("5 stars")).toHaveFocus()
+      expect(radio("5 stars")).toBeChecked()
+    })
+  })
+
   describe("half stars", () => {
     it("splits each star into two radios, named by their scores", () => {
       render(<Rating aria-label="Your rating" step={0.5} max={2} />)

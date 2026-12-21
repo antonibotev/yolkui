@@ -127,6 +127,19 @@ describe("Listbox", () => {
       expect(screen.getByRole("button", { name: "After" })).toHaveFocus()
     })
 
+    it("enters a multiple list on the first option with nothing chosen, choosing nothing, and on its first chosen one otherwise", async () => {
+      const user = userEvent.setup()
+      const first = render(<Fruit multiple />)
+      await user.tab()
+      expect(option("Apple")).toHaveFocus()
+      expect(chosen()).toEqual([])
+      first.unmount()
+      render(<Fruit multiple defaultValue={["Banana", "Date"]} />)
+      await user.tab()
+      expect(option("Banana")).toHaveFocus()
+      expect(chosen()).toEqual(["Banana", "Date"])
+    })
+
     it("chooses as the arrow keys, Home and End move", async () => {
       const onValueChange = vi.fn()
       render(<Fruit defaultValue="Apple" onValueChange={onValueChange} />)

@@ -207,6 +207,14 @@ describe("Tree", () => {
       expect(focused()).toBe("app")
     })
 
+    it("does nothing on ArrowRight at an item with nothing under it", async () => {
+      render(<Files defaultExpanded={["app"]} />)
+      act(() => item("page.tsx").focus())
+      await press("ArrowRight")
+      expect(focused()).toBe("page.tsx")
+      expect(item("page.tsx")).not.toHaveAttribute("aria-expanded")
+    })
+
     it("swaps ArrowRight and ArrowLeft where the text runs right to left", async () => {
       render(
         <div dir="rtl">

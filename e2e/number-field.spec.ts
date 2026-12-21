@@ -72,9 +72,9 @@ test.describe("Number Field", () => {
     const plus = await box(root.getByRole("button", { name: "Increase" }))
     await page.mouse.move(plus.x + plus.width / 2, plus.y + plus.height / 2)
     await page.mouse.down()
-    await page.waitForTimeout(900)
+    // One step on the press, then more while it is held: wait for the third.
+    await expect.poll(async () => Number(await input(root).inputValue()), { timeout: 5000 }).toBeGreaterThan(13)
     await page.mouse.up()
-    expect(Number(await input(root).inputValue())).toBeGreaterThan(13)
   })
 
   test("steps with the arrow keys, by the large step with Shift, and goes to min and max with Home and End", async ({ page, isMobile }) => {
