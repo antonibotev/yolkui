@@ -167,17 +167,22 @@ function SheetContent({
         {children}
         {process.env.NODE_ENV !== "production" ? <NameWarning id={nameCheck} /> : null}
         {showCloseButton ? (
-          <DialogClose
-            data-slot="sheet-close-button"
-            aria-label={closeLabel}
-            // 32 square, its 16 glyph centred on the title's line (16 padding + 12).
-            render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </DialogClose>
+          // The sheet scrolls as a whole, so the × rides in a strip with no height that
+          // sticks to the top: it stays in its corner over scrolled content and over a
+          // sticky header. Drawn first, yet last in the page, so Tab reaches it last.
+          <div data-slot="sheet-close-anchor" className="sticky top-0 z-20 order-first h-0 shrink-0">
+            <DialogClose
+              data-slot="sheet-close-button"
+              aria-label={closeLabel}
+              // 32 square, its glyph centred on the title's line (16 padding + 12).
+              render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </DialogClose>
+          </div>
         ) : null}
       </SheetPrimitive.Popup>
     </DialogPortal>

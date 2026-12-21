@@ -1666,11 +1666,11 @@ export const linesOf: Record<string, Record<string, Covered>> = {
     "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menu, closes the submenu and returns focus to the parent menuitem.":
       { tests: [[unit("dropdown-menu"), "opens a submenu with ArrowRight, its row lit, and closes it with ArrowLeft"]] },
     "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menubar, performs the following 3 actions: Closes the submenu.":
-      { skip: "measured in Chrome 2026-12-17 (from the menu and from an item, the menu before opens) and not reproducible in jsdom; owed to e2e/menubar.spec.ts" },
+      { tests: [["e2e/menubar.spec.ts", "opens a menu with Arrow Down on its first item, and Arrow Right and Arrow Left go to the next and the previous menu"]] },
     "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menubar, performs the following 3 actions: Moves focus to the previous item in the menubar.":
-      { skip: "measured in Chrome 2026-12-17 (from the menu and from an item, the menu before opens) and not reproducible in jsdom; owed to e2e/menubar.spec.ts" },
+      { tests: [["e2e/menubar.spec.ts", "opens a menu with Arrow Down on its first item, and Arrow Right and Arrow Left go to the next and the previous menu"]] },
     "menu-and-menubar › Left Arrow: When focus is in a submenu of an item in a menubar, performs the following 3 actions: If focus is now on a menuitem with a submenu, either: (Recommended) opens the submenu of that menuitem without moving focus into the submenu, or opens the submenu of that menuitem and places focus on the first item in the submenu.":
-      { skip: "measured in Chrome 2026-12-17 (from the menu and from an item, the menu before opens) and not reproducible in jsdom; owed to e2e/menubar.spec.ts" },
+      { tests: [["e2e/menubar.spec.ts", "opens a menu with Arrow Down on its first item, and Arrow Right and Arrow Left go to the next and the previous menu"]] },
     "menu-and-menubar › Home: If arrow key wrapping is not supported, moves focus to the first item in the current menu or menubar.":
       { tests: [[unit("menubar"), "goes to the first and the last menu with Home and End"]] },
     "menu-and-menubar › End: If arrow key wrapping is not supported, moves focus to the last item in the current menu or menubar.":

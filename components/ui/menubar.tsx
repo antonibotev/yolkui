@@ -120,8 +120,9 @@ function Menubar({ className, orientation = "horizontal", onKeyDownCapture, ref,
       onKeyDownCapture={handleKeyDown}
       className={mergeClassName(
         cn(
-          "flex w-fit max-w-full items-center gap-1 rounded-xl bg-outline-fill p-1 inset-ring inset-ring-outline-border",
-          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+          // More menus than fit go onto a second row, inside the bar, never past the screen.
+          "flex w-fit max-w-full flex-wrap items-center gap-1 rounded-xl bg-outline-fill p-1 inset-ring inset-ring-outline-border",
+          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch",
           // Forced colors drops the ring, which is a shadow: a border keeps the bar's edge.
           "forced-colors:border forced-colors:border-[CanvasText]",
         ),

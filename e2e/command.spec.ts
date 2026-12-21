@@ -96,7 +96,12 @@ test.describe("Command", () => {
   test("a click runs the command and leaves the text typed", async ({ page }) => {
     await open(page)
     const demo = variant(page, "demo")
-    await field(demo).fill("pro")
+    // Typed again until the list has filtered: on a slow machine the first text can land
+    // before React owns the field, and React then puts its own empty value back.
+    await expect(async () => {
+      await field(demo).fill("pro")
+      await expect(demo.getByRole("option", { name: "Calendar" })).toBeHidden({ timeout: 1000 })
+    }).toPass()
     await demo.getByRole("option", { name: /Profile/ }).click()
     await expect(demo.getByRole("status").last()).toHaveText("Ran: Profile")
     await expect(field(demo)).toHaveValue("pro")

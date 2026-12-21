@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest"
 import { linesOf, patternsOf } from "./apg-coverage"
 
 /** Components through every step. A component joins when its last step lands. */
-const done = ["accordion", "alert", "alert-dialog", "avatar", "badge", "breadcrumb", "button", "button-group", "calendar", "card", "checkbox", "combobox", "command", "context-menu", "date-input", "date-picker", "dialog", "drawer", "dropdown-menu", "field", "input", "input-group", "label", "native-select", "navigation-menu", "pagination", "popover", "progress", "radio-group", "segmented-control", "select", "slider", "switch", "tabs", "textarea", "toast", "toggle", "toggle-group", "toolbar", "tooltip"]
+const done = ["accordion", "alert", "alert-dialog", "avatar", "badge", "breadcrumb", "button", "button-group", "calendar", "card", "checkbox", "combobox", "command", "context-menu", "date-input", "date-picker", "dialog", "drawer", "dropdown-menu", "field", "input", "input-group", "label", "menubar", "native-select", "navigation-menu", "pagination", "popover", "progress", "radio-group", "segmented-control", "select", "sheet", "slider", "switch", "tabs", "textarea", "toast", "toggle", "toggle-group", "toolbar", "tooltip"]
 
 const read = (file: string) => (existsSync(file) ? readFileSync(file, "utf8") : "")
 
