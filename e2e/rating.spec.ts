@@ -159,8 +159,20 @@ test.describe("Rating", () => {
         return `valid=${(form as HTMLFormElement).checkValidity()} ${inputs.join(" | ")}`
       })
     await expect.poll(state, { timeout: 5000 }).toMatch(/^valid=true/)
-    await section.getByRole("button", { name: "Send review" }).click()
-    await expect(section).toContainText("Sent stay=3")
+    // DIAGNOSTIC: count how many presses it takes, and whether a submit event fires.
+    await section.locator("form").evaluate((form) => {
+      ;(window as unknown as { __submits: number }).__submits = 0
+      form.addEventListener("submit", () => (window as unknown as { __submits: number }).__submits++, true)
+      form.querySelector("button[type=submit]")!.addEventListener("click", () => document.body.setAttribute("data-clicks", String(Number(document.body.getAttribute("data-clicks") ?? 0) + 1)), true)
+    })
+    let presses = 0
+    await expect(async () => {
+      presses++
+      await section.getByRole("button", { name: "Send review" }).click()
+      await expect(section).toContainText("Sent stay=3", { timeout: 1500 })
+    }).toPass({ timeout: 12_000 })
+    const seen = await page.evaluate(() => `clicks=${document.body.getAttribute("data-clicks")} submits=${(window as unknown as { __submits: number }).__submits} active=${document.activeElement?.tagName}:${document.activeElement?.getAttribute("type")}`)
+    expect(`presses=${presses} ${seen}`).toBe("presses=1 clicks=1 submits=1 active=BUTTON:submit")
   })
 
   test("in RTL fills from the right and Arrow Left raises the score", async ({ page, isMobile }) => {
