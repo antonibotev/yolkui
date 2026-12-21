@@ -189,7 +189,7 @@ const popupClassName = cn(
   "data-[swipe-axis=y]:after:inset-x-0 data-[swipe-axis=y]:after:h-(--bleed) data-[swipe-axis=x]:after:inset-y-0 data-[swipe-axis=x]:after:w-(--bleed)",
   "data-[swipe-direction=down]:after:top-full data-[swipe-direction=up]:after:bottom-full data-[swipe-direction=left]:after:right-full data-[swipe-direction=right]:after:left-full",
   // Size. Top and bottom: as tall as the content, 96 short of the screen at most
-  // (the whole screen with snap points). Sides: three quarters of a phone, 384 from sm up.
+  // (always that tall with snap points). Sides: three quarters of a phone, 384 from sm up.
   "[--drawer-content-height:var(--drawer-height,auto)] data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-6rem)] data-[swipe-axis=y]:data-snap-points:[--drawer-content-height:100dvh]",
   "data-[swipe-axis=x]:[--drawer-content-width:75%] data-[swipe-axis=x]:sm:[--drawer-content-width:24rem]",
   "data-[swipe-axis=y]:inset-x-0 data-[swipe-axis=y]:data-nested-drawer-open:h-(--stack-height) data-[swipe-axis=x]:inset-y-0 data-[swipe-axis=x]:flex-row",
