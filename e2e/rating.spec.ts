@@ -142,45 +142,18 @@ test.describe("Rating", () => {
     await openIn(page)
     const section = variant(page, "form")
     const rating = section.getByRole("radiogroup")
+    const send = section.getByRole("button", { name: "Send review" })
     // A press before React owns the form would send it the browser's way and load the page again.
-    await hydrated(section.getByRole("button", { name: "Send review" }))
-    await section.getByRole("button", { name: "Send review" }).click()
-    await expect(rating.getByRole("radio", { checked: true })).toHaveCount(0)
-    await expect(section).not.toContainText("Sent stay=")
-    // By its role, not by a place on the screen: the stopped form may have scrolled or grown an error line.
+    await hydrated(send)
+    // Asked, not pressed: a press on an empty form opens the browser's own "required" bubble,
+    // and Firefox on Linux then swallows every later press in a test.
+    const valid = () => section.locator("form").evaluate((form) => (form as HTMLFormElement).checkValidity())
+    expect(await valid()).toBe(false)
     await rating.getByRole("radio", { name: "3 stars" }).click()
     await expect(rating.getByRole("radio", { name: "3 stars" })).toBeChecked()
-    // The browser lets the form go once the score has reached its hidden field.
-    const state = () =>
-      section.locator("form").evaluate((form) => {
-        const inputs = [...(form as HTMLFormElement).querySelectorAll("input")].map(
-          (input) => `${input.type}:${input.value}:checked=${input.checked}:required=${input.required}:disabled=${input.disabled}:valid=${input.validity.valid}:message=${input.validationMessage}`,
-        )
-        return `valid=${(form as HTMLFormElement).checkValidity()} ${inputs.join(" | ")}`
-      })
-    await expect.poll(state, { timeout: 5000 }).toMatch(/^valid=true/)
-    // DIAGNOSTIC
-    await section.locator("form").evaluate((form) => {
-      const w = window as unknown as { __log: string[] }
-      w.__log = []
-      for (const type of ["submit", "invalid", "click", "pointerdown", "pointerup", "mousedown", "mouseup"]) {
-        form.addEventListener(type, (event) => w.__log.push(`${type}@${(event.target as HTMLElement).tagName}${(event.target as HTMLElement).getAttribute("type") ?? ""}${event.defaultPrevented ? "!" : ""}`), true)
-      }
-    })
-    const button = section.getByRole("button", { name: "Send review" })
-    await button.click()
-    await page.waitForTimeout(800)
-    await button.click()
-    await page.waitForTimeout(800)
-    const seen = await page.evaluate(() => {
-      const w = window as unknown as { __log: string[] }
-      const form = document.querySelector('section[data-variant="form"] form') as HTMLFormElement
-      const b = form.querySelector("button[type=submit]") as HTMLButtonElement
-      const r = b.getBoundingClientRect()
-      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) as HTMLElement | null
-      return `log=[${w.__log.join(",")}] valid=${form.checkValidity()} novalidate=${form.noValidate} buttonDisabled=${b.disabled} aria=${b.getAttribute("aria-disabled")} hit=${top?.tagName}.${top?.getAttribute("data-slot")} text=${(form.parentElement?.textContent ?? "").slice(-30)}`
-    })
-    expect(seen).toBe("DIAGNOSTIC")
+    await expect.poll(valid).toBe(true)
+    await send.click()
+    await expect(section).toContainText("Sent stay=3")
   })
 
   test("in RTL fills from the right and Arrow Left raises the score", async ({ page, isMobile }) => {
