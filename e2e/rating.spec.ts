@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { css, resolveColor } from "./helpers"
+import { css, hydrated, resolveColor } from "./helpers"
 
 // Rating in a real browser, what jsdom cannot do or measure: the stars' sizes and
 // colours, a real mouse previewing a score, a press on either half of a star, a finger,
@@ -142,6 +142,8 @@ test.describe("Rating", () => {
     await openIn(page)
     const section = variant(page, "form")
     const rating = section.getByRole("radiogroup")
+    // A press before React owns the form would send it the browser's way and load the page again.
+    await hydrated(section.getByRole("button", { name: "Send review" }))
     await section.getByRole("button", { name: "Send review" }).click()
     await expect(rating.getByRole("radio", { checked: true })).toHaveCount(0)
     await expect(section).not.toContainText("Sent stay=")
