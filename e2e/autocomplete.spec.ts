@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { css, resolveColor } from "./helpers"
+import { css, hoverItem, resolveColor } from "./helpers"
 
 // Autocomplete in a real browser, what jsdom cannot do or measure: the list under the
 // field and as wide as it, typing that filters, the lit row, a press and Enter writing
@@ -79,7 +79,8 @@ test.describe("Autocomplete", () => {
     await input.pressSequentially("pa")
     const row = list(page).getByRole("option", { name: "Paris" })
     if (!isMobile) {
-      await row.hover()
+      // WebKit's hover in a test carries no movement, which the list waits for: hoverItem sends one.
+      await hoverItem(row)
       await expect(row).toHaveAttribute("data-highlighted", "")
     }
     await row.click()

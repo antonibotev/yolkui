@@ -69,6 +69,7 @@ test.describe("Number Field", () => {
     test.skip(isMobile, "a held mouse button")
     await openIn(page)
     const root = field(page, "sizes")
+    await root.scrollIntoViewIfNeeded()
     const plus = await box(root.getByRole("button", { name: "Increase" }))
     await page.mouse.move(plus.x + plus.width / 2, plus.y + plus.height / 2)
     await page.mouse.down()

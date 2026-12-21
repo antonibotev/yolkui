@@ -144,10 +144,12 @@ test.describe("Rating", () => {
     const rating = section.getByRole("radiogroup")
     await section.getByRole("button", { name: "Send review" }).click()
     await expect(rating.getByRole("radio", { checked: true })).toHaveCount(0)
-    const third = await box(rating.locator("[data-slot=rating-item]").nth(2))
-    await page.mouse.click(third.x + third.width / 2, third.y + third.height / 2)
+    await expect(section).not.toContainText("Sent stay=")
+    // By its role, not by a place on the screen: the stopped form may have scrolled or grown an error line.
+    await rating.getByRole("radio", { name: "3 stars" }).click()
+    await expect(rating.getByRole("radio", { name: "3 stars" })).toBeChecked()
     await section.getByRole("button", { name: "Send review" }).click()
-    await expect(section).toContainText("3")
+    await expect(section).toContainText("Sent stay=3")
   })
 
   test("in RTL fills from the right and Arrow Left raises the score", async ({ page, isMobile }) => {

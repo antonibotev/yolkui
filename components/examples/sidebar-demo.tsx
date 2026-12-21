@@ -35,13 +35,13 @@ const teams = ["Design", "Engineering", "Marketing"]
  * sidebar's edge and, in an app, ⌘B collapse it to a rail of icons, where each
  * row shows its name in a tooltip.
  *
- * The classes on SidebarProvider frame it for this preview (contain-layout keeps
+ * The classes on SidebarProvider frame it for this preview (translate-0 keeps
  * the fixed panel inside the box), and SidebarInset is a div because this page
  * already has a main. In an app the provider wraps the whole page and needs neither.
  */
 export default function SidebarDemo() {
   return (
-    <SidebarProvider keyboardShortcut={false} className="h-136 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+    <SidebarProvider keyboardShortcut={false} className="h-136 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
       <Sidebar collapsible="icon">
         <SidebarHeader>
           <SidebarMenu>

@@ -29,7 +29,7 @@ export default function SidebarRtl() {
   return (
     <DirectionProvider direction="rtl">
       {/* mobileTitle: "Sidebar" */}
-      <SidebarProvider dir="rtl" lang="ar" keyboardShortcut={false} className="h-96 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+      <SidebarProvider dir="rtl" lang="ar" keyboardShortcut={false} className="h-96 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
         <Sidebar side="right" collapsible="icon" mobileTitle="الشريط الجانبي">
           {/* "Workspace" */}
           <SidebarContent role="navigation" aria-label="مساحة العمل">

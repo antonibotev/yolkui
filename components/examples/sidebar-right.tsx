@@ -23,7 +23,7 @@ import {
  */
 export default function SidebarRight() {
   return (
-    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
       <SidebarInset render={<div />}>
         <div className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
           <SidebarTrigger />

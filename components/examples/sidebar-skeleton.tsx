@@ -21,7 +21,7 @@ import {
  */
 export default function SidebarSkeleton() {
   return (
-    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>

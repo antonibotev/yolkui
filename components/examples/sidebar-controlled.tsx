@@ -38,7 +38,7 @@ function ToggleButton() {
 export default function SidebarControlled() {
   const [open, setOpen] = React.useState(true)
   return (
-    <SidebarProvider open={open} onOpenChange={setOpen} keyboardShortcut={false} className="h-96 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+    <SidebarProvider open={open} onOpenChange={setOpen} keyboardShortcut={false} className="h-96 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
       <Sidebar>
         <SidebarContent role="navigation" aria-label="Team">
           <SidebarGroup>

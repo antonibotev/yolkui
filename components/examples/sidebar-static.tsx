@@ -22,7 +22,7 @@ import {
  */
 export default function SidebarStatic() {
   return (
-    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
       <Sidebar collapsible="none" className="hidden border-e border-sidebar-border md:flex">
         <SidebarContent role="navigation" aria-label="Account">
           <SidebarGroup>

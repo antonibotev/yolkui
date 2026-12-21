@@ -87,6 +87,146 @@ const unit = (name: string) => `tests/${name}.test.tsx`
 
 /** Each line of a component's patterns, mapped. A component appears here when it is tested. */
 export const linesOf: Record<string, Record<string, Covered>> = {
+  "image-cropper": {
+    "slider › Right Arrow: Increase the value of the slider by one step.":
+      { tests: [[unit("image-cropper"), "moves by a hundredth of the image with the arrow keys, and ten times that with Shift"]] },
+    "slider › Up Arrow: Increase the value of the slider by one step.":
+      { tests: [[unit("image-cropper"), "moves by a hundredth of the image with the arrow keys, and ten times that with Shift"]] },
+    "slider › Left Arrow: Decrease the value of the slider by one step.":
+      { tests: [[unit("image-cropper"), "moves by a hundredth of the image with the arrow keys, and ten times that with Shift"]] },
+    "slider › Down Arrow: Decrease the value of the slider by one step.":
+      { tests: [[unit("image-cropper"), "moves by a hundredth of the image with the arrow keys, and ten times that with Shift"]] },
+    "slider › Home: Set the slider to the first allowed value in its range.":
+      { skip: "a crop has a place on two axes and a size: there is no first value to jump to. Shift with an arrow takes the larger step" },
+    "slider › End: Set the slider to the last allowed value in its range.":
+      { skip: "the same as Home: a crop has no last value" },
+    "slider › Page Up (Optional): Increase the slider value by an amount larger than the step change made by Up Arrow.":
+      { skip: "optional; the larger step is Shift with an arrow (tested)" },
+    "slider › Page Down (Optional): Decrease the slider value by an amount larger than the step change made by Down Arrow.":
+      { skip: "optional; the larger step is Shift with an arrow (tested)" },
+    "slider › Note › Focus is placed on the slider (the visual object that the mouse user would move, also known as the thumb.":
+      { tests: [[unit("image-cropper"), "is one Tab stop that says where the crop is"], [unit("image-cropper"), "moves the crop with a drag on the selection, in the image's own pixels, and puts focus on it"]] },
+    "slider › Note › In some circumstances, reversing the direction of the value change for the keys specified above, e.g., having Up Arrow decrease the value, could create a more intuitive experience.":
+      { tests: [[unit("image-cropper"), "keeps the picture's own direction on a page that runs right to left"]] },
+    "slider › The element serving as the focusable slider control has role slider.":
+      { tests: [[unit("image-cropper"), "is one Tab stop that says where the crop is"]] },
+    "slider › The slider element has the aria-valuenow property set to a decimal value representing the current value of the slider.":
+      { tests: [[unit("image-cropper"), "is one Tab stop that says where the crop is"]] },
+    "slider › The slider element has the aria-valuemin property set to a decimal value representing the minimum allowed value of the slider.":
+      { tests: [[unit("image-cropper"), "is one Tab stop that says where the crop is"]] },
+    "slider › The slider element has the aria-valuemax property set to a decimal value representing the maximum allowed value of the slider.":
+      { tests: [[unit("image-cropper"), "is one Tab stop that says where the crop is"]] },
+    "slider › If the value of aria-valuenow is not user-friendly, e.g., the day of the week is represented by a number, the aria-valuetext property is set to a string that makes the slider value understandable, e.g., \"Monday\".":
+      { tests: [[unit("image-cropper"), "is one Tab stop that says where the crop is"], [unit("image-cropper"), "takes its words from you"]] },
+    "slider › If the slider has a visible label, it is referenced by aria-labelledby on the slider element. Otherwise, the slider element has a label provided by aria-label.":
+      { tests: [[unit("image-cropper"), "takes its words from you"], [unit("image-cropper"), "warns when nothing names the cropper, and throws for a part outside it"]] },
+    "slider › If the slider is vertically oriented, it has aria-orientation set to vertical. The default value of aria-orientation for a slider is horizontal.":
+      { skip: "the selection moves on two axes, which aria-orientation cannot say; its value text gives its place and size" },
+  },
+  "color-picker": {
+    "slider › Right Arrow: Increase the value of the slider by one step.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"], [unit("color-picker"), "change the hue and the alpha, and the hex follows"]] },
+    "slider › Up Arrow: Increase the value of the slider by one step.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"], [unit("color-picker"), "change the hue and the alpha, and the hex follows"]] },
+    "slider › Left Arrow: Decrease the value of the slider by one step.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"], [unit("color-picker"), "change the hue and the alpha, and the hex follows"]] },
+    "slider › Down Arrow: Decrease the value of the slider by one step.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"], [unit("color-picker"), "change the hue and the alpha, and the hex follows"]] },
+    "slider › Home: Set the slider to the first allowed value in its range.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"]] },
+    "slider › End: Set the slider to the last allowed value in its range.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"]] },
+    "slider › Page Up (Optional): Increase the slider value by an amount larger than the step change made by Up Arrow.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"]] },
+    "slider › Page Down (Optional): Decrease the slider value by an amount larger than the step change made by Down Arrow.":
+      { tests: [[unit("color-picker"), "moves by 1% with the arrow keys and by 10% with Shift"]] },
+    "slider › Note › Focus is placed on the slider (the visual object that the mouse user would move, also known as the thumb.":
+      { tests: [[unit("color-picker"), "moves the color to a press and follows a drag, with focus on the thumb"]] },
+    "slider › Note › In some circumstances, reversing the direction of the value change for the keys specified above, e.g., having Up Arrow decrease the value, could create a more intuitive experience.":
+      { tests: [[unit("color-picker"), "reads the same on a page of either direction, and says both numbers"]] },
+    "slider › The element serving as the focusable slider control has role slider.":
+      { tests: [[unit("color-picker"), "reads the same on a page of either direction, and says both numbers"], [unit("color-picker"), "are sliders named Hue and Alpha, with the hue in degrees and the alpha in percent"]] },
+    "slider › The slider element has the aria-valuenow property set to a decimal value representing the current value of the slider.":
+      { tests: [[unit("color-picker"), "reads the same on a page of either direction, and says both numbers"], [unit("color-picker"), "are sliders named Hue and Alpha, with the hue in degrees and the alpha in percent"]] },
+    "slider › The slider element has the aria-valuemin property set to a decimal value representing the minimum allowed value of the slider.":
+      { tests: [[unit("color-picker"), "reads the same on a page of either direction, and says both numbers"], [unit("color-picker"), "are sliders named Hue and Alpha, with the hue in degrees and the alpha in percent"]] },
+    "slider › The slider element has the aria-valuemax property set to a decimal value representing the maximum allowed value of the slider.":
+      { tests: [[unit("color-picker"), "reads the same on a page of either direction, and says both numbers"], [unit("color-picker"), "are sliders named Hue and Alpha, with the hue in degrees and the alpha in percent"]] },
+    "slider › If the value of aria-valuenow is not user-friendly, e.g., the day of the week is represented by a number, the aria-valuetext property is set to a string that makes the slider value understandable, e.g., \"Monday\".":
+      { tests: [[unit("color-picker"), "reads the same on a page of either direction, and says both numbers"], [unit("color-picker"), "are sliders named Hue and Alpha, with the hue in degrees and the alpha in percent"]] },
+    "slider › If the slider has a visible label, it is referenced by aria-labelledby on the slider element. Otherwise, the slider element has a label provided by aria-label.":
+      { tests: [[unit("color-picker"), "takes its words from you"], [unit("color-picker"), "take another name"]] },
+    "slider › If the slider is vertically oriented, it has aria-orientation set to vertical. The default value of aria-orientation for a slider is horizontal.":
+      { skip: "the hue and alpha sliders are horizontal, the role's default; the area moves on two axes at once, which aria-orientation cannot say, so its value text carries both numbers" },
+  },
+  carousel: {
+    "carousel › If the carousel has an auto-rotate feature, automatic slide rotation stops when any element in the carousel receives keyboard focus. It does not resume unless the user activates the rotation control.":
+      { skip: "the component rotates nothing by itself; a page that adds an autoplay plugin sets its stopOnFocusIn and stopOnMouseEnter, as the autoplay example does, and the live region is tested with it" },
+    "carousel › Tab and Shift + Tab: Move focus through the interactive elements of the carousel as specified by the page tab sequence -- scripting for Tab is not necessary.":
+      { tests: [[unit("carousel"), "keeps every dot a real button that stays in the Tab order"], [unit("carousel"), "makes the slides that do not show inert, so Tab and a screen reader skip them"]] },
+    "carousel › Button elements implement the keyboard interaction defined in the button pattern. Note: Activating the rotation control, next slide, and previous slide do not move focus, so users may easily repetitively activate them as many times as desired.":
+      { tests: [[unit("carousel"), "goes one slide on when Next is pressed and one back when Previous is"], [unit("carousel"), "keeps Next focused and in the Tab order when it reaches the last slide"]] },
+    "carousel › If present, the rotation control is the first element in the Tab sequence inside the carousel. It is essential that it precede the rotating content so it can be easily located.":
+      { tests: [[unit("carousel"), "changes the autoplay example's button to say what it will do"]] },
+    "carousel › If tab elements are used for slide picker controls, they implement the keyboard interaction defined in the Tabs Pattern.":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › This section describes the element composition for three styles of carousels:":
+      { skip: "introduces the three styles, each mapped on its own lines" },
+    "carousel › Basic: Has rotation, previous slide, and next slide controls but no slide picker controls.":
+      { tests: [[unit("carousel"), "names the buttons Previous slide and Next slide"]] },
+    "carousel › Tabbed: Has basic controls plus a single tab stop for slide picker controls implemented using the tabs pattern.":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Grouped: Has basic controls plus a series of tab stops in a group of slide picker controls where each control implements the button pattern. Because each slide selector button adds an element to the page tab sequence, this style is the least friendly for keyboard users.":
+      { tests: [[unit("carousel"), "draws one dot for each stop, in a named group"], [unit("carousel"), "keeps every dot a real button that stays in the Tab order"]] },
+    "carousel › Basic carousel elements › A carousel container element that encompasses all components of the carousel, including both carousel controls and slides, has either role region or role group. The most appropriate role for the carousel container depends on the information architecture of the page. See the Landmark Regions Practice to determine whether the carousel warrants being designated as a landmark region.":
+      { tests: [[unit("carousel"), "is a region that a screen reader calls a carousel"]] },
+    "carousel › Basic carousel elements › The carousel container has the aria-roledescription property set to carousel.":
+      { tests: [[unit("carousel"), "is a region that a screen reader calls a carousel"]] },
+    "carousel › Basic carousel elements › If the carousel has a visible label, its accessible label is provided by the property aria-labelledby on the carousel container set to the ID of the element containing the visible label. Otherwise, an accessible label is provided by the property aria-label set on the carousel container. Note that since the aria-roledescription is set to \"carousel\", the label does not contain the word \"carousel\".":
+      { tests: [[unit("carousel"), "warns when nothing names the carousel"], [unit("carousel"), "stays quiet when aria-label or aria-labelledby names it"]] },
+    "carousel › Basic carousel elements › The rotation control, next slide control, and previous slide control are either native button elements (recommended) or implement the button pattern.":
+      { tests: [[unit("carousel"), "is an outline icon button of the small size, and takes a Button's props"], [unit("carousel"), "names the buttons Previous slide and Next slide"]] },
+    "carousel › Basic carousel elements › The rotation control has an accessible label provided by either its inner text or aria-label. The label changes to match the action the button will perform, e.g., \"Stop slide rotation\" or \"Start slide rotation\". A label that changes when the button is activated clearly communicates both that slide content can change automatically and when it is doing so. Note that since the label changes, the rotation control does not have any states, e.g., aria-pressed, specified.":
+      { tests: [[unit("carousel"), "changes the autoplay example's button to say what it will do"]] },
+    "carousel › Basic carousel elements › Each slide container has role group with the property aria-roledescription set to slide.":
+      { tests: [[unit("carousel"), "makes each slide a group that a screen reader calls a slide"]] },
+    "carousel › Basic carousel elements › Each slide has an accessible name: If a slide has a visible label, its accessible label is provided by the property aria-labelledby on the slide container set to the ID of the element containing the visible label.":
+      { tests: [[unit("carousel"), "keeps a slide's own aria-label or aria-labelledby"]] },
+    "carousel › Basic carousel elements › Each slide has an accessible name: Otherwise, an accessible label is provided by the property aria-label set on the slide container.":
+      { tests: [[unit("carousel"), "keeps a slide's own aria-label or aria-labelledby"], [unit("carousel"), "names each slide by its place among the slides"]] },
+    "carousel › Basic carousel elements › Each slide has an accessible name: If unique names that identify the slide content are not available, a number and set size can serve as a meaningful alternative, e.g., \"3 of 10\". Note: Normally, including set position and size information in an accessible name is not appropriate. An exception is helpful in this implementation because group elements do not support aria-setsize or aria-posinset. The tabbed carousel implementation pattern does not have this limitation.":
+      { tests: [[unit("carousel"), "names each slide by its place among the slides"]] },
+    "carousel › Basic carousel elements › Each slide has an accessible name: Note that since the aria-roledescription is set to \"slide\", the label does not contain the word \"slide.\"":
+      { tests: [[unit("carousel"), "names each slide by its place among the slides"]] },
+    "carousel › Basic carousel elements › Optionally, an element wrapping the set of slide elements has aria-atomic set to false and aria-live set to: off: if the carousel is automatically rotating.":
+      { tests: [[unit("carousel"), "stays quiet while an autoplay plugin moves the slides"], [unit("carousel"), "speaks again when the plugin reports that it stopped, and goes quiet when it plays"]] },
+    "carousel › Basic carousel elements › Optionally, an element wrapping the set of slide elements has aria-atomic set to false and aria-live set to: polite: if the carousel is NOT automatically rotating.":
+      { tests: [[unit("carousel"), "lets a screen reader say the slide that arrives"]] },
+    "carousel › Tabbed Carousel Elements › The structure of a tabbed carousel is the same as a basic carousel except that:":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Tabbed Carousel Elements › Each slide container has role tabpanel in lieu of group, and it does not have the aria-roledescription property.":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Tabbed Carousel Elements › It has slide picker controls implemented using the tabs pattern where: Each control is a tab element, so activating a tab displays the slide associated with that tab.":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Tabbed Carousel Elements › It has slide picker controls implemented using the tabs pattern where: The accessible name of each tab indicates which slide it will display by including the name or number of the slide, e.g., \"Slide 3\". Slide names are preferable if each slide has a unique name.":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Tabbed Carousel Elements › It has slide picker controls implemented using the tabs pattern where: The set of controls is grouped in a tablist element with an accessible name provided by the value of aria-label that identifies the purpose of the tabs, e.g., \"Choose slide to display.\"":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Tabbed Carousel Elements › It has slide picker controls implemented using the tabs pattern where: The tab, tablist, and tabpanel implement the properties specified in the tabs pattern.":
+      { skip: "the tabbed style is not built: ours is the basic carousel, and the grouped one with CarouselDots, whose dots are buttons" },
+    "carousel › Grouped Carousel Elements › A grouped carousel has the same structure as a basic carousel, but it also includes slide picker controls where:":
+      { tests: [[unit("carousel"), "draws one dot for each stop, in a named group"]] },
+    "carousel › Grouped Carousel Elements › The set of slide picker controls is contained in an element with role group.":
+      { tests: [[unit("carousel"), "draws one dot for each stop, in a named group"]] },
+    "carousel › Grouped Carousel Elements › The group containing the picker controls has an accessible label provided by the value of aria-label that identifies the purpose of the controls, e.g., \"Choose slide to display.\"":
+      { tests: [[unit("carousel"), "draws one dot for each stop, in a named group"], [unit("carousel"), "names the dots and the group in your words"]] },
+    "carousel › Grouped Carousel Elements › Each picker control is a native button element (recommended) or implements the button pattern.":
+      { tests: [[unit("carousel"), "keeps every dot a real button that stays in the Tab order"]] },
+    "carousel › Grouped Carousel Elements › The accessible name of each picker button matches the name of the slide it displays. One technique for accomplishing this is to set aria-labelledby to a value that references the slide group element.":
+      { tests: [[unit("carousel"), "names the dots and the group in your words"], [unit("carousel"), "draws one dot for each stop, in a named group"]] },
+    "carousel › Grouped Carousel Elements › The picker button representing the currently displayed slide has the property aria-disabled set to true. Note: aria-disabled is preferable to the HTML disabled attribute because this is a circumstance where screen reader users benefit from the disabled button being included in the page Tab sequence.":
+      { tests: [[unit("carousel"), "marks the dot of the slide that shows as current, and no other"]] },
+  },
   tree: {
     "treeview › For a vertically oriented tree:":
       { skip: "introduces the lines under it, each mapped on its own" },

@@ -720,6 +720,28 @@ const components: Record<string, Coverage> = {
       collisionPadding: "how close to the screen's edge the list may go; 8 is the design",
     },
   },
+  carousel: {
+    parts: [],
+    own: ["opts", "plugins", "orientation", "setApi"],
+    skip: {},
+  },
+  "color-picker": {
+    parts: [],
+    own: ["value", "defaultValue", "onValueChange", "name", "disabled", "channel", "getValueText"],
+    skip: {},
+  },
+  "image-cropper": {
+    parts: [],
+    own: ["src", "crop", "defaultCrop", "onCropChange", "aspectRatio", "disabled", "position", "getValueText"],
+    skip: {},
+  },
+  sidebar: {
+    parts: [],
+    own: ["defaultOpen", "open", "onOpenChange", "keyboardShortcut", "cookieName", "mobileTitle", "side", "variant", "collapsible", "isActive", "tooltip", "size", "showOnHover", "showIcon", "disabled", "render"],
+    skip: {
+      cookieName: "writes the state to a cookie so a server can draw the first paint right; the docs say how, and an example on the page would write a cookie for every visitor (tested)",
+    },
+  },
   popover: {
     parts: ["Root", "Trigger", "Popup", "Title", "Description", "Close"],
     own: ["side", "sideOffset", "align", "alignOffset", "collisionPadding", "anchor"],

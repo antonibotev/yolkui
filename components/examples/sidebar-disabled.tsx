@@ -24,7 +24,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
  */
 export default function SidebarDisabled() {
   return (
-    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full contain-layout overflow-hidden rounded-lg border">
+    <SidebarProvider keyboardShortcut={false} className="h-96 min-h-0 w-full translate-0 overflow-hidden rounded-lg border">
       <Sidebar>
         <SidebarContent role="navigation" aria-label="Plan">
           <SidebarGroup>
