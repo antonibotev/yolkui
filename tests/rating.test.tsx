@@ -333,7 +333,7 @@ describe("Rating", () => {
     const own = Object.entries(examples).filter(([name]) => name.startsWith("rating-"))
 
     it("has an example for every case on its docs page", () => {
-      expect(own.map(([name]) => name).sort()).toEqual(["demo", "deselectable", "disabled", "form", "half", "read-only", "rtl", "sizes"].map((name) => `rating-${name}`))
+      expect(own.map(([name]) => name).sort()).toEqual(["demo", "deselectable", "disabled", "form", "half", "icon", "max", "read-only", "rtl", "sizes"].map((name) => `rating-${name}`))
     })
 
     it.each(own)("%s has no axe violations and no warning", async (_name, Example) => {

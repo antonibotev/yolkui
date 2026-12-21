@@ -647,10 +647,7 @@ const components: Record<string, Coverage> = {
   rating: {
     parts: [],
     own: ["value", "defaultValue", "onValueChange", "max", "step", "size", "deselectable", "readOnly", "disabled", "required", "name", "getValueLabel", "icon"],
-    skip: {
-      max: "more or fewer stars than five; the API table names it (tested: as many stars as max)",
-      icon: "another shape in place of the star, a heart for instance; the API table names it (tested, empty and filled)",
-    },
+    skip: {},
   },
   resizable: {
     parts: [],

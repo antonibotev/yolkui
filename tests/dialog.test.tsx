@@ -403,7 +403,9 @@ describe("Dialog", () => {
       render(<Basic onOpenChange={onOpenChange} />)
       const dialog = await open(user)
       const close = within(dialog).getByRole("button", { name: "Close" })
-      expect(dialog.lastElementChild).toBe(close)
+      // Last in the page, in a strip that holds it in its corner, so Tab reaches it last.
+      expect(dialog.lastElementChild).toHaveAttribute("data-slot", "dialog-close-anchor")
+      expect([...dialog.querySelectorAll("button")].at(-1)).toBe(close)
       expect(close.getAttribute("data-variant")).toBe("ghost")
       expect(close.className).toContain("absolute")
       expect(dialog.hasAttribute("data-close-button")).toBe(true)
@@ -541,7 +543,7 @@ describe("Dialog", () => {
       expect(dialog).toHaveAttribute("lang", "ar")
       const close = within(dialog).getByRole("button", { name: "إغلاق" })
       // Logical: the × sits at the end, which is the left under rtl.
-      expect(close.className).toContain("end-5")
+      expect(close.className).toContain("-end-1")
       await expectNoA11yViolations(document.body)
     })
 

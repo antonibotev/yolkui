@@ -415,6 +415,8 @@ import TreeRtlExample from "./tree-rtl"
 import RatingDemoExample from "./rating-demo"
 import RatingSizesExample from "./rating-sizes"
 import RatingHalfExample from "./rating-half"
+import RatingIconExample from "./rating-icon"
+import RatingMaxExample from "./rating-max"
 import RatingReadOnlyExample from "./rating-read-only"
 import RatingDeselectableExample from "./rating-deselectable"
 import RatingDisabledExample from "./rating-disabled"
@@ -891,6 +893,8 @@ export const examples = {
   "rating-demo": RatingDemoExample,
   "rating-sizes": RatingSizesExample,
   "rating-half": RatingHalfExample,
+  "rating-icon": RatingIconExample,
+  "rating-max": RatingMaxExample,
   "rating-read-only": RatingReadOnlyExample,
   "rating-deselectable": RatingDeselectableExample,
   "rating-disabled": RatingDisabledExample,

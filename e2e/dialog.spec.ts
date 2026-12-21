@@ -93,6 +93,28 @@ test.describe("Dialog", () => {
     expect(await css(dialog, "border-top-left-radius")).toBe("16px")
   })
 
+  test("keeps the × in its corner while a dialog taller than the screen scrolls, where a press reaches it", { tag: "@enhancement" }, async ({ page }) => {
+    await openFixture(page)
+    await page.getByRole("button", { name: "Tall", exact: true }).click()
+    const dialog = page.getByRole("dialog", { name: "Terms of service" })
+    await expect(dialog).toBeVisible()
+    await expect.poll(() => css(dialog, "opacity")).toBe("1")
+    const close = dialog.getByRole("button", { name: "Close" })
+    const place = async () => {
+      const area = await box(dialog)
+      const button = await box(close)
+      return [Math.round(button.y - area.y), Math.round(area.x + area.width - (button.x + button.width))]
+    }
+    expect(await place()).toEqual([20, 20])
+    expect(await dialog.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
+    await dialog.evaluate((el) => el.scrollTo(0, 400))
+    await expect.poll(() => dialog.evaluate((el) => el.scrollTop)).toBe(400)
+    expect(await place()).toEqual([20, 20])
+    const button = await box(close)
+    await page.mouse.click(button.x + button.width / 2, button.y + button.height / 2)
+    await expect(dialog).toBeHidden()
+  })
+
   test("puts the ×'s glyph on the title's line, at the end", async ({ page }) => {
     await openFixture(page)
     const dialog = await rename(page)

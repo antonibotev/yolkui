@@ -73,12 +73,71 @@ function useNameWarning(ref: React.RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
+/** The edges with menus hidden past them, for the fade. Physical, read the same in both directions. */
+function readFade(scroller: HTMLElement) {
+  const max = scroller.scrollWidth - scroller.clientWidth
+  if (max <= 1) return "none"
+  // In RTL scrollLeft runs from 0 (start, the right) to -max.
+  const rtl = getComputedStyle(scroller).direction === "rtl"
+  const fromLeft = rtl ? scroller.scrollLeft + max : scroller.scrollLeft
+  const left = fromLeft > 1
+  const right = fromLeft < max - 1
+  return left && right ? "both" : left ? "left" : right ? "right" : "none"
+}
+
+/**
+ * Scrolls the row (never the page) just enough to show a menu's name whole, plus the
+ * fade's 40px where it can, so a focused name never sits under the fade.
+ */
+function reveal(scroller: HTMLElement, item: HTMLElement) {
+  if (scroller.scrollWidth <= scroller.clientWidth) return
+  const pad = 40
+  const max = scroller.scrollWidth - scroller.clientWidth
+  const rtl = getComputedStyle(scroller).direction === "rtl"
+  const view = rtl ? scroller.scrollLeft + max : scroller.scrollLeft
+  const box = scroller.getBoundingClientRect()
+  const rect = item.getBoundingClientRect()
+  const start = rect.left - box.left + view - pad
+  const end = rect.right - box.left + view + pad
+  let next = view
+  if (start < view) next = Math.max(0, start)
+  else if (end > view + scroller.clientWidth) next = Math.min(max, end - scroller.clientWidth)
+  if (next !== view) scroller.scrollLeft = rtl ? next - max : next
+}
+
 /**
  * The bar: Toolbar's outlined surface, 40 tall with its 32px triggers. Name it
- * with `aria-label`.
+ * with `aria-label`. A bar with more menus than fit stays one row and scrolls
+ * sideways, as Toolbar and Tabs do, with a fade at each edge that hides a menu.
  */
-function Menubar({ className, orientation = "horizontal", onKeyDownCapture, ref, ...props }: MenubarPrimitive.Props & { ref?: React.Ref<HTMLDivElement> }) {
+function Menubar({
+  className,
+  orientation = "horizontal",
+  onKeyDownCapture,
+  onFocus,
+  onPointerDownCapture,
+  ref,
+  ...props
+}: MenubarPrimitive.Props & { ref?: React.Ref<HTMLDivElement> }) {
   const barRef = React.useRef<HTMLDivElement | null>(null)
+  const scrollerRef = React.useRef<HTMLDivElement>(null)
+  const pointerDown = React.useRef(false)
+  const [fade, setFade] = React.useState("none")
+  React.useLayoutEffect(() => {
+    const scroller = scrollerRef.current
+    const bar = barRef.current
+    if (!scroller || !bar || orientation !== "horizontal") return
+    const update = () => setFade(readFade(scroller))
+    update()
+    scroller.addEventListener("scroll", update, { passive: true })
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update)
+    resize?.observe(scroller)
+    resize?.observe(bar)
+    return () => {
+      scroller.removeEventListener("scroll", update)
+      resize?.disconnect()
+    }
+  }, [orientation])
   useNameWarning(barRef)
   const direction = useDirection()
   // A disabled menu stays reachable by the arrow keys (it is focusable, so a tooltip
@@ -112,17 +171,31 @@ function Menubar({ className, orientation = "horizontal", onKeyDownCapture, ref,
     },
     [ref],
   )
-  return (
+  const bar = (
     <MenubarPrimitive
       ref={mergedRef}
       data-slot="menubar"
       orientation={orientation}
       onKeyDownCapture={handleKeyDown}
+      // A name focused from the keyboard is kept in view, clear of the fade: the arrow
+      // keys reach names past the edge. A pressed name is left where it is, or it would
+      // slide out from under the pointer before the click lands.
+      onFocus={(event) => {
+        onFocus?.(event)
+        const target = event.target as HTMLElement
+        if (orientation !== "horizontal" || pointerDown.current || !scrollerRef.current) return
+        if (target.hasAttribute("data-menubar-trigger")) reveal(scrollerRef.current, target)
+      }}
+      onPointerDownCapture={(event) => {
+        onPointerDownCapture?.(event)
+        pointerDown.current = true
+        requestAnimationFrame(() => (pointerDown.current = false))
+      }}
       className={mergeClassName(
         cn(
-          // More menus than fit go onto a second row, inside the bar, never past the screen.
-          "flex w-fit max-w-full flex-wrap items-center gap-1 rounded-xl bg-outline-fill p-1 inset-ring inset-ring-outline-border",
-          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch",
+          // One row as wide as its menus: the scroller around it holds it to the page.
+          "flex w-max items-center gap-1 rounded-xl bg-outline-fill p-1 inset-ring inset-ring-outline-border",
+          "data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
           // Forced colors drops the ring, which is a shadow: a border keeps the bar's edge.
           "forced-colors:border forced-colors:border-[CanvasText]",
         ),
@@ -130,6 +203,30 @@ function Menubar({ className, orientation = "horizontal", onKeyDownCapture, ref,
       )}
       {...props}
     />
+  )
+  return (
+    <div
+      ref={scrollerRef}
+      data-slot="menubar-scroller"
+      data-orientation={orientation}
+      data-fade={fade}
+      className={cn(
+        // 4px of padding, taken back by a -4px margin, so a name's focus outline (2px at
+        // offset 2) is never clipped; the layout does not move.
+        "relative -m-1 w-fit p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        // As wide as the container allows, then it scrolls sideways. A bar given the
+        // full width (w-full) takes the scroller with it.
+        "data-[orientation=horizontal]:max-w-[calc(100%+--spacing(2))] data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=horizontal]:overscroll-x-contain",
+        "has-[>.w-full]:w-[calc(100%+--spacing(2))]",
+        // The fade: 40px at each edge that hides a menu, as Toolbar and Tabs.
+        "data-[fade=left]:[--menubar-fade:linear-gradient(to_right,transparent,black_40px)]",
+        "data-[fade=right]:[--menubar-fade:linear-gradient(to_left,transparent,black_40px)]",
+        "data-[fade=both]:[--menubar-fade:linear-gradient(to_right,transparent,black_40px,black_calc(100%-40px),transparent)]",
+        "not-data-[fade=none]:[mask-image:var(--menubar-fade)]",
+      )}
+    >
+      {bar}
+    </div>
   )
 }
 

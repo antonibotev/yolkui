@@ -4817,6 +4817,18 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         example: "rating-half",
       },
       {
+        id: "max",
+        title: "More or fewer stars",
+        text: "max sets how many stars there are: 10 for a score out of ten, 3 for a short scale. Each star is still one radio, named by its score, and the arrow keys go round all of them.",
+        example: "rating-max",
+      },
+      {
+        id: "icon",
+        title: "Another icon",
+        text: "icon takes an svg of yours in place of the star, a heart for a favourite. The same icon draws the empty score as an outline and the chosen one filled, so pass one shape, not two. Say what the icon counts in getValueLabel, or a screen reader still hears \"3 stars\".",
+        example: "rating-icon",
+      },
+      {
         id: "read-only",
         title: "Read-only",
         text: "readOnly shows a score that cannot change, such as an average. Any number shows: 4.2 fills a fifth of the last star. The rating is then one image, and a screen reader hears \"Rated 4.2 out of 5\". Put the number beside it in text as well.",

@@ -7991,6 +7991,37 @@ exports[`what a screen reader says in every example > rating-half 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > rating-icon 1`] = `
+[
+  "status",
+  "radiogroup, How much you liked it",
+  "radio, 1 heart, not checked, position 1, set size 5",
+  "radio, 2 hearts, not checked, position 2, set size 5",
+  "radio, 3 hearts, checked, position 3, set size 5",
+  "radio, 4 hearts, not checked, position 4, set size 5",
+  "radio, 5 hearts, not checked, position 5, set size 5",
+  "end of radiogroup, How much you liked it",
+]
+`;
+
+exports[`what a screen reader says in every example > rating-max 1`] = `
+[
+  "status",
+  "radiogroup, Score out of ten",
+  "radio, 1 star, not checked, position 1, set size 10",
+  "radio, 2 stars, not checked, position 2, set size 10",
+  "radio, 3 stars, not checked, position 3, set size 10",
+  "radio, 4 stars, not checked, position 4, set size 10",
+  "radio, 5 stars, not checked, position 5, set size 10",
+  "radio, 6 stars, not checked, position 6, set size 10",
+  "radio, 7 stars, checked, position 7, set size 10",
+  "radio, 8 stars, not checked, position 8, set size 10",
+  "radio, 9 stars, not checked, position 9, set size 10",
+  "radio, 10 stars, not checked, position 10, set size 10",
+  "end of radiogroup, Score out of ten",
+]
+`;
+
 exports[`what a screen reader says in every example > rating-read-only 1`] = `
 [
   "status",

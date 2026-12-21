@@ -36,6 +36,21 @@ test.describe("Rating", () => {
     }
   })
 
+  test("draws ten stars with max, and your icon in place of the star with the same size and line", async ({ page }) => {
+    await openIn(page)
+    const ten = variant(page, "max").getByRole("radiogroup")
+    await expect(ten.locator("[data-slot=rating-item]")).toHaveCount(10)
+    await expect(ten.getByRole("radio", { name: "7 stars" })).toBeChecked()
+    expect((await fills(ten)).reduce((sum, fill) => sum + fill, 0)).toBe(7)
+    const hearts = variant(page, "icon").getByRole("radiogroup")
+    await expect(hearts.getByRole("radio", { name: "3 hearts" })).toBeChecked()
+    const item = hearts.locator("[data-slot=rating-item]").first()
+    const empty = item.locator("svg").first()
+    expect((await box(empty)).width).toBe(20)
+    expect(await css(empty, "stroke-width")).toBe("1.8px")
+    expect(await css(item.locator("svg").last(), "fill")).toBe(await resolveColor(page, "var(--foreground)"))
+  })
+
   test("outlines an empty star in --input and fills a chosen one in --foreground, in both themes", async ({ page }) => {
     for (const theme of ["light", "dark"] as const) {
       await openIn(page, theme)

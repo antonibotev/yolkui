@@ -6,6 +6,8 @@ import "design/tokens/type.elyx" as roles
 import "components/examples/rating-demo.tsx" as ratingDemo
 import "components/examples/rating-sizes.tsx" as ratingSizes
 import "components/examples/rating-half.tsx" as ratingHalf
+import "components/examples/rating-max.tsx" as ratingMax
+import "components/examples/rating-icon.tsx" as ratingIcon
 import "components/examples/rating-read-only.tsx" as ratingReadOnly
 import "components/examples/rating-deselectable.tsx" as ratingDeselectable
 import "components/examples/rating-disabled.tsx" as ratingDisabled
@@ -18,7 +20,7 @@ light = frame {
   fill: colors.colors.background,
   padding: [80px, 80px],
   layout: {direction: .column, item-gap: 80px},
-  children: [intro, sizesGroup, statesGroup, inContextGroup],
+  children: [intro, sizesGroup, contentGroup, statesGroup, inContextGroup],
 
   intro = frame {
     width: 800px,
@@ -43,6 +45,23 @@ light = frame {
 
       note = text { contents: "size sets the stars to 16, 20 or 24px.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
       example = frame : ratingSizes.RatingSizes { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, iconPartSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    iconPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Another icon", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "icon takes an svg of yours in place of the star, a heart for a favourite.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : ratingIcon.RatingIcon { width: 100% }
     }
   }
 
@@ -76,7 +95,7 @@ light = frame {
   inContextGroup = frame {
     width: 800px,
     layout: {direction: .column, item-gap: 40px},
-    children: [label, halfStarsSection, deselectableSection, formSection],
+    children: [label, halfStarsSection, maxSection, deselectableSection, formSection],
 
     label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
     halfStarsSection = frame {
@@ -87,6 +106,16 @@ light = frame {
       heading = text { contents: "Half stars", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
       note = text { contents: "step={0.5} splits each star in two.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
       example = frame : ratingHalf.RatingHalf { width: 100% }
+    }
+
+    maxSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "More or fewer stars", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "max sets how many stars there are.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : ratingMax.RatingMax { width: 100% }
     }
 
     deselectableSection = frame {
@@ -119,7 +148,7 @@ dark = frame {
   fill: colors.colors.background,
   padding: [80px, 80px],
   layout: {direction: .column, item-gap: 80px},
-  children: [intro, sizesGroup, statesGroup, inContextGroup],
+  children: [intro, sizesGroup, contentGroup, statesGroup, inContextGroup],
 
   intro = frame {
     width: 800px,
@@ -144,6 +173,23 @@ dark = frame {
 
       note = text { contents: "size sets the stars to 16, 20 or 24px.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
       example = frame : ratingSizes.RatingSizes { width: 100% }
+    }
+  }
+
+  contentGroup = frame {
+    width: 800px,
+    layout: {direction: .column, item-gap: 40px},
+    children: [label, iconPartSection],
+
+    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    iconPartSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Another icon", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "icon takes an svg of yours in place of the star, a heart for a favourite.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : ratingIcon.RatingIcon { width: 100% }
     }
   }
 
@@ -177,7 +223,7 @@ dark = frame {
   inContextGroup = frame {
     width: 800px,
     layout: {direction: .column, item-gap: 40px},
-    children: [label, halfStarsSection, deselectableSection, formSection],
+    children: [label, halfStarsSection, maxSection, deselectableSection, formSection],
 
     label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
     halfStarsSection = frame {
@@ -188,6 +234,16 @@ dark = frame {
       heading = text { contents: "Half stars", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
       note = text { contents: "step={0.5} splits each star in two.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
       example = frame : ratingHalf.RatingHalf { width: 100% }
+    }
+
+    maxSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "More or fewer stars", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "max sets how many stars there are.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : ratingMax.RatingMax { width: 100% }
     }
 
     deselectableSection = frame {

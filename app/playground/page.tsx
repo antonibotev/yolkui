@@ -1082,6 +1082,8 @@ export default function Playground() {
           <ex.RatingDemo />
           <ex.RatingSizes />
           <ex.RatingHalf />
+          <ex.RatingMax />
+          <ex.RatingIcon />
           <ex.RatingReadOnly />
           <ex.RatingDeselectable />
           <ex.RatingDisabled />

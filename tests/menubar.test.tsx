@@ -371,7 +371,16 @@ describe("Menubar", () => {
   describe("look", () => {
     it("draws the bar on Toolbar's outlined surface, 4 inside, as wide as its menus", () => {
       render(<Bar />)
-      expect(bar()).toHaveClass("flex", "w-fit", "max-w-full", "items-center", "gap-1", "rounded-xl", "bg-outline-fill", "p-1", "inset-ring", "inset-ring-outline-border", "forced-colors:border")
+      expect(bar()).toHaveClass("flex", "w-max", "items-center", "gap-1", "rounded-xl", "bg-outline-fill", "p-1", "inset-ring", "inset-ring-outline-border", "forced-colors:border")
+    })
+
+    it("sits in a scroller that holds one row to the page and fades the edge that hides a menu", { tags: ["@enhancement"] }, () => {
+      render(<Bar />)
+      const scroller = bar().parentElement!
+      expect(scroller).toHaveAttribute("data-slot", "menubar-scroller")
+      expect(scroller).toHaveAttribute("data-fade", "none")
+      expect(scroller).toHaveClass("data-[orientation=horizontal]:overflow-x-auto", "[scrollbar-width:none]", "not-data-[fade=none]:[mask-image:var(--menubar-fade)]")
+      expect(bar()).not.toHaveClass("flex-wrap")
     })
 
     it("draws each name as a small ghost Button", () => {

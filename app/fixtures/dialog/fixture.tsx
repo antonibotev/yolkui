@@ -44,6 +44,19 @@ export function DialogFixture() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <Dialog>
+        <DialogTrigger render={<Button variant="outline" />}>Tall</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Terms of service</DialogTitle>
+            <DialogDescription>Text put straight in the dialog, so the whole of it scrolls.</DialogDescription>
+          </DialogHeader>
+          <div className="h-[200vh] shrink-0 rounded-lg bg-muted" />
+          <DialogFooter>
+            <DialogClose render={<Button />}>Accept</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <DialogOutsideScroll />
       <DialogConfirmClose />
       <DialogRtl />

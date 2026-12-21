@@ -326,17 +326,24 @@ function DialogContent({
         {children}
         {process.env.NODE_ENV !== "production" ? <NameWarning part="DialogContent" id={nameCheck} /> : null}
         {showCloseButton ? (
-          <DialogPrimitive.Close
-            data-slot="dialog-close-button"
-            aria-label={closeLabel}
-            // 32 square, its 16 glyph centred on the title's line (24 padding + 12).
-            render={<Button variant="ghost" size="icon-sm" className="absolute end-5 top-5" />}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </DialogPrimitive.Close>
+          // A dialog taller than the screen scrolls as a whole, so the × rides in a strip
+          // with no height that sticks to the top of what scrolls (inside the padding):
+          // it keeps its corner while the text scrolls under it. Drawn first, yet last
+          // in the page, so Tab reaches it last. -mb-4 takes back the gap a flex child adds.
+          <div data-slot="dialog-close-anchor" className="sticky top-0 z-20 order-first -mb-4 h-0 shrink-0">
+            <DialogPrimitive.Close
+              data-slot="dialog-close-button"
+              aria-label={closeLabel}
+              // 32 square, its glyph centred on the title's line: 20 from the top and the
+              // end of the dialog, which is 4 outside the strip.
+              render={<Button variant="ghost" size="icon-sm" className="absolute -end-1 -top-1" />}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </DialogPrimitive.Close>
+          </div>
         ) : null}
       </DialogPrimitive.Popup>
   )
