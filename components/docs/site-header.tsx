@@ -123,15 +123,6 @@ function MobileMenu() {
           </div>
           <div className="flex flex-col gap-10 px-1 pt-2 pb-10">
             <DocsSidebarNav onNavigate={() => setOpen(false)} />
-            <div className="px-3">
-              <Link
-                href="/playground"
-                onClick={() => setOpen(false)}
-                className="block rounded-full px-3 py-1.5 text-body-sm text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
-              >
-                Playground
-              </Link>
-            </div>
           </div>
         </Dialog.Popup>
       </Dialog.Portal>

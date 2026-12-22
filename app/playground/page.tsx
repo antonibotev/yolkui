@@ -40,6 +40,8 @@ const radii = ["rounded-xs", "rounded-sm", "rounded-md", "rounded-lg", "rounded-
 export const metadata: Metadata = {
   title: "Playground · YolkUI",
   description: "Every component's docs examples on one page.",
+  // The browser tests run here. No page links to it and search engines leave it out.
+  robots: { index: false },
 };
 
 const toc: TocItem[] = [

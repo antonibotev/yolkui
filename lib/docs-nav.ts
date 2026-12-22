@@ -199,7 +199,6 @@ export const docsTopNav = [
   { title: "Docs", href: "/docs", match: (path: string) => path.startsWith("/docs") && !path.startsWith("/docs/components") && path !== "/docs/theming" },
   { title: "Components", href: "/docs/components", match: (path: string) => path === "/docs/components" || path.startsWith("/docs/components/") },
   { title: "Theming", href: "/docs/theming", match: (path: string) => path === "/docs/theming" },
-  { title: "Playground", href: "/playground", match: (path: string) => path === "/playground" },
 ]
 
 export const allDocsPages = docsGroups.flatMap((group) => group.pages.map((page) => ({ ...page, group: group.title })))
