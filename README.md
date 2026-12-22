@@ -24,7 +24,9 @@ npm test           # unit, accessibility and screen reader tests (Vitest)
 npm run test:e2e   # browser tests (Playwright) against a production build
 ```
 
-- `components/ui/`: the components the CLI ships, one file each
+- `components/base/`: what each component does, with a `yk-` name where a look goes
+- `styles/yolk/`: how each component looks, the classes behind those names
+- `components/ui/`: the components the CLI ships, one file each. `npm run styles` writes them from the two folders above, so edit those, not these
 - `components/examples/`: the docs examples, which the playground and the browser tests also use
 - `app/globals.css`: the design tokens for light and dark mode
 - `cli/`: the `@yolkui/cli` package

@@ -30,8 +30,9 @@ export interface RegistryIndex {
   items: Omit<RegistryItem, "files">[]
 }
 
-export function registryBase(override?: string) {
-  return (override ?? process.env.YOLKUI_REGISTRY ?? DEFAULT_REGISTRY).replace(/\/$/, "")
+export function registryBase(override?: string, style?: string) {
+  const root = (override ?? process.env.YOLKUI_REGISTRY ?? DEFAULT_REGISTRY).replace(/\/$/, "")
+  return style ? `${root}/styles/${style}` : root
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -63,12 +64,12 @@ export function fetchIndex(base: string) {
 
 /**
  * A dependency URL points at the public registry. When the CLI reads another
- * one (--registry, e.g. a local dev server), the same item is read from there.
+ * one (--registry, e.g. a local dev server, or a style), the same item comes from there.
  */
 export function itemUrl(reference: string, base: string) {
   if (/^https?:\/\//.test(reference)) {
     if (reference.startsWith(`${DEFAULT_REGISTRY}/`) && base !== DEFAULT_REGISTRY) {
-      return `${base}/${reference.slice(DEFAULT_REGISTRY.length + 1)}`
+      return `${base}/${reference.slice(DEFAULT_REGISTRY.length + 1).replace(/^styles\/[^/]+\//, "")}`
     }
     return reference
   }

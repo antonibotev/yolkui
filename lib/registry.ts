@@ -1,5 +1,8 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
+
+import { assemble } from "@/lib/assemble"
+import { DEFAULT_STYLE, styles } from "@/styles"
 
 /**
  * Builds the registry served at /r/<name>.json from registry.json, the component
@@ -64,12 +67,33 @@ function read(file: string) {
   return readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, file), "utf8")
 }
 
+function exists(file: string) {
+  return existsSync(path.join(/*turbopackIgnore: true*/ ROOT, file))
+}
+
 export function loadSourceRegistry(): SourceRegistry {
   return JSON.parse(read("registry.json"))
 }
 
-export function itemUrl(name: string) {
-  return `${REGISTRY_URL}/${name}.json`
+export function itemUrl(name: string, style?: string) {
+  return style ? `${REGISTRY_URL}/styles/${style}/${name}.json` : `${REGISTRY_URL}/${name}.json`
+}
+
+function styleOf(name?: string) {
+  if (!name) return undefined
+  if (!Object.hasOwn(styles, name)) throw new Error(`Unknown style: ${name}`)
+  return styles[name]
+}
+
+/** A component put together from its base and a style's recipe, or null while it has no base of its own. */
+export function assembled(name: string, style = DEFAULT_STYLE) {
+  const base = `components/base/${name}.tsx`
+  if (!exists(base)) return null
+  const recipes = [...new Set([style, DEFAULT_STYLE])]
+    .map((entry) => `styles/${entry}/${name}.ts`)
+    .filter(exists)
+    .map((file) => ({ name: file, source: read(file) }))
+  return assemble(read(base), recipes)
 }
 
 /** Every module a file imports, type-only imports included. */
@@ -155,7 +179,7 @@ function themeUtilities() {
   return utilities
 }
 
-export function buildItem(name: string): RegistryItem {
+export function buildItem(name: string, style?: string): RegistryItem {
   const registry = loadSourceRegistry()
   const item = registry.items.find((entry) => entry.name === name)
   if (!item) throw new Error(`Unknown registry item: ${name}`)
@@ -169,9 +193,15 @@ export function buildItem(name: string): RegistryItem {
   }
 
   if (item.type === "registry:theme") {
+    const vars = themeCssVars()
+    const tokens = styleOf(style)?.tokens
     return {
       ...base,
-      cssVars: themeCssVars(),
+      cssVars: {
+        theme: { ...vars.theme, ...tokens?.theme },
+        light: { ...vars.light, ...tokens?.light },
+        dark: { ...vars.dark, ...tokens?.dark },
+      },
       css: {
         ...themeUtilities(),
         "@layer base": {
@@ -187,18 +217,19 @@ export function buildItem(name: string): RegistryItem {
   const dependencies = new Set<string>()
   // Every component reads the tokens.
   const registryDependencies = new Set<string>(
-    item.type === "registry:ui" ? [itemUrl("theme")] : [],
+    item.type === "registry:ui" ? [itemUrl("theme", style)] : [],
   )
 
   const files = (item.files ?? []).map((file) => {
-    const content = read(file.path)
+    // Yolk's files are on disk as the site runs them; a test keeps them equal to their recipes.
+    const content = (style && assembled(item.name, style)) || read(file.path)
     for (const specifier of importsOf(content)) {
       if (specifier.startsWith("@/")) {
         const owner = owners.get(specifier.slice(2))
         if (!owner) {
           throw new Error(`${file.path} imports ${specifier}, which no registry item ships`)
         }
-        if (owner !== item.name) registryDependencies.add(itemUrl(owner))
+        if (owner !== item.name) registryDependencies.add(itemUrl(owner, style))
       } else if (specifier.startsWith(".")) {
         throw new Error(`${file.path}: use the @/ alias, not a relative import (${specifier})`)
       } else {
@@ -221,7 +252,7 @@ export function buildItem(name: string): RegistryItem {
 }
 
 /** The index at /r/registry.json: every item without file contents. */
-export function buildIndex() {
+export function buildIndex(style?: string) {
   const registry = loadSourceRegistry()
   return {
     $schema: REGISTRY_SCHEMA,
@@ -229,7 +260,7 @@ export function buildIndex() {
     homepage: registry.homepage,
     items: registry.items.map((entry) => {
       const { name, type, title, description, dependencies, registryDependencies, files } =
-        buildItem(entry.name)
+        buildItem(entry.name, style)
       return {
         name,
         type,

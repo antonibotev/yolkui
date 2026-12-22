@@ -11,7 +11,9 @@ import {
   detectProject,
   readConfig,
   readPackageJson,
+  readStyle,
   rewriteImports,
+  STYLE_FILE,
   targetPath,
 } from "./project.js"
 import { fetchIndex, type RegistryItem, resolveItems } from "./registry.js"
@@ -19,6 +21,8 @@ import { fetchIndex, type RegistryItem, resolveItems } from "./registry.js"
 export interface Options {
   cwd: string
   registry: string
+  /** The look asked for with --style or kept in yolkui.json; none is Yolk. */
+  style?: string
   yes: boolean
   overwrite: boolean
   install: boolean
@@ -56,8 +60,14 @@ export async function add(names: string[], options: Options, known?: Config) {
   }
 
   const index = await fetchIndex(options.registry).catch(() => undefined)
+  if (options.style && !index) throw new CliError(`Could not read a style called "${options.style}". Check its name and your connection.`)
   const items = await resolveItems(names, options.registry, index)
 
+  // Kept in the project, so the next add brings the same look without the flag.
+  if (options.style && readStyle(options.cwd) !== options.style) {
+    writeFileSync(path.join(options.cwd, STYLE_FILE), `${JSON.stringify({ style: options.style }, null, 2)}\n`)
+    log(`${green("created")} ${STYLE_FILE}`)
+  }
   await writeFiles(items, config, options)
   await writeTheme(items, config, options)
   await installDependencies(items, options)

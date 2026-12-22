@@ -10,7 +10,7 @@ const port = Number(process.env.E2E_PORT ?? 3200)
 export default defineConfig({
   testDir: "e2e",
   // Screenshot baselines are macOS only; GitHub's runners are Linux, so CI leaves them out.
-  testIgnore: process.env.CI ? ["visual.spec.ts"] : [],
+  testIgnore: process.env.CI ? ["visual.spec.ts", "style-baseline.spec.ts"] : [],
   fullyParallel: true,
   // Two browsers at a time keeps the laptop cool; the suite takes longer instead.
   workers: 2,
