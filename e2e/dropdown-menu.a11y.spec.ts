@@ -1,17 +1,17 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Dropdown Menu's accessibility in a real browser: axe in each state and both themes
+// Dropdown Menu's accessibility in a real browser: axe in each state and both modes
 // (with real colours, so contrast is checked too: a lit row, a destructive row lit, a
 // disabled row), and ARIA snapshots of the tree a screen reader gets. The page-structure
 // rules are off: a fixture is not a page.
 
 const sink = "/fixtures/dropdown-menu/kitchen-sink"
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 // Base UI's focus guards (an aria-hidden span with tabindex 0 at each side of the
@@ -29,11 +29,11 @@ async function settled(page: Page) {
   for (const menu of await page.getByRole("menu").all()) await expect.poll(() => menu.evaluate((el) => getComputedStyle(el).opacity)).toBe("1")
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each variant's menu open and its last row lit · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each variant's menu open and its last row lit · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "keyboard focus lights the rows")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const variant of await page.locator("section[data-variant]").all()) {
       const trigger = variant.locator('[aria-haspopup="menu"]:not([aria-disabled="true"])').first()
@@ -52,9 +52,9 @@ for (const theme of ["light", "dark"] as const) {
     }
   })
 
-  test(`has no axe violations with a submenu open · ${theme}`, async ({ page, isMobile }) => {
+  test(`has no axe violations with a submenu open · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "keyboard focus")
-    await openIn(page, theme)
+    await openIn(page, mode)
     await page.locator('[data-variant="demo"]').getByRole("button").focus()
     await page.keyboard.press("Enter")
     await page.getByRole("menuitem", { name: "Move to" }).focus()

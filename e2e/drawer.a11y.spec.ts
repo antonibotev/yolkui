@@ -1,16 +1,16 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Drawer's accessibility in a real browser: axe in each state and both themes (with
+// Drawer's accessibility in a real browser: axe in each state and both modes (with
 // real colours, so contrast is checked too), and ARIA snapshots of the tree a screen
 // reader gets. The page-structure rules are off: a fixture is not a page.
 
 const sink = "/fixtures/drawer/kitchen-sink"
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** The drawer has stopped sliding, so axe reads its colours at rest. */
@@ -30,11 +30,11 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each variant's drawer open · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each variant's drawer open · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "Escape closes each drawer")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const variant of await page.locator("section[data-variant]").all()) {
       for (const trigger of await variant.locator('[aria-haspopup="dialog"]').all()) {
@@ -49,9 +49,9 @@ for (const theme of ["light", "dark"] as const) {
     }
   })
 
-  test(`has no axe violations with a drawer nested over another, and at each snap point · ${theme}`, async ({ page, isMobile }) => {
+  test(`has no axe violations with a drawer nested over another, and at each snap point · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "Escape")
-    await openIn(page, theme)
+    await openIn(page, mode)
     await page.locator('[data-variant="nested"]').getByRole("button", { name: "Edit profile" }).click()
     await settled(page.getByRole("dialog", { name: "Edit profile" }))
     await page.getByRole("button", { name: "Delete account" }).click()

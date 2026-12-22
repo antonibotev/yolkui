@@ -187,7 +187,7 @@ export interface Contrast {
 }
 
 /**
- * The contrast each token is held to, in each theme: the text on its fill, or the
+ * The contrast each token is held to, in each mode: the text on its fill, or the
  * color on the page for focus rings, field borders and chart marks. Null for
  * decorative and translucent tokens (--border, --hairline).
  */

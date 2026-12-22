@@ -13,10 +13,10 @@ const fieldOf = (variantLocator: Locator, index = 0) => variantLocator.locator("
 const triggerOf = (field: Locator) => field.locator("[data-date-picker-trigger]")
 const valueOf = (field: Locator) => field.locator("input[aria-hidden=true]")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 async function openCalendar(page: Page, field: Locator) {
@@ -168,9 +168,9 @@ test.describe("Date Picker", () => {
     await expect(dialog).toHaveAccessibleName("اختر تاريخًا")
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`the button is quiet at rest and darkens under the pointer and on focus · ${theme}`, async ({ page }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`the button is quiet at rest and darkens under the pointer and on focus · ${mode}`, async ({ page }) => {
+      await openSink(page, mode)
       const button = triggerOf(fieldOf(variant(page, "demo")))
       expect(await css(button, "background-color")).toBe("rgba(0, 0, 0, 0)")
       const rest = await css(button, "color")

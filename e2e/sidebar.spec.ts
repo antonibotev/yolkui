@@ -24,10 +24,10 @@ const still = (page: Page) =>
   )
 const tooltip = (page: Page) => page.locator("[data-slot=tooltip-content]:visible")
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   await expect.poll(() => page.locator("[data-slot=sidebar-trigger]").first().evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$")))).toBe(true)
 }
 
@@ -142,19 +142,19 @@ test.describe("Sidebar, on a wide screen", () => {
     await expect(sidebar(page, "right")).toHaveAttribute("data-side", "right")
   })
 
-  test("fills the current row and the row under the pointer with the sidebar's accent, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("fills the current row and the row under the pointer with the sidebar's accent, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const side = sidebar(page, "icon")
       const accent = await resolveColor(page, "var(--sidebar-accent)")
       const current = side.locator("[data-slot=sidebar-menu-button][data-active]").first()
       await expect(current).toHaveAttribute("aria-current", "page")
-      expect(await css(current, "background-color"), theme).toBe(accent)
+      expect(await css(current, "background-color"), mode).toBe(accent)
       const other = side.locator("[data-slot=sidebar-menu-button]:not([data-active])").first()
-      expect(await css(other, "background-color"), theme).toBe("rgba(0, 0, 0, 0)")
+      expect(await css(other, "background-color"), mode).toBe("rgba(0, 0, 0, 0)")
       await other.hover()
-      expect(await css(other, "background-color"), theme).toBe(accent)
-      expect(await css(panel(page, "icon").locator("[data-slot=sidebar-inner]"), "background-color"), theme).toBe(await resolveColor(page, "var(--sidebar)"))
+      expect(await css(other, "background-color"), mode).toBe(accent)
+      expect(await css(panel(page, "icon").locator("[data-slot=sidebar-inner]"), "background-color"), mode).toBe(await resolveColor(page, "var(--sidebar)"))
     }
   })
 

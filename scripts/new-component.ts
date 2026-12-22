@@ -3,17 +3,17 @@
  * once its two layers and its examples exist:
  *
  *   components/base/<name>.tsx          written by hand first: what it does
- *   styles/yolk/<name>.ts               written by hand first: how it looks
+ *   themes/default/<name>.ts               written by hand first: how it looks
  *   components/examples/<name>-*.tsx    written by hand first, <name>-demo among them
  *
  *   npm run new:component -- <name> --title "Date Picker" \
  *     --description "One short sentence for the list." \
  *     --meta "The search description, about 150 characters."
  *
- * It puts the two layers together into components/ui/<name>.tsx (npm run styles), then
+ * It puts the two layers together into components/ui/<name>.tsx (npm run themes), then
  * adds the component to the examples index, the playground (its examples and a
  * section), registry.json, the docs list, and writes the kitchen sink page with its
- * two browser specs (every variant draws; axe in both themes). It never overwrites:
+ * two browser specs (every variant draws; axe in both modes). It never overwrites:
  * a file or an entry that is already there stays as it is, so running it twice is safe.
  *
  * What needs a judgment it leaves alone and lists at the end: the docs page text,
@@ -41,12 +41,12 @@ const title = option("title") ?? name.split("-").map((w) => w[0].toUpperCase() +
 const description = option("description")
 const meta = option("meta")
 
-for (const file of [`components/base/${name}.tsx`, `styles/yolk/${name}.ts`]) {
+for (const file of [`components/base/${name}.tsx`, `themes/default/${name}.ts`]) {
   if (existsSync(file)) continue
-  console.error(`${file} is missing: write the component's two layers first (styles/index.ts says what goes where).`)
+  console.error(`${file} is missing: write the component's two layers first (themes/index.ts says what goes where).`)
   process.exit(1)
 }
-if (!dryRun) execFileSync("npm", ["run", "--silent", "styles"], { stdio: ["ignore", "ignore", "inherit"] })
+if (!dryRun) execFileSync("npm", ["run", "--silent", "themes"], { stdio: ["ignore", "ignore", "inherit"] })
 
 /** The examples, the demo first, then the rest in name order. */
 const cases = readdirSync("components/examples")
@@ -224,7 +224,7 @@ create(
   `import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// ${title}'s accessibility in a real browser: axe in both themes (with real colours, so
+// ${title}'s accessibility in a real browser: axe in both modes (with real colours, so
 // so axe checks contrast too), and ARIA snapshots of the tree a screen reader gets. The
 // page-structure rules are off: a fixture is not a page.
 
@@ -236,11 +236,11 @@ async function axe(page: Page) {
   return violations.map((v) => \`\${v.id}: \${v.nodes.map((n) => n.target.join(" ")).join(", ")}\`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(\`has no axe violations · \${theme}\`, async ({ page }) => {
-    await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+for (const mode of ["light", "dark"] as const) {
+  test(\`has no axe violations · \${mode}\`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
     await page.goto(sink)
-    await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+    await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
     await expect(page.locator("section[data-variant]").first()).toBeVisible()
     expect(await axe(page)).toEqual([])
   })

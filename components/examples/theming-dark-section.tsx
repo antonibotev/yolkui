@@ -1,11 +1,11 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
-/** A dark section on a light page: data-theme on the section, not on <html>. */
+/** A dark section on a light page: data-mode on the section, not on <html>. */
 export default function ThemingDarkSection() {
   return (
     <section
-      data-theme="dark"
+      data-mode="dark"
       className="flex w-full max-w-[420px] flex-col items-start gap-4 rounded-xl bg-background p-6 text-foreground ring-1 ring-hairline"
     >
       <Badge tone="success" emphasis="subtle">

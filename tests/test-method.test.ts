@@ -50,7 +50,7 @@ describe("every step of the test method is done", () => {
         expect(props).not.toMatch(/\bowed:/)
       })
 
-      it("runs axe in both themes and keeps ARIA snapshots in the browser", () => {
+      it("runs axe in both modes and keeps ARIA snapshots in the browser", () => {
         const a11y = read(`e2e/${name}.a11y.spec.ts`)
         expect(a11y).toContain("AxeBuilder")
         expect(a11y).toMatch(/"dark"/)

@@ -2,17 +2,17 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { hydrated } from "./helpers"
 
-// Radio Group's accessibility in a real browser: axe in each state and both themes
+// Radio Group's accessibility in a real browser: axe in each state and both modes
 // (with real colours, so contrast is checked too), and ARIA snapshots of the tree a
 // screen reader gets. The page-structure rules are off: a fixture is not a page.
 
 const sink = "/fixtures/radio-group/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   // Base UI names each control from its label once React has hydrated; the server's
   // HTML has no name on it yet. The checks are of the loaded page.
   await hydrated(page.getByRole("radio").first())
@@ -25,9 +25,9 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, with the last radio of each group picked, and with a disabled one's tooltip open · ${theme}`, async ({ page, isMobile }) => {
-    await openIn(page, theme)
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, with the last radio of each group picked, and with a disabled one's tooltip open · ${mode}`, async ({ page, isMobile }) => {
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const group of await page.getByRole("radiogroup").all()) {
       const last = group.locator('[data-slot=radio-group-item]:not([aria-disabled="true"])').last()
@@ -130,9 +130,9 @@ test("the tree of disabled, read-only, a disabled group and sibling labels", asy
   await expect(variant(page, "sibling labels")).toMatchAriaSnapshot(`
     - region "sibling labels":
       - radiogroup "Theme":
-        - radio "Light theme" [checked]
-        - text: Light theme
-        - radio "Dark theme"
-        - text: Dark theme
+        - radio "Light mode" [checked]
+        - text: Light mode
+        - radio "Dark mode"
+        - text: Dark mode
   `)
 })

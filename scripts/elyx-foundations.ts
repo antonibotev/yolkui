@@ -434,7 +434,7 @@ const colorsPage: { semantic: string[]; primitive: string[] } = { semantic: [], 
       isDark ? "semanticDark" : "semantic",
       isDark ? "Semantic colors, dark" : "Semantic colors",
       isDark
-        ? "The same tokens in the dark theme. Components switch to these by themselves."
+        ? "The same tokens in dark mode. Components switch to these by themselves."
         : "The color tokens that components use. Each one points at a Tailwind color and has a second value for dark mode, so you change a theme in one place. Each row shows the token, the Tailwind colors behind it, the text color that goes on it and the contrast between the two.",
       WIDTH,
       [
@@ -557,7 +557,7 @@ const colorsPage: { semantic: string[]; primitive: string[] } = { semantic: [], 
       isDark ? "primitiveDark" : "primitive",
       isDark ? "Colors by primitive, dark" : "Colors by primitive",
       isDark
-        ? "The same rows in the dark theme, where tokens share colors differently."
+        ? "The same rows in dark mode, where tokens share colors differently."
         : "Every color token, grouped by the Tailwind color it uses and sorted dark to light. Tokens that share a color sit on the same row. When you make a new theme, work row by row: every token in a row uses the same color, so they change together.",
       WIDTH,
       [[isDark ? "Dark" : "Light", list]],
@@ -567,7 +567,7 @@ const colorsPage: { semantic: string[]; primitive: string[] } = { semantic: [], 
   colorsPage.primitive = [side(false), side(true)]
 }
 
-// The checkerboard a translucent token shows over, one for each theme.
+// The checkerboard a translucent token shows over, one for each mode.
 const checker = (ground: string, square: string) => {
   const squares = []
   for (let y = 0; y < 64; y += 8) for (let x = (y / 8) % 2 ? 8 : 0; x < 104; x += 16) squares.push(`<rect x="${x}" y="${y}" width="8" height="8"/>`)
@@ -967,8 +967,8 @@ foundationFiles["checker-dark.svg"] = checker("#030712", "#1f2937")
       isDark ? "shadowsDark" : "shadows",
       isDark ? "Shadows, dark" : "Shadows",
       isDark
-        ? "Each theme has its own values, so a dark page gets a denser shadow, and the soft surface's lit edge moves to the top."
-        : "Two kinds. Elevation lifts what floats over the page: menus and popups take --popover-shadow, Dialog a deeper --dialog-shadow. The soft shadows give a control its edge and a faint lift. Each theme has its own values, so a dark page gets a denser shadow. Elyx has no shadow tokens, so each value uses color tokens directly.",
+        ? "Each mode has its own values, so a dark page gets a denser shadow, and the soft surface's lit edge moves to the top."
+        : "Two kinds. Elevation lifts what floats over the page: menus and popups take --popover-shadow, Dialog a deeper --dialog-shadow. The soft shadows give a control its edge and a faint lift. Each mode has its own values, so a dark page gets a denser shadow. Elyx has no shadow tokens, so each value uses color tokens directly.",
       WIDTH,
       [[`${isDark ? "Dark" : "Light"}|${rows.length} shadows · samples on --${rows[0].fill}`, list]],
       { left: isDark ? WIDTH + PAD : 0, dark: isDark },
@@ -1135,8 +1135,8 @@ export const guideFiles: Record<string, string> = {}
     ["Using components", "Place a component from the Components window and set its props, such as variant, size and shape. Elyx reads them from the component's types. Don't draw over a component. If you need a look that no prop gives, ask for it on GitHub.", "PropsSample"],
     ["Reading a board", "Every component board runs in the same order: Parts, Variants, Sizes, Layout, Content, States, In context, On a phone. Each section holds an example from the component's docs page, drawn from its code.", "BoardSample"],
     ["Tokens", "Use a token for every color, size, radius and shadow, never a raw value. A semantic token such as --primary points to a Tailwind primitive such as --color-gray-900, so a theme changes in one place.", "TokenSample"],
-    ["Light and dark", "Every component board has a light and a dark frame, side by side. A token keeps one name in both. @with-context(appearance=dark) above a frame draws it with the dark values, as the dark theme does in code.", "ThemesSample"],
-    ["Accessibility", "Every color pair passes WCAG AA in both themes. Focus shows as a 2px outline at once. A disabled control stays focusable, so a Tooltip can say why. Color is never the only signal, and every layout works right to left.", "AccessibilitySample"],
+    ["Light and dark", "Every component board has a light and a dark frame, side by side. A token keeps one name in both. @with-context(appearance=dark) above a frame draws it with the dark values, as dark mode does in code.", "ThemesSample"],
+    ["Accessibility", "Every color pair passes WCAG AA in both modes. Focus shows as a 2px outline at once. A disabled control stays focusable, so a Tooltip can say why. Color is never the only signal, and every layout works right to left.", "AccessibilitySample"],
     ["Fonts and icons", "Inter sets the text. Paper Mono sets code and token names, nothing else. The icons are Lucide's, with a 1.5px line at every size below 24px.", "FontsSample"],
     ["Feedback and license", "If a board and the code disagree, the code wins. Open an issue on GitHub or write to @Sinote on X. YolkUI is free under the MIT license.", "FeedbackSample"],
   ]
@@ -1150,7 +1150,7 @@ export const guideFiles: Record<string, string> = {}
 
   const map: [string, string, string][] = [
     ["Three layers", "A Tailwind primitive holds the color. A semantic token names its job and points to the primitive. Tailwind turns the semantic token into a utility class, and the components use only those classes.", "LayersSample"],
-    ["Names in Elyx and in code", "In code a token has one name, and the dark theme gives it a second value. Elyx does the same: design/tokens/colors.elyx holds the light values and colors-dark.elyx the dark ones, under the same names. A board reads --primary as colors.colors.primary.", "NamesSample"],
+    ["Names in Elyx and in code", "In code a token has one name, and dark mode gives it a second value. Elyx does the same: design/tokens/colors.elyx holds the light values and colors-dark.elyx the dark ones, under the same names. A board reads --primary as colors.colors.primary.", "NamesSample"],
     ["Suffixes", "A fill comes as a family. The base name is the fill at rest. -foreground is the text on it, -hover and -active are the pointer states, -subtle is the quiet version for badges and alerts, and -separator splits two buttons in a group.", "SuffixesSample"],
     ["Where each group lives", "Every group has a board in design/2-foundations with its values. Start there when you need a number or a color.", "GroupsSample"],
     ["Changing a theme", "A project changes the semantic tokens, never the components. --radius sets every corner at once, and each color token takes one line for light and one for dark. The names match shadcn/ui, so a theme from there pastes in.", "ThemeCodeSample"],

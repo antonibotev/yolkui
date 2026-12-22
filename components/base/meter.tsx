@@ -31,7 +31,7 @@ function mergeClassName<State>(base: string, className: string | ((state: State)
  */
 // Two solid tokens fall under 3:1 against the --muted track, orange-500 warning on
 // light and blue-600 accent on dark, so those two fills move 30% toward their
-// tone's text colour, in both themes.
+// tone's text colour, in both modes.
 const toneClassName = {
   neutral: "yk-meter-tone-neutral",
   accent: "yk-meter-tone-accent",

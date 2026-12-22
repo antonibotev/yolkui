@@ -13,17 +13,17 @@ const field = (page: Page, name: string, index = 0) => variant(page, name).getBy
 const list = (page: Page) => page.getByRole("listbox")
 const still = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))))
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   await expect.poll(() => field(page, "demo").evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$")))).toBe(true)
 }
 
 test.describe("Autocomplete", () => {
   test("opens the list as text is typed, 6 under the field and as wide as it, on the popup surface", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const input = field(page, "demo")
       await input.click()
       await input.pressSequentially("lo")

@@ -14,18 +14,18 @@ const tokens = (root: Locator) => root.locator("[data-slot=token-input-token]")
 const input = (root: Locator) => root.locator("[data-slot=token-input-input]")
 const texts = async (root: Locator) => (await tokens(root).allInnerTexts()).map((text) => text.trim())
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   // The field takes text only once React owns it.
   await expect.poll(() => input(frame(page, "demo")).evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$")))).toBe(true)
 }
 
 test.describe("Token Input", () => {
-  test("draws a field 36 tall rounded 8 with tokens 24 tall rounded 4 inside it, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("draws a field 36 tall rounded 8 with tokens 24 tall rounded 4 inside it, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const root = frame(page, "demo")
       expect((await box(root)).height).toBe(36)
       expect(await css(root, "border-top-left-radius")).toBe("8px")

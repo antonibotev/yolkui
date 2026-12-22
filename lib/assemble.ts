@@ -69,7 +69,7 @@ function classesOf(value: ts.Expression, key: string): string {
 
 /**
  * Puts a component together: each `yk-` name in the base gives way to the classes of the
- * first recipe that has it. A style passes its own recipe and then Yolk's. A name can
+ * first recipe that has it. A theme passes its own recipe and then the default's. A name can
  * stand alone or among classes that stay in the base ("inline-flex yk-kbd select-none").
  */
 export function assemble(base: string, recipes: { name: string; source: string }[]) {

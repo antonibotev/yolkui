@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { css, resolveColor } from "./helpers"
 
 // Native Select in a real browser, what jsdom cannot do or measure: heights, the
-// chevron, the surface under the pointer for each variant in both themes, focus,
+// chevron, the surface under the pointer for each variant in both modes, focus,
 // invalid, disabled, the placeholder's colour, a ButtonGroup's corners, 16px on
 // phones, forced colors, RTL and 320px. The open list is the system's and is not
 // measured. The rest of its list is in tests/native-select.test.tsx.
@@ -12,10 +12,10 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const surface = (select: Locator) => select.locator("..")
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** A fill as the browser computes background-color: a color-mix token reads as oklab there and as lab in color. */
@@ -71,10 +71,10 @@ test.describe("Native Select", () => {
     expect(await css(outer, "outline-color")).toBe(await resolveColor(page, "var(--ring)"))
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`under the pointer soft darkens its ring, outline fills --accent and secondary --secondary-hover · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`under the pointer soft darkens its ring, outline fills --accent and secondary --secondary-hover · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const v = variant(page, "variants")
       const soft = surface(v.getByRole("combobox", { name: "Sort, soft" }))
       const rest = await css(soft, "box-shadow")

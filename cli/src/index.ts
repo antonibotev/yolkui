@@ -7,7 +7,7 @@ import { parseArgs } from "node:util"
 import { add, init, list, type Options } from "./commands.js"
 import { setupElyx } from "./elyx.js"
 import { bold, dim, log, red, RUN } from "./io.js"
-import { CliError, readConfig, readStyle } from "./project.js"
+import { CliError, readConfig, readTheme } from "./project.js"
 import { registryBase } from "./registry.js"
 
 const HELP = `${bold("@yolkui/cli")} — add YolkUI components to your project. The code is copied in and becomes yours.
@@ -24,7 +24,7 @@ ${bold("Options")}
       --no-install   Print the install command instead of running it
       --cwd <dir>    The project folder (default: the current one)
       --registry <url>  Read another registry (default: https://yolkui.com/r)
-      --style <name>    Use another look; the project remembers it
+      --theme <name>   Use another look; the project remembers it
       --elyx         With init: set up Elyx (elyx.design) as well
   -h, --help         Show this help
   -v, --version      Show the version
@@ -46,7 +46,7 @@ async function main(argv: string[]) {
       "no-install": { type: "boolean", default: false },
       cwd: { type: "string" },
       registry: { type: "string" },
-      style: { type: "string" },
+      theme: { type: "string" },
       elyx: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
@@ -58,13 +58,13 @@ async function main(argv: string[]) {
   if (values.help || !command) return log(HELP)
 
   const cwd = path.resolve(values.cwd ?? process.cwd())
-  const style = values.style ?? readStyle(cwd)
-  if (style && !/^[a-z0-9-]+$/.test(style)) throw new CliError(`"${style}" is not a style name.`)
+  const theme = values.theme ?? readTheme(cwd)
+  if (theme && !/^[a-z0-9-]+$/.test(theme)) throw new CliError(`"${theme}" is not a theme name.`)
   const options: Options = {
     cwd,
-    // Yolk is the registry itself, so "--style yolk" goes back to it.
-    registry: registryBase(values.registry, style === "yolk" ? undefined : style),
-    style,
+    // The default theme is the registry itself, so "--theme default" goes back to it.
+    registry: registryBase(values.registry, theme === "default" ? undefined : theme),
+    theme,
     yes: values.yes,
     overwrite: values.overwrite,
     install: !values["no-install"],

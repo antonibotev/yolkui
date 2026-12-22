@@ -4,7 +4,7 @@ import { css, resolveColor } from "./helpers"
 // Navigation Menu in a real browser, what jsdom cannot do or measure: sizes and the
 // gaps of the row, where the panel opens (below, beside, above, in RTL, a second
 // level), the pointer crossing the gap, the focus outline, Tab as the browser moves
-// it, the fill under the pointer in both themes, forced colors, reduced motion and
+// it, the fill under the pointer in both modes, forced colors, reduced motion and
 // 320px. The rest of its list is in tests/navigation-menu.test.tsx.
 
 const sink = "/fixtures/navigation-menu/kitchen-sink"
@@ -12,10 +12,10 @@ const box = async (locator: Locator) => (await locator.boundingBox())!
 const variant = (page: Page, name: string) => page.locator(`[data-variant="${name}"]`)
 const popup = (page: Page) => page.locator("[data-slot=navigation-menu-popup]")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** Waits for the panel's 150ms fade and scale and its 350ms move to finish. */
@@ -236,15 +236,15 @@ test.describe("Navigation Menu", () => {
 
   test("a link in the panel takes --accent under the pointer, and --muted on dark", async ({ page, isMobile }) => {
     test.skip(isMobile, "no hover on a phone")
-    for (const [theme, token] of [["light", "--accent"], ["dark", "--muted"]] as const) {
-      await openSink(page, theme)
+    for (const [mode, token] of [["light", "--accent"], ["dark", "--muted"]] as const) {
+      await openSink(page, mode)
       const trigger = variant(page, "demo").getByRole("button", { name: "Product" })
       await trigger.click()
       await settled(page)
       const link = popup(page).getByRole("link").first()
       await link.hover()
       const want = await resolveColor(page, `var(${token})`)
-      await expect.poll(() => css(link, "background-color"), theme).toBe(want)
+      await expect.poll(() => css(link, "background-color"), mode).toBe(want)
     }
   })
 

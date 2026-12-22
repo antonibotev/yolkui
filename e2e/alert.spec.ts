@@ -11,10 +11,10 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 const alertIn = (scope: Locator) => scope.locator("[data-slot=alert]")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** A colour once the transition has run out. */
@@ -77,9 +77,9 @@ test.describe("Alert", () => {
     expect(wButton.x).toBeGreaterThan(wText.x + wText.width)
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`plain is the card with the tone's text; subtle is the tone's tint · ${theme}`, async ({ page }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`plain is the card with the tone's text; subtle is the tone's tint · ${mode}`, async ({ page }) => {
+      await openSink(page, mode)
       const plain = alertIn(variant(page, "tones")).filter({ hasText: "Payment failed" })
       expect(await css(plain, "background-color")).toBe(await resolveFill(page, "var(--card)"))
       expect(await css(plain.locator("[data-slot=alert-title]"), "color")).toBe(await resolveColor(page, "var(--destructive-subtle-foreground)"))
@@ -87,9 +87,9 @@ test.describe("Alert", () => {
       expect(await css(subtle, "background-color")).toBe(await resolveFill(page, "var(--destructive-subtle)"))
     })
 
-    test(`on a tint the secondary button and the × hover in the alert's own colour, never gray · ${theme}`, async ({ page, isMobile }) => {
+    test(`on a tint the secondary button and the × hover in the alert's own colour, never gray · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const info = alertIn(variant(page, "subtle action")).first()
       const restart = info.getByRole("button", { name: "Restart" })
       const tintedSecondary = await info.evaluate((el) => {

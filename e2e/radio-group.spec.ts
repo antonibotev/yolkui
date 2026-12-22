@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 import { css, open, resolveColor, section } from "./helpers"
 
 // Radio Group in a real browser, what jsdom cannot do or measure: the circle and its
-// hit area, spacing, the fills at rest, under the pointer and pressed in both themes,
+// hit area, spacing, the fills at rest, under the pointer and pressed in both modes,
 // focus, invalid, disabled, read-only, forced colors, RTL and 320px. The playground's
 // "Radio Group" section (the docs examples) and the kitchen sink are the fixtures. The
 // rest of its list is in tests/radio-group.test.tsx.
@@ -10,10 +10,10 @@ import { css, open, resolveColor, section } from "./helpers"
 const sink = "/fixtures/radio-group/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** A fill as the browser computes background-color: a color-mix token reads as oklab there and as lab in color. */
@@ -170,18 +170,18 @@ test.describe("Radio Group", () => {
     await page.mouse.up()
     await variant(page, "demo").getByText("Standard", { exact: true }).hover()
     expect(await css(chosen, "background-color"), "on the label").toBe(highlight)
-    const sibling = variant(page, "sibling labels").getByRole("radio", { name: "Light theme" })
-    await variant(page, "sibling labels").getByText("Light theme").hover()
+    const sibling = variant(page, "sibling labels").getByRole("radio", { name: "Light mode" })
+    await variant(page, "sibling labels").getByText("Light mode").hover()
     expect(await css(sibling, "background-color"), "on a sibling label").toBe(highlight)
     const seat = variant(page, "disabled group").getByRole("radio", { name: "One" })
     await seat.hover()
     expect(await css(seat, "background-color"), "disabled").toBe(await resolveColor(page, "GrayText"))
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`the chosen radio takes --primary-hover under the pointer and --primary-active pressed, on the circle and on its label · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`the chosen radio takes --primary-hover under the pointer and --primary-active pressed, on the circle and on its label · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const chosen = variant(page, "demo").getByRole("radio", { name: "Standard" })
       await chosen.hover()
       expect(await css(chosen, "background-color")).toBe(await resolveFill(page, "var(--primary-hover)"))
@@ -193,8 +193,8 @@ test.describe("Radio Group", () => {
       await page.mouse.down()
       expect(await css(chosen, "background-color"), "pressing the label").toBe(await resolveFill(page, "var(--primary-active)"))
       await page.mouse.up()
-      const sibling = variant(page, "sibling labels").getByRole("radio", { name: "Light theme" })
-      await variant(page, "sibling labels").getByText("Light theme").hover()
+      const sibling = variant(page, "sibling labels").getByRole("radio", { name: "Light mode" })
+      await variant(page, "sibling labels").getByText("Light mode").hover()
       expect(await css(sibling, "background-color")).toBe(await resolveFill(page, "var(--primary-hover)"))
       await page.mouse.down()
       expect(await css(sibling, "background-color"), "pressing a sibling label").toBe(await resolveFill(page, "var(--primary-active)"))

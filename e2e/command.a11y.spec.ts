@@ -2,16 +2,16 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { hydrated } from "./helpers"
 
-// Command's accessibility in a real browser: axe in each state and both themes (with
+// Command's accessibility in a real browser: axe in each state and both modes (with
 // real colours, so contrast is checked too), and ARIA snapshots of the tree a screen
 // reader gets. The page-structure rules are off: a fixture is not a page.
 
 const sink = "/fixtures/command/kitchen-sink"
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   await hydrated(page.getByRole("combobox").first())
 }
 
@@ -25,10 +25,10 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations at rest, while searching, with nothing found, and in an open palette · ${theme}`, async ({ page }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations at rest, while searching, with nothing found, and in an open palette · ${mode}`, async ({ page }) => {
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page), "at rest").toEqual([])
     const demo = page.locator('[data-variant="demo"]')
     await demo.getByRole("combobox").fill("set")
@@ -126,7 +126,7 @@ test("the tree of the current choice, an open palette and a right-to-left list",
           - option "Dashboard"
           - option "Documents"
         - group "Theme":
-          - option "Light theme"
-          - option "Dark theme"
+          - option "Light mode"
+          - option "Dark mode"
   `)
 })

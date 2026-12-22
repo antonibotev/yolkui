@@ -25,10 +25,10 @@ test.describe("Empty", () => {
   })
 
   test("draws the icon in a 40px square rounded 8 on the secondary fill, its glyph 16 with a 1.5px line", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+    for (const mode of ["light", "dark"] as const) {
+      await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
       await page.goto(sink)
-      await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+      await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
       const media = variant(page, "demo").locator("[data-slot=empty-icon]")
       const area = await box(media)
       expect([area.width, area.height]).toEqual([40, 40])

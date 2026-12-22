@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Toast's accessibility in a real browser: axe in both themes (real colours, so the
+// Toast's accessibility in a real browser: axe in both modes (real colours, so the
 // status icons and the muted description are checked against the surface) with each
 // variant's toasts showing, the stack collapsed and open, and an urgent toast; ARIA
 // snapshots of the region and a toast. The page-structure rules are off: a fixture
@@ -11,10 +11,10 @@ const sink = "/fixtures/toast/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`[data-variant="${name}"]`)
 const toasts = (page: Page) => page.locator("[data-slot=toast]")
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 // Base UI's focus guards around the region are left out, as in every popup's spec.
@@ -60,11 +60,11 @@ const shows: [string, string, string][] = [
   ["translated", "Show with own labels", "All set"],
 ]
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each variant's toast showing, collapsed and open · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each variant's toast showing, collapsed and open · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "hover opens the stack")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const [name, button, title] of shows) {
       await page.mouse.move(0, 0)
@@ -79,9 +79,9 @@ for (const theme of ["light", "dark"] as const) {
     expect(await axe(page), "stack open").toEqual([])
   })
 
-  test(`has no axe violations with a promise toast loading and done, and with focus on a toast · ${theme}`, async ({ page, isMobile }) => {
+  test(`has no axe violations with a promise toast loading and done, and with focus on a toast · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "no keyboard on a phone")
-    await openIn(page, theme)
+    await openIn(page, mode)
     await variant(page, "promise").getByRole("button", { name: "Send invite" }).click()
     await expect(page.getByRole("dialog", { name: "Sending the invite…" })).toBeVisible()
     expect(await axe(page), "loading").toEqual([])

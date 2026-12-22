@@ -9,16 +9,16 @@ const sink = "/fixtures/meter/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Meter", () => {
-  test("draws a 4px track on --muted with the fill as wide as the value's share, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("draws a 4px track on --muted with the fill as wide as the value's share, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const meter = variant(page, "demo").getByRole("meter")
       await expect(meter).toHaveAttribute("aria-valuenow", "37")
       const track = meter.locator("[data-slot=meter-track]")
@@ -50,13 +50,13 @@ test.describe("Meter", () => {
     expect((await box(meter.locator("[data-slot=meter-track]"))).y).toBeGreaterThan(labelBox.y + labelBox.height - 1)
   })
 
-  test("gives each tone its own fill, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("gives each tone its own fill, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const fills = variant(page, "tones").locator("[data-slot=meter-indicator]")
       const colours = new Set<string>()
       for (const fill of await fills.all()) colours.add(await css(fill, "background-color"))
-      expect(colours.size, theme).toBeGreaterThanOrEqual(3)
+      expect(colours.size, mode).toBeGreaterThanOrEqual(3)
       expect(colours.has("rgba(0, 0, 0, 0)")).toBe(false)
     }
   })

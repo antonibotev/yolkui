@@ -73,8 +73,8 @@ describe("mergeCss", () => {
   it("adds every block to a file with only the import", () => {
     const { css, added } = mergeCss('@import "tailwindcss";\n', vars, { replace: true })
     expect(css).toContain(DARK_VARIANT)
-    expect(css).toMatch(/:root,\n\[data-theme="light"\] \{\n {2}--background: var\(--color-white\);/)
-    expect(css).toMatch(/\.dark,\n\[data-theme="dark"\] \{/)
+    expect(css).toMatch(/:root,\n\[data-mode="light"\] \{\n {2}--background: var\(--color-white\);/)
+    expect(css).toMatch(/\.dark,\n\[data-mode="dark"\] \{/)
     expect(css).toContain("@theme inline {")
     expect(css).toContain("@layer base {")
     expect(css.indexOf(DARK_VARIANT)).toBeGreaterThan(css.indexOf("@import"))
@@ -108,11 +108,18 @@ describe("mergeCss", () => {
     expect(css.match(/^:root/gm)).toHaveLength(1)
     expect(css.match(/^\.dark/gm)).toHaveLength(1)
     expect(css).toMatch(/\.dark \{\n {2}--background: var\(--color-gray-950\);/)
-    // Their variant becomes ours, which also matches data-theme.
+    // Their variant becomes ours, which also matches data-mode.
     expect(css).not.toContain("&:is(.dark *)")
     expect(css).toContain(DARK_VARIANT)
     // An existing base layer is left alone.
     expect(css.match(/@layer base/g)).toHaveLength(1)
+  })
+
+  it("keeps a dark variant that reads data-theme, so that project's dark mode goes on working", () => {
+    const variant = '@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));'
+    const { css } = mergeCss(`@import "tailwindcss";\n\n${variant}\n`, vars, { replace: true })
+    expect(css).toContain(variant)
+    expect(css).not.toContain(DARK_VARIANT)
   })
 
   it("only adds missing tokens when told not to replace", () => {
@@ -304,9 +311,9 @@ const geistMono = Geist_Mono({
     expect(config.files.include).toContain("elyx/app.css")
   })
 
-  it("passes the color scheme on as data-theme, typed only in a TypeScript project", () => {
+  it("passes the color scheme on as data-mode, typed only in a TypeScript project", () => {
     expect(renderRoot(true)).toContain("colorScheme: \"light\" | \"dark\"")
     expect(renderRoot(false)).not.toContain("ReactNode")
-    expect(renderRoot(false)).toContain("data-theme={colorScheme}")
+    expect(renderRoot(false)).toContain("data-mode={colorScheme}")
   })
 })

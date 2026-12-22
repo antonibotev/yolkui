@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Tooltip's accessibility in a real browser: axe in both themes at rest and with each
+// Tooltip's accessibility in a real browser: axe in both modes at rest and with each
 // tooltip shown (with real colours, so the inverted fill and the shortcut's 70% are
 // checked too), and ARIA snapshots of what a reader gets. The page-structure rules are
 // off: a fixture is not a page.
@@ -10,10 +10,10 @@ const sink = "/fixtures/tooltip/kitchen-sink"
 
 test.skip(({ isMobile }) => isMobile, "tooltips open on hover and focus, not on a tap")
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 async function axe(page: Page) {
@@ -21,10 +21,10 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each tooltip shown · ${theme}`, async ({ page }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each tooltip shown · ${mode}`, async ({ page }) => {
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const variant of await page.locator("section[data-variant]").all()) {
       for (const trigger of await variant.getByRole("button").all()) {

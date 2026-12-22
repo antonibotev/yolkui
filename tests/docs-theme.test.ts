@@ -20,7 +20,7 @@ describe("Theming page tokens", () => {
     expect(pairs.filter((name) => !listed.includes(name))).toEqual([])
   })
 
-  it("shows a contrast that meets its target for every pair, in both themes", () => {
+  it("shows a contrast that meets its target for every pair, in both modes", () => {
     const contrast = themeContrast()
     for (const { token, foreground } of themeGroups.flatMap((g) => g.tokens)) {
       if (!foreground) continue

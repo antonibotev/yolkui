@@ -12,10 +12,10 @@ const box = async (locator: Locator) => (await locator.boundingBox())!
 const fill = (bar: Locator) => bar.locator("[data-slot=progress-indicator]")
 const track = (bar: Locator) => bar.locator("[data-slot=progress-track]")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** WCAG relative luminance contrast of two rgb() colours. */
@@ -59,9 +59,9 @@ test.describe("Progress", () => {
     await expect.poll(async () => Math.round(((await box(fill(bar))).width / (await box(track(bar))).width) * 100)).toBe(56)
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`every tone's fill keeps 3:1 against the track · ${theme}`, async ({ page }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`every tone's fill keeps 3:1 against the track · ${mode}`, async ({ page }) => {
+      await openSink(page, mode)
       for (const bar of await variant(page, "every tone").getByRole("progressbar").all()) {
         const name = (await bar.getAttribute("aria-labelledby")) ?? ""
         const ratio = contrast(await toRgb(page, await css(fill(bar), "background-color")), await toRgb(page, await css(track(bar), "background-color")))

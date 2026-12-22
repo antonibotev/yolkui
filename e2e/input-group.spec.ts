@@ -11,10 +11,10 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 const group = (field: Locator) => field.locator("xpath=ancestor::*[@data-slot='input-group'][1]")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Input Group", () => {
@@ -77,10 +77,10 @@ test.describe("Input Group", () => {
     await expect.poll(() => css(copy, "color")).toBe(foreground)
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`under the pointer the button turns --foreground and never fills · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`under the pointer the button turns --foreground and never fills · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const copy = variant(page, "addons").getByRole("button", { name: "Copy" })
       expect(await css(copy, "color")).toBe(await resolveColor(page, "var(--input-action)"))
       await copy.hover()

@@ -93,7 +93,7 @@ describe("match", () => {
 
 describe("search dialog", () => {
   beforeEach(() => {
-    // The header's theme switch reads the system theme; jsdom has no matchMedia.
+    // The header's mode switch reads the system's mode; jsdom has no matchMedia.
     window.matchMedia ??= ((query: string) => ({
       matches: false,
       media: query,

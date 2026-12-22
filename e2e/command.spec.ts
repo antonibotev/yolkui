@@ -12,10 +12,10 @@ const variant = (page: Page, name: string) => page.locator(`[data-variant="${nam
 const field = (scope: Locator | Page) => scope.getByRole("combobox")
 const lit = (scope: Locator | Page) => scope.locator("[data-slot=command-item][data-highlighted]")
 
-async function open(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function open(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   await hydrated(field(variant(page, "demo")))
 }
 
@@ -42,12 +42,12 @@ test.describe("Command", () => {
     expect(await css(icon, "stroke-width")).toBe("2.25px")
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`the first command is lit as the page loads, in the highlight fill · ${theme}`, async ({ page }) => {
-      await open(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`the first command is lit as the page loads, in the highlight fill · ${mode}`, async ({ page }) => {
+      await open(page, mode)
       const demo = variant(page, "demo")
       await expect(lit(demo)).toHaveText("Calendar")
-      const fill = await resolveColor(page, theme === "dark" ? "var(--muted)" : "var(--accent)")
+      const fill = await resolveColor(page, mode === "dark" ? "var(--muted)" : "var(--accent)")
       expect(await css(lit(demo), "background-color")).toBe(fill)
       expect(await css(demo.getByRole("option", { name: "Search emoji" }), "background-color")).toBe("rgba(0, 0, 0, 0)")
     })
@@ -222,7 +222,7 @@ test.describe("CommandDialog", () => {
     const before = await box(dialog)
     expect(Math.abs(before.y - height * 0.2)).toBeLessThanOrEqual(1)
     await field(dialog).fill("dark")
-    await expect(dialog.getByRole("option")).toHaveText(["Dark theme"])
+    await expect(dialog.getByRole("option")).toHaveText(["Dark mode"])
     const after = await box(dialog)
     expect(after.y).toBe(before.y)
     expect(after.height).toBeLessThan(before.height)

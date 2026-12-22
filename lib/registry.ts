@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 import { assemble } from "@/lib/assemble"
-import { DEFAULT_STYLE, styles } from "@/styles"
+import { DEFAULT_THEME, themes } from "@/themes"
 
 /**
  * Builds the registry served at /r/<name>.json from registry.json, the component
@@ -75,22 +75,22 @@ export function loadSourceRegistry(): SourceRegistry {
   return JSON.parse(read("registry.json"))
 }
 
-export function itemUrl(name: string, style?: string) {
-  return style ? `${REGISTRY_URL}/styles/${style}/${name}.json` : `${REGISTRY_URL}/${name}.json`
+export function itemUrl(name: string, theme?: string) {
+  return theme ? `${REGISTRY_URL}/themes/${theme}/${name}.json` : `${REGISTRY_URL}/${name}.json`
 }
 
-function styleOf(name?: string) {
+function themeOf(name?: string) {
   if (!name) return undefined
-  if (!Object.hasOwn(styles, name)) throw new Error(`Unknown style: ${name}`)
-  return styles[name]
+  if (!Object.hasOwn(themes, name)) throw new Error(`Unknown theme: ${name}`)
+  return themes[name]
 }
 
-/** A component put together from its base and a style's recipe, or null while it has no base of its own. */
-export function assembled(name: string, style = DEFAULT_STYLE) {
+/** A component put together from its base and a theme's recipe, or null while it has no base of its own. */
+export function assembled(name: string, theme = DEFAULT_THEME) {
   const base = `components/base/${name}.tsx`
   if (!exists(base)) return null
-  const recipes = [...new Set([style, DEFAULT_STYLE])]
-    .map((entry) => `styles/${entry}/${name}.ts`)
+  const recipes = [...new Set([theme, DEFAULT_THEME])]
+    .map((entry) => `themes/${entry}/${name}.ts`)
     .filter(exists)
     .map((file) => ({ name: file, source: read(file) }))
   return assemble(read(base), recipes)
@@ -157,8 +157,8 @@ export function themeCssVars() {
   for (const name of SITE_ONLY_THEME_VARS) delete theme[name]
   return {
     theme,
-    light: declarations(block(css, /^:root,\s*\[data-theme="light"\]\s*\{/m)),
-    dark: declarations(block(css, /^\.dark,\s*\[data-theme="dark"\]\s*\{/m)),
+    light: declarations(block(css, /^:root,\s*\[data-mode="light"\]\s*\{/m)),
+    dark: declarations(block(css, /^\.dark,\s*\[data-mode="dark"\]\s*\{/m)),
   }
 }
 
@@ -179,7 +179,7 @@ function themeUtilities() {
   return utilities
 }
 
-export function buildItem(name: string, style?: string): RegistryItem {
+export function buildItem(name: string, theme?: string): RegistryItem {
   const registry = loadSourceRegistry()
   const item = registry.items.find((entry) => entry.name === name)
   if (!item) throw new Error(`Unknown registry item: ${name}`)
@@ -194,7 +194,7 @@ export function buildItem(name: string, style?: string): RegistryItem {
 
   if (item.type === "registry:theme") {
     const vars = themeCssVars()
-    const tokens = styleOf(style)?.tokens
+    const tokens = themeOf(theme)?.tokens
     return {
       ...base,
       cssVars: {
@@ -217,19 +217,19 @@ export function buildItem(name: string, style?: string): RegistryItem {
   const dependencies = new Set<string>()
   // Every component reads the tokens.
   const registryDependencies = new Set<string>(
-    item.type === "registry:ui" ? [itemUrl("theme", style)] : [],
+    item.type === "registry:ui" ? [itemUrl("theme", theme)] : [],
   )
 
   const files = (item.files ?? []).map((file) => {
-    // Yolk's files are on disk as the site runs them; a test keeps them equal to their recipes.
-    const content = (style && assembled(item.name, style)) || read(file.path)
+    // The default theme's files are on disk as the site runs them; a test keeps them equal to their recipes.
+    const content = (theme && assembled(item.name, theme)) || read(file.path)
     for (const specifier of importsOf(content)) {
       if (specifier.startsWith("@/")) {
         const owner = owners.get(specifier.slice(2))
         if (!owner) {
           throw new Error(`${file.path} imports ${specifier}, which no registry item ships`)
         }
-        if (owner !== item.name) registryDependencies.add(itemUrl(owner, style))
+        if (owner !== item.name) registryDependencies.add(itemUrl(owner, theme))
       } else if (specifier.startsWith(".")) {
         throw new Error(`${file.path}: use the @/ alias, not a relative import (${specifier})`)
       } else {
@@ -252,7 +252,7 @@ export function buildItem(name: string, style?: string): RegistryItem {
 }
 
 /** The index at /r/registry.json: every item without file contents. */
-export function buildIndex(style?: string) {
+export function buildIndex(theme?: string) {
   const registry = loadSourceRegistry()
   return {
     $schema: REGISTRY_SCHEMA,
@@ -260,7 +260,7 @@ export function buildIndex(style?: string) {
     homepage: registry.homepage,
     items: registry.items.map((entry) => {
       const { name, type, title, description, dependencies, registryDependencies, files } =
-        buildItem(entry.name, style)
+        buildItem(entry.name, theme)
       return {
         name,
         type,

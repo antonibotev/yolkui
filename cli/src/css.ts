@@ -28,9 +28,9 @@ export interface MergeResult {
   changed: string[]
 }
 
-/** Dark mode follows data-theme="dark" or a .dark class (next-themes). */
+/** Dark mode follows data-mode="dark" or a .dark class (next-themes). */
 export const DARK_VARIANT =
-  '@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));'
+  '@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *, .dark, .dark *));'
 
 const BASE_LAYER = `@layer base {
   * {
@@ -183,8 +183,8 @@ export function mergeCss(css: string, vars: CssVars, options: MergeOptions): Mer
   const appended: string[] = []
 
   const targets: [Record<string, string> | undefined, (prelude: string) => boolean, string][] = [
-    [vars.light, isLight, ':root,\n[data-theme="light"]'],
-    [vars.dark, isDark, '.dark,\n[data-theme="dark"]'],
+    [vars.light, isLight, ':root,\n[data-mode="light"]'],
+    [vars.dark, isDark, '.dark,\n[data-mode="dark"]'],
     [vars.theme, isTheme, "@theme inline"],
   ]
 
@@ -209,13 +209,14 @@ export function mergeCss(css: string, vars: CssVars, options: MergeOptions): Mer
   next = media.css
   changed.push(...media.changed)
 
-  // Our dark variant also matches data-theme="dark". An existing one (e.g.
-  // `&:is(.dark *)`) is replaced: ours matches everything it matched.
+  // Our dark variant also matches data-mode="dark". An existing one (e.g.
+  // `&:is(.dark *)`) is replaced: ours matches everything it matched. One that reads
+  // data-theme stays, or that project's dark mode would stop working.
   const variant = scan(next).statements.find((statement) =>
     /^@custom-variant\s+dark\b/.test(statement.text),
   )
   if (variant) {
-    if (variant.text.replace(/\s+/g, " ") !== DARK_VARIANT.replace(/;$/, "")) {
+    if (!variant.text.includes("[data-theme") && variant.text.replace(/\s+/g, " ") !== DARK_VARIANT.replace(/;$/, "")) {
       const leading = next.slice(variant.start).match(/^\s*/)?.[0] ?? ""
       next = next.slice(0, variant.start) + leading + DARK_VARIANT + next.slice(variant.end)
     }

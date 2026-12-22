@@ -3,7 +3,7 @@ import { css, resolveColor } from "./helpers"
 
 // Slider in a real browser, what jsdom cannot do or measure: the knob, track and hit
 // area, dragging and clicking the track, the keys as the browser runs them, hover and
-// focus in both themes, invalid, disabled, the marks under the knob, a range's thumbs,
+// focus in both modes, invalid, disabled, the marks under the knob, a range's thumbs,
 // RTL, vertical, forced colors and 320px. The rest of its list is in
 // tests/slider.test.tsx.
 
@@ -12,10 +12,10 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 const knob = (slider: Locator) => slider.locator("xpath=ancestor::*[@data-slot='slider-thumb'][1]")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Slider", () => {
@@ -75,10 +75,10 @@ test.describe("Slider", () => {
     expect(await css(thumb, "outline-color")).toBe(await resolveColor(page, "var(--ring)"))
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`under the pointer the knob lifts, never when disabled · ${theme}`, { tag: "@enhancement" }, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`under the pointer the knob lifts, never when disabled · ${mode}`, { tag: "@enhancement" }, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const thumb = knob(variant(page, "demo").getByRole("slider"))
       const rest = await css(thumb, "box-shadow")
       await thumb.hover()
@@ -92,13 +92,13 @@ test.describe("Slider", () => {
 
   test("in forced colors the knob stays Canvas under the pointer, ringed in CanvasText, and the fill is CanvasText", { tag: "@enhancement" }, async ({ page, browserName, isMobile }) => {
     test.skip(browserName !== "chromium" || isMobile, "forced colors emulation is Chromium only; a phone has no pointer")
-    for (const theme of ["light", "dark"] as const) {
+    for (const mode of ["light", "dark"] as const) {
       await page.emulateMedia({ forcedColors: "active" })
-      await openSink(page, theme)
+      await openSink(page, mode)
       const thumb = knob(variant(page, "demo").getByRole("slider"))
       await thumb.hover()
-      expect(await css(thumb, "background-color"), theme).toBe(await resolveColor(page, "Canvas"))
-      expect(await css(variant(page, "demo").locator("[data-slot=slider-range]"), "background-color"), theme).toBe(await resolveColor(page, "CanvasText"))
+      expect(await css(thumb, "background-color"), mode).toBe(await resolveColor(page, "Canvas"))
+      expect(await css(variant(page, "demo").locator("[data-slot=slider-range]"), "background-color"), mode).toBe(await resolveColor(page, "CanvasText"))
     }
   })
 

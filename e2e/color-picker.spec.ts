@@ -14,10 +14,10 @@ const hex = (root: Locator) => root.getByRole("textbox", { name: "Hex color" })
 const area = (root: Locator) => root.locator("[data-slot=color-picker-area]")
 const areaThumb = (root: Locator) => root.getByRole("slider", { name: "Saturation and brightness" })
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   await expect.poll(() => hex(picker(page, "demo")).evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$")))).toBe(true)
 }
 

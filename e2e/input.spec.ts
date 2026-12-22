@@ -13,9 +13,9 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const surface = (control: import("@playwright/test").Locator) =>
   control.locator("xpath=ancestor::*[@data-slot='input'][1]")
 
-for (const theme of ["light", "dark"] as const) {
-  test.describe(`Input · ${theme}`, () => {
-    test.beforeEach(async ({ page }) => open(page, theme))
+for (const mode of ["light", "dark"] as const) {
+  test.describe(`Input · ${mode}`, () => {
+    test.beforeEach(async ({ page }) => open(page, mode))
 
     test("heights match Button at every size", async ({ page }) => {
       const s = section(page, "Input")
@@ -143,7 +143,7 @@ for (const theme of ["light", "dark"] as const) {
       const refused = await drag("Attachment", "application/pdf")
       await expect(refused).toHaveAttribute("data-drag", "accept")
       await page.reload()
-      await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+      await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
       // Dragged again until React has hydrated: on a slow runner the first drag after the
       // reload can reach the server's HTML before React listens.
       let bad = surface(s.getByLabel("Images only, several"))

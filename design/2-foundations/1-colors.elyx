@@ -11726,7 +11726,7 @@ semanticDark = frame {
     children: [title, lead],
 
     title = text { contents: "Semantic colors, dark", width: 1040px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "The same tokens in the dark theme. Components switch to these by themselves.", width: 1040px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    lead = text { contents: "The same tokens in dark mode. Components switch to these by themselves.", width: 1040px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
   }
   section1 = frame {
     width: 1040px,
@@ -20432,7 +20432,7 @@ primitiveDark = frame {
     children: [title, lead],
 
     title = text { contents: "Colors by primitive, dark", width: 1040px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "The same rows in the dark theme, where tokens share colors differently.", width: 1040px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    lead = text { contents: "The same rows in dark mode, where tokens share colors differently.", width: 1040px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
   }
   section1 = frame {
     width: 1040px,

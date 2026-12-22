@@ -11,16 +11,16 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 const chosen = (list: Locator) => list.getByRole("option", { selected: true }).allInnerTexts()
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Listbox", () => {
   test("draws the box on --card rounded 8 with 4 inside, its rows 32 tall, rounded 4 and 2 apart, in 14px text", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const list = variant(page, "demo").getByRole("listbox")
       expect(await css(list, "background-color")).toBe(await resolveColor(page, "var(--card)"))
       expect(await css(list, "border-top-left-radius")).toBe("8px")

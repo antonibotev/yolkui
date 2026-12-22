@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Badge's accessibility in a real browser: axe in both themes, at rest and with a link
+// Badge's accessibility in a real browser: axe in both modes, at rest and with a link
 // badge under the pointer (real colours, so every tone's contrast is checked), and an
 // ARIA snapshot of the tree a screen reader gets. The page-structure rules are off: a
 // fixture is not a page.
@@ -14,11 +14,11 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations at rest and with a link badge under the pointer · ${theme}`, async ({ page, isMobile }) => {
-    await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations at rest and with a link badge under the pointer · ${mode}`, async ({ page, isMobile }) => {
+    await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
     await page.goto(sink)
-    await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+    await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
     expect(await axe(page)).toEqual([])
     test.skip(isMobile, "no hover on touch")
     await variant(page, "link").getByRole("link", { name: "Released" }).hover()

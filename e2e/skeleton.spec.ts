@@ -10,11 +10,11 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
 test.describe("Skeleton", () => {
-  test("takes its size and shape from its classes, filled with --muted, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+  test("takes its size and shape from its classes, filled with --muted, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
       await page.goto(sink)
-      await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+      await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
       const blocks = variant(page, "demo").locator("[data-slot=skeleton]")
       const avatar = await box(blocks.nth(0))
       expect([avatar.width, avatar.height]).toEqual([40, 40])

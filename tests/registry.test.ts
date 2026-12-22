@@ -41,7 +41,7 @@ describe("registry", () => {
     expect(buildItem("utils").registryDependencies).toBeUndefined()
   })
 
-  it("reads both themes and the @theme mapping from globals.css", () => {
+  it("reads both modes and the @theme mapping from globals.css", () => {
     const { theme, light, dark } = themeCssVars()
     expect(light.primary).toBe("var(--color-gray-900)")
     expect(dark.primary).toBe("var(--color-gray-50)")
@@ -50,7 +50,7 @@ describe("registry", () => {
     expect(theme["shadow-soft"]).not.toMatch(/\n|\/\*/)
     // The site's fonts stay on the site.
     expect(theme["font-sans"]).toBeUndefined()
-    // Every token a component maps is defined in the light theme.
+    // Every token a component maps is defined in light mode.
     for (const value of Object.values(theme)) {
       for (const [, name] of value.matchAll(/var\(--([\w-]+)\)/g)) {
         const tailwind = /^(color|text|font-weight|tracking|radius)-|^radius$/.test(name)

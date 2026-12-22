@@ -3,7 +3,7 @@ import { css, open, resolveColor, section } from "./helpers"
 
 // Button in a real browser, what jsdom cannot do or measure: the outline and when it
 // shows, loading's width, the padding on an icon's side, icon sizes, heights, each
-// variant's fill under the pointer and pressed in both themes, disabled, the tooltip
+// variant's fill under the pointer and pressed in both modes, disabled, the tooltip
 // that says why, a form's submit, forced colors, RTL and 320px. The playground's
 // "Button" section and the kitchen sink are the fixtures; the rest of its list is in
 // tests/button.test.tsx.
@@ -18,15 +18,15 @@ async function settledFill(button: Locator) {
   return css(button, "background-color")
 }
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test.describe(`Button · ${theme}`, () => {
-    test.beforeEach(async ({ page }) => open(page, theme))
+for (const mode of ["light", "dark"] as const) {
+  test.describe(`Button · ${mode}`, () => {
+    test.beforeEach(async ({ page }) => open(page, mode))
 
     test("Tab shows a solid 2px outline in --ring, at once", async ({ page, isMobile }) => {
       test.skip(isMobile, "no Tab on a phone")
@@ -158,10 +158,10 @@ test.describe("Button · kitchen sink", () => {
     expect([iconXs.width, iconXs.height, icon.width, icon.height]).toEqual([28, 28, 36, 36])
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`every variant changes under the pointer and again pressed, back at rest after · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`every variant changes under the pointer and again pressed, back at rest after · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       for (const name of ["default", "secondary", "outline", "soft", "ghost", "destructive", "accent", "accent-soft", "brand", "brand-soft"]) {
         const row = variant(page, "variants").locator("div", { has: page.getByText(name, { exact: true }) }).last()
         const button = row.getByRole("button", { name: "Save changes" }).first()

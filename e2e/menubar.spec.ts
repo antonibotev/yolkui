@@ -8,10 +8,10 @@ import { css, resolveColor } from "./helpers"
 
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openFixture(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openFixture(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto("/fixtures/menubar")
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   await expect(page.getByRole("menubar", { name: "Document" })).toBeVisible()
 }
 
@@ -147,8 +147,8 @@ test.describe("Menubar", () => {
   })
 
   test("draws the bar 40 tall on the outlined surface, 4 inside, its names 32 tall and 4 apart, rounded 12 and 8", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openFixture(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openFixture(page, mode)
       const area = await box(bar(page))
       expect(area.height).toBe(40)
       expect(await css(bar(page), "border-top-left-radius")).toBe("12px")

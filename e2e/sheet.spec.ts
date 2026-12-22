@@ -8,10 +8,10 @@ import { css, resolveColor } from "./helpers"
 
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openFixture(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openFixture(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto("/fixtures/sheet")
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** The sheet has stopped moving, so its box is final. */
@@ -68,17 +68,17 @@ test.describe("Sheet", () => {
   })
 
   test("covers the page with Dialog's backdrop, darker in dark mode", async ({ page }) => {
-    for (const [theme, alpha] of [
+    for (const [mode, alpha] of [
       ["light", 0.2],
       ["dark", 0.7],
     ] as const) {
-      await openFixture(page, theme)
+      await openFixture(page, mode)
       await rename(page)
       const backdrop = page.locator("[data-slot=sheet-overlay]")
       await expect.poll(() => css(backdrop, "opacity")).toBe("1")
       const colour = (await css(backdrop, "background-color")).match(/[\d.]+/g)!.map(Number)
-      expect(colour.slice(0, 3), theme).toEqual([0, 0, 0])
-      expect(colour[3], theme).toBeCloseTo(alpha, 2)
+      expect(colour.slice(0, 3), mode).toEqual([0, 0, 0])
+      expect(colour[3], mode).toBeCloseTo(alpha, 2)
       const size = page.viewportSize()!
       const area = await box(backdrop)
       expect(area.width).toBe(size.width)
@@ -115,8 +115,8 @@ test.describe("Sheet", () => {
   })
 
   test("wears Dialog's surface: the popover fill, a hairline and the dialog shadow", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openFixture(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openFixture(page, mode)
       const sheet = await rename(page)
       expect(await css(sheet, "background-color")).toBe(await resolveColor(page, "var(--popover)"))
       expect(await css(sheet, "box-shadow")).toMatch(/0px 0px 0px 1px/)

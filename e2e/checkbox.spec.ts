@@ -3,7 +3,7 @@ import { css, open, resolveColor, section } from "./helpers"
 
 // Checkbox in a real browser, what jsdom cannot do or measure: the box and its hit
 // area, where it sits on the label, the fills at rest and under the pointer in both
-// themes, focus, invalid, disabled, read-only, forced colors, RTL and 320px. The
+// modes, focus, invalid, disabled, read-only, forced colors, RTL and 320px. The
 // playground's "Checkbox" section (the docs examples) and the kitchen sink are the
 // fixtures. The rest of its list is in tests/checkbox.test.tsx.
 
@@ -22,10 +22,10 @@ function resolveFill(page: Page, value: string) {
 }
 const variant = (page: Page, name: string) => page.locator(`[data-variant="${name}"]`)
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Checkbox", () => {
@@ -189,10 +189,10 @@ test.describe("Checkbox", () => {
     expect(await css(box, "background-color")).toBe(await resolveFill(page, "var(--primary)"))
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`under the pointer an off box darkens its ring, an on box takes --primary-hover, and a press --primary-active, on the box and on its label · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`under the pointer an off box darkens its ring, an on box takes --primary-hover, and a press --primary-active, on the box and on its label · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const off = variant(page, "demo").getByRole("checkbox", { name: "Product updates" })
       const rest = await css(off, "box-shadow")
       await off.hover()

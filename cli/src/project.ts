@@ -32,7 +32,7 @@ export interface Config {
 
 export const CONFIG_FILE = "components.json"
 /** What components.json has no field for: shadcn's CLI reads that file too. */
-export const STYLE_FILE = "yolkui.json"
+export const THEME_FILE = "yolkui.json"
 
 export class CliError extends Error {}
 
@@ -76,15 +76,15 @@ export function readConfig(cwd: string): Config | null {
   }
 }
 
-/** The style a project chose, if it did. */
-export function readStyle(cwd: string): string | undefined {
-  const file = path.join(cwd, STYLE_FILE)
+/** The theme a project chose, if it did. */
+export function readTheme(cwd: string): string | undefined {
+  const file = path.join(cwd, THEME_FILE)
   if (!existsSync(file)) return undefined
   try {
-    const { style } = readJson<{ style?: unknown }>(file)
-    return typeof style === "string" ? style : undefined
+    const { theme } = readJson<{ theme?: unknown }>(file)
+    return typeof theme === "string" ? theme : undefined
   } catch {
-    throw new CliError(`${STYLE_FILE} is not valid JSON.`)
+    throw new CliError(`${THEME_FILE} is not valid JSON.`)
   }
 }
 

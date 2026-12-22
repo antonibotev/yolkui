@@ -101,8 +101,8 @@ export function TokenSample() {
 }
 
 export function ThemesSample() {
-  const side = (theme: "light" | "dark") => (
-    <div data-theme={theme} className="flex w-56 flex-col items-center gap-3 rounded-lg bg-background p-5 text-foreground ring-1 ring-hairline">
+  const side = (mode: "light" | "dark") => (
+    <div data-mode={mode} className="flex w-56 flex-col items-center gap-3 rounded-lg bg-background p-5 text-foreground ring-1 ring-hairline">
       <div className="flex items-center gap-3">
         <Button size="sm">Save</Button>
         <label className="flex items-center gap-2 text-sm">
@@ -229,8 +229,8 @@ export function NamesSample() {
       {rows.map(([code, elyx, fill]) => [
         <span key={`${code}-code`}>{code}</span>,
         <span key={`${code}-elyx`}>{elyx}</span>,
-        <span key={`${code}-light`} data-theme="light" className={`size-4 rounded-xs ring-1 ring-hairline ${fill}`} />,
-        <span key={`${code}-dark`} data-theme="dark" className={`size-4 rounded-xs ring-1 ring-hairline ${fill}`} />,
+        <span key={`${code}-light`} data-mode="light" className={`size-4 rounded-xs ring-1 ring-hairline ${fill}`} />,
+        <span key={`${code}-dark`} data-mode="dark" className={`size-4 rounded-xs ring-1 ring-hairline ${fill}`} />,
       ])}
     </div>
   )

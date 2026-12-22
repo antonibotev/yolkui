@@ -100,9 +100,9 @@ test.describe("Tooltip", () => {
     expect(Math.round(t.x - (p.x + p.width))).toBe(6)
   })
 
-  test("is inverted: the page's text colour as its fill, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await open(page, theme)
+  test("is inverted: the page's text colour as its fill, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await open(page, mode)
       const trigger = section(page, "Tooltip").getByRole("button", { name: "Bold" })
       const tip = page.getByRole("tooltip").filter({ hasText: "Bold" })
       await hoverOpen(page, trigger, tip)

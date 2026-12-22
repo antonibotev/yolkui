@@ -10,10 +10,10 @@ const sink = "/fixtures/badge/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Badge", () => {
@@ -48,9 +48,9 @@ test.describe("Badge", () => {
     expect((await box(long)).width).toBeLessThanOrEqual(frame.width)
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`a plain badge never reacts to the pointer; a link badge darkens on hover and shows the focus outline · ${theme}`, async ({ page, isMobile }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`a plain badge never reacts to the pointer; a link badge darkens on hover and shows the focus outline · ${mode}`, async ({ page, isMobile }) => {
+      await openSink(page, mode)
       const plain = variant(page, "tones").locator("[data-slot=badge]").first()
       expect(await css(plain, "cursor")).not.toBe("pointer")
       const released = variant(page, "link").getByRole("link", { name: "Released" })

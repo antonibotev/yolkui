@@ -10,10 +10,10 @@ const sink = "/fixtures/hover-card/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 const card = (page: Page) => page.locator("[data-slot=hover-card-content]")
@@ -69,9 +69,9 @@ test.describe("Hover Card", () => {
     await expect(card(page)).toHaveCount(0, { timeout: 1500 })
   })
 
-  test("is every popup's surface: 256 wide, 16 inside, rounded 8, on --popover, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("is every popup's surface: 256 wide, 16 inside, rounded 8, on --popover, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       // The text example leaves the card at its own width.
       await link(page, "text").hover()
       await expect(card(page)).toBeVisible()

@@ -124,7 +124,7 @@ const buttonVariants = cva(
           "aria-expanded:bg-accent-primary-hover aria-expanded:text-accent-primary-foreground bg-accent-primary shadow-accent-soft not-aria-disabled:hover:bg-accent-primary-hover not-aria-disabled:active:bg-accent-primary-active focus-visible:outline-accent-primary",
           "text-accent-primary-foreground/85 dark:text-accent-primary-foreground/95 not-aria-disabled:hover:text-accent-primary-foreground not-aria-disabled:active:text-accent-primary-foreground focus-visible:text-accent-primary-foreground aria-disabled:text-accent-primary-foreground",
         ],
-        // Dark text on amber in both themes, so it fades to 75% in both.
+        // Dark text on amber in both modes, so it fades to 75% in both.
         brand: [
           "aria-expanded:bg-brand-hover aria-expanded:text-brand-foreground bg-brand not-aria-disabled:hover:bg-brand-hover not-aria-disabled:active:bg-brand-active",
           "text-brand-foreground/75 not-aria-disabled:hover:text-brand-foreground not-aria-disabled:active:text-brand-foreground focus-visible:text-brand-foreground aria-disabled:text-brand-foreground",

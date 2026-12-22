@@ -12,10 +12,10 @@ const box = async (locator: Locator) => (await locator.boundingBox())!
 const fills = (rating: Locator) =>
   rating.locator("[data-slot=rating-item]").evaluateAll((stars) => stars.map((star) => Number((star as HTMLElement).style.getPropertyValue("--rating-fill"))))
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Rating", () => {
@@ -51,15 +51,15 @@ test.describe("Rating", () => {
     expect(await css(item.locator("svg").last(), "fill")).toBe(await resolveColor(page, "var(--foreground)"))
   })
 
-  test("outlines an empty star in --input and fills a chosen one in --foreground, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("outlines an empty star in --input and fills a chosen one in --foreground, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const stars = variant(page, "sizes").getByRole("radiogroup", { name: "Default rating" }).locator("[data-slot=rating-item]")
       const empty = stars.nth(4).locator("svg").first()
-      expect(await css(empty, "stroke"), theme).toBe(await resolveColor(page, "var(--input)"))
-      expect(await css(empty, "fill"), theme).toBe("none")
+      expect(await css(empty, "stroke"), mode).toBe(await resolveColor(page, "var(--input)"))
+      expect(await css(empty, "fill"), mode).toBe("none")
       const filled = stars.nth(0).locator("svg").last()
-      expect(await css(filled, "fill"), theme).toBe(await resolveColor(page, "var(--foreground)"))
+      expect(await css(filled, "fill"), mode).toBe(await resolveColor(page, "var(--foreground)"))
     }
   })
 

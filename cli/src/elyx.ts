@@ -7,7 +7,7 @@ import { allDependencies, CliError, type Config, readPackageJson, targetPath } f
 /**
  * `init --elyx`: sets a project up so Elyx (elyx.design) draws its components. Elyx
  * reads CSS as it is and runs no Tailwind, so the project builds its styles into
- * elyx/app.css, and a root component loads them and turns on the dark theme.
+ * elyx/app.css, and a root component loads them and turns on dark mode.
  */
 
 const ELYX_DIR = "elyx"
@@ -194,10 +194,10 @@ export function renderRoot(tsx: boolean) {
   const props = tsx ? `{ children, colorScheme }: { children: ReactNode; colorScheme: "light" | "dark" }` : `{ children, colorScheme }`
   return `${tsx ? 'import type { ReactNode } from "react"\n' : ""}import "./app.css"
 
-/** Elyx draws every component inside this: the built styles and the theme a board asks for. */
+/** Elyx draws every component inside this: the built styles and the mode a board asks for. */
 export function RenderRoot(${props}) {
   return (
-    <div data-theme={colorScheme} className={colorScheme === "dark" ? "dark font-sans text-foreground" : "font-sans text-foreground"}>
+    <div data-mode={colorScheme} className={colorScheme === "dark" ? "dark font-sans text-foreground" : "font-sans text-foreground"}>
       {children}
     </div>
   )

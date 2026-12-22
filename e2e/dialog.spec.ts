@@ -8,10 +8,10 @@ import { css } from "./helpers"
 
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openFixture(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openFixture(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto("/fixtures/dialog")
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 async function rename(page: Page) {
@@ -52,11 +52,11 @@ test.describe("Dialog", () => {
   })
 
   test("covers the page with a backdrop, darker in dark mode", async ({ page }) => {
-    for (const [theme, alpha] of [
+    for (const [mode, alpha] of [
       ["light", 0.2],
       ["dark", 0.7],
     ] as const) {
-      await openFixture(page, theme)
+      await openFixture(page, mode)
       await rename(page)
       const overlay = page.locator("[data-slot=dialog-overlay]")
       await expect.poll(() => css(overlay, "opacity")).toBe("1")
@@ -66,8 +66,8 @@ test.describe("Dialog", () => {
       expect(overlayBox.height).toBe(viewport.height)
       const colour = await css(overlay, "background-color")
       const parts = colour.match(/[\d.]+/g)!.map(Number)
-      expect(parts.slice(0, 3), theme).toEqual([0, 0, 0])
-      expect(parts[3], theme).toBeCloseTo(alpha, 2)
+      expect(parts.slice(0, 3), mode).toEqual([0, 0, 0])
+      expect(parts[3], mode).toBeCloseTo(alpha, 2)
     }
   })
 

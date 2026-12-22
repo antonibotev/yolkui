@@ -27,9 +27,9 @@ async function chrome(tab: Locator) {
   return box!.width - label!.width
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test.describe(`Tabs · ${theme}`, () => {
-    test.beforeEach(async ({ page }) => open(page, theme))
+for (const mode of ["light", "dark"] as const) {
+  test.describe(`Tabs · ${mode}`, () => {
+    test.beforeEach(async ({ page }) => open(page, mode))
 
     test("heights match Button at every size", async ({ page }) => {
       for (const [size, height] of [["xs", 28], ["sm", 32], ["default", 36], ["lg", 40]] as const) {

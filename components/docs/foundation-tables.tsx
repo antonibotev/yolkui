@@ -52,7 +52,7 @@ const shadowClass: Record<string, string> = {
   "--shadow-brand-soft": "shadow-brand-soft",
 }
 
-/** The Shadows page: each shadow drawn on the fill its components use, in the page's theme. */
+/** The Shadows page: each shadow drawn on the fill its components use, in the page's mode. */
 export function ShadowTables() {
   return (
     <div className="flex min-w-0 flex-col gap-8">

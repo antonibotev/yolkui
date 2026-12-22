@@ -10,11 +10,11 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
 test.describe("Separator", () => {
-  test("draws a horizontal line 1px thick, as wide as its container, in the border colour, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+  test("draws a horizontal line 1px thick, as wide as its container, in the border colour, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
       await page.goto(sink)
-      await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+      await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
       const line = variant(page, "demo").locator("[data-slot=separator]")
       const area = await box(line)
       expect(area.height).toBe(1)

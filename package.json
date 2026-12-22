@@ -14,7 +14,7 @@
     "test:e2e:update": "playwright test --update-snapshots",
     "docs:dates": "npx --yes tsx --tsconfig tsconfig.json scripts/docs-dates.ts",
     "new:component": "npx --yes tsx --tsconfig tsconfig.json scripts/new-component.ts",
-    "styles": "npx --yes tsx --tsconfig tsconfig.json scripts/styles.ts",
+    "themes": "npx --yes tsx --tsconfig tsconfig.json scripts/themes.ts",
     "elyx:css": "tailwindcss -i elyx/elyx.css -o elyx/app.css",
     "elyx:tokens": "npx --yes tsx --tsconfig tsconfig.json scripts/elyx-tokens.ts",
     "elyx:boards": "npx --yes tsx --tsconfig tsconfig.json scripts/elyx-boards.ts",

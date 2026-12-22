@@ -9,10 +9,10 @@ const sink = "/fixtures/timeline/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Timeline", () => {
@@ -48,8 +48,8 @@ test.describe("Timeline", () => {
   })
 
   test("tells the statuses apart: solid for done, a ring round the current, hollow for what is to come", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const section = variant(page, "status")
       const foreground = await resolveColor(page, "var(--foreground)")
       const done = section.locator("[data-slot=timeline-item][data-status=complete] [data-slot=timeline-dot]").first()

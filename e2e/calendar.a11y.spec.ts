@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { calendarsReady } from "./helpers"
 
-// Calendar's accessibility in a real browser: axe in both themes, at rest and with the
+// Calendar's accessibility in a real browser: axe in both modes, at rest and with the
 // date picker open (real colours, and label-in-name, which jsdom's axe never runs), and
 // ARIA snapshots of the tree a screen reader gets. The page-structure rules are off: a
 // fixture is not a page.
@@ -21,12 +21,12 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations, label-in-name included, at rest and with the date picker open · ${theme}`, async ({ page }) => {
-    await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations, label-in-name included, at rest and with the date picker open · ${mode}`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
     await page.goto(sink)
     await calendarsReady(page)
-    await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
+    await expect(page.locator("html")).toHaveAttribute("data-mode", mode)
     expect(await axe(page)).toEqual([])
     await variant(page, "date picker").getByRole("button").first().click()
     const dialog = page.getByRole("dialog")

@@ -168,7 +168,7 @@ gettingStarted = frame {
           children: [name, body],
 
           name = text { contents: "Light and dark", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
-          body = text { contents: "Every component board has a light and a dark frame, side by side. A token keeps one name in both. @with-context(appearance=dark) above a frame draws it with the dark values, as the dark theme does in code.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+          body = text { contents: "Every component board has a light and a dark frame, side by side. A token keeps one name in both. @with-context(appearance=dark) above a frame draws it with the dark values, as dark mode does in code.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
         }
         panel = frame {
           width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
@@ -191,7 +191,7 @@ gettingStarted = frame {
           children: [name, body],
 
           name = text { contents: "Accessibility", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
-          body = text { contents: "Every color pair passes WCAG AA in both themes. Focus shows as a 2px outline at once. A disabled control stays focusable, so a Tooltip can say why. Color is never the only signal, and every layout works right to left.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+          body = text { contents: "Every color pair passes WCAG AA in both modes. Focus shows as a 2px outline at once. A disabled control stays focusable, so a Tooltip can say why. Color is never the only signal, and every layout works right to left.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
         }
         panel = frame {
           width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,

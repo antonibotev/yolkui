@@ -92,9 +92,9 @@ import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { useTheme } from "@/components/theme-toggle"
-import { useThemeSwitchClass } from "@/components/docs/theme-button"
-import type { Theme } from "@/lib/theme"
+import { useMode } from "@/components/mode-toggle"
+import { useModeSwitchClass } from "@/components/docs/mode-button"
+import type { Mode } from "@/lib/mode"
 import { Slider, SliderLabel, SliderValue } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@/components/ui/toolbar"
@@ -817,16 +817,16 @@ function Quantity() {
   )
 }
 
-// The site's own theme: the same setting as the switch in the header, so changing
+// The site's own mode: the same setting as the switch in the header, so changing
 // one moves the other.
-function BoardThemeSwitch() {
-  const [theme, setTheme] = useTheme()
-  const switchClass = useThemeSwitchClass()
+function BoardModeSwitch() {
+  const [mode, setMode] = useMode()
+  const switchClass = useModeSwitchClass()
   return (
     <SegmentedControl
-      value={theme}
-      onValueChange={(value) => setTheme(value as Theme)}
-      aria-label="Theme"
+      value={mode}
+      onValueChange={(value) => setMode(value as Mode)}
+      aria-label="Mode"
       className={cn("w-78 *:flex-1", switchClass)}
     >
       <SegmentedControlItem value="light" data-choice="light">
@@ -992,7 +992,7 @@ export function LandingBoard() {
         </Spot>
 
         <Spot x={784} y={24}>
-          <BoardThemeSwitch />
+          <BoardModeSwitch />
         </Spot>
 
         <Spot x={1120} y={24}>

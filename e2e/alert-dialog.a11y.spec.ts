@@ -1,17 +1,17 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Alert Dialog's accessibility in a real browser: axe in each state and both themes
+// Alert Dialog's accessibility in a real browser: axe in each state and both modes
 // (with real colours, so contrast is checked too, the media tiles' tones among them),
 // and ARIA snapshots of the tree a screen reader gets. The page-structure rules are
 // off: a fixture is not a page.
 
 const sink = "/fixtures/alert-dialog/kitchen-sink"
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 // Base UI's focus guards pass focus on the moment Tab reaches one; "keeps Tab and
@@ -24,11 +24,11 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, with each variant's alert open, and while an action loads · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, with each variant's alert open, and while an action loads · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "Escape closes each alert")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const variant of await page.locator("section[data-variant]").all()) {
       const name = await variant.getAttribute("data-variant")

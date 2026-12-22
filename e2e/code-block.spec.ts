@@ -10,18 +10,18 @@ const sink = "/fixtures/code-block/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 const block = (page: Page, name: string) => variant(page, name).locator("[data-slot=code-block]").first()
 
 test.describe("Code Block", () => {
   test("draws the block on --card rounded 8, a 40px header, and code at 14 on a 24 line with 12 and 16 around", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const demo = block(page, "demo")
       expect(await css(demo, "background-color")).toBe(await resolveColor(page, "var(--card)"))
       expect(await css(demo, "border-top-left-radius")).toBe("8px")

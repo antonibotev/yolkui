@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Skeleton's accessibility in a real browser: axe in both themes (with real colours, so
+// Skeleton's accessibility in a real browser: axe in both modes (with real colours, so
 // contrast is checked too), and ARIA snapshots of the tree a screen reader gets. The
 // page-structure rules are off: a fixture is not a page.
 
@@ -13,11 +13,11 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations · ${theme}`, async ({ page }) => {
-    await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations · ${mode}`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
     await page.goto(sink)
-    await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+    await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
     await expect(page.locator("section[data-variant]").first()).toBeVisible()
     expect(await axe(page)).toEqual([])
   })

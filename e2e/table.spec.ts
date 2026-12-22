@@ -10,10 +10,10 @@ const sink = "/fixtures/table/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Table", () => {
@@ -32,9 +32,9 @@ test.describe("Table", () => {
     expect(await css(table, "caption-side")).toBe("bottom")
   })
 
-  test("draws a line under every body row but the last, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("draws a line under every body row but the last, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const rows = variant(page, "demo").locator("[data-slot=table-body] [data-slot=table-row]")
       const count = await rows.count()
       expect(count).toBeGreaterThan(2)

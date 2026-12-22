@@ -13,11 +13,11 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 const day = (scope: Locator, name: string | RegExp) => scope.getByRole("button", { name })
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
   await calendarsReady(page)
-  await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
+  await expect(page.locator("html")).toHaveAttribute("data-mode", mode)
 }
 
 function resolveFill(page: Page, value: string) {
@@ -43,9 +43,9 @@ test.describe("Calendar", () => {
     expect([large.width, large.height]).toEqual([36, 36])
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`today is the accent fill, the picked day primary, and a day under the pointer accent · ${theme}`, async ({ page, isMobile }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`today is the accent fill, the picked day primary, and a day under the pointer accent · ${mode}`, async ({ page, isMobile }) => {
+      await openSink(page, mode)
       const multiple = variant(page, "multiple")
       const today = day(multiple, /^Today/)
       expect(await css(today, "background-color")).toBe(await resolveFill(page, "var(--accent)"))

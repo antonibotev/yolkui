@@ -54,7 +54,7 @@ describe("home page content", () => {
 })
 
 describe("home page preview", () => {
-  // The board's theme switch reads the system theme; jsdom has no matchMedia.
+  // The board's mode switch reads the system mode; jsdom has no matchMedia.
   beforeAll(() => {
     window.matchMedia ??= ((query: string) => ({
       matches: false,
@@ -78,16 +78,16 @@ describe("home page preview", () => {
     await expectNoA11yViolations(container)
   })
 
-  it("switches the whole site's theme from the board", async () => {
+  it("switches the whole site's mode from the board", async () => {
     render(<LandingBoard />)
-    const theme = screen.getByRole("radiogroup", { name: "Theme" })
-    await userEvent.click(within(theme).getByRole("radio", { name: "Dark" }))
-    expect(document.documentElement.dataset.theme).toBe("dark")
-    expect(localStorage.getItem("theme")).toBe("dark")
-    await userEvent.click(within(theme).getByRole("radio", { name: "Light" }))
-    expect(document.documentElement.dataset.theme).toBe("light")
-    await userEvent.click(within(theme).getByRole("radio", { name: "System" }))
-    expect(localStorage.getItem("theme")).toBeNull()
+    const mode = screen.getByRole("radiogroup", { name: "Mode" })
+    await userEvent.click(within(mode).getByRole("radio", { name: "Dark" }))
+    expect(document.documentElement.dataset.mode).toBe("dark")
+    expect(localStorage.getItem("mode")).toBe("dark")
+    await userEvent.click(within(mode).getByRole("radio", { name: "Light" }))
+    expect(document.documentElement.dataset.mode).toBe("light")
+    await userEvent.click(within(mode).getByRole("radio", { name: "System" }))
+    expect(localStorage.getItem("mode")).toBeNull()
   })
 })
 

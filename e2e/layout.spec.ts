@@ -27,19 +27,19 @@ test("no horizontal scroll at 320px", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
 
-test("the theme is applied before the first paint", async ({ page }) => {
+test("the mode is applied before the first paint", async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("theme", "dark")
-    // Record the theme the moment <body> exists, before React hydrates.
+    localStorage.setItem("mode", "dark")
+    // Record the mode the moment <body> exists, before React hydrates.
     new MutationObserver((_, obs) => {
       if (document.body) {
-        ;(window as unknown as { firstTheme: string }).firstTheme = document.documentElement.dataset.theme!
+        ;(window as unknown as { firstMode: string }).firstMode = document.documentElement.dataset.mode!
         obs.disconnect()
       }
     }).observe(document, { childList: true, subtree: true })
   })
   await page.goto("/playground")
-  expect(await page.evaluate(() => (window as unknown as { firstTheme: string }).firstTheme)).toBe("dark")
+  expect(await page.evaluate(() => (window as unknown as { firstMode: string }).firstMode)).toBe("dark")
 })
 
 test("right to left: the icon side's padding follows the start", async ({ page }) => {

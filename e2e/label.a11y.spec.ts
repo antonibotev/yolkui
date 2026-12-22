@@ -1,17 +1,17 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Label's accessibility in a real browser: axe in both themes (with real colours, so
+// Label's accessibility in a real browser: axe in both modes (with real colours, so
 // contrast is checked too), and ARIA snapshots of the controls it names. The
 // page-structure rules are off: a fixture is not a page.
 
 const sink = "/fixtures/label/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 // A Label beside a disabled control fades with it; axe cannot tell the label belongs
@@ -25,9 +25,9 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with every enabled control changed through its label · ${theme}`, async ({ page }) => {
-    await openIn(page, theme)
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with every enabled control changed through its label · ${mode}`, async ({ page }) => {
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const text of ["Accept the terms", "Always dark", "Wi-Fi", "الإشعارات"]) await page.locator("[data-slot=label]", { hasText: text }).click()
     expect(await axe(page)).toEqual([])

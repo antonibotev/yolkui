@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
-// Navigation Menu's accessibility in a real browser: axe in each state and both themes
+// Navigation Menu's accessibility in a real browser: axe in each state and both modes
 // (with real colours, so contrast is checked too: at rest, each variant's panel open,
 // a second level open, a link in the panel lit under the pointer), and ARIA snapshots
 // of the tree a screen reader gets. The page-structure rules are off: a fixture is not
@@ -11,10 +11,10 @@ const sink = "/fixtures/navigation-menu/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`[data-variant="${name}"]`)
 const popup = (page: Page) => page.locator("[data-slot=navigation-menu-popup]")
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 // Base UI's focus guards (an aria-hidden span with tabindex 0 at each side of the
@@ -48,11 +48,11 @@ const triggers: [string, string][] = [
   ["above, far", "Legal"],
 ]
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each variant's panel open, its first link lit · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each variant's panel open, its first link lit · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "the desktop row")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const [name, label] of triggers) {
       const trigger = variant(page, name).getByRole("button", { name: label, exact: true })
@@ -68,9 +68,9 @@ for (const theme of ["light", "dark"] as const) {
     }
   })
 
-  test(`has no axe violations with a second level open, and with a disabled trigger's tooltip showing · ${theme}`, async ({ page, isMobile }) => {
+  test(`has no axe violations with a second level open, and with a disabled trigger's tooltip showing · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "the desktop row")
-    await openIn(page, theme)
+    await openIn(page, mode)
     await variant(page, "nested").getByRole("button", { name: "Handbook" }).click()
     await popup(page).first().getByRole("button", { name: "Styling" }).hover()
     await expect(popup(page)).toHaveCount(2)

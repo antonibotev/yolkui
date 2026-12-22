@@ -251,7 +251,7 @@ test.describe("Dropdown Menu", () => {
   })
 
   test("on dark points --accent at --muted, so the highlight shows on the menu", { tag: "@enhancement" }, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("theme", "dark"))
+    await page.addInitScript(() => localStorage.setItem("mode", "dark"))
     await openFixture(page)
     const menu = await openMenu(page, "Options")
     const [accent, muted] = await menu.evaluate((el) => [

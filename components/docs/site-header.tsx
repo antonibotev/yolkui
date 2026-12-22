@@ -10,7 +10,7 @@ import { DocsSidebarNav, DocsTopNav } from "@/components/docs/docs-nav-links"
 import { DocsSearch, SearchField, SearchIconButton } from "@/components/docs/docs-search"
 import { GITHUB_URL, PAPER_OPEN, PAPER_URL } from "@/lib/docs-nav"
 import { ElyxIcon, GitHubIcon, iconProps, PaperIcon } from "@/components/docs/icons"
-import { ThemeButton, ThemeSwitch } from "@/components/docs/theme-button"
+import { ModeButton, ModeSwitch } from "@/components/docs/mode-button"
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { authorPhoto } from "@/components/docs/author-photo"
 import { pageBackground, siteTokens } from "@/components/docs/page-background"
@@ -115,7 +115,7 @@ function MobileMenu() {
           <div className="flex h-14 shrink-0 items-center justify-between ps-4 pe-2">
             <Dialog.Title className="text-label text-foreground">Menu</Dialog.Title>
             <div className="flex items-center">
-              <ThemeButton size="icon-lg" className={touchIcon} />
+              <ModeButton size="icon-lg" className={touchIcon} />
               <Dialog.Close render={<Button variant="ghost" size="icon-lg" shape="pill" aria-label="Close menu" className={touchIcon} />}>
                 <X {...iconProps} />
               </Dialog.Close>
@@ -150,7 +150,7 @@ export function SiteHeader() {
         <div className={styles.blur4} />
         <div className={styles.tint} />
       </div>
-      {/* lg and up: logo, links, search, GitHub, Paper, Elyx, the author, theme. */}
+      {/* lg and up: logo, links, search, GitHub, Paper, Elyx, the author, mode. */}
       <div className="hidden h-16 items-center justify-between px-6 lg:flex">
         <div className="flex items-center gap-6">
           <Wordmark />
@@ -162,10 +162,10 @@ export function SiteHeader() {
           <PaperLink />
           <ElyxLink />
           <AuthorLink />
-          <ThemeSwitch />
+          <ModeSwitch />
         </div>
       </div>
-      {/* Phone and tablet: logo, search, menu (the theme switch is in the menu). */}
+      {/* Phone and tablet: logo, search, menu (the mode switch is in the menu). */}
       <div className="flex h-14 items-center justify-between ps-4 pe-2 lg:hidden">
         <Wordmark />
         <div className="flex items-center">

@@ -4,28 +4,28 @@
     "date": "2026-12-06"
   },
   "/docs/installation": {
-    "hash": "5c2d1872005e79e5",
-    "date": "2026-12-06"
+    "hash": "fc680615be9ffbf2",
+    "date": "2026-12-22"
   },
   "/docs/theming": {
-    "hash": "2c62b498deb95cd6",
-    "date": "2026-12-06"
+    "hash": "2d81a30dac3e69f0",
+    "date": "2026-12-22"
   },
   "/docs/accessibility": {
-    "hash": "e86843c862b34b12",
-    "date": "2026-12-06"
+    "hash": "c355f70d77bfbd72",
+    "date": "2026-12-22"
   },
   "/docs/cli": {
     "hash": "245067ed9785c035",
     "date": "2026-12-17"
   },
   "/docs/elyx": {
-    "hash": "3d04b257d3414bf9",
-    "date": "2026-12-20"
+    "hash": "75b66128a41703c5",
+    "date": "2026-12-22"
   },
   "/docs/colors": {
-    "hash": "467cc40b29d25c8a",
-    "date": "2026-12-06"
+    "hash": "c2f3d116481bfade",
+    "date": "2026-12-22"
   },
   "/docs/typography": {
     "hash": "660ac9572e34bfd9",
@@ -36,8 +36,8 @@
     "date": "2026-12-06"
   },
   "/docs/shadows": {
-    "hash": "e4485102d0d292b5",
-    "date": "2026-12-06"
+    "hash": "ccdddd09b3f1a88b",
+    "date": "2026-12-22"
   },
   "/docs/icons": {
     "hash": "26fdc3e9260c553e",
@@ -52,8 +52,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/alert": {
-    "hash": "a2f18a41f1664c74",
-    "date": "2026-12-21"
+    "hash": "b2c9e4ea7b7cfaa9",
+    "date": "2026-12-22"
   },
   "/docs/components/alert-dialog": {
     "hash": "9b43f0c9c37f2108",
@@ -72,8 +72,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/badge": {
-    "hash": "730a3db6b2656771",
-    "date": "2026-12-21"
+    "hash": "260a6b2832c28b5d",
+    "date": "2026-12-22"
   },
   "/docs/components/breadcrumb": {
     "hash": "6c051854c9616de1",
@@ -180,8 +180,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/kbd": {
-    "hash": "18725d9f30545ccb",
-    "date": "2026-12-17"
+    "hash": "c1716e6232ee0940",
+    "date": "2026-12-22"
   },
   "/docs/components/label": {
     "hash": "a10fbb76e66c1319",
@@ -196,8 +196,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/meter": {
-    "hash": "7c7c200135b54fc1",
-    "date": "2026-12-21"
+    "hash": "d2dd1c0fde5ea7ed",
+    "date": "2026-12-22"
   },
   "/docs/components/native-select": {
     "hash": "780df354e8bfbc03",
@@ -220,8 +220,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/progress": {
-    "hash": "494b1ca5f18ee04a",
-    "date": "2026-12-21"
+    "hash": "1f5f35eae0ffdf53",
+    "date": "2026-12-22"
   },
   "/docs/components/radio-group": {
     "hash": "9d7b49eb51c5a8ca",

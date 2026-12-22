@@ -30,8 +30,8 @@ const expectedErrors = [
 // before it ends. Nothing on the page is wrong: leaving the page ends the request.
 const droppedPrefetch = /[?&]_rsc=\S+ due to access control checks/
 
-/** Opens a page in a theme set before the first paint, collecting console errors. */
-async function visit(page: Page, href: string, theme: "light" | "dark" = "light") {
+/** Opens a page in a mode set before the first paint, collecting console errors. */
+async function visit(page: Page, href: string, mode: "light" | "dark" = "light") {
   const errors: string[] = []
   page.on("console", (message) => {
     if (message.type() === "error" && !droppedPrefetch.test(message.text())) errors.push(message.text())
@@ -39,9 +39,9 @@ async function visit(page: Page, href: string, theme: "light" | "dark" = "light"
   page.on("pageerror", (error) => {
     if (!droppedPrefetch.test(error.message)) errors.push(error.message)
   })
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(href)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
   return errors
 }
 

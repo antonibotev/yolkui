@@ -11,10 +11,10 @@ const sink = "/fixtures/toolbar/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** A colour once the transition has run out, never one in between. */
@@ -82,10 +82,10 @@ test.describe("Toolbar", () => {
     expect([sep.width, sep.height]).toEqual([16, 1])
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`a ghost button rests at the muted colour and comes to full strength under the pointer · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`a ghost button rests at the muted colour and comes to full strength under the pointer · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const comment = variant(page, "demo").getByRole("button", { name: "Comment" })
       expect(await settled(comment, "color")).toBe(await resolveText(page, "var(--muted-foreground)"))
       await comment.hover()

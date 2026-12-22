@@ -1,12 +1,12 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 
-export type Theme = "light" | "dark"
+export type Mode = "light" | "dark"
 
-/** Opens the playground in a theme, set before the first paint as a returning visitor's would be. */
-export async function open(page: Page, theme: Theme = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+/** Opens the playground in a mode, set before the first paint as a returning visitor's would be. */
+export async function open(page: Page, mode: Mode = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto("/playground")
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** The playground section under an h2 with this text. */

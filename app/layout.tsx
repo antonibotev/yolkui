@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "@/components/ui/toast";
 import { SHARE_IMAGE, SITE_URL } from "@/lib/docs-nav";
-import { themeScript } from "@/lib/theme";
+import { modeScript } from "@/lib/mode";
 import "./globals.css";
 
 const inter = Inter({
@@ -34,12 +34,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-mode="light"
       suppressHydrationWarning
       className={`${inter.variable} ${paperMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
         {children}

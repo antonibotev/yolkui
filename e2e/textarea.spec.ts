@@ -9,10 +9,10 @@ const sink = "/fixtures/textarea/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const height = async (locator: Locator) => (await locator.boundingBox())!.height
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Textarea", () => {
@@ -44,10 +44,10 @@ test.describe("Textarea", () => {
     expect(await css(field, "outline-color")).toBe(await resolveColor(page, "var(--ring)"))
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`under the pointer the ring darkens, never on a read-only or disabled field · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`under the pointer the ring darkens, never on a read-only or disabled field · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const field = variant(page, "demo").getByRole("textbox")
       const rest = await css(field, "box-shadow")
       await field.hover()

@@ -12,10 +12,10 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const box = async (locator: Locator) => (await locator.boundingBox())!
 const visibleButtons = (scope: Locator) => scope.locator("button:visible, a:visible, [role=link]:visible")
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Pagination", () => {
@@ -74,9 +74,9 @@ test.describe("Pagination", () => {
     expect(heights).toEqual([28, 32, 36, 40])
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`the current page is the outline button at full strength; the others ghost · ${theme}`, async ({ page }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`the current page is the outline button at full strength; the others ghost · ${mode}`, async ({ page }) => {
+      await openSink(page, mode)
       const nav = variant(page, "demo").getByRole("navigation")
       const current = nav.locator("[aria-current=page]:visible")
       expect(await css(current, "color")).toBe(await resolveColor(page, "var(--foreground)"))

@@ -14,10 +14,10 @@ const valueOf = (field: Locator) => field.locator("input[aria-hidden=true]")
 const shown = (field: Locator) =>
   field.locator("[data-slot=date-input-segment]").evaluateAll((parts) => parts.map((part) => (part instanceof HTMLInputElement ? part.value || part.placeholder : part.textContent)).join(""))
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Date Input", () => {
@@ -73,14 +73,14 @@ test.describe("Date Input", () => {
     }
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`the focused part wears the selection tint and the field Input's focus outline · ${theme}`, async ({ page }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`the focused part wears the selection tint and the field Input's focus outline · ${mode}`, async ({ page }) => {
+      await openSink(page, mode)
       const field = fieldOf(variant(page, "demo"))
       const month = field.getByRole("spinbutton").first()
       expect(await css(month, "background-color")).toBe("rgba(0, 0, 0, 0)")
       await month.focus()
-      const tint = theme === "light" ? "var(--info-subtle)" : "color-mix(in oklab, var(--info) 15%, transparent)"
+      const tint = mode === "light" ? "var(--info-subtle)" : "color-mix(in oklab, var(--info) 15%, transparent)"
       expect(await css(month, "background-color")).toBe(await resolveColor(page, tint))
       expect(await css(month, "caret-color")).toBe("rgba(0, 0, 0, 0)")
       expect(await css(field, "outline-style")).toBe("solid")

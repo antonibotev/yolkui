@@ -1,16 +1,16 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Sheet's accessibility in a real browser: axe in each state and both themes (with
+// Sheet's accessibility in a real browser: axe in each state and both modes (with
 // real colours, so contrast is checked too), and ARIA snapshots of the tree a screen
 // reader gets. The page-structure rules are off: a fixture is not a page.
 
 const sink = "/fixtures/sheet/kitchen-sink"
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** The sheet has stopped fading in, so axe reads its colours at rest. */
@@ -30,11 +30,11 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each variant's sheet open · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each variant's sheet open · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "Escape closes each sheet")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const variant of await page.locator("section[data-variant]").all()) {
       for (const trigger of await variant.locator('[aria-haspopup="dialog"]').all()) {
@@ -49,8 +49,8 @@ for (const theme of ["light", "dark"] as const) {
     }
   })
 
-  test(`has no axe violations while an async close runs · ${theme}`, async ({ page }) => {
-    await openIn(page, theme)
+  test(`has no axe violations while an async close runs · ${mode}`, async ({ page }) => {
+    await openIn(page, mode)
     await page.locator('[data-variant="async close"]').getByRole("button", { name: "Open saving" }).click()
     const sheet = page.getByRole("dialog", { name: "Saving" })
     await settled(sheet)

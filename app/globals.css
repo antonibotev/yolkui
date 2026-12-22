@@ -6,18 +6,18 @@
  * Every component reads from these semantic variables — never from raw colors.
  * Each one points at a Tailwind v4 palette color, so swapping a shade is one line.
  * Pairs like `--primary` / `--primary-foreground` are checked for WCAG AA
- * contrast (4.5:1 text, 3:1 input border and focus ring) in both themes.
+ * contrast (4.5:1 text, 3:1 input border and focus ring) in both modes.
  *
  * Token names and meanings match shadcn/ui, so a shadcn theme pastes in and
  * shadcn components drop in. Everything beyond shadcn's set (state tokens,
  * --accent-primary, soft, brand, subtle pairs, type roles) is additive.
  */
 
-/* Dark mode follows our data-theme attribute or shadcn's / next-themes' .dark class. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+/* Dark mode follows our data-mode attribute or shadcn's / next-themes' .dark class. */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *, .dark, .dark *));
 
 :root,
-[data-theme="light"] {
+[data-mode="light"] {
   color-scheme: light;
 
   --background: var(--color-white);
@@ -95,7 +95,7 @@
      near-black fills and disappears on a saturated blue, so this one is denser. */
   --accent-soft-ring: --alpha(var(--color-blue-950) / 50%);
   --accent-soft-edge: --alpha(var(--color-blue-950) / 75%);
-  /* The same in both themes; translucent, so the separator draws it over the fill. */
+  /* The same in both modes; translucent, so the separator draws it over the fill. */
   --accent-primary-separator: --alpha(var(--color-white) / 15%);
 
   /* Yolk — the logo color. Use sparingly (logo, highlights), never as the default button, and only as a fill: as text it fails contrast on light surfaces. */
@@ -107,7 +107,7 @@
   /* brand-soft's outline: the plain soft one reads fine on amber in light. */
   --brand-soft-ring: var(--soft-ring);
   --brand-soft-edge: var(--soft-edge);
-  /* brand and brand-soft split with the brand-soft ring, in both themes. */
+  /* brand and brand-soft split with the brand-soft ring, in both modes. */
   --brand-separator: var(--brand-soft-ring);
 
   --destructive: var(--color-rose-700);
@@ -150,7 +150,7 @@
   --border: var(--color-gray-200);
   --outline-border: var(--border); /* the outline button's edge */
   /* The outline button's fill, its own so it never follows --soft. Light: the page.
-     Hover is --accent in both themes, used directly. */
+     Hover is --accent in both modes, used directly. */
   --outline-fill: var(--background);
   --outline-fill-active: var(--accent-active);
   --input: var(--color-gray-500);
@@ -174,7 +174,7 @@
   --soft-edge-hover: --alpha(var(--color-gray-950) / 22%);
   /* Icon buttons inside an Input (clear, copy, show password) at rest: as faint as an
      icon may be. 3.5:1 on --soft and 3.2:1 on read-only --muted in light, 4.6:1 and
-     4.2:1 in dark, over the 3:1 an icon needs, so it is the same in both themes.
+     4.2:1 in dark, over the 3:1 an icon needs, so it is the same in both modes.
      Hover turns them --foreground, the ghost Button's hover colour. */
   --input-action: color-mix(in oklab, var(--color-gray-400), var(--color-gray-500));
 
@@ -215,7 +215,7 @@
 }
 
 .dark,
-[data-theme="dark"] {
+[data-mode="dark"] {
   color-scheme: dark;
 
   --background: var(--color-gray-950);
@@ -234,7 +234,7 @@
   --primary-active: color-mix(in oklab, var(--color-gray-300), var(--color-gray-400));
   --primary-separator: var(--color-gray-200);
 
-  /* gray-900, below soft (900/800): soft is the raised surface in both themes, so a
+  /* gray-900, below soft (900/800): soft is the raised surface in both modes, so a
      soft item on a secondary fill (the segmented control's track) lifts, never sinks.
      The same as --card, so a secondary fill on a card shows only on hover. */
   --secondary: color-mix(in oklab, var(--color-gray-900), var(--color-gray-800)); /* half a step above gray-900, so a secondary fill shows on a card */
@@ -279,7 +279,7 @@
   --accent-soft-ring: --alpha(var(--color-white) / 15%);
   --accent-soft-edge: --alpha(var(--color-white) / 10%);
 
-  /* --brand and its states are the same in both themes and come from :root. */
+  /* --brand and its states are the same in both modes and come from :root. */
   /* A touch brighter than accent-soft's: white reads less against amber than blue. */
   --brand-soft-ring: --alpha(var(--color-white) / 32%);
   --brand-soft-edge: --alpha(var(--color-white) / 20%);
@@ -464,7 +464,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* soft has its own ring, quieter than the system hairline in both themes. Order
+  /* soft has its own ring, quieter than the system hairline in both modes. Order
      matters: the lift sits under, the edge and ring over. */
   --shadow-soft: 0 1px 3px 0 var(--soft-lift), inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge),
     inset 0 0 0 1px var(--soft-ring);

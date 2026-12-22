@@ -1,0 +1,14 @@
+/* npm run themes writes this file. Edit themes/index.ts, not this. */
+
+:root:has([data-theme="trial"]) {
+  --primary: var(--color-emerald-900);
+  --primary-hover: var(--color-emerald-800);
+  --primary-active: var(--color-emerald-700);
+}
+
+:root.dark:has([data-theme="trial"]),
+:root[data-mode="dark"]:has([data-theme="trial"]) {
+  --primary: var(--color-emerald-100);
+  --primary-hover: var(--color-emerald-200);
+  --primary-active: var(--color-emerald-300);
+}

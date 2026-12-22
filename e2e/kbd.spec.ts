@@ -23,17 +23,17 @@ test.describe("Kbd", () => {
     }
   })
 
-  test("fills the cap from the text colour at low strength, in both themes", async ({ page }) => {
-    for (const [theme, alpha] of [
+  test("fills the cap from the text colour at low strength, in both modes", async ({ page }) => {
+    for (const [mode, alpha] of [
       ["light", 0.05],
       ["dark", 0.07],
     ] as const) {
-      await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+      await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
       await page.goto(sink)
-      await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+      await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
       const cap = variant(page, "demo").locator("[data-slot=kbd]").first()
       const fill = (await css(cap, "background-color")).match(/[\d.]+%?/g)!
-      expect(parseFloat(fill[fill.length - 1]), theme).toBeCloseTo(alpha, 2)
+      expect(parseFloat(fill[fill.length - 1]), mode).toBeCloseTo(alpha, 2)
       expect(await css(cap, "color")).toBe(await resolveColor(page, "var(--muted-foreground)"))
     }
   })

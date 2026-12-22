@@ -155,7 +155,7 @@ test.describe("Popover", () => {
   })
 
   test("on dark points --accent at --muted, so a ghost Button's hover shows on the popover", { tag: "@enhancement" }, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("theme", "dark"))
+    await page.addInitScript(() => localStorage.setItem("mode", "dark"))
     await openFixture(page)
     const popup = await openPopover(page, "Dimensions")
     const [accent, muted] = await popup.evaluate((el) => {

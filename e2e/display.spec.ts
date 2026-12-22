@@ -3,9 +3,9 @@ import { css, open, resolveColor, section } from "./helpers"
 
 // Badge, Avatar and Card: what only a real layout engine shows.
 
-for (const theme of ["light", "dark"] as const) {
-  test.describe(`Display · ${theme}`, () => {
-    test.beforeEach(async ({ page }) => open(page, theme))
+for (const mode of ["light", "dark"] as const) {
+  test.describe(`Display · ${mode}`, () => {
+    test.beforeEach(async ({ page }) => open(page, mode))
 
     test("Badge: a long label ends in an ellipsis inside its row", async ({ page }) => {
       const badge = section(page, "Badge").locator("[data-slot=badge]", { hasText: "Quarterly-report-final-version-3" })

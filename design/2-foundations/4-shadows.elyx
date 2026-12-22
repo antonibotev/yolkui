@@ -20,7 +20,7 @@ shadows = frame {
     children: [title, lead],
 
     title = text { contents: "Shadows", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "Two kinds. Elevation lifts what floats over the page: menus and popups take --popover-shadow, Dialog a deeper --dialog-shadow. The soft shadows give a control its edge and a faint lift. Each theme has its own values, so a dark page gets a denser shadow. Elyx has no shadow tokens, so each value uses color tokens directly.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    lead = text { contents: "Two kinds. Elevation lifts what floats over the page: menus and popups take --popover-shadow, Dialog a deeper --dialog-shadow. The soft shadows give a control its edge and a faint lift. Each mode has its own values, so a dark page gets a denser shadow. Elyx has no shadow tokens, so each value uses color tokens directly.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
   }
   section1 = frame {
     width: 1280px,
@@ -904,7 +904,7 @@ shadowsDark = frame {
     children: [title, lead],
 
     title = text { contents: "Shadows, dark", width: 1280px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "Each theme has its own values, so a dark page gets a denser shadow, and the soft surface's lit edge moves to the top.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+    lead = text { contents: "Each mode has its own values, so a dark page gets a denser shadow, and the soft surface's lit edge moves to the top.", width: 1280px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
   }
   section1 = frame {
     width: 1280px,

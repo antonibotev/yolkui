@@ -2,17 +2,17 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
 // Breadcrumb's accessibility in a real browser: axe at rest and with the menu open in
-// both themes (with real colours, so contrast is checked too), and ARIA snapshots of
+// both modes (with real colours, so contrast is checked too), and ARIA snapshots of
 // the tree a screen reader gets. The page-structure rules are off: a fixture is not a
 // page.
 
 const sink = "/fixtures/breadcrumb/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 async function axe(page: Page) {
@@ -22,9 +22,9 @@ async function axe(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)
 }
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads and with the hidden steps' menu open · ${theme}`, async ({ page }) => {
-    await openIn(page, theme)
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads and with the hidden steps' menu open · ${mode}`, async ({ page }) => {
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     await page.getByRole("button", { name: "Show hidden steps" }).click()
     const menu = page.getByRole("menu")

@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { css, resolveColor } from "./helpers"
 
 // Toggle in a real browser, what jsdom cannot do or measure: sizes and the square
-// icon toggle, the fills off, on, under the pointer and pressed in both themes, the
+// icon toggle, the fills off, on, under the pointer and pressed in both modes, the
 // filled icon, disabled, forced colors under the pointer, RTL and 320px. The rest of
 // its list is in tests/toggle.test.tsx.
 
@@ -10,10 +10,10 @@ const sink = "/fixtures/toggle/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** A colour once the 150ms transition has run out, never one in between. */
@@ -50,10 +50,10 @@ test.describe("Toggle", () => {
     ])
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`off fills --accent under the pointer; on is pressed in and darkens a step when pressed again · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`off fills --accent under the pointer; on is pressed in and darkens a step when pressed again · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const pin = variant(page, "demo").getByRole("button", { name: "Pin to top" })
       await pin.hover()
       expect(await settled(pin, "background-color")).toBe(await resolveFill(page, "var(--accent)"))

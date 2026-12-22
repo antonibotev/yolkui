@@ -10,10 +10,10 @@ const sink = "/fixtures/breadcrumb/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Breadcrumb", () => {
@@ -44,9 +44,9 @@ test.describe("Breadcrumb", () => {
     expect(await dots.evaluate((el) => [getComputedStyle(el, "::after").width, getComputedStyle(el, "::after").height])).toEqual(["24px", "24px"])
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`links are muted and take the text colour under the pointer; the page is the text colour at 500; chevrons a step lighter · ${theme}`, async ({ page, isMobile }) => {
-      await openSink(page, theme)
+  for (const mode of ["light", "dark"] as const) {
+    test(`links are muted and take the text colour under the pointer; the page is the text colour at 500; chevrons a step lighter · ${mode}`, async ({ page, isMobile }) => {
+      await openSink(page, mode)
       const demo = variant(page, "demo")
       const home = demo.getByRole("link", { name: "Home" })
       expect(await css(home, "color")).toBe(await resolveColor(page, "var(--muted-foreground)"))

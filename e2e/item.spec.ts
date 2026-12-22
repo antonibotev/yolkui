@@ -9,10 +9,10 @@ const sink = "/fixtures/item/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 const box = async (locator: Locator) => (await locator.boundingBox())!
 
-async function openIn(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 test.describe("Item", () => {
@@ -35,9 +35,9 @@ test.describe("Item", () => {
     expect(await rows.count()).toBe(3)
   })
 
-  test("draws an edge on outline and a faint fill on muted, in both themes", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+  test("draws an edge on outline and a faint fill on muted, in both modes", async ({ page }) => {
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const rows = variant(page, "variant")
       const outline = rows.locator("[data-slot=item][data-variant=outline]")
       expect(await css(outline, "border-top-width")).toBe("1px")
@@ -74,13 +74,13 @@ test.describe("Item", () => {
 
   test("lights a link row under the pointer and on a press, with a pointer cursor", async ({ page, isMobile }) => {
     test.skip(isMobile, "no hover on a phone")
-    for (const theme of ["light", "dark"] as const) {
-      await openIn(page, theme)
+    for (const mode of ["light", "dark"] as const) {
+      await openIn(page, mode)
       const row = variant(page, "link").getByRole("link").first()
       expect(await css(row, "cursor")).toBe("pointer")
       expect(await css(row, "background-color")).toBe("rgba(0, 0, 0, 0)")
       await row.hover()
-      expect(await css(row, "background-color"), theme).toBe(await resolveColor(page, "var(--accent)"))
+      expect(await css(row, "background-color"), mode).toBe(await resolveColor(page, "var(--accent)"))
     }
   })
 

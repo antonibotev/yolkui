@@ -798,7 +798,7 @@ function ComboboxChipsTrigger({
         // there is read in CSS (a chip before the button), never from state, so the server's
         // HTML is already right and nothing jumps when the page hydrates.
         hasPlaceholder && "gap-1 ps-1 pe-2 [[data-slot=combobox-chip]~&]:gap-0 [[data-slot=combobox-chip]~&]:px-0",
-        // A step lighter than --input-action (gray-400/500, both themes): gray-300/400 on
+        // A step lighter than --input-action (gray-400/500, both modes): gray-300/400 on
         // light, a step toward the page on dark (gray-500/600). Primitives, as Switch's
         // thumb: no semantic token sits on those steps.
         "border-[color-mix(in_oklab,var(--color-gray-300),var(--color-gray-400))] dark:border-[color-mix(in_oklab,var(--color-gray-500),var(--color-gray-600))]",

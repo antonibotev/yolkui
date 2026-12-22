@@ -2,17 +2,17 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { pressMenuKey } from "./helpers"
 
-// Context Menu's accessibility in a real browser: axe in each state and both themes
+// Context Menu's accessibility in a real browser: axe in each state and both modes
 // (with real colours, so contrast is checked too: the first row lit, the last row lit,
 // a disabled row), and ARIA snapshots of the tree a screen reader gets. The
 // page-structure rules are off: a fixture is not a page.
 
 const sink = "/fixtures/context-menu/kitchen-sink"
 
-async function openIn(page: Page, theme: "light" | "dark") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openIn(page: Page, mode: "light" | "dark") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 // Base UI's focus guards (an aria-hidden span with tabindex 0 at each side of the
@@ -47,11 +47,11 @@ async function settled(page: Page) {
 const targetOf = (page: Page, variant: string) =>
   page.locator(`[data-variant="${variant}"]`).locator('[data-slot=context-menu-trigger][tabindex="0"], [data-slot=context-menu-trigger] button').first()
 
-for (const theme of ["light", "dark"] as const) {
-  test(`has no axe violations as it loads, and with each variant's menu open, its first and last rows lit · ${theme}`, async ({ page, isMobile }) => {
+for (const mode of ["light", "dark"] as const) {
+  test(`has no axe violations as it loads, and with each variant's menu open, its first and last rows lit · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "the Menu key")
     test.slow()
-    await openIn(page, theme)
+    await openIn(page, mode)
     expect(await axe(page)).toEqual([])
     for (const name of ["demo", "list", "controlled", "links", "disabled submenu"]) {
       await targetOf(page, name).focus()
@@ -66,9 +66,9 @@ for (const theme of ["light", "dark"] as const) {
     }
   })
 
-  test(`has no axe violations with a submenu open · ${theme}`, async ({ page, isMobile }) => {
+  test(`has no axe violations with a submenu open · ${mode}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "the Menu key")
-    await openIn(page, theme)
+    await openIn(page, mode)
     await targetOf(page, "demo").focus()
     await pressMenuKey(page)
     await page.getByRole("menuitem", { name: "More tools" }).focus()

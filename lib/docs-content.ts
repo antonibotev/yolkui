@@ -241,7 +241,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         points: [
           "Color is never the only sign: the word says the status.",
           "A count alone (\"3\") needs words for a screen reader: an aria-label or visually hidden text (\"3 unread\").",
-          "Every tone keeps 4.5:1 contrast in both themes.",
+          "Every tone keeps 4.5:1 contrast in both modes.",
         ],
       },
     ],
@@ -670,7 +670,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
           "warning and destructive are role=\"alert\": a screen reader reads them at once, interrupting what it was saying. The other tones are role=\"status\" and wait until it is idle. Pass role to change it; screen readers do not announce an alert that is already there when the page loads.",
           "The tone is never the only sign: every tone has its own icon, and a screen reader hears it as a word before the text (\"Error: Payment failed\"), which toneLabel translates. Screen readers skip the icon itself. Write the title so it says what happened in words.",
           "The close button is named \"Close\" and takes the usual focus outline. Pressing it removes the alert, and focus moves to the next element after it that can take focus (the one before it when the alert is last), so a keyboard or screen reader user never lands back at the top of the page. finalFocus picks another place.",
-          "Text keeps at least 4.5:1 in both themes, on the plain alert and on every tint, the buttons included.",
+          "Text keeps at least 4.5:1 in both modes, on the plain alert and on every tint, the buttons included.",
           "An alert does not leave by itself. For a message that should, use a [Toast](/docs/components/toast); for a question someone must answer before going on, an [Alert Dialog](/docs/components/alert-dialog); for an error on one field, the field's own error text.",
         ],
       },
@@ -917,7 +917,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
           "A screen reader does not announce every change of the value. When the task ends, say so where a screen reader speaks it, such as a [Toast](/docs/components/toast), or move focus to what comes next.",
           "An indeterminate bar has no value; Base UI gives it the words \"indeterminate progress\". getAriaValueText translates them, with the rest of the page.",
           "Progress is for a task that moves toward its end. A level that only is what it is (storage used, battery, a password's strength) is a meter, a different role for a screen reader.",
-          "The fill keeps 3:1 against the track and the page in every tone and both themes; the tone is also said in the label. In Windows High Contrast the bar keeps an outline and its fill.",
+          "The fill keeps 3:1 against the track and the page in every tone and both modes; the tone is also said in the label. In Windows High Contrast the bar keeps an outline and its fill.",
           "When the system asks for reduced motion the fill jumps to each new value and the indeterminate piece stops traveling: it stays in the middle and fades in and out, so it still shows that work is going on.",
         ],
       },
@@ -3272,7 +3272,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         points: [
           "Screen readers say symbols such as ⌘, ⇧ and ↵ in different ways, or not at all. Hide the symbol with aria-hidden and add the word in a visually hidden span, as the first example does.",
           "Kbd shows a shortcut and never listens for one. On the control the shortcut acts on, aria-keyshortcuts gives a screen reader the keys.",
-          "The cap's text keeps 4.5:1 on the page, a card, a muted surface, a popup and a tooltip, in both themes.",
+          "The cap's text keeps 4.5:1 on the page, a card, a muted surface, a popup and a tooltip, in both modes.",
           "In Windows High Contrast the cap keeps a border in the system's text color.",
           "Not every visitor has the same keys: Ctrl on Windows is ⌘ on a Mac. Show the keys of the visitor's system once the page knows it.",
         ],
@@ -3998,7 +3998,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
           "MeterLabel names the meter through aria-labelledby; without it, pass aria-label. In development the console warns when the meter has no name.",
           "A screen reader says the value as a percentage unless getAriaValueText gives it better words, such as \"18.4 of 50 GB\".",
           "A screen reader does not announce a change of the level. When a change matters (the disk is full), say so where a reader speaks it, such as an [Alert](/docs/components/alert).",
-          "The fill keeps 3:1 against the track and the page in every tone and both themes; a tone is also said in words. In Windows High Contrast the bar keeps an outline and its fill.",
+          "The fill keeps 3:1 against the track and the page in every tone and both modes; a tone is also said in words. In Windows High Contrast the bar keeps an outline and its fill.",
           "When the system asks for reduced motion the fill jumps to each new value.",
         ],
       },
@@ -5680,7 +5680,7 @@ export default function Page() {
     {
       id: "dark-mode",
       title: "Dark mode",
-      text: "The dark theme turns on under a `dark` class or `data-theme=\"dark\"` on `<html>`, so next-themes works as it is. [Dark mode](/docs/theming#dark-mode) on the Theming page shows the setup.",
+      text: "Dark mode turns on under a `dark` class or `data-mode=\"dark\"` on `<html>`, so next-themes works with `attribute=\"class\"`. [Dark mode](/docs/theming#dark-mode) on the Theming page shows the setup.",
     },
   ],
   "/docs/theming": [
@@ -5694,7 +5694,7 @@ export default function Page() {
 }
 
 .dark,
-[data-theme="dark"] {
+[data-mode="dark"] {
   --primary: var(--color-gray-50);
   --primary-foreground: var(--color-gray-900);
 }
@@ -5713,14 +5713,14 @@ export default function Page() {
 }
 
 .dark,
-[data-theme="dark"] {
+[data-mode="dark"] {
   --accent-primary: var(--color-emerald-600);
 }`,
     },
     {
       id: "add-a-color",
       title: "Add a color",
-      text: "Define the pair in both themes, then map it in `@theme inline`. `bg-highlight` and `text-highlight-foreground` work from then on.",
+      text: "Define the pair in both modes, then map it in `@theme inline`. `bg-highlight` and `text-highlight-foreground` work from then on.",
       code: [
         `:root {
   --highlight: var(--color-violet-600);
@@ -5728,7 +5728,7 @@ export default function Page() {
 }
 
 .dark,
-[data-theme="dark"] {
+[data-mode="dark"] {
   --highlight: var(--color-violet-400);
   --highlight-foreground: var(--color-violet-950);
 }
@@ -5743,8 +5743,8 @@ export default function Page() {
     {
       id: "dark-mode",
       title: "Dark mode",
-      text: "The dark theme turns on under a `dark` class or `data-theme=\"dark\"` on any parent element, usually `<html>`, so [next-themes](https://github.com/pacocoursey/next-themes) works as it is. Set it before the first paint, from a small script in `<head>`, or the page flashes light for a moment.",
-      code: `<html data-theme="dark">
+      text: "Dark mode turns on under a `dark` class or `data-mode=\"dark\"` on any parent element, usually `<html>`, so [next-themes](https://github.com/pacocoursey/next-themes) works with `attribute=\"class\"`. Set it before the first paint, from a small script in `<head>`, or the page flashes light for a moment.",
+      code: `<html data-mode="dark">
 
 // next-themes
 <ThemeProvider attribute="class">`,
@@ -5752,7 +5752,7 @@ export default function Page() {
     {
       id: "dark-section",
       title: "A dark section on a light page",
-      text: "`data-theme=\"dark\"` works on any element, not only `<html>`: everything inside it takes the dark tokens. YolkUI doesn't support the opposite, a light section on a dark page: components draw some details with Tailwind's `dark:` variant, which follows the dark parent.",
+      text: "`data-mode=\"dark\"` works on any element, not only `<html>`: everything inside it takes the dark tokens. YolkUI doesn't support the opposite, a light section on a dark page: components draw some details with Tailwind's `dark:` variant, which follows the dark parent.",
       example: "theming-dark-section",
     },
     {
@@ -5788,7 +5788,7 @@ export default function Page() {
     {
       id: "tokens",
       title: "Color tokens",
-      text: "Each token below, in light and in dark. The number in each swatch is its contrast: text on its fill needs 4.5:1, and a focus ring, a field border or a chart mark needs 3:1 on the page. Every pair passes WCAG AA in both themes, and a test checks it whenever a value changes. To change one, follow [Change a color](/docs/theming#change-a-color).",
+      text: "Each token below, in light and in dark. The number in each swatch is its contrast: text on its fill needs 4.5:1, and a focus ring, a field border or a chart mark needs 3:1 on the page. Every pair passes WCAG AA in both modes, and a test checks it whenever a value changes. To change one, follow [Change a color](/docs/theming#change-a-color).",
       block: "theme-colors",
     },
     {
@@ -5876,19 +5876,19 @@ export default function Page() {
     {
       id: "shadow-tokens",
       title: "Shadow tokens",
-      text: "Each shadow is a CSS variable with its own value in light and in dark: a shadow on a dark page has to be much denser to show at all. The samples follow the page's theme, so switch it to see the other. A popup draws its edge with `ring-1 ring-hairline` and its lift with `shadow-(--popover-shadow)`. A soft surface gets its ring, its lit edge and a faint lift from one `shadow-soft` class.",
+      text: "Each shadow is a CSS variable with its own value in light and in dark: a shadow on a dark page has to be much denser to show at all. The samples follow the page's mode, so switch it to see the other. A popup draws its edge with `ring-1 ring-hairline` and its lift with `shadow-(--popover-shadow)`. A soft surface gets its ring, its lit edge and a faint lift from one `shadow-soft` class.",
       block: "shadows",
     },
     {
       id: "change-a-shadow",
       title: "Change a shadow",
-      text: "Set the variable in both theme blocks, and every menu or every dialog takes the new value. The soft shadows read `--soft-lift`, `--soft-edge` and `--soft-ring`, so you change those colors instead.",
+      text: "Set the variable in both blocks, and every menu or every dialog takes the new value. The soft shadows read `--soft-lift`, `--soft-edge` and `--soft-ring`, so you change those colors instead.",
       code: `:root {
   --popover-shadow: 0 8px 24px -6px --alpha(var(--color-gray-900) / 16%);
 }
 
 .dark,
-[data-theme="dark"] {
+[data-mode="dark"] {
   --popover-shadow: 0 8px 24px -6px --alpha(var(--color-black) / 60%);
 }`,
     },
@@ -5981,7 +5981,7 @@ export default function App({ children }) {
         "**axe** on every component.",
         "**WAI-ARIA patterns** for every example: roles, names, Tab stops and arrow keys.",
         "**Right to left:** every horizontal widget pressed in both directions, ArrowLeft in RTL against ArrowRight in LTR.",
-        "**Contrast** of every color pair in both themes, read from the theme file.",
+        "**Contrast** of every color pair in both modes, read from the theme file.",
         "**Server rendering:** every example rendered on a server and hydrated in a browser with another locale and time zone, with no mismatch.",
         "**Browsers:** Playwright in Chromium, Firefox, WebKit and an iPhone profile for the first components, Windows High Contrast emulated in Chromium.",
         "**VoiceOver with Safari,** by hand, for several components so far.",
@@ -6005,7 +6005,7 @@ export default function App({ children }) {
         "Give every field a label, with [Field](/docs/components/field) or [Label](/docs/components/label).",
         "Give an icon-only button an `aria-label`.",
         "Write alt text for images that carry meaning, and `alt=\"\"` for decoration.",
-        "If you change a color token, check its text still reaches 4.5:1 in both themes.",
+        "If you change a color token, check its text still reaches 4.5:1 in both modes.",
         "Keep the focus outline. If you restyle it, keep it visible and keep it an outline.",
         "When a control is disabled, say why, in a tooltip or a description.",
       ],
@@ -6250,7 +6250,7 @@ span.inline-grid > [data-slot="date-input-segment"] {
     {
       id: "root-component",
       title: "Add a root component",
-      text: "Elyx wraps every component it draws in one root component. The root imports the built CSS and passes on the color scheme, so the dark theme turns on when a frame is dark. Name it in `package.json`.",
+      text: "Elyx wraps every component it draws in one root component. The root imports the built CSS and passes on the color scheme, so dark mode turns on when a frame is dark. Name it in `package.json`.",
       code: [
         `// elyx/RenderRoot.tsx
 import type { ReactNode } from "react"
@@ -6264,7 +6264,7 @@ export function RenderRoot({
   colorScheme: "light" | "dark"
 }) {
   return (
-    <div data-theme={colorScheme} className="font-sans text-foreground">
+    <div data-mode={colorScheme} className="font-sans text-foreground">
       {children}
     </div>
   )
@@ -6316,7 +6316,7 @@ example = frame {
     {
       id: "dark-mode",
       title: "Dark mode",
-      text: "Put `@with-context(appearance=dark)` above a top-level frame and Elyx passes `dark` to the root component, which sets `data-theme`. Every component in that frame then draws with the dark tokens. [Dark mode](/docs/theming#dark-mode) on the Theming page explains the tokens.",
+      text: "Put `@with-context(appearance=dark)` above a top-level frame and Elyx passes `dark` to the root component, which sets `data-mode`. Every component in that frame then draws with the dark tokens. [Dark mode](/docs/theming#dark-mode) on the Theming page explains the tokens.",
       code: `@with-context(appearance=dark)
 night = frame {
   left: 480px,

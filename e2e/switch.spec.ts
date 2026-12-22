@@ -3,17 +3,17 @@ import { css, open, resolveColor, section } from "./helpers"
 
 // Switch in a real browser, what jsdom cannot do or measure: the track, thumb and hit
 // area, where it sits on the label, the fills at rest, under the pointer and pressed in
-// both themes, focus, invalid, disabled, read-only, forced colors, RTL and 320px. The
+// both modes, focus, invalid, disabled, read-only, forced colors, RTL and 320px. The
 // playground's "Switch" section (the docs examples) and the kitchen sink are the
 // fixtures. The rest of its list is in tests/switch.test.tsx.
 
 const sink = "/fixtures/switch/kitchen-sink"
 const variant = (page: Page, name: string) => page.locator(`section[data-variant="${name}"]`)
 
-async function openSink(page: Page, theme: "light" | "dark" = "light") {
-  await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+async function openSink(page: Page, mode: "light" | "dark" = "light") {
+  await page.addInitScript((t) => localStorage.setItem("mode", t), mode)
   await page.goto(sink)
-  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme)
+  await page.waitForFunction((t) => document.documentElement.dataset.mode === t, mode)
 }
 
 /** A fill as the browser computes background-color: a color-mix token reads as oklab there and as lab in color. */
@@ -192,10 +192,10 @@ test.describe("Switch", () => {
     expect(await css(small, "background-color"), "disabled").toBe(await resolveColor(page, "GrayText"))
   })
 
-  for (const theme of ["light", "dark"] as const) {
-    test(`the track darkens a step under the pointer and another pressed, off and on, on the switch and on its label · ${theme}`, async ({ page, isMobile }) => {
+  for (const mode of ["light", "dark"] as const) {
+    test(`the track darkens a step under the pointer and another pressed, off and on, on the switch and on its label · ${mode}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "no hover on touch")
-      await openSink(page, theme)
+      await openSink(page, mode)
       const on = variant(page, "demo").getByRole("switch", { name: "Email notifications" })
       await on.hover()
       expect(await css(on, "background-color")).toBe(await resolveFill(page, "var(--switch-on-hover)"))

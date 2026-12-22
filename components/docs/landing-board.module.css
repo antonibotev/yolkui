@@ -83,14 +83,14 @@
   }
 }
 
-/* --cell-empty is the empty cell's fill, set by the chart for each theme. */
+/* --cell-empty is the empty cell's fill, set by the chart for each mode. */
 @keyframes light {
   from {
     background-color: var(--cell-empty);
   }
 }
 
-/* --cell-peak is the level's colour, set by the chart for each theme. */
+/* --cell-peak is the level's colour, set by the chart for each mode. */
 @keyframes peak {
   from,
   to {

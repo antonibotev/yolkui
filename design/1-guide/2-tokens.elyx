@@ -76,7 +76,7 @@ tokens = frame {
           children: [name, body],
 
           name = text { contents: "Names in Elyx and in code", width: 400px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
-          body = text { contents: "In code a token has one name, and the dark theme gives it a second value. Elyx does the same: design/tokens/colors.elyx holds the light values and colors-dark.elyx the dark ones, under the same names. A board reads --primary as colors.colors.primary.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+          body = text { contents: "In code a token has one name, and dark mode gives it a second value. Elyx does the same: design/tokens/colors.elyx holds the light values and colors-dark.elyx the dark ones, under the same names. A board reads --primary as colors.colors.primary.", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
         }
         panel = frame {
           width: 100%, height: 200px, corner-radius: 12px, fill: colors.colors.muted,
