@@ -222,7 +222,7 @@ test.describe("CommandDialog", () => {
     const before = await box(dialog)
     expect(Math.abs(before.y - height * 0.2)).toBeLessThanOrEqual(1)
     await field(dialog).fill("dark")
-    await expect(dialog.getByRole("option")).toHaveText(["Dark mode"])
+    await expect(dialog.getByRole("option")).toHaveText(["Dark theme"])
     const after = await box(dialog)
     expect(after.y).toBe(before.y)
     expect(after.height).toBeLessThan(before.height)

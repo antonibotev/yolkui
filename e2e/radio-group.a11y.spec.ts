@@ -130,9 +130,9 @@ test("the tree of disabled, read-only, a disabled group and sibling labels", asy
   await expect(variant(page, "sibling labels")).toMatchAriaSnapshot(`
     - region "sibling labels":
       - radiogroup "Theme":
-        - radio "Light mode" [checked]
-        - text: Light mode
-        - radio "Dark mode"
-        - text: Dark mode
+        - radio "Light theme" [checked]
+        - text: Light theme
+        - radio "Dark theme"
+        - text: Dark theme
   `)
 })

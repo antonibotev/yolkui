@@ -126,7 +126,7 @@ test("the tree of the current choice, an open palette and a right-to-left list",
           - option "Dashboard"
           - option "Documents"
         - group "Theme":
-          - option "Light mode"
-          - option "Dark mode"
+          - option "Light theme"
+          - option "Dark theme"
   `)
 })
