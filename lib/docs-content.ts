@@ -5743,7 +5743,7 @@ export default function Page() {
     {
       id: "dark-mode",
       title: "Dark mode",
-      text: "Dark mode turns on under a `dark` class or `data-mode=\"dark\"` on any parent element, usually `<html>`, so [next-themes](https://github.com/pacocoursey/next-themes) works with `attribute=\"class\"`. Set it before the first paint, from a small script in `<head>`, or the page flashes light for a moment.",
+      text: "Dark mode turns on under a `dark` class or `data-mode=\"dark\"` on any parent element, usually `<html>`, so [next-themes](https://github.com/pacocoursey/next-themes) works with `attribute=\"class\"`. Set it before the first paint, from a small script in `<head>`, or the page flashes light for a moment. CLI versions before 0.4.0 wrote `data-theme` into your CSS file instead. That keeps working, and the CLI leaves it as it is. To switch, rename `data-theme` to `data-mode` in that file and everywhere your app sets it.",
       code: `<html data-mode="dark">
 
 // next-themes
