@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://yolkui.com/docs/installation
+    about: How to install YolkUI and use each component.
+  - name: Security problem
+    url: https://github.com/antonibotev/yolkui/security/advisories/new
+    about: Report it privately, not in a public issue.

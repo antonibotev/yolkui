@@ -227,7 +227,7 @@ export const SITE_URL = "https://yolkui.com"
 
 /** The picture a link to the site shows when shared (Open Graph and X), drawn at twice 1200×630. */
 export const SHARE_IMAGE = {
-  url: "/share-image.png?v=3",
+  url: "/share-image.png?v=4",
   width: 2400,
   height: 1260,
   alt: "Yolk UI Design System, with the Tailwind CSS, React, Base UI and Paper logos, beside a collage of its components: a slider, a radio group, switches, buttons and two charts.",

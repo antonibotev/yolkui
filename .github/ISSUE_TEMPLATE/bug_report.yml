@@ -1,0 +1,33 @@
+name: Bug report
+description: A component or the CLI does something wrong
+labels: [bug]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Component or CLI command
+      placeholder: Select, or npx @yolkui/cli add
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      description: Steps, a short piece of code or a link to a small project.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, system and screen reader
+      placeholder: Safari 26 on macOS, VoiceOver
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of React, Tailwind CSS and @yolkui/cli

@@ -1,5 +1,7 @@
 # YolkUI
 
+[![YolkUI components: a slider, switches, buttons, a select and charts](public/share-image.png)](https://yolkui.com)
+
 Accessible React components on [Base UI](https://base-ui.com) and Tailwind CSS v4. You don't install YolkUI as a package: the CLI copies each component's source into your project, and from then on the code is yours to change.
 
 Docs, examples and the full list of components: [yolkui.com](https://yolkui.com).
@@ -33,6 +35,8 @@ npm run test:e2e   # browser tests (Playwright) against a production build
 - `design/`: the design files for [Elyx](https://elyx.design), one board per component ([design/README.md](design/README.md))
 - `elyx/`: what Elyx needs to draw the components on its canvas
 - `tests/`, `e2e/`: unit and browser tests
+
+To report a bug or send a change, read [CONTRIBUTING.md](CONTRIBUTING.md). Each CLI version has its [release notes](https://github.com/antonibotev/yolkui/releases).
 
 ## Credits
 

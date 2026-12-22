@@ -1,10 +1,16 @@
 {
   "name": "@yolkui/cli",
   "version": "0.4.0",
-  "description": "Add YolkUI components to your project: the code is copied in and becomes yours.",
+  "description": "Add accessible React components to your project, built on Base UI and Tailwind CSS. The CLI copies the code in and it becomes yours.",
   "license": "MIT",
   "author": "Antoni Botev (https://antonibotev.com)",
   "homepage": "https://yolkui.com/docs/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antonibotev/yolkui.git",
+    "directory": "cli"
+  },
+  "bugs": "https://github.com/antonibotev/yolkui/issues",
   "keywords": [
     "yolkui",
     "components",
@@ -12,7 +18,15 @@
     "react",
     "tailwindcss",
     "base-ui",
-    "cli"
+    "cli",
+    "react-components",
+    "component-library",
+    "ui-components",
+    "design-system",
+    "accessibility",
+    "shadcn",
+    "shadcn-registry",
+    "nextjs"
   ],
   "type": "module",
   "bin": {
