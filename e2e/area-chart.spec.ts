@@ -61,3 +61,17 @@ test.describe("Area Chart", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   })
 })
+
+test.describe("before the page's script runs", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("fits a 320px screen", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto(sink)
+    await expect(page.locator("[data-slot=chart]").first()).toBeAttached()
+    // Nothing on the page may be scrolled sideways to: the box of every chart ends on the screen.
+    const ends = await page.locator("[data-slot=chart]").evaluateAll((all) => all.map((el) => [Math.round(el.getBoundingClientRect().right), getComputedStyle(el).overflowX]))
+    expect(ends.length).toBeGreaterThan(0)
+    for (const [end, overflow] of ends) expect([Number(end) <= 320, overflow]).toEqual([true, "hidden"])
+  })
+})

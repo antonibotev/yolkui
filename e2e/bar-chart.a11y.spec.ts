@@ -23,12 +23,13 @@ for (const mode of ["light", "dark"] as const) {
   })
 }
 
+// How many dates fit depends on the browser's font, so the snapshot names only the first.
 // Written by --update-snapshots --update-source-method=overwrite, then read line by line.
 test("the tree a screen reader gets", async ({ page }) => {
   await page.goto(sink)
   await expect(variant(page, "demo")).toMatchAriaSnapshot(`
     - region "demo":
       - text: /Visitors \\d+,\\d+/
-      - application "Visitors by day and device": Nov 1 Nov 5
+      - application "Visitors by day and device": /Nov 1.*Nov/
   `)
 })

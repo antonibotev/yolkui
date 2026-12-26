@@ -15,7 +15,8 @@ test.describe("Bar Chart", () => {
       const bars = chart.locator(".recharts-bar-rectangle path")
       await expect(bars.first()).toBeVisible()
       const [a, b] = await Promise.all([0, count].map((i) => bars.nth(i).boundingBox()))
-      return Math.round(Math.abs(b!.x - a!.x) - a!.width)
+      // Null while the chart draws again at its measured size.
+      return a && b ? Math.round(Math.abs(b.x - a.x) - a.width) : null
     }
     await page.goto(sink)
     await expect.poll(() => gap(variant(page, "demo"), 8)).toBe(2)
@@ -85,5 +86,19 @@ test.describe("Bar Chart", () => {
     await page.goto(sink)
     await expect(page.locator("section[data-variant]").first()).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+})
+
+test.describe("before the page's script runs", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("fits a 320px screen", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto(sink)
+    await expect(page.locator("[data-slot=chart]").first()).toBeAttached()
+    // Nothing on the page may be scrolled sideways to: the box of every chart ends on the screen.
+    const ends = await page.locator("[data-slot=chart]").evaluateAll((all) => all.map((el) => [Math.round(el.getBoundingClientRect().right), getComputedStyle(el).overflowX]))
+    expect(ends.length).toBeGreaterThan(0)
+    for (const [end, overflow] of ends) expect([Number(end) <= 320, overflow]).toEqual([true, "hidden"])
   })
 })

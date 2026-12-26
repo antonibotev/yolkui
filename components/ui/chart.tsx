@@ -57,6 +57,7 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
   const ref = React.useRef<HTMLDivElement | null>(null)
 
   // A chart with no name is "application" to a screen reader, and nothing more.
+  const [sized, setSized] = React.useState(false)
   React.useEffect(() => {
     const root = ref.current
     if (process.env.NODE_ENV === "production" || !root) return
@@ -84,6 +85,8 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
         data-chart={chartId}
         className={cn(
           "flex aspect-video justify-center font-sans text-caption text-foreground",
+          // Until the browser measures the box, the chart has the size of initialDimension, which can be wider than a phone.
+          !sized && "overflow-hidden",
           // Axis labels: Recharts 3 names the text itself; the first selector is for a chart written for Recharts 2.
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-polar-angle-axis-tick-value]:fill-muted-foreground [&_.recharts-polar-radius-axis-tick-value]:fill-muted-foreground",
           // Recharts anchors the axis labels by left and right, which dir="rtl" would turn around.
@@ -100,7 +103,7 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension}>{children}</RechartsPrimitive.ResponsiveContainer>
+        <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension} onResize={() => setSized(true)}>{children}</RechartsPrimitive.ResponsiveContainer>
       </div>
     </ChartContext.Provider>
   )
