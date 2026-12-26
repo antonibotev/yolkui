@@ -16,6 +16,15 @@ interface DonutChartProps extends Pick<ReadyChartProps, "data" | "index" | "titl
   label?: React.ReactNode
 }
 
+/** The part under the pointer, by its place in the data. */
+const ActivePart = React.createContext<number | undefined>(undefined)
+
+/** One part of the ring. It fades while the pointer is on another. */
+function Part({ index, ...sector }: PieSectorShapeProps) {
+  const active = React.useContext(ActivePart)
+  return <Sector {...sector} className={cn("yk-donut-chart-part forced-color-adjust-none motion-reduce:transition-none", active !== undefined && active !== index && "yk-donut-chart-faded")} />
+}
+
 /**
  * A ring from rows of data: how a total splits into a few parts. The total stands
  * in the middle, and a part under the pointer takes its place. With showLegend, a list
@@ -29,12 +38,43 @@ function DonutChart({ data, index, category, title, config, label, valueFormatte
 
   const series = toSeries(data.map((row) => String(row[index])), config)
   // A ring has no room for less than nothing.
-  const values = data.map((row) => Math.max(0, toNumber(row[category]) ?? 0))
+  const values = React.useMemo(() => data.map((row) => Math.max(0, toNumber(row[category]) ?? 0)), [data, category])
   const total = values.reduce((sum, value) => sum + value, 0)
   const share = (value: number) => formatPercent(total ? value / total : 0)
   const colors = Object.fromEntries(series.map(({ name, label: text, color }) => [name, { label: text, ...color }])) as ChartConfig
   const shown = active !== undefined && active < series.length ? active : undefined
   const leave = () => setActive(undefined)
+
+  // Recharts makes every part again whenever the pie renders, and Safari never says that
+  // the pointer left a part that was made again under it. So the ring renders for new
+  // data only, and a hover reaches its parts through ActivePart.
+  const ring = React.useMemo(
+    () => (
+      <ChartContainer config={{}} aria-hidden className="aspect-auto size-full" initialDimension={{ width: 176, height: 176 }}>
+        <PieChart accessibilityLayer={false} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+          <Pie
+            // With nothing to split, the ring is one pale part.
+            data={total ? values.map((value) => ({ value })) : [{ value: 1 }]}
+            dataKey="value"
+            innerRadius="78%"
+            outerRadius="100%"
+            startAngle={90}
+            endAngle={-270}
+            // 2px between the parts, at the middle of the ring's width.
+            paddingAngle={1.5}
+            cornerRadius={2}
+            stroke="none"
+            rootTabIndex={-1}
+            isAnimationActive={false}
+            onMouseEnter={(_, i) => total && setActive(i)}
+            onMouseLeave={() => setActive(undefined)}
+            shape={(sector: PieSectorShapeProps) => <Part {...sector} fill={total ? `var(--color-series-${sector.index})` : "var(--muted)"} />}
+          />
+        </PieChart>
+      </ChartContainer>
+    ),
+    [values, total],
+  )
 
   return (
     <div
@@ -47,34 +87,7 @@ function DonutChart({ data, index, category, title, config, label, valueFormatte
     >
       <ChartStyle id={id} config={colors} />
       <div className="relative yk-donut-chart-ring shrink-0">
-        <ChartContainer config={{}} aria-hidden className="aspect-auto size-full" initialDimension={{ width: 176, height: 176 }}>
-          <PieChart accessibilityLayer={false} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-            <Pie
-              // With nothing to split, the ring is one pale part.
-              data={total ? values.map((value) => ({ value })) : [{ value: 1 }]}
-              dataKey="value"
-              innerRadius="78%"
-              outerRadius="100%"
-              startAngle={90}
-              endAngle={-270}
-              // 2px between the parts, at the middle of the ring's width.
-              paddingAngle={1.5}
-              cornerRadius={2}
-              stroke="none"
-              rootTabIndex={-1}
-              isAnimationActive={false}
-              onMouseEnter={(_, i) => total && setActive(i)}
-              onMouseLeave={leave}
-              shape={({ index: i, ...sector }: PieSectorShapeProps) => (
-                <Sector
-                  {...sector}
-                  fill={total ? `var(--color-series-${i})` : "var(--muted)"}
-                  className={cn("yk-donut-chart-part forced-color-adjust-none motion-reduce:transition-none", shown !== undefined && shown !== i && "yk-donut-chart-faded")}
-                />
-              )}
-            />
-          </PieChart>
-        </ChartContainer>
+        <ActivePart.Provider value={shown}>{ring}</ActivePart.Provider>
         <div data-slot="donut-chart-center" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
           <span className="yk-donut-chart-total tabular-nums">{valueFormatter(shown === undefined ? total : values[shown])}</span>
           {shown === undefined && !label ? null : <span className="max-w-full truncate yk-donut-chart-label">{shown === undefined ? label : series[shown].label}</span>}

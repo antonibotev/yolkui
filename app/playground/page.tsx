@@ -7,6 +7,7 @@ import ButtonPill from "@/components/examples/button-pill";
 import ButtonStates from "@/components/examples/button-states";
 import ButtonVariants from "@/components/examples/button-variants";
 import * as ex from "./examples";
+import { WhenNear } from "./when-near";
 
 const colorPairs = [
   { name: "primary", bg: "bg-primary", fg: "text-primary-foreground" },
@@ -121,10 +122,6 @@ const toc: TocItem[] = [
   { id: "surfaces", title: "Surfaces" },
   { id: "radius", title: "Radius" },
 ];
-
-// The charts are thousands of SVG shapes. The browser leaves them out until they are
-// near the screen, so the rest of the page stays quick where there is no graphics card.
-const offscreen = "[contain-intrinsic-size:auto_160rem] [content-visibility:auto]"
 
 export default function Playground() {
   return (
@@ -1184,29 +1181,29 @@ export default function Playground() {
         </div>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Chart</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.ChartDemo />
           <ex.ChartRtl />
           <ex.ChartScatter />
           <ex.ChartTooltip />
-        </div>
+        </WhenNear>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="area-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Area Chart</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.AreaChartDemo />
           <ex.AreaChartPercent />
           <ex.AreaChartRtl />
           <ex.AreaChartStacked />
-        </div>
+        </WhenNear>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="bar-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Bar Chart</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.BarChartDemo />
           <ex.BarChartCompact />
           <ex.BarChartLines />
@@ -1216,49 +1213,49 @@ export default function Playground() {
           <ex.BarChartStacked />
           <ex.BarChartValueAxis />
           <ex.BarChartVertical />
-        </div>
+        </WhenNear>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="bar-list" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Bar List</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.BarListDemo />
           <ex.BarListLinks />
           <ex.BarListOrder />
           <ex.BarListRtl />
-        </div>
+        </WhenNear>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="donut-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Donut Chart</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.DonutChartDemo />
           <ex.DonutChartColors />
           <ex.DonutChartLegend />
           <ex.DonutChartRtl />
-        </div>
+        </WhenNear>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="line-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Line Chart</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.LineChartDemo />
           <ex.LineChartCompact />
           <ex.LineChartGaps />
           <ex.LineChartLegend />
           <ex.LineChartRtl />
           <ex.LineChartValueAxis />
-        </div>
+        </WhenNear>
       </section>
 
-      <section className={offscreen}>
+      <section>
         <h2 id="sparkline" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Sparkline</h2>
-        <div className="flex flex-col items-stretch gap-8">
+        <WhenNear>
           <ex.SparklineDemo />
           <ex.SparklineGaps />
           <ex.SparklineRtl />
           <ex.SparklineTable />
-        </div>
+        </WhenNear>
       </section>
 
       <section>

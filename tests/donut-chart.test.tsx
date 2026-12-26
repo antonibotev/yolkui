@@ -48,6 +48,15 @@ describe("DonutChart", () => {
     expect(center).toHaveTextContent("1,000Visitors")
   })
 
+  // Safari sends no leave for a part that was made again under the pointer.
+  it("keeps the same parts on the page while the pointer moves over them", async () => {
+    const { center, parts } = await draw()
+    const before = parts()
+    await userEvent.hover(before[1])
+    expect(center).toHaveTextContent("300mobile")
+    expect(parts().every((part, i) => part === before[i])).toBe(true)
+  })
+
   it("counts a missing or negative value as zero", async () => {
     const { center } = await draw({ data: [data[0], { device: "mobile", visitors: null }, { device: "tablet", visitors: -5 }] })
     expect(center).toHaveTextContent("600Visitors")
