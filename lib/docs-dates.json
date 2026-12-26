@@ -8,12 +8,12 @@
     "date": "2026-12-22"
   },
   "/docs/theming": {
-    "hash": "5080e11bf18202dd",
-    "date": "2026-12-22"
+    "hash": "34cc732afe7110d4",
+    "date": "2026-12-26"
   },
   "/docs/accessibility": {
-    "hash": "c355f70d77bfbd72",
-    "date": "2026-12-22"
+    "hash": "da86702d01aff298",
+    "date": "2026-12-26"
   },
   "/docs/cli": {
     "hash": "245067ed9785c035",
@@ -24,8 +24,8 @@
     "date": "2026-12-22"
   },
   "/docs/colors": {
-    "hash": "c2f3d116481bfade",
-    "date": "2026-12-22"
+    "hash": "e976b962c7179a3c",
+    "date": "2026-12-26"
   },
   "/docs/typography": {
     "hash": "660ac9572e34bfd9",
@@ -44,8 +44,8 @@
     "date": "2026-12-06"
   },
   "/docs/components": {
-    "hash": "c52278a797ef0ebd",
-    "date": "2026-12-20"
+    "hash": "d99ffba06e01c538",
+    "date": "2026-12-24"
   },
   "/docs/components/accordion": {
     "hash": "efdafbc080df9f92",
@@ -58,6 +58,10 @@
   "/docs/components/alert-dialog": {
     "hash": "9b43f0c9c37f2108",
     "date": "2026-12-21"
+  },
+  "/docs/components/area-chart": {
+    "hash": "324e54c951184675",
+    "date": "2026-12-26"
   },
   "/docs/components/aspect-ratio": {
     "hash": "98f1ec34f4a671a4",
@@ -74,6 +78,14 @@
   "/docs/components/badge": {
     "hash": "260a6b2832c28b5d",
     "date": "2026-12-22"
+  },
+  "/docs/components/bar-chart": {
+    "hash": "f0d309febd6db75e",
+    "date": "2026-12-26"
+  },
+  "/docs/components/bar-list": {
+    "hash": "9ce6f8782d72094b",
+    "date": "2026-12-26"
   },
   "/docs/components/breadcrumb": {
     "hash": "6c051854c9616de1",
@@ -98,6 +110,10 @@
   "/docs/components/carousel": {
     "hash": "58303e2a192f6743",
     "date": "2026-12-21"
+  },
+  "/docs/components/chart": {
+    "hash": "d8722524c3cf302e",
+    "date": "2026-12-24"
   },
   "/docs/components/checkbox": {
     "hash": "ba98ab00200aae09",
@@ -138,6 +154,10 @@
   "/docs/components/dialog": {
     "hash": "a768a75e206f15e3",
     "date": "2026-12-21"
+  },
+  "/docs/components/donut-chart": {
+    "hash": "4da965ad9e450040",
+    "date": "2026-12-26"
   },
   "/docs/components/drawer": {
     "hash": "5849e3d0223a2a88",
@@ -186,6 +206,10 @@
   "/docs/components/label": {
     "hash": "a10fbb76e66c1319",
     "date": "2026-12-10"
+  },
+  "/docs/components/line-chart": {
+    "hash": "78d5f7929107f13e",
+    "date": "2026-12-26"
   },
   "/docs/components/listbox": {
     "hash": "6cc7dcab9c3e13e9",
@@ -266,6 +290,10 @@
   "/docs/components/slider": {
     "hash": "b187acb792fc05b3",
     "date": "2026-12-21"
+  },
+  "/docs/components/sparkline": {
+    "hash": "40cfe2441dfa1613",
+    "date": "2026-12-26"
   },
   "/docs/components/spinner": {
     "hash": "299293fb72029032",

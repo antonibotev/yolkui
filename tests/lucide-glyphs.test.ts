@@ -47,6 +47,8 @@ function sameSet(a: Node[], b: Node[]) {
 const uiDir = join(process.cwd(), "components/ui")
 const files = readdirSync(uiDir)
   .filter((f) => f.endsWith(".tsx"))
+  // Its svg is the chart itself, drawn from data, and holds no glyph.
+  .filter((f) => f !== "sparkline.tsx")
   .map((f) => ({ name: f, source: readFileSync(join(uiDir, f), "utf8") }))
   .filter(({ source }) => source.includes("<svg"))
 

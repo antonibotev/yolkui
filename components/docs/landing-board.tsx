@@ -239,12 +239,12 @@ function RequestsChart() {
                 className={cn(
                   "group/slot relative flex min-w-1.25 flex-1 items-end justify-center",
                   index % 10 === 0
-                    ? "shadow-[inset_1px_0_0_var(--color-gray-300)] dark:shadow-[inset_1px_0_0_var(--color-gray-700)]"
+                    ? "shadow-[inset_1px_0_0_var(--chart-line)]"
                     : index === requests.length - 1
                       ? // Each column draws the line at its start, so the last one also
                         // closes the day with a major line at its end (24:00).
-                        "shadow-[inset_1px_0_0_var(--color-gray-200),inset_-1px_0_0_var(--color-gray-300)] dark:shadow-[inset_1px_0_0_var(--color-gray-800),inset_-1px_0_0_var(--color-gray-700)]"
-                      : "shadow-[inset_1px_0_0_var(--color-gray-200)] dark:shadow-[inset_1px_0_0_var(--color-gray-800)]",
+                        "shadow-[inset_1px_0_0_var(--border),inset_-1px_0_0_var(--chart-line)]"
+                      : "shadow-[inset_1px_0_0_var(--border)]",
                 )}
               >
                 {/* The column under the pointer, bar or not: a pale fill between
@@ -337,20 +337,20 @@ function TokensChart() {
       <div
         aria-hidden="true"
         onPointerLeave={() => setDay(null)}
-        className="relative flex min-h-0 flex-1 shadow-[inset_-1px_0_0_var(--color-gray-200)] dark:shadow-[inset_-1px_0_0_var(--color-gray-800)]"
+        className="relative flex min-h-0 flex-1 shadow-[inset_-1px_0_0_var(--border)]"
       >
         {/* A line at each day, set on a whole pixel: 29 columns do not divide the
             chart's width, and lines between two pixels came out in different grays. */}
         {Array.from({ length: tokenDays }, (_, index) => (
           <div
             key={index}
-            className="absolute top-0 h-full w-px bg-gray-200 dark:bg-gray-800"
+            className="absolute top-0 h-full w-px bg-border"
             style={{ left: pixel(index) }}
           />
         ))}
         {/* The day under the pointer: a line down the chart and a dot on each line. */}
         {day !== null ? (
-          <div className="pointer-events-none absolute top-0 h-full w-px bg-gray-300 dark:bg-gray-600" style={{ left: hoverAt(day) }} />
+          <div className="pointer-events-none absolute top-0 h-full w-px bg-chart-line-hover" style={{ left: hoverAt(day) }} />
         ) : null}
         <svg viewBox="0 0 208 98" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none">
           <path d={tokensInput} vectorEffect="non-scaling-stroke" className={cn(styles.rise, "stroke-cyan-400")} style={{ "--bar": 0 } as React.CSSProperties} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

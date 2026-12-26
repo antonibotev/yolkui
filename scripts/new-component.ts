@@ -42,7 +42,8 @@ const description = option("description")
 const meta = option("meta")
 
 for (const file of [`components/base/${name}.tsx`, `themes/default/${name}.ts`]) {
-  if (existsSync(file)) continue
+  // One that draws nothing of its own (Aspect Ratio, Area Chart) has a single file.
+  if (existsSync(file) || (existsSync(`components/ui/${name}.tsx`) && !existsSync(`components/base/${name}.tsx`))) continue
   console.error(`${file} is missing: write the component's two layers first (themes/index.ts says what goes where).`)
   process.exit(1)
 }

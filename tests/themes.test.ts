@@ -71,10 +71,10 @@ describe("the files put together from the layers", () => {
   })
 })
 
-it("every component has the two layers, but for the one with no look to change", () => {
-  // Aspect Ratio is a ratio and a position: a theme has nothing to draw there.
+it("every component has the two layers, but for the two with no look to change", () => {
+  // Aspect Ratio is a ratio and a position, and Area Chart is Line Chart with a fill: a theme has nothing to draw there.
   const files = readdirSync("components/ui").map((file) => file.replace(/\.tsx$/, ""))
-  expect(files.filter((name) => !layeredComponents().includes(name))).toEqual(["aspect-ratio"])
+  expect(files.filter((name) => !layeredComponents().includes(name))).toEqual(["area-chart", "aspect-ratio"])
 })
 
 describe("what stays in the base", () => {

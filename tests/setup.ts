@@ -61,3 +61,20 @@ if (typeof Element !== "undefined" && !("getAnimations" in Element.prototype)) {
     },
   })
 }
+
+// Recharts draws nothing in a container that measures zero, and jsdom lays nothing
+// out: its container reads as 320 by 200 here, so every chart example draws.
+if (typeof Element !== "undefined") {
+  for (const [property, size] of [
+    ["clientWidth", 320],
+    ["clientHeight", 200],
+  ] as const) {
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, property)
+    Object.defineProperty(Element.prototype, property, {
+      configurable: true,
+      get(this: Element) {
+        return this.classList.contains("recharts-responsive-container") ? size : (original?.get?.call(this) ?? 0)
+      },
+    })
+  }
+}

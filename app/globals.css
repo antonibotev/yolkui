@@ -192,13 +192,18 @@
   --dialog-shadow: 0 16px 40px -8px --alpha(var(--color-gray-900) / 20%),
     0 2px 6px -1px --alpha(var(--color-gray-900) / 6%);
 
-  /* Charts — shadcn's chart-1…5. Categorical, so five distinct hues; each mark
-     clears 3:1 against the page (non-text contrast) in its theme. */
-  --chart-1: var(--color-blue-600);
-  --chart-2: var(--color-emerald-600);
-  --chart-3: var(--color-amber-600);
-  --chart-4: var(--color-rose-600);
-  --chart-5: var(--color-violet-600);
+  /* Charts — shadcn's chart-1…5. Most charts use the first two or three, so those are
+     the furthest apart. Cyan and green are never neighbors, and red comes last, as it
+     also reads as an error. Cyan, amber and green are under 3:1 on a light page, so a
+     chart never tells its values by color alone: the tooltip and the text hold them. */
+  --chart-1: var(--color-indigo-600);
+  --chart-2: var(--color-cyan-400);
+  --chart-3: var(--color-amber-500);
+  --chart-4: var(--color-green-300);
+  --chart-5: var(--color-red-500);
+  /* A chart's thin lines are --border. The line that carries a label is a step darker. */
+  --chart-line: var(--color-gray-300);
+  --chart-line-hover: var(--color-gray-300);
 
   /* Sidebar — shadcn's sidebar-* set: a panel one step off the page, with its own
      primary, hover fill, border and ring. */
@@ -348,11 +353,13 @@
   --popover-shadow: 0 12px 32px -6px --alpha(var(--color-black) / 50%);
   --dialog-shadow: 0 16px 48px -8px --alpha(var(--color-black) / 60%);
 
-  --chart-1: var(--color-blue-400);
-  --chart-2: var(--color-emerald-400);
-  --chart-3: var(--color-amber-400);
-  --chart-4: var(--color-rose-400);
-  --chart-5: var(--color-violet-400);
+  --chart-1: var(--color-indigo-400);
+  --chart-2: var(--color-cyan-400);
+  --chart-3: var(--color-amber-500);
+  --chart-4: var(--color-green-300);
+  --chart-5: var(--color-red-500);
+  --chart-line: var(--color-gray-700);
+  --chart-line-hover: var(--color-gray-600);
 
   --sidebar: var(--color-gray-900);
   --sidebar-foreground: var(--color-gray-50);
@@ -455,6 +462,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-chart-line: var(--chart-line);
+  --color-chart-line-hover: var(--chart-line-hover);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

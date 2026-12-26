@@ -141,7 +141,7 @@ describe("Card", () => {
 
   it("gives avatars inside its own colour for their cutout ring, the footer included", () => {
     render(<Example />)
-    expect(slot("card")).toHaveClass("[--avatar-cutout:var(--color-card)]")
+    expect(slot("card")).toHaveClass("[--avatar-cutout:var(--card)]")
     expect(slot("card-footer").className).not.toContain("--avatar-cutout")
   })
 

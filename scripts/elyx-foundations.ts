@@ -274,7 +274,7 @@ const colorsPage: { semantic: string[]; primitive: string[] } = { semantic: [], 
       note: "The line between two buttons in a group, against their fill.",
       rows: ["primary", "secondary", "destructive", "accent-primary", "brand"].map((fill): Row => ({ kind: "on", tokens: [`${fill}-separator`], ground: fill, line: true })),
     },
-    { title: "Charts", note: "Five distinct hues; each mark clears 3:1 on the page.", rows: onPage(["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"]) },
+    { title: "Charts", note: "The first three are the furthest apart, and red comes last. On a light page cyan, amber and green are under 3:1, so the text beside a chart holds the values too.", rows: onPage(["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-line", "chart-line-hover"]) },
     {
       title: "Controls",
       note: "Colors one control owns: the segment track, the switch, a pressed toggle, the outline button.",

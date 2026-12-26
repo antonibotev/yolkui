@@ -47,7 +47,7 @@ function Card({ className, size = "default", render, ...props }: CardProps) {
         // --avatar-cutout (default --background). In dark mode the card is a step
         // lighter than the page, so the ring showed as a dark halo: the card sets
         // its own colour.
-        "[--avatar-cutout:var(--color-card)]",
+        "[--avatar-cutout:var(--card)]",
         // The edge is a 1px --hairline ring and no shadow, the same line as the
         // avatar photo. Forced colors drop box-shadows, so a system-colour border
         // keeps the edge there, as on Badge and Input.

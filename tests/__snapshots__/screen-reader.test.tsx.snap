@@ -374,6 +374,124 @@ exports[`what a screen reader says in every example > alert-tones 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > area-chart-demo 1`] = `
+[
+  "status",
+  "Visitors",
+  "12,321",
+  "application, Visitors by day and device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "end of application, Visitors by day and device",
+]
+`;
+
+exports[`what a screen reader says in every example > area-chart-percent 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Desktop",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Mobile",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Tablet",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "application, Share of visitors by day and device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "group",
+  "0%",
+  "end of group",
+  "group",
+  "25%",
+  "end of group",
+  "group",
+  "50%",
+  "end of group",
+  "group",
+  "75%",
+  "end of group",
+  "group",
+  "100%",
+  "end of group",
+  "end of application, Share of visitors by day and device",
+]
+`;
+
+exports[`what a screen reader says in every example > area-chart-rtl 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "سطح المكتب",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "الجوال",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, الزوار حسب اليوم",
+  "group",
+  "1 نوفمبر",
+  "end of group",
+  "group",
+  "11 نوفمبر",
+  "end of group",
+  "group",
+  "21 نوفمبر",
+  "end of group",
+  "end of application, الزوار حسب اليوم",
+]
+`;
+
+exports[`what a screen reader says in every example > area-chart-stacked 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Desktop",
+  "7,929",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Mobile",
+  "4,392",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Tablet",
+  "2,411",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "application, Visitors by day, stacked by device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "end of application, Visitors by day, stacked by device",
+]
+`;
+
 exports[`what a screen reader says in every example > aspect-ratio-content 1`] = `
 [
   "status",
@@ -838,6 +956,340 @@ exports[`what a screen reader says in every example > badge-tones 1`] = `
   "Failed",
   "Failed",
   "Failed",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-compact 1`] = `
+[
+  "status",
+  "application, Desktop visitors by day",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-demo 1`] = `
+[
+  "status",
+  "Visitors",
+  "3,185",
+  "application, Visitors by day and device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 5",
+  "end of group",
+  "end of application, Visitors by day and device",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-lines 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "Revenue",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "Target",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, Revenue and target by day",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 5",
+  "end of group",
+  "group",
+  "Nov 9",
+  "end of group",
+  "group",
+  "Nov 13",
+  "end of group",
+  "end of application, Revenue and target by day",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-negative 1`] = `
+[
+  "status",
+  "application, Growth by day",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 5",
+  "end of group",
+  "group",
+  "Nov 9",
+  "end of group",
+  "group",
+  "Nov 13",
+  "end of group",
+  "end of application, Growth by day",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-percent 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Desktop",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Mobile",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Tablet",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "application, Share of visitors by day and device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 5",
+  "end of group",
+  "group",
+  "Nov 9",
+  "end of group",
+  "group",
+  "Nov 13",
+  "end of group",
+  "end of application, Share of visitors by day and device",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-rtl 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "سطح المكتب",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "الجوال",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, الزوار حسب اليوم",
+  "group",
+  "1 نوفمبر",
+  "end of group",
+  "group",
+  "5 نوفمبر",
+  "end of group",
+  "end of application, الزوار حسب اليوم",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-stacked 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Desktop",
+  "3,637",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Mobile",
+  "2,097",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Tablet",
+  "1,165",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "application, Visitors by day, stacked by device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 5",
+  "end of group",
+  "group",
+  "Nov 9",
+  "end of group",
+  "group",
+  "Nov 13",
+  "end of group",
+  "end of application, Visitors by day, stacked by device",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-value-axis 1`] = `
+[
+  "status",
+  "application, Orders by month",
+  "group",
+  "Jan",
+  "end of group",
+  "group",
+  "Apr",
+  "end of group",
+  "group",
+  "Jul",
+  "end of group",
+  "group",
+  "Oct",
+  "end of group",
+  "group",
+  "0",
+  "end of group",
+  "group",
+  "100",
+  "end of group",
+  "group",
+  "200",
+  "end of group",
+  "group",
+  "300",
+  "end of group",
+  "group",
+  "400",
+  "end of group",
+  "end of application, Orders by month",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-chart-vertical 1`] = `
+[
+  "status",
+  "application, Views by page",
+  "group",
+  "Home",
+  "end of group",
+  "group",
+  "Getting started",
+  "end of group",
+  "group",
+  "Pricing",
+  "end of group",
+  "group",
+  "Changelog",
+  "end of group",
+  "group",
+  "Contact",
+  "end of group",
+  "end of application, Views by page",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-list-demo 1`] = `
+[
+  "status",
+  "Page",
+  "Views",
+  "list, Views by page",
+  "listitem, level 1, position 1, set size 6",
+  "/pricing",
+  "8,204",
+  "end of listitem, level 1, position 1, set size 6",
+  "listitem, level 1, position 2, set size 6",
+  "/docs/installation",
+  "6,911",
+  "end of listitem, level 1, position 2, set size 6",
+  "listitem, level 1, position 3, set size 6",
+  "/",
+  "5,120",
+  "end of listitem, level 1, position 3, set size 6",
+  "listitem, level 1, position 4, set size 6",
+  "/blog/how-we-made-our-dashboard-twice-as-fast",
+  "2,480",
+  "end of listitem, level 1, position 4, set size 6",
+  "listitem, level 1, position 5, set size 6",
+  "/changelog",
+  "1,962",
+  "end of listitem, level 1, position 5, set size 6",
+  "listitem, level 1, position 6, set size 6",
+  "/contact",
+  "310",
+  "end of listitem, level 1, position 6, set size 6",
+  "end of list, Views by page",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-list-links 1`] = `
+[
+  "status",
+  "Country",
+  "Revenue",
+  "list, Revenue by country",
+  "listitem, level 1, position 1, set size 5",
+  "link, United States",
+  "United States",
+  "end of link, United States",
+  "$48.2K",
+  "end of listitem, level 1, position 1, set size 5",
+  "listitem, level 1, position 2, set size 5",
+  "link, Germany",
+  "Germany",
+  "end of link, Germany",
+  "$21.4K",
+  "end of listitem, level 1, position 2, set size 5",
+  "listitem, level 1, position 3, set size 5",
+  "link, United Kingdom",
+  "United Kingdom",
+  "end of link, United Kingdom",
+  "$17.9K",
+  "end of listitem, level 1, position 3, set size 5",
+  "listitem, level 1, position 4, set size 5",
+  "link, Japan",
+  "Japan",
+  "end of link, Japan",
+  "$9.6K",
+  "end of listitem, level 1, position 4, set size 5",
+  "listitem, level 1, position 5, set size 5",
+  "link, Canada",
+  "Canada",
+  "end of link, Canada",
+  "$7.3K",
+  "end of listitem, level 1, position 5, set size 5",
+  "end of list, Revenue by country",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-list-order 1`] = `
+[
+  "status",
+  "list, People at each step of the sign-up",
+  "listitem, level 1, position 1, set size 4",
+  "Opened the page",
+  "4,200",
+  "end of listitem, level 1, position 1, set size 4",
+  "listitem, level 1, position 2, set size 4",
+  "Filled in the form",
+  "2,350",
+  "end of listitem, level 1, position 2, set size 4",
+  "listitem, level 1, position 3, set size 4",
+  "Confirmed the email",
+  "1,980",
+  "end of listitem, level 1, position 3, set size 4",
+  "listitem, level 1, position 4, set size 4",
+  "Made a project",
+  "870",
+  "end of listitem, level 1, position 4, set size 4",
+  "end of list, People at each step of the sign-up",
+]
+`;
+
+exports[`what a screen reader says in every example > bar-list-rtl 1`] = `
+[
+  "status",
+  "list, المستخدمون حسب الجهاز",
+  "listitem, level 1, position 1, set size 3",
+  "الجوال",
+  "4,200",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "سطح المكتب",
+  "2,900",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "الجهاز اللوحي",
+  "800",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list, المستخدمون حسب الجهاز",
 ]
 `;
 
@@ -3695,6 +4147,138 @@ exports[`what a screen reader says in every example > carousel-spacing 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > chart-demo 1`] = `
+[
+  "status",
+  "City bike",
+  "Trail bike",
+  "application, City bike and trail bike, six scores out of 100",
+  "group",
+  "Speed",
+  "end of group",
+  "group",
+  "Grip",
+  "end of group",
+  "group",
+  "Weight",
+  "end of group",
+  "group",
+  "Comfort",
+  "end of group",
+  "group",
+  "Price",
+  "end of group",
+  "group",
+  "Range",
+  "end of group",
+  "end of application, City bike and trail bike, six scores out of 100",
+]
+`;
+
+exports[`what a screen reader says in every example > chart-rtl 1`] = `
+[
+  "status",
+  "سطح المكتب",
+  "الجوال",
+  "application, الزوار حسب الشهر",
+  "group",
+  "يناير",
+  "end of group",
+  "group",
+  "فبراير",
+  "end of group",
+  "group",
+  "مارس",
+  "end of group",
+  "group",
+  "أبريل",
+  "end of group",
+  "group",
+  "مايو",
+  "end of group",
+  "group",
+  "يونيو",
+  "end of group",
+  "group",
+  "0",
+  "end of group",
+  "group",
+  "80",
+  "end of group",
+  "group",
+  "160",
+  "end of group",
+  "group",
+  "240",
+  "end of group",
+  "group",
+  "320",
+  "end of group",
+  "end of application, الزوار حسب الشهر",
+]
+`;
+
+exports[`what a screen reader says in every example > chart-scatter 1`] = `
+[
+  "status",
+  "application, Rent by size of the flat",
+  "group",
+  "20",
+  "end of group",
+  "group",
+  "40",
+  "end of group",
+  "group",
+  "60",
+  "end of group",
+  "group",
+  "80",
+  "end of group",
+  "group",
+  "100",
+  "end of group",
+  "group",
+  "500",
+  "end of group",
+  "group",
+  "1000",
+  "end of group",
+  "group",
+  "1500",
+  "end of group",
+  "group",
+  "2000",
+  "end of group",
+  "group",
+  "2500",
+  "end of group",
+  "end of application, Rent by size of the flat",
+]
+`;
+
+exports[`what a screen reader says in every example > chart-tooltip 1`] = `
+[
+  "status",
+  "application, Calories burned by day, running and swimming",
+  "group",
+  "Mon",
+  "end of group",
+  "group",
+  "Tue",
+  "end of group",
+  "group",
+  "Wed",
+  "end of group",
+  "group",
+  "Thu",
+  "end of group",
+  "group",
+  "Fri",
+  "end of group",
+  "end of application, Calories burned by day, running and swimming",
+]
+`;
+
 exports[`what a screen reader says in every example > checkbox-demo 1`] = `
 [
   "status",
@@ -5037,6 +5621,119 @@ exports[`what a screen reader says in every example > dialog-tabs 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > donut-chart-colors 1`] = `
+[
+  "status",
+  "group, Accounts by plan",
+  "1,000",
+  "Accounts",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "Paid",
+  "740",
+  "74%",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "Free",
+  "260",
+  "26%",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "end of group, Accounts by plan",
+]
+`;
+
+exports[`what a screen reader says in every example > donut-chart-demo 1`] = `
+[
+  "status",
+  "group, Visitors by device",
+  "6,355",
+  "Visitors",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "Desktop",
+  "3,150",
+  "50%",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "Mobile",
+  "1,970",
+  "31%",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "Tablet",
+  "1,235",
+  "19%",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "end of group, Visitors by device",
+]
+`;
+
+exports[`what a screen reader says in every example > donut-chart-legend 1`] = `
+[
+  "status",
+  "group, Spend by team",
+  "$101.4K",
+  "This month",
+  "list",
+  "listitem, level 1, position 1, set size 5",
+  "Engineering",
+  "$48.2K",
+  "48%",
+  "end of listitem, level 1, position 1, set size 5",
+  "listitem, level 1, position 2, set size 5",
+  "Marketing",
+  "$21.4K",
+  "21%",
+  "end of listitem, level 1, position 2, set size 5",
+  "listitem, level 1, position 3, set size 5",
+  "Sales",
+  "$17.9K",
+  "18%",
+  "end of listitem, level 1, position 3, set size 5",
+  "listitem, level 1, position 4, set size 5",
+  "Support",
+  "$9.6K",
+  "9%",
+  "end of listitem, level 1, position 4, set size 5",
+  "listitem, level 1, position 5, set size 5",
+  "Other",
+  "$4.3K",
+  "4%",
+  "end of listitem, level 1, position 5, set size 5",
+  "end of list",
+  "end of group, Spend by team",
+]
+`;
+
+exports[`what a screen reader says in every example > donut-chart-rtl 1`] = `
+[
+  "status",
+  "group, الزوار حسب الجهاز",
+  "6,355",
+  "الزوار",
+  "list",
+  "listitem, level 1, position 1, set size 3",
+  "سطح المكتب",
+  "3,150",
+  "50%",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "الجوال",
+  "1,970",
+  "31%",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "الجهاز اللوحي",
+  "1,235",
+  "19%",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list",
+  "end of group, الزوار حسب الجهاز",
+]
+`;
+
 exports[`what a screen reader says in every example > drawer-demo 1`] = `
 [
   "status",
@@ -6104,6 +6801,127 @@ exports[`what a screen reader says in every example > label-demo 1`] = `
   "radio, Match the system, not checked, disabled, position 3, set size 3",
   "Match the system",
   "end of radiogroup, Appearance, orientated vertically",
+]
+`;
+
+exports[`what a screen reader says in every example > line-chart-compact 1`] = `
+[
+  "status",
+  "application, Desktop visitors by day",
+]
+`;
+
+exports[`what a screen reader says in every example > line-chart-demo 1`] = `
+[
+  "status",
+  "Visitors",
+  "14,732",
+  "application, Visitors by day and device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "end of application, Visitors by day and device",
+]
+`;
+
+exports[`what a screen reader says in every example > line-chart-gaps 1`] = `
+[
+  "status",
+  "application, Temperature by day, some days missing",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "end of application, Temperature by day, some days missing",
+]
+`;
+
+exports[`what a screen reader says in every example > line-chart-legend 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "Desktop",
+  "7,929",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "Mobile",
+  "4,392",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, Visitors by day and device",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "end of application, Visitors by day and device",
+]
+`;
+
+exports[`what a screen reader says in every example > line-chart-rtl 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "سطح المكتب",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "الجوال",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, الزوار حسب اليوم",
+  "group",
+  "1 نوفمبر",
+  "end of group",
+  "group",
+  "11 نوفمبر",
+  "end of group",
+  "group",
+  "21 نوفمبر",
+  "end of group",
+  "end of application, الزوار حسب اليوم",
+]
+`;
+
+exports[`what a screen reader says in every example > line-chart-value-axis 1`] = `
+[
+  "status",
+  "application, Revenue by day",
+  "group",
+  "Nov 1",
+  "end of group",
+  "group",
+  "Nov 11",
+  "end of group",
+  "group",
+  "Nov 21",
+  "end of group",
+  "group",
+  "$20K",
+  "end of group",
+  "group",
+  "$40K",
+  "end of group",
+  "group",
+  "$60K",
+  "end of group",
+  "end of application, Revenue by day",
 ]
 `;
 
@@ -9370,6 +10188,83 @@ exports[`what a screen reader says in every example > slider-vertical 1`] = `
   "status",
   "group",
   "group",
+]
+`;
+
+exports[`what a screen reader says in every example > sparkline-demo 1`] = `
+[
+  "status",
+  "Visitors",
+  "24,310",
+  "image, Visitors, up 12% in 30 days",
+  "Sign-ups",
+  "1,284",
+  "image, Sign-ups, up 4% in 30 days",
+  "Revenue",
+  "$48.2K",
+  "image, Revenue, up 9% in 30 days",
+]
+`;
+
+exports[`what a screen reader says in every example > sparkline-gaps 1`] = `
+[
+  "status",
+  "image, Temperature over 30 days, 7 of them missing",
+]
+`;
+
+exports[`what a screen reader says in every example > sparkline-rtl 1`] = `
+[
+  "status",
+  "paragraph",
+  "الزوار",
+  "image, الزوار، زيادة 12% خلال 30 يومًا",
+  "end of paragraph",
+]
+`;
+
+exports[`what a screen reader says in every example > sparkline-table 1`] = `
+[
+  "status",
+  "table, Views by page",
+  "rowgroup",
+  "row, Page Last 30 days Views",
+  "columnheader, Page",
+  "columnheader, Last 30 days",
+  "columnheader, Views",
+  "end of row, Page Last 30 days Views",
+  "end of rowgroup",
+  "rowgroup",
+  "row, /pricing /pricing, up 18% in 30 days 8,204",
+  "cell, /pricing",
+  "cell, /pricing, up 18% in 30 days",
+  "image, /pricing, up 18% in 30 days",
+  "end of cell, /pricing, up 18% in 30 days",
+  "cell, 8,204",
+  "end of row, /pricing /pricing, up 18% in 30 days 8,204",
+  "row, /docs /docs, up 3% in 30 days 6,911",
+  "cell, /docs",
+  "cell, /docs, up 3% in 30 days",
+  "image, /docs, up 3% in 30 days",
+  "end of cell, /docs, up 3% in 30 days",
+  "cell, 6,911",
+  "end of row, /docs /docs, up 3% in 30 days 6,911",
+  "row, /blog /blog, down 41% in 30 days 2,480",
+  "cell, /blog",
+  "cell, /blog, down 41% in 30 days",
+  "image, /blog, down 41% in 30 days",
+  "end of cell, /blog, down 41% in 30 days",
+  "cell, 2,480",
+  "end of row, /blog /blog, down 41% in 30 days 2,480",
+  "row, /changelog /changelog, no change in 30 days 1,962",
+  "cell, /changelog",
+  "cell, /changelog, no change in 30 days",
+  "image, /changelog, no change in 30 days",
+  "end of cell, /changelog, no change in 30 days",
+  "cell, 1,962",
+  "end of row, /changelog /changelog, no change in 30 days 1,962",
+  "end of rowgroup",
+  "end of table, Views by page",
 ]
 `;
 

@@ -62,6 +62,56 @@ const menuSkips: Record<string, string> = {
 }
 
 const components: Record<string, Coverage> = {
+  chart: {
+    parts: [],
+    own: ["config", "initialDimension", "content", "indicator", "hideLabel", "hideIndicator", "labelFormatter", "formatter", "nameKey", "labelKey", "labelClassName", "color", "hideIcon"],
+    skip: {
+      initialDimension: "the size a server draws before the browser measures; nothing to see once it has",
+      nameKey: "for a chart whose rows name their own series (a pie); the API table says it",
+      labelKey: "the same as nameKey, for the label",
+      labelClassName: "the same as className, for the label",
+      color: "one color for every mark in the tooltip, in place of each series' own; shadcn's, not in our API table",
+      hideIcon: "only for a config with icons; the API table says it",
+    },
+  },
+  "bar-chart": {
+    parts: [],
+    own: ["data", "index", "categories", "title", "config", "valueFormatter", "indexFormatter", "heading", "showLegend", "showTotals", "showTooltip", "showGridLines", "showXAxis", "showYAxis", "minValue", "maxValue", "type", "layout", "lines"],
+    skip: {},
+  },
+  "line-chart": {
+    parts: [],
+    own: ["data", "index", "categories", "title", "config", "valueFormatter", "indexFormatter", "heading", "showLegend", "showTotals", "showTooltip", "showGridLines", "showXAxis", "showYAxis", "minValue", "maxValue"],
+    skip: { indexFormatter: "Bar Chart's value axis example shows it; the same on every chart" },
+  },
+  "area-chart": {
+    parts: [],
+    own: ["data", "index", "categories", "title", "config", "valueFormatter", "indexFormatter", "heading", "showLegend", "showTotals", "showTooltip", "showGridLines", "showXAxis", "showYAxis", "minValue", "maxValue", "type"],
+    skip: {
+      valueFormatter: "Line Chart's value axis example shows it; the same on every chart",
+      indexFormatter: "Bar Chart's value axis example shows it; the same on every chart",
+      showTooltip: "Line Chart's compact example shows it; Area Chart is Line Chart with a fill",
+      showGridLines: "the same as showTooltip",
+      showXAxis: "the same as showTooltip",
+      minValue: "an area starts at zero, or its fill misstates the amount",
+      maxValue: "Line Chart's value axis example shows it",
+    },
+  },
+  "donut-chart": {
+    parts: [],
+    own: ["data", "index", "category", "title", "label", "config", "valueFormatter", "showLegend"],
+    skip: {},
+  },
+  sparkline: {
+    parts: [],
+    own: ["data", "title", "type", "color"],
+    skip: {},
+  },
+  "bar-list": {
+    parts: [],
+    own: ["data", "index", "category", "title", "href", "valueFormatter", "sortOrder", "color"],
+    skip: {},
+  },
   calendar: {
     parts: [],
     own: ["buttonVariant", "showOutsideDays", "captionLayout", "mode", "selected", "onSelect", "disabled", "numberOfMonths", "fixedWeeks", "showWeekNumber", "startMonth", "endMonth", "locale", "dir", "timeZone", "navLayout"],

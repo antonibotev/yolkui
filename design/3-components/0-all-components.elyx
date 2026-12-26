@@ -6,16 +6,20 @@ import "design/tokens/type.elyx" as roles
 import "components/examples/accordion-demo.tsx" as accordionDemo
 import "components/examples/alert-demo.tsx" as alertDemo
 import "components/examples/alert-dialog-demo.tsx" as alertDialogDemo
+import "components/examples/area-chart-demo.tsx" as areaChartDemo
 import "components/examples/aspect-ratio-demo.tsx" as aspectRatioDemo
 import "components/examples/autocomplete-demo.tsx" as autocompleteDemo
 import "components/examples/avatar-group.tsx" as avatarGroup
 import "components/examples/badge-icons.tsx" as badgeIcons
+import "components/examples/bar-chart-demo.tsx" as barChartDemo
+import "components/examples/bar-list-demo.tsx" as barListDemo
 import "components/examples/breadcrumb-demo.tsx" as breadcrumbDemo
 import "components/examples/button-demo.tsx" as buttonDemo
 import "components/examples/button-group-demo.tsx" as buttonGroupDemo
 import "components/examples/calendar-demo.tsx" as calendarDemo
 import "components/examples/card-demo.tsx" as cardDemo
 import "components/examples/carousel-demo.tsx" as carouselDemo
+import "components/examples/chart-demo.tsx" as chartDemo
 import "components/examples/checkbox-demo.tsx" as checkboxDemo
 import "components/examples/code-block-demo.tsx" as codeBlockDemo
 import "components/examples/collapsible-demo.tsx" as collapsibleDemo
@@ -26,6 +30,7 @@ import "components/examples/context-menu-demo.tsx" as contextMenuDemo
 import "components/examples/date-input-demo.tsx" as dateInputDemo
 import "components/examples/date-picker-demo.tsx" as datePickerDemo
 import "components/examples/dialog-demo.tsx" as dialogDemo
+import "components/examples/donut-chart-demo.tsx" as donutChartDemo
 import "components/examples/drawer-demo.tsx" as drawerDemo
 import "components/examples/dropdown-menu-demo.tsx" as dropdownMenuDemo
 import "components/examples/empty-demo.tsx" as emptyDemo
@@ -38,6 +43,7 @@ import "components/examples/input-otp-demo.tsx" as inputOtpDemo
 import "components/examples/item-demo.tsx" as itemDemo
 import "components/examples/kbd-demo.tsx" as kbdDemo
 import "components/examples/label-demo.tsx" as labelDemo
+import "components/examples/line-chart-demo.tsx" as lineChartDemo
 import "components/examples/listbox-demo.tsx" as listboxDemo
 import "components/examples/menubar-demo.tsx" as menubarDemo
 import "components/examples/meter-demo.tsx" as meterDemo
@@ -58,6 +64,7 @@ import "components/examples/sheet-demo.tsx" as sheetDemo
 import "components/examples/sidebar-demo.tsx" as sidebarDemo
 import "components/examples/skeleton-demo.tsx" as skeletonDemo
 import "components/examples/slider-demo.tsx" as sliderDemo
+import "components/examples/sparkline-demo.tsx" as sparklineDemo
 import "components/examples/spinner-demo.tsx" as spinnerDemo
 import "components/examples/switch-demo.tsx" as switchDemo
 import "components/examples/table-demo.tsx" as tableDemo
@@ -93,7 +100,7 @@ allComponents = frame {
   grid = frame {
     width: 1472px,
     layout: {grid: {columns: [1fr, 1fr, 1fr], column-gap: 64px, row-gap: 64px}},
-    children: [accordionCell, alertCell, alertDialogCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, carouselCell, checkboxCell, codeBlockCell, collapsibleCell, colorPickerCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, imageCropperCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, listboxCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, ratingCell, resizableCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, timelineCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tokenInputCell, tooltipCell, treeCell],
+    children: [accordionCell, alertCell, alertDialogCell, areaChartCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, barChartCell, barListCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, carouselCell, chartCell, checkboxCell, codeBlockCell, collapsibleCell, colorPickerCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, donutChartCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, imageCropperCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, lineChartCell, listboxCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, ratingCell, resizableCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, sparklineCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, timelineCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tokenInputCell, tooltipCell, treeCell],
 
   accordionCell = frame {
     width: 448px,
@@ -120,6 +127,15 @@ allComponents = frame {
 
     name = text { contents: "Alert Dialog", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : alertDialogDemo.AlertDialogDemo { width: 100% }
+  }
+
+  areaChartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Area Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : areaChartDemo.AreaChartDemo { width: 100% }
   }
 
   aspectRatioCell = frame {
@@ -156,6 +172,24 @@ allComponents = frame {
 
     name = text { contents: "Badge", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : badgeIcons.BadgeIcons { width: 100% }
+  }
+
+  barChartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Bar Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : barChartDemo.BarChartDemo { width: 100% }
+  }
+
+  barListCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Bar List", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : barListDemo.BarListDemo { width: 100% }
   }
 
   breadcrumbCell = frame {
@@ -210,6 +244,15 @@ allComponents = frame {
 
     name = text { contents: "Carousel", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : carouselDemo.CarouselDemo { width: 100% }
+  }
+
+  chartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : chartDemo.ChartDemo { width: 100% }
   }
 
   checkboxCell = frame {
@@ -300,6 +343,15 @@ allComponents = frame {
 
     name = text { contents: "Dialog", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : dialogDemo.DialogDemo { width: 100% }
+  }
+
+  donutChartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Donut Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : donutChartDemo.DonutChartDemo { width: 100% }
   }
 
   drawerCell = frame {
@@ -408,6 +460,15 @@ allComponents = frame {
 
     name = text { contents: "Label", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : labelDemo.LabelDemo { width: 100% }
+  }
+
+  lineChartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Line Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : lineChartDemo.LineChartDemo { width: 100% }
   }
 
   listboxCell = frame {
@@ -588,6 +649,15 @@ allComponents = frame {
 
     name = text { contents: "Slider", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : sliderDemo.SliderDemo { width: 100% }
+  }
+
+  sparklineCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Sparkline", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : sparklineDemo.SparklineDemo { width: 100% }
   }
 
   spinnerCell = frame {

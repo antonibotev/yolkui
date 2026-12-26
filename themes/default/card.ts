@@ -17,7 +17,7 @@ const recipe = {
     "data-[size=sm]:[--card-title:var(--text-body-sm)] data-[size=sm]:[--card-title-leading:var(--text-body-sm--line-height)]",
   ],
   "yk-card-surface": "rounded-xl bg-card font-sans text-body-sm text-card-foreground",
-  "yk-card-cutout": "[--avatar-cutout:var(--color-card)]",
+  "yk-card-cutout": "[--avatar-cutout:var(--card)]",
   "yk-card-edge": "ring-1 ring-hairline",
   "yk-card-media": "has-[>:is(img,picture,video):first-child]:pt-0 has-[>:is(img,picture,video):last-child]:pb-0",
   "yk-card-header": "gap-x-(--card-gap-x) gap-y-(--card-gap-y) px-(--card-spacing)",

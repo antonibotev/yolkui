@@ -730,6 +730,30 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "The frame, the tooltip and the legend for a chart you write in Recharts, in your theme's colors.",
+      "files": [
+        {
+          "path": "components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-frame",
+      "type": "registry:ui",
+      "title": "Chart Frame",
+      "description": "What Bar Chart, Line Chart, Area Chart and Donut Chart share. The CLI adds it with them.",
+      "files": [
+        {
+          "path": "components/ui/chart-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tree",
       "type": "registry:ui",
       "title": "Tree",
@@ -833,6 +857,78 @@
       "files": [
         {
           "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area Chart",
+      "description": "Lines over time with the space under them filled, alone, stacked or as shares of 100%.",
+      "files": [
+        {
+          "path": "components/ui/area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "Bars from rows of data: side by side, stacked, as shares of 100%, across the page or with a line over them.",
+      "files": [
+        {
+          "path": "components/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar List",
+      "description": "A ranking: names over bars as long as their values, with the numbers at the end.",
+      "files": [
+        {
+          "path": "components/ui/bar-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut Chart",
+      "description": "A ring that shows how a total splits into a few parts, with the total in the middle.",
+      "files": [
+        {
+          "path": "components/ui/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "Lines from rows of data that show how values change over time.",
+      "files": [
+        {
+          "path": "components/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A chart the size of a word: the course of a number, beside the number.",
+      "files": [
+        {
+          "path": "components/ui/sparkline.tsx",
           "type": "registry:ui"
         }
       ]

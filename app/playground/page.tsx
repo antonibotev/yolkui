@@ -109,6 +109,13 @@ const toc: TocItem[] = [
   { id: "color-picker", title: "Color Picker" },
   { id: "image-cropper", title: "Image Cropper" },
   { id: "carousel", title: "Carousel" },
+  { id: "chart", title: "Chart" },
+  { id: "area-chart", title: "Area Chart" },
+  { id: "bar-chart", title: "Bar Chart" },
+  { id: "bar-list", title: "Bar List" },
+  { id: "donut-chart", title: "Donut Chart" },
+  { id: "line-chart", title: "Line Chart" },
+  { id: "sparkline", title: "Sparkline" },
   { id: "theming", title: "Theming" },
   { id: "colors", title: "Colors" },
   { id: "surfaces", title: "Surfaces" },
@@ -1170,6 +1177,83 @@ export default function Playground() {
           <ex.CarouselApi />
           <ex.CarouselAutoplay />
           <ex.CarouselRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Chart</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.ChartDemo />
+          <ex.ChartRtl />
+          <ex.ChartScatter />
+          <ex.ChartTooltip />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="area-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Area Chart</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.AreaChartDemo />
+          <ex.AreaChartPercent />
+          <ex.AreaChartRtl />
+          <ex.AreaChartStacked />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="bar-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Bar Chart</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.BarChartDemo />
+          <ex.BarChartCompact />
+          <ex.BarChartLines />
+          <ex.BarChartNegative />
+          <ex.BarChartPercent />
+          <ex.BarChartRtl />
+          <ex.BarChartStacked />
+          <ex.BarChartValueAxis />
+          <ex.BarChartVertical />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="bar-list" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Bar List</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.BarListDemo />
+          <ex.BarListLinks />
+          <ex.BarListOrder />
+          <ex.BarListRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="donut-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Donut Chart</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.DonutChartDemo />
+          <ex.DonutChartColors />
+          <ex.DonutChartLegend />
+          <ex.DonutChartRtl />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="line-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Line Chart</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.LineChartDemo />
+          <ex.LineChartCompact />
+          <ex.LineChartGaps />
+          <ex.LineChartLegend />
+          <ex.LineChartRtl />
+          <ex.LineChartValueAxis />
+        </div>
+      </section>
+
+      <section>
+        <h2 id="sparkline" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Sparkline</h2>
+        <div className="flex flex-col items-stretch gap-8">
+          <ex.SparklineDemo />
+          <ex.SparklineGaps />
+          <ex.SparklineRtl />
+          <ex.SparklineTable />
         </div>
       </section>
 

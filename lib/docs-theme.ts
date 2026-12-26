@@ -67,10 +67,11 @@ export const themeGroups: ThemeGroup[] = [
   },
   {
     title: "Charts",
-    tokens: ["blue", "emerald", "amber", "rose", "violet"].map((hue, i) => ({
-      token: `--chart-${i + 1}`,
-      use: `Series ${i + 1}, ${hue}. Each hue stands 3:1 off the page.`,
-    })),
+    tokens: [
+      ...["indigo", "cyan", "amber", "green", "red"].map((hue, i) => ({ token: `--chart-${i + 1}`, use: `Series ${i + 1}, ${hue}.` })),
+      { token: "--chart-line", use: "The line that carries a label. The thin lines between are --border." },
+      { token: "--chart-line-hover", use: "The line under the pointer." },
+    ],
   },
   {
     title: "Sidebar",

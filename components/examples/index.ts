@@ -31,6 +31,41 @@ import PaginationPartsExample from "./pagination-parts"
 import PaginationRouterExample from "./pagination-router"
 import PaginationRtlExample from "./pagination-rtl"
 import ButtonDemoExample from "./button-demo"
+import ChartDemoExample from "./chart-demo"
+import ChartRtlExample from "./chart-rtl"
+import ChartScatterExample from "./chart-scatter"
+import ChartTooltipExample from "./chart-tooltip"
+import AreaChartDemoExample from "./area-chart-demo"
+import AreaChartPercentExample from "./area-chart-percent"
+import AreaChartRtlExample from "./area-chart-rtl"
+import AreaChartStackedExample from "./area-chart-stacked"
+import BarChartDemoExample from "./bar-chart-demo"
+import BarChartCompactExample from "./bar-chart-compact"
+import BarChartLinesExample from "./bar-chart-lines"
+import BarChartNegativeExample from "./bar-chart-negative"
+import BarChartPercentExample from "./bar-chart-percent"
+import BarChartRtlExample from "./bar-chart-rtl"
+import BarChartStackedExample from "./bar-chart-stacked"
+import BarChartValueAxisExample from "./bar-chart-value-axis"
+import BarChartVerticalExample from "./bar-chart-vertical"
+import BarListDemoExample from "./bar-list-demo"
+import BarListLinksExample from "./bar-list-links"
+import BarListOrderExample from "./bar-list-order"
+import BarListRtlExample from "./bar-list-rtl"
+import DonutChartDemoExample from "./donut-chart-demo"
+import DonutChartColorsExample from "./donut-chart-colors"
+import DonutChartLegendExample from "./donut-chart-legend"
+import DonutChartRtlExample from "./donut-chart-rtl"
+import LineChartDemoExample from "./line-chart-demo"
+import LineChartCompactExample from "./line-chart-compact"
+import LineChartGapsExample from "./line-chart-gaps"
+import LineChartLegendExample from "./line-chart-legend"
+import LineChartRtlExample from "./line-chart-rtl"
+import LineChartValueAxisExample from "./line-chart-value-axis"
+import SparklineDemoExample from "./sparkline-demo"
+import SparklineGapsExample from "./sparkline-gaps"
+import SparklineRtlExample from "./sparkline-rtl"
+import SparklineTableExample from "./sparkline-table"
 import ThemingDarkSectionExample from "./theming-dark-section"
 import ButtonGroupDemoExample from "./button-group-demo"
 import ButtonGroupInputExample from "./button-group-input"
@@ -957,6 +992,41 @@ export const examples = {
   "sidebar-controlled": SidebarControlledExample,
   "sidebar-disabled": SidebarDisabledExample,
   "sidebar-rtl": SidebarRtlExample,
+  "chart-demo": ChartDemoExample,
+  "chart-rtl": ChartRtlExample,
+  "chart-scatter": ChartScatterExample,
+  "chart-tooltip": ChartTooltipExample,
+  "area-chart-demo": AreaChartDemoExample,
+  "area-chart-percent": AreaChartPercentExample,
+  "area-chart-rtl": AreaChartRtlExample,
+  "area-chart-stacked": AreaChartStackedExample,
+  "bar-chart-demo": BarChartDemoExample,
+  "bar-chart-compact": BarChartCompactExample,
+  "bar-chart-lines": BarChartLinesExample,
+  "bar-chart-negative": BarChartNegativeExample,
+  "bar-chart-percent": BarChartPercentExample,
+  "bar-chart-rtl": BarChartRtlExample,
+  "bar-chart-stacked": BarChartStackedExample,
+  "bar-chart-value-axis": BarChartValueAxisExample,
+  "bar-chart-vertical": BarChartVerticalExample,
+  "bar-list-demo": BarListDemoExample,
+  "bar-list-links": BarListLinksExample,
+  "bar-list-order": BarListOrderExample,
+  "bar-list-rtl": BarListRtlExample,
+  "donut-chart-demo": DonutChartDemoExample,
+  "donut-chart-colors": DonutChartColorsExample,
+  "donut-chart-legend": DonutChartLegendExample,
+  "donut-chart-rtl": DonutChartRtlExample,
+  "line-chart-demo": LineChartDemoExample,
+  "line-chart-compact": LineChartCompactExample,
+  "line-chart-gaps": LineChartGapsExample,
+  "line-chart-legend": LineChartLegendExample,
+  "line-chart-rtl": LineChartRtlExample,
+  "line-chart-value-axis": LineChartValueAxisExample,
+  "sparkline-demo": SparklineDemoExample,
+  "sparkline-gaps": SparklineGapsExample,
+  "sparkline-rtl": SparklineRtlExample,
+  "sparkline-table": SparklineTableExample,
   "theming-dark-section": ThemingDarkSectionExample,
 }
 

@@ -9928,12 +9928,12 @@ semantic = frame {
           children: [title, note],
 
           title = text { contents: "Charts", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Medium" }
-          note = text { contents: "Five distinct hues; each mark clears 3:1 on the page.", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          note = text { contents: "The first three are the furthest apart, and red comes last. On a light page cyan, amber and green are under 3:1, so the text beside a chart holds the values too.", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
         }
         table = frame {
           width: 100%,
           layout: {direction: .column, item-gap: 0px},
-          children: [head, rowChart1, rowChart2, rowChart3, rowChart4, rowChart5],
+          children: [head, rowChart1, rowChart2, rowChart3, rowChart4, rowChart5, rowChartLine, rowChartLineHover],
 
           head = frame {
             width: 100%,
@@ -9984,7 +9984,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "blue-600 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "indigo-600 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -9992,7 +9992,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "5.26", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "6.44", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -10049,7 +10049,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "emerald-600 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "cyan-400 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -10057,7 +10057,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "3.67", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "1.81", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -10068,11 +10068,11 @@ semantic = frame {
               content = frame {
                 padding: [3px, 7px],
                 corner-radius: 6px,
-                fill: colors.colors.warning-subtle,
+                fill: colors.colors.secondary,
                 layout: {direction: .row, item-gap: 0px, align-items: .center},
                 children: [label],
 
-                label = text { contents: "3:1", fill: colors.colors.warning-subtle-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
               }
             }
           }
@@ -10114,7 +10114,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "amber-600 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "amber-500 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -10122,7 +10122,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "3.19", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "2.15", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -10133,11 +10133,11 @@ semantic = frame {
               content = frame {
                 padding: [3px, 7px],
                 corner-radius: 6px,
-                fill: colors.colors.warning-subtle,
+                fill: colors.colors.secondary,
                 layout: {direction: .row, item-gap: 0px, align-items: .center},
                 children: [label],
 
-                label = text { contents: "3:1", fill: colors.colors.warning-subtle-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
               }
             }
           }
@@ -10179,7 +10179,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "rose-600 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "green-300 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -10187,7 +10187,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "4.51", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "1.40", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -10198,11 +10198,11 @@ semantic = frame {
               content = frame {
                 padding: [3px, 7px],
                 corner-radius: 6px,
-                fill: colors.colors.warning-subtle,
+                fill: colors.colors.secondary,
                 layout: {direction: .row, item-gap: 0px, align-items: .center},
                 children: [label],
 
-                label = text { contents: "3:1", fill: colors.colors.warning-subtle-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
               }
             }
           }
@@ -10244,7 +10244,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "violet-600 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "red-500 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -10252,7 +10252,7 @@ semantic = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "5.88", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "3.82", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -10268,6 +10268,136 @@ semantic = frame {
                 children: [label],
 
                 label = text { contents: "3:1", fill: colors.colors.warning-subtle-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+              }
+            }
+          }
+          rowChartLine = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 104px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                width: 104px,
+                height: 64px,
+                padding: [10px, 10px],
+                corner-radius: 8px,
+                fill: colors.colors.chart-line,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+            }
+            cell2 = frame {
+              width: 220px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "chart-line", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell3 = frame {
+              width: 360px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "gray-300 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 80px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.47", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [3px, 7px],
+                corner-radius: 6px,
+                fill: colors.colors.secondary,
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [label],
+
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+              }
+            }
+          }
+          rowChartLineHover = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 104px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                width: 104px,
+                height: 64px,
+                padding: [10px, 10px],
+                corner-radius: 8px,
+                fill: colors.colors.chart-line-hover,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+            }
+            cell2 = frame {
+              width: 220px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "chart-line-hover", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell3 = frame {
+              width: 360px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "gray-300 on white", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 80px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.47", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [3px, 7px],
+                corner-radius: 6px,
+                fill: colors.colors.secondary,
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [label],
+
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
               }
             }
           }
@@ -16108,12 +16238,12 @@ semanticDark = frame {
           children: [title, note],
 
           title = text { contents: "Charts", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Medium" }
-          note = text { contents: "Five distinct hues; each mark clears 3:1 on the page.", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
+          note = text { contents: "The first three are the furthest apart, and red comes last. On a light page cyan, amber and green are under 3:1, so the text beside a chart holds the values too.", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 13, font-style: "Regular" }
         }
         table = frame {
           width: 100%,
           layout: {direction: .column, item-gap: 0px},
-          children: [head, rowChart1, rowChart2, rowChart3, rowChart4, rowChart5],
+          children: [head, rowChart1, rowChart2, rowChart3, rowChart4, rowChart5, rowChartLine, rowChartLineHover],
 
           head = frame {
             width: 100%,
@@ -16164,7 +16294,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "blue-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "indigo-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -16172,7 +16302,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "7.63", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "6.45", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -16229,7 +16359,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "emerald-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "cyan-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -16237,7 +16367,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "10.41", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "11.12", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -16294,7 +16424,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "amber-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "amber-500 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -16302,7 +16432,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "11.72", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "9.38", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -16359,7 +16489,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "rose-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "green-300 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -16367,7 +16497,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "7.04", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "14.40", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -16424,7 +16554,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "violet-400 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+              content = text { contents: "red-500 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
             }
             cell4 = frame {
               width: 80px,
@@ -16432,7 +16562,7 @@ semanticDark = frame {
               layout: {direction: .row, item-gap: 0px, align-items: .center},
               children: [content],
 
-              content = text { contents: "7.06", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+              content = text { contents: "5.27", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
             }
             cell5 = frame {
               width: 100%,
@@ -16448,6 +16578,136 @@ semanticDark = frame {
                 children: [label],
 
                 label = text { contents: "3:1", fill: colors.colors.warning-subtle-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+              }
+            }
+          }
+          rowChartLine = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 104px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                width: 104px,
+                height: 64px,
+                padding: [10px, 10px],
+                corner-radius: 8px,
+                fill: colors.colors.chart-line,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+            }
+            cell2 = frame {
+              width: 220px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "chart-line", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell3 = frame {
+              width: 360px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "gray-700 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 80px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "1.95", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [3px, 7px],
+                corner-radius: 6px,
+                fill: colors.colors.secondary,
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [label],
+
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+              }
+            }
+          }
+          rowChartLineHover = frame {
+            width: 100%,
+            padding: [8px, 0px],
+            border: {color: colors.colors.border, width: 1px, sides: [.top]},
+            layout: {direction: .row, item-gap: 16px, align-items: .center},
+            children: [cell1, cell2, cell3, cell4, cell5],
+
+            cell1 = frame {
+              width: 104px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                width: 104px,
+                height: 64px,
+                padding: [10px, 10px],
+                corner-radius: 8px,
+                fill: colors.colors.chart-line-hover,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+            }
+            cell2 = frame {
+              width: 220px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "chart-line-hover", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell3 = frame {
+              width: 360px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "gray-600 on gray-950", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular" }
+            }
+            cell4 = frame {
+              width: 80px,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = text { contents: "2.66", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            }
+            cell5 = frame {
+              width: 100%,
+              min-height: 76px,
+              layout: {direction: .row, item-gap: 0px, align-items: .center},
+              children: [content],
+
+              content = frame {
+                padding: [3px, 7px],
+                corner-radius: 6px,
+                fill: colors.colors.secondary,
+                layout: {direction: .row, item-gap: 0px, align-items: .center},
+                children: [label],
+
+                label = text { contents: "Below 3:1", fill: colors.colors.secondary-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
               }
             }
           }
@@ -17916,7 +18176,7 @@ primitive = frame {
     part1 = frame {
       width: 100%,
       layout: {direction: .column, item-gap: 56px},
-      children: [gray, amber, blue, rose, emerald, orange, indigo, violet, translucent],
+      children: [gray, amber, blue, rose, emerald, orange, indigo, cyan, green, red, translucent],
 
       gray = frame {
         width: 100%,
@@ -18415,7 +18675,7 @@ primitive = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [switchTrackHover, toggleActive],
+            children: [switchTrackHover, toggleActive, chartLine, chartLineHover],
 
             switchTrackHover = frame {
               width: 104px,
@@ -18448,6 +18708,38 @@ primitive = frame {
                 children: [],
               }
               name = text { contents: "toggle-active", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+            chartLine = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-line,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-line", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+            chartLineHover = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-line-hover,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-line-hover", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -19068,7 +19360,7 @@ primitive = frame {
       amber = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 24px},
-        children: [title, row1, row2, row3, row4, row5, row6],
+        children: [title, row1, row2, row3, row4, row5],
 
         title = text { contents: "Amber · brand", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
         row1 = frame {
@@ -19105,12 +19397,28 @@ primitive = frame {
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
 
-          primitive = text { contents: "amber-600", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          primitive = text { contents: "amber-500", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [chart3],
+            children: [brand, chart3],
 
+            brand = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.brand,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "brand", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
             chart3 = frame {
               width: 104px,
               layout: {direction: .column, item-gap: 8px},
@@ -19130,35 +19438,6 @@ primitive = frame {
           }
         }
         row3 = frame {
-          width: 100%,
-          layout: {direction: .row, item-gap: 24px, align-items: .start},
-          children: [primitive, tokens],
-
-          primitive = text { contents: "amber-500", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
-          tokens = frame {
-            width: 684px,
-            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [brand],
-
-            brand = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.brand,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "brand", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-          }
-        }
-        row4 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
@@ -19187,7 +19466,7 @@ primitive = frame {
             }
           }
         }
-        row5 = frame {
+        row4 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
@@ -19216,7 +19495,7 @@ primitive = frame {
             }
           }
         }
-        row6 = frame {
+        row5 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
@@ -19249,7 +19528,7 @@ primitive = frame {
       blue = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 24px},
-        children: [title, row1, row2, row3, row4, row5],
+        children: [title, row1, row2, row3, row4],
 
         title = text { contents: "Blue · accent", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
         row1 = frame {
@@ -19356,35 +19635,6 @@ primitive = frame {
           }
         }
         row4 = frame {
-          width: 100%,
-          layout: {direction: .row, item-gap: 24px, align-items: .start},
-          children: [primitive, tokens],
-
-          primitive = text { contents: "blue-600", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
-          tokens = frame {
-            width: 684px,
-            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [chart1],
-
-            chart1 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-1,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-1", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-          }
-        }
-        row5 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
@@ -19532,7 +19782,7 @@ primitive = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [destructiveSeparator, chart4],
+            children: [destructiveSeparator],
 
             destructiveSeparator = frame {
               width: 104px,
@@ -19549,22 +19799,6 @@ primitive = frame {
                 children: [],
               }
               name = text { contents: "destructive-separator", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-            chart4 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-4,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-4", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -19601,7 +19835,7 @@ primitive = frame {
       emerald = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 24px},
-        children: [title, row1, row2, row3, row4, row5],
+        children: [title, row1, row2, row3, row4],
 
         title = text { contents: "Emerald · success", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
         row1 = frame {
@@ -19692,35 +19926,6 @@ primitive = frame {
           }
         }
         row4 = frame {
-          width: 100%,
-          layout: {direction: .row, item-gap: 24px, align-items: .start},
-          children: [primitive, tokens],
-
-          primitive = text { contents: "emerald-600", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
-          tokens = frame {
-            width: 684px,
-            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [chart2],
-
-            chart2 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-2,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-2", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-          }
-        }
-        row5 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
@@ -19975,7 +20180,7 @@ primitive = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [info],
+            children: [info, chart1],
 
             info = frame {
               width: 104px,
@@ -19992,6 +20197,22 @@ primitive = frame {
                 children: [],
               }
               name = text { contents: "info", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+            chart1 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-1,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-1", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -20025,18 +20246,90 @@ primitive = frame {
           }
         }
       }
-      violet = frame {
+      cyan = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 24px},
         children: [title, row1],
 
-        title = text { contents: "Violet · chart", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        title = text { contents: "Cyan", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
         row1 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
 
-          primitive = text { contents: "violet-600", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          primitive = text { contents: "cyan-400", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          tokens = frame {
+            width: 684px,
+            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
+            children: [chart2],
+
+            chart2 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-2,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-2", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+          }
+        }
+      }
+      green = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 24px},
+        children: [title, row1],
+
+        title = text { contents: "Green", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        row1 = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 24px, align-items: .start},
+          children: [primitive, tokens],
+
+          primitive = text { contents: "green-300", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          tokens = frame {
+            width: 684px,
+            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
+            children: [chart4],
+
+            chart4 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-4,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-4", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+          }
+        }
+      }
+      red = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 24px},
+        children: [title, row1],
+
+        title = text { contents: "Red", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        row1 = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 24px, align-items: .start},
+          children: [primitive, tokens],
+
+          primitive = text { contents: "red-500", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
@@ -20443,7 +20736,7 @@ primitiveDark = frame {
     part1 = frame {
       width: 100%,
       layout: {direction: .column, item-gap: 56px},
-      children: [gray, amber, blue, rose, emerald, orange, indigo, violet, translucent],
+      children: [gray, amber, blue, rose, emerald, orange, indigo, cyan, green, red, translucent],
 
       gray = frame {
         width: 100%,
@@ -20941,7 +21234,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [switchTrackActive, toggleActive, softActive],
+            children: [switchTrackActive, toggleActive, softActive, chartLine],
 
             switchTrackActive = frame {
               width: 104px,
@@ -20991,6 +21284,22 @@ primitiveDark = frame {
               }
               name = text { contents: "soft-active", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
+            chartLine = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-line,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-line", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
           }
         }
         row7 = frame {
@@ -21002,7 +21311,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [switchThumb],
+            children: [switchThumb, chartLineHover],
 
             switchThumb = frame {
               width: 104px,
@@ -21019,6 +21328,22 @@ primitiveDark = frame {
                 children: [],
               }
               name = text { contents: "switch-thumb", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+            chartLineHover = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-line-hover,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-line-hover", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -21520,7 +21845,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [brand],
+            children: [brand, chart3],
 
             brand = frame {
               width: 104px,
@@ -21537,6 +21862,22 @@ primitiveDark = frame {
                 children: [],
               }
               name = text { contents: "brand", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+            chart3 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-3,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-3", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -21578,7 +21919,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [brandActive, chart3],
+            children: [brandActive],
 
             brandActive = frame {
               width: 104px,
@@ -21595,22 +21936,6 @@ primitiveDark = frame {
                 children: [],
               }
               name = text { contents: "brand-active", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-            chart3 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-3,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-3", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -21647,7 +21972,7 @@ primitiveDark = frame {
       blue = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 24px},
-        children: [title, row1, row2, row3, row4, row5, row6],
+        children: [title, row1, row2, row3, row4, row5],
 
         title = text { contents: "Blue · accent", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
         row1 = frame {
@@ -21771,35 +22096,6 @@ primitiveDark = frame {
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
 
-          primitive = text { contents: "blue-400", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
-          tokens = frame {
-            width: 684px,
-            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [chart1],
-
-            chart1 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-1,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-1", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-          }
-        }
-        row6 = frame {
-          width: 100%,
-          layout: {direction: .row, item-gap: 24px, align-items: .start},
-          children: [primitive, tokens],
-
           primitive = text { contents: "blue-300", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
           tokens = frame {
             width: 684px,
@@ -21914,7 +22210,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [destructive, chart4],
+            children: [destructive],
 
             destructive = frame {
               width: 104px,
@@ -21931,22 +22227,6 @@ primitiveDark = frame {
                 children: [],
               }
               name = text { contents: "destructive", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-            chart4 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-4,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-4", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -22085,7 +22365,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [success, chart2],
+            children: [success],
 
             success = frame {
               width: 104px,
@@ -22102,22 +22382,6 @@ primitiveDark = frame {
                 children: [],
               }
               name = text { contents: "success", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
-            }
-            chart2 = frame {
-              width: 104px,
-              layout: {direction: .column, item-gap: 8px},
-              children: [swatch, name],
-
-              swatch = frame {
-                width: 104px,
-                height: 64px,
-                corner-radius: 8px,
-                fill: colors.colors.chart-2,
-                border: {color: colors.colors.hairline, width: 1px, position: .inside},
-                layout: {direction: .column, item-gap: 0px},
-                children: [],
-              }
-              name = text { contents: "chart-2", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -22379,7 +22643,7 @@ primitiveDark = frame {
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
-            children: [info],
+            children: [info, chart1],
 
             info = frame {
               width: 104px,
@@ -22396,6 +22660,22 @@ primitiveDark = frame {
                 children: [],
               }
               name = text { contents: "info", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+            chart1 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-1,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-1", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
             }
           }
         }
@@ -22458,18 +22738,90 @@ primitiveDark = frame {
           }
         }
       }
-      violet = frame {
+      cyan = frame {
         width: 100%,
         layout: {direction: .column, item-gap: 24px},
         children: [title, row1],
 
-        title = text { contents: "Violet · chart", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        title = text { contents: "Cyan", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
         row1 = frame {
           width: 100%,
           layout: {direction: .row, item-gap: 24px, align-items: .start},
           children: [primitive, tokens],
 
-          primitive = text { contents: "violet-400", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          primitive = text { contents: "cyan-400", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          tokens = frame {
+            width: 684px,
+            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
+            children: [chart2],
+
+            chart2 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-2,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-2", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+          }
+        }
+      }
+      green = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 24px},
+        children: [title, row1],
+
+        title = text { contents: "Green", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        row1 = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 24px, align-items: .start},
+          children: [primitive, tokens],
+
+          primitive = text { contents: "green-300", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+          tokens = frame {
+            width: 684px,
+            layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
+            children: [chart4],
+
+            chart4 = frame {
+              width: 104px,
+              layout: {direction: .column, item-gap: 8px},
+              children: [swatch, name],
+
+              swatch = frame {
+                width: 104px,
+                height: 64px,
+                corner-radius: 8px,
+                fill: colors.colors.chart-4,
+                border: {color: colors.colors.hairline, width: 1px, position: .inside},
+                layout: {direction: .column, item-gap: 0px},
+                children: [],
+              }
+              name = text { contents: "chart-4", width: 104px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 12, font-style: "Medium" }
+            }
+          }
+        }
+      }
+      red = frame {
+        width: 100%,
+        layout: {direction: .column, item-gap: 24px},
+        children: [title, row1],
+
+        title = text { contents: "Red", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
+        row1 = frame {
+          width: 100%,
+          layout: {direction: .row, item-gap: 24px, align-items: .start},
+          children: [primitive, tokens],
+
+          primitive = text { contents: "red-500", width: 150px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
           tokens = frame {
             width: 684px,
             layout: {grid: {columns: [104px, 104px, 104px, 104px, 104px, 104px], column-gap: 12px, row-gap: 16px}},
