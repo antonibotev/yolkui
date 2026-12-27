@@ -103,7 +103,10 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension} onResize={() => setSized(true)}>{children}</RechartsPrimitive.ResponsiveContainer>
+        {/* Recharts reads Math.random() as it renders, and Next.js with cacheComponents stops the build on that outside a Suspense. */}
+        <React.Suspense>
+          <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension} onResize={() => setSized(true)}>{children}</RechartsPrimitive.ResponsiveContainer>
+        </React.Suspense>
       </div>
     </ChartContext.Provider>
   )

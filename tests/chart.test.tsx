@@ -38,6 +38,23 @@ function Bars({ title = "Visitors by month", tooltip, legend = true, ...props }:
 afterEach(() => vi.restoreAllMocks())
 
 describe("Chart", () => {
+  // Next.js with cacheComponents stops the build on what Recharts does as it renders,
+  // unless a Suspense of our own is around it.
+  it("waits for its chart inside its own box", async () => {
+    const never = new Promise<never>(() => {})
+    const Waiting = () => React.use(never)
+    const { container } = render(
+      <React.Suspense fallback="the page waits">
+        <ChartContainer config={config}>
+          <Waiting />
+        </ChartContainer>
+      </React.Suspense>,
+    )
+    await settle()
+    expect(slot(container, "chart")).toBeInTheDocument()
+    expect(container).not.toHaveTextContent("the page waits")
+  })
+
   describe("ChartContainer", () => {
     it("is a 16:9 box with shadcn's data-slot that takes a className and other props", () => {
       const { container } = render(<Bars className="min-h-52" aria-describedby="note" />)
