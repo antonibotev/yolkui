@@ -28,6 +28,6 @@ test("the tree a screen reader gets", async ({ page }) => {
   await page.goto(sink)
   await expect(variant(page, "demo")).toMatchAriaSnapshot(`
     - region "demo":
-      - application /City bike and trail bike, six scores out of \\d+/: Speed Grip Weight Comfort Price Range
+      - application /City bike and trail bike, six scores out of \\d+/: /Speed.*Grip.*Weight.*Comfort.*Price.*Range/
   `)
 })

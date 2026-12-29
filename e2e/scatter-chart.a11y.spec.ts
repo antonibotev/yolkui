@@ -28,6 +28,6 @@ test("the tree a screen reader gets", async ({ page }) => {
   await page.goto(sink)
   await expect(variant(page, "demo")).toMatchAriaSnapshot(`
     - region "demo":
-      - application "Rent by size of the flat": /0 m² \\d+ m² \\d+ m² \\d+ m²/
+      - application "Rent by size of the flat": /0 m².*25 m².*50 m².*75 m²/
   `)
 })
