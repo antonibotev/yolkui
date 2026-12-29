@@ -25,6 +25,32 @@ test.describe("Bar Chart", () => {
     await expect.poll(() => gap(page.locator("[data-slot=bar-chart]").last(), 8)).toBe(4)
   })
 
+  test("stands the bars of each group in the middle between its two lines", { tag: "@enhancement" }, async ({ page }) => {
+    // The widest difference between the space before a group and after it, over every chart on the page with lines between its groups.
+    const off = () =>
+      page.locator("[data-slot=bar-chart]").evaluateAll((charts) => {
+        let groups = 0
+        let most = 0
+        for (const chart of charts) {
+          const across = chart.querySelectorAll(".recharts-cartesian-grid-horizontal line").length > 0
+          const [start, size, at] = across ? ["y", "height", "y1"] : ["x", "width", "x1"]
+          const lines = [...chart.querySelectorAll(`.recharts-cartesian-grid-${across ? "horizontal" : "vertical"} line`)].map((line) => Number(line.getAttribute(at))).sort((a, b) => a - b)
+          const bars = [...chart.querySelectorAll(".recharts-bar-rectangle path")].map((bar) => [Number(bar.getAttribute(start)), Number(bar.getAttribute(start)) + Number(bar.getAttribute(size))])
+          const names = chart.querySelectorAll(".recharts-bar").length
+          for (let i = 1; i < lines.length; i++) {
+            const inside = bars.filter(([a, b]) => (a + b) / 2 > lines[i - 1] && (a + b) / 2 < lines[i])
+            // A group with a missing value has a hole at one side.
+            if (!inside.length || inside.length < names) continue
+            groups++
+            most = Math.max(most, Math.abs(Math.min(...inside.map(([a]) => a)) - lines[i - 1] - (lines[i] - Math.max(...inside.map(([, b]) => b)))))
+          }
+        }
+        return groups > 50 ? most : null
+      })
+    await page.goto(sink)
+    await expect.poll(async () => ((await off()) ?? 1) < 0.01).toBe(true)
+  })
+
   test("fills the hovered day without rounding, behind the bars", { tag: "@enhancement" }, async ({ page, isMobile }) => {
     test.skip(isMobile, "a phone has no pointer")
     await page.goto(sink)

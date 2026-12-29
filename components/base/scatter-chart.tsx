@@ -5,7 +5,7 @@ import { createPortal } from "react-dom"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { CartesianGrid, Scatter, ScatterChart as RechartsScatterChart, usePlotArea, useXAxisScale, useYAxisScale, XAxis, YAxis } from "recharts"
 
-import { axisWidth, ChartFrame, ChartPanel, formatNumber, INDEX_LABELS_HEIGHT, IndexLabels, type ReadyChartProps, type Row, SURFACE, toNumber, toSeries, valueScale } from "@/components/ui/chart-frame"
+import { axisWidth, ChartFrame, ChartPanel, formatNumber, INDEX_LABELS_HEIGHT, IndexLabels, onLine, type ReadyChartProps, type Row, SURFACE, toNumber, toSeries, valueScale } from "@/components/ui/chart-frame"
 import { cn } from "@/lib/utils"
 
 interface ScatterChartProps extends Pick<ReadyChartProps, "data" | "title" | "config" | "heading" | "showLegend" | "showTooltip" | "showGridLines" | "showXAxis" | "showYAxis">, Omit<React.ComponentProps<"div">, "title" | "children"> {
@@ -29,9 +29,11 @@ type Point = { i: number; x: number; y: number; row: Row }
 /** The dot under the pointer or the keyboard, by its place in the data. The other dots fade. */
 const ActiveDot = React.createContext<number | undefined>(undefined)
 
-function Dot({ cx, cy, payload, fill }: { cx?: number; cy?: number; payload?: Point; fill?: string }) {
+function Dot({ cx: left, cy: top, payload, fill }: { cx?: number; cy?: number; payload?: Point; fill?: string }) {
   const active = React.useContext(ActiveDot)
-  if (cx == null || cy == null) return null
+  if (left == null || top == null) return null
+  // Its two hover lines lie on whole pixels, and cross in its middle.
+  const [cx, cy] = [onLine(left), onLine(top)]
   return (
     <g data-slot="scatter-chart-dot">
       {/* A dot is small, so the space around it answers the pointer too. */}
@@ -54,8 +56,8 @@ function Marker({ point, label, rows }: { point: Point; label?: React.ReactNode;
   const left = useXAxisScale()?.(point.x)
   const top = useYAxisScale()?.(point.y)
   if (!plot || left === undefined || top === undefined) return null
-  const across = Math.round(left) + 0.5
-  const down = Math.round(top) + 0.5
+  const across = onLine(left)
+  const down = onLine(top)
   return (
     <g ref={(node) => setChart(node?.closest(".recharts-wrapper") ?? null)} data-slot="chart-hover-line" className="yk-scatter-chart-cross">
       <line x1={plot.x} x2={plot.x + plot.width} y1={down} y2={down} />

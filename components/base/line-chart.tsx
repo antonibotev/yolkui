@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
-import { Area, AreaChart as RechartsAreaChart, CartesianGrid, Line, LineChart as RechartsLineChart, ReferenceLine, XAxis, YAxis } from "recharts"
+import { Area, AreaChart as RechartsAreaChart, type AreaRevealShapeProps, CartesianGrid, Line, LineChart as RechartsLineChart, type LineDrawShapeProps, ReferenceLine, XAxis, YAxis } from "recharts"
 
 import { ChartTooltip } from "@/components/ui/chart"
-import { axisWidth, ChartFrame, ChartPanel, formatNumber, formatPercent, HoverLine, INDEX_LABELS_HEIGHT, IndexLabels, lineLook, type ReadyChartProps, type Row, rowExtent, scaleOf, shorten, toNumber, toSeries } from "@/components/ui/chart-frame"
+import { axisWidth, ChartFrame, ChartPanel, formatNumber, formatPercent, HoverLine, INDEX_LABELS_HEIGHT, IndexLabels, lineLook, onLine, PlacedArea, PlacedLine, type ReadyChartProps, type Row, rowExtent, scaleOf, shorten, toNumber, toSeries } from "@/components/ui/chart-frame"
 
 type LineChartProps = ReadyChartProps
 
@@ -114,11 +114,11 @@ function Trend({
           />
         ) : null}
         {series.map(({ category, name }) => {
-          const look = lineLook(data, category, name)
+          const look = lineLook(data, category, name, onLine)
           return filled ? (
-            <Area key={name} {...look} fill={`url(#${fillId}-${name})`} fillOpacity={1} stackId={stacked ? "stack" : undefined} />
+            <Area key={name} {...look} fill={`url(#${fillId}-${name})`} fillOpacity={1} stackId={stacked ? "stack" : undefined} shape={(area: AreaRevealShapeProps) => <PlacedArea {...area} place={onLine} />} />
           ) : (
-            <Line key={name} {...look} />
+            <Line key={name} {...look} shape={(line: LineDrawShapeProps) => <PlacedLine {...line} place={onLine} />} />
           )
         })}
       </Chart>

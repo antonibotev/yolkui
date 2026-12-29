@@ -9,6 +9,19 @@ const variant = (page: Page, name: string) => page.locator(`section[data-variant
 const plot = (page: Page, name: string) => variant(page, name).getByRole("application")
 
 test.describe("Area Chart", () => {
+  test("stands the dots of a point on its line", { tag: "@enhancement" }, async ({ page }) => {
+    await page.goto(sink)
+    await expect(variant(page, "demo").locator(".recharts-area-curve").first()).toBeVisible()
+    await plot(page, "demo").focus()
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press("ArrowRight")
+      const line = await variant(page, "demo").locator("[data-slot=chart-hover-line]").getAttribute("x1")
+      const dots = variant(page, "demo").locator(".recharts-active-dot circle")
+      await expect(dots).not.toHaveCount(0)
+      expect(await dots.evaluateAll((all) => [...new Set(all.map((dot) => dot.getAttribute("cx")))])).toEqual([line])
+    }
+  })
+
   test("takes focus with an outline, and the arrows walk its points", async ({ page }) => {
     await page.goto(sink)
     const chart = plot(page, "demo")

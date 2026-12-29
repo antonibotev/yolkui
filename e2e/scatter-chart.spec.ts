@@ -44,6 +44,12 @@ test.describe("Scatter Chart", () => {
     await page.mouse.move(middle.x + 9, middle.y)
     await expect(chart.locator("circle[stroke]")).toHaveCount(1)
     await expect(chart.locator("[data-slot=chart-hover-line] line")).toHaveCount(2)
+    // The two lines cross in the middle of the dot.
+    expect(await chart.evaluate((el) => {
+      const [across, up] = el.querySelectorAll("[data-slot=chart-hover-line] line")
+      const ring = el.querySelector("circle[stroke]")!
+      return [ring.getAttribute("cx") === up.getAttribute("x1"), ring.getAttribute("cy") === across.getAttribute("y1")]
+    })).toEqual([true, true])
     await expect.poll(async () => {
       const tip = (await chart.locator("[data-slot=chart-tooltip-content]").boundingBox())!
       return Math.abs(middle.y - 4 - (tip.y + tip.height) - 16) <= 1 && Math.abs(tip.x + tip.width / 2 - middle.x) <= 1

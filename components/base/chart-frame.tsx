@@ -3,7 +3,7 @@
 // What the ready charts share: the scale, the legend, the tooltip and the frame around them.
 
 import * as React from "react"
-import { usePlotArea, useXAxisScale, useYAxisScale } from "recharts"
+import { AreaRevealShape, type AreaRevealShapeProps, LineDrawShape, type LineDrawShapeProps, type PlotArea, usePlotArea, useXAxisScale, useYAxisScale } from "recharts"
 
 import { type ChartConfig, ChartContainer, ChartStyle, ChartTooltipContent } from "@/components/ui/chart"
 import { cn } from "@/lib/utils"
@@ -277,8 +277,31 @@ export const SURFACE = "var(--avatar-cutout, var(--background))"
 
 type DotProps = { cx?: number; cy?: number; index?: number }
 
+/** Where a mark stands along the index axis, from the place Recharts gives it. */
+export type Place = (x: number, plot?: PlotArea) => number
+
+/** The middle of the 1px line at a point, which lies on a whole pixel. A mark on the point itself would stand up to half a pixel beside it. */
+export const onLine: Place = (x) => Math.round(x) + 0.5
+
+function PlacedDot({ place, cx = 0, ...props }: Omit<React.ComponentProps<"circle">, "cx"> & { cx?: number; place: Place }) {
+  return <circle {...props} cx={place(cx, usePlotArea())} />
+}
+
+const move = <T extends { x: number | null }>(points: ReadonlyArray<T>, place: Place, plot?: PlotArea) => points.map((point) => (point.x == null ? point : { ...point, x: place(point.x, plot) }))
+
+/** A line through the same places as its dots. */
+export function PlacedLine({ place, points = [], ...props }: LineDrawShapeProps & { place: Place }) {
+  return <LineDrawShape {...props} points={move(points, place, usePlotArea())} />
+}
+
+/** An area through the same places as its dots. */
+export function PlacedArea({ place, points = [], baseLine, ...props }: AreaRevealShapeProps & { place: Place }) {
+  const plot = usePlotArea()
+  return <AreaRevealShape {...props} points={move(points, place, plot)} baseLine={Array.isArray(baseLine) ? move(baseLine, place, plot) : baseLine} />
+}
+
 /** How a line looks: 2px, with a hollow dot at the point under the pointer. */
-export function lineLook(data: Row[], category: string, name: string) {
+export function lineLook(data: Row[], category: string, name: string, place: Place = (x) => x) {
   const color = `var(--color-${name})`
   const known = (i: number) => toNumber(data[i]?.[category]) !== undefined
   return {
@@ -291,8 +314,8 @@ export function lineLook(data: Row[], category: string, name: string) {
     strokeLinejoin: "round" as const,
     isAnimationActive: false,
     // A value with no neighbor has no line to stand on, so it gets a dot.
-    dot: ({ cx, cy, index: i = 0 }: DotProps) => (cy != null && known(i) && !known(i - 1) && !known(i + 1) ? <circle key={i} cx={cx} cy={cy} r={3} fill={color} /> : <React.Fragment key={i} />),
-    activeDot: { r: 3.5, fill: SURFACE, stroke: color, strokeWidth: 2 },
+    dot: ({ cx, cy, index: i = 0 }: DotProps) => (cy != null && known(i) && !known(i - 1) && !known(i + 1) ? <PlacedDot key={i} place={place} cx={cx} cy={cy} r={3} fill={color} /> : <React.Fragment key={i} />),
+    activeDot: ({ cx, cy }: DotProps) => <PlacedDot place={place} cx={cx} cy={cy} r={3.5} fill={SURFACE} stroke={color} strokeWidth={2} />,
   }
 }
 

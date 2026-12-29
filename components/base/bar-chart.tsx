@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
-import { Bar, BarChart as RechartsBarChart, CartesianGrid, ComposedChart, DefaultZIndexes, Line, Rectangle, ReferenceLine, useActiveTooltipDataPoints, useIsTooltipActive, XAxis, YAxis, ZIndexLayer } from "recharts"
+import { Bar, BarChart as RechartsBarChart, CartesianGrid, ComposedChart, DefaultZIndexes, Line, type LineDrawShapeProps, Rectangle, ReferenceLine, useActiveTooltipDataPoints, useIsTooltipActive, usePlotArea, XAxis, YAxis, ZIndexLayer } from "recharts"
 
 import { ChartTooltip } from "@/components/ui/chart"
-import { axisWidth, ChartFrame, ChartPanel, formatNumber, formatPercent, INDEX_LABELS_HEIGHT, IndexLabels, lineLook, longest, type ReadyChartProps, type Row, reachOf, scaleOf, shorten, toNumber, toSeries } from "@/components/ui/chart-frame"
+import { axisWidth, ChartFrame, ChartPanel, formatNumber, formatPercent, INDEX_LABELS_HEIGHT, IndexLabels, lineLook, longest, type Place, PlacedLine, type ReadyChartProps, type Row, reachOf, scaleOf, shorten, toNumber, toSeries } from "@/components/ui/chart-frame"
 import { cn } from "@/lib/utils"
 
 interface BarChartProps extends ReadyChartProps {
@@ -19,6 +19,19 @@ interface BarChartProps extends ReadyChartProps {
 
 // The space on each side of a group, as a share of its column. The bars get the rest.
 const SIDE = 0.21
+
+/** The lines between the groups, on whole pixels. */
+const edgesOf = (from: number, size: number, count: number) => Array.from({ length: count + 1 }, (_, i) => Math.min(Math.round(from + (i * size) / count) + 0.5, from + size - 0.5))
+
+/**
+ * The middle of the group at a place in the plot. A line takes a pixel of its column,
+ * so the middle is halfway between two lines, not halfway along the column.
+ */
+function middleOf(place: number, from: number, size: number, count: number) {
+  const i = Math.max(0, Math.min(count - 1, Math.floor(((place - from) / size) * count)))
+  const edges = edgesOf(from, size, count)
+  return (edges[i] + edges[i + 1]) / 2
+}
 
 type BandProps = { x?: number; y?: number; width?: number; height?: number }
 
@@ -40,6 +53,9 @@ function HoverBand({ x = 0, y = 0, width = 0, height = 0, points, vertical, coun
 
 const STACK_GAP = 2
 
+/** How many groups there are and whether lines stand between them, then the bars side by side in one, which of them this is, and the space between two. */
+type Group = { count: number; lined: boolean; abreast: number; position: number; space: number }
+
 type BarShapeProps = BandProps & { value?: unknown; fill?: string; payload?: Row }
 
 /**
@@ -47,11 +63,20 @@ type BarShapeProps = BandProps & { value?: unknown; fill?: string; payload?: Row
  * parts stand apart and the total keeps its height. It fades while another group is
  * under the pointer or the arrow keys.
  */
-function BarShape({ x = 0, y = 0, width = 0, height = 0, value, fill = "", payload, vertical, rtl }: BarShapeProps & { vertical: boolean; rtl: boolean }) {
+function BarShape({ x = 0, y = 0, width = 0, height = 0, value, fill = "", payload, vertical, rtl, group }: BarShapeProps & { vertical: boolean; rtl: boolean; group: Group }) {
+  const plot = usePlotArea()
   const active = useActiveTooltipDataPoints<Row>()
   const elsewhere = useIsTooltipActive() && Boolean(active?.length) && !active?.includes(payload as Row)
   const box = { x: Math.min(x, x + width), y: Math.min(y, y + height), width: Math.abs(width), height: Math.abs(height) }
   if (!box.width || !box.height) return null
+  if (group.lined && plot) {
+    const { count, abreast, position, space } = group
+    const thick = vertical ? box.height : box.width
+    const middle = vertical ? middleOf(box.y + thick / 2, plot.y, plot.height, count) : middleOf(box.x + thick / 2, plot.x, plot.width, count)
+    const start = middle - (abreast * thick + (abreast - 1) * space) / 2 + position * (thick + space)
+    if (vertical) box.y = start
+    else box.x = start
+  }
   const [from, to] = Array.isArray(value) ? (value as [number, number]) : [0, 0]
   const size = vertical ? box.width : box.height
   // The part that stands on zero has nothing below it. A sliver keeps 1px, so it never disappears.
@@ -141,10 +166,10 @@ function BarChart({
   const abreast = stacked ? 1 : categories.length
   // One bar in a narrow column still keeps 6px to its lines, where its label starts too. On a phone the bar needs the room more.
   const side = Math.max(column * SIDE, abreast === 1 ? Math.min(6, column * 0.3) : 0)
-  const barGap = room ? Math.max(1, Math.min(4, Math.round((column - 2 * side) / abreast / 4))) : 4
-
-  // The lines stand between the groups, on whole pixels.
-  const edges = (from = 0, size = 0) => Array.from({ length: data.length + 1 }, (_, i) => Math.min(Math.round(from + (i * size) / data.length) + 0.5, from + size - 0.5))
+  const space = Math.max(1, Math.min(4, Math.round((column - 2 * side) / abreast / 4)))
+  const barGap = !room ? 4 : (abreast - 1) * space < column - 2 * side ? space : 0
+  const lined = showGridLines || (!vertical && showXAxis)
+  const inMiddle: Place = (x, plot) => (plot && lined ? middleOf(x, plot.x, plot.width, data.length) : x)
 
   const indexAxis = { type: "category" as const, dataKey: (row: Row) => String(row[index]), tickFormatter: formatIndex }
   const valueAxis = {
@@ -177,8 +202,8 @@ function BarChart({
           <CartesianGrid
             horizontal={vertical}
             vertical={!vertical}
-            horizontalCoordinatesGenerator={({ offset }) => edges(offset.top, offset.height)}
-            verticalCoordinatesGenerator={({ offset }) => edges(offset.left, offset.width)}
+            horizontalCoordinatesGenerator={({ offset }) => edgesOf(offset.top, offset.height, data.length)}
+            verticalCoordinatesGenerator={({ offset }) => edgesOf(offset.left, offset.width, data.length)}
           />
         ) : null}
         {!vertical && showXAxis ? <IndexLabels labels={data.map((row) => formatIndex(row[index]))} place="between" rtl={rtl} grid={showGridLines} /> : null}
@@ -218,20 +243,20 @@ function BarChart({
             }
           />
         ) : null}
-        {(rtl && !vertical && !stacked ? barSeries.toReversed() : barSeries).map(({ category, name }) => (
+        {(rtl && !vertical && !stacked ? barSeries.toReversed() : barSeries).map(({ category, name }, i) => (
           <Bar
             key={name}
             name={name}
             dataKey={(row: Row) => toNumber(row[category])}
             fill={`var(--color-${name})`}
             stackId={stacked ? "stack" : undefined}
-            shape={(bar: BarShapeProps) => <BarShape {...bar} vertical={vertical} rtl={rtl} />}
+            shape={(bar: BarShapeProps) => <BarShape {...bar} vertical={vertical} rtl={rtl} group={{ count: data.length, lined, abreast, position: stacked ? 0 : i, space: barGap }} />}
             maxBarSize={32}
             isAnimationActive={false}
           />
         ))}
         {series.slice(categories.length).map(({ category, name }) => (
-          <Line key={name} {...lineLook(data, category, name)} />
+          <Line key={name} {...lineLook(data, category, name, inMiddle)} shape={(line: LineDrawShapeProps) => <PlacedLine {...line} place={inMiddle} />} />
         ))}
       </Chart>
     </ChartFrame>

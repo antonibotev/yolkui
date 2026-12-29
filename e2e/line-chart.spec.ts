@@ -19,6 +19,19 @@ test.describe("Line Chart", () => {
     expect(await variant(page, "demo").evaluate((el) => [el, ...el.querySelectorAll("*")].some((node) => getComputedStyle(node).outlineStyle === "solid" && getComputedStyle(node).outlineWidth === "2px"))).toBe(true)
   })
 
+  test("stands the dots of a point on its line", { tag: "@enhancement" }, async ({ page }) => {
+    await page.goto(sink)
+    await expect(variant(page, "demo").locator(".recharts-line-curve").first()).toBeVisible()
+    await plot(page, "demo").focus()
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press("ArrowRight")
+      const line = await variant(page, "demo").locator("[data-slot=chart-hover-line]").getAttribute("x1")
+      const dots = variant(page, "demo").locator(".recharts-active-dot circle")
+      await expect(dots).not.toHaveCount(0)
+      expect(await dots.evaluateAll((all) => [...new Set(all.map((dot) => dot.getAttribute("cx")))])).toEqual([line])
+    }
+  })
+
   test("ArrowLeft goes to the next point right to left", async ({ page }) => {
     await page.goto(sink)
     await expect(variant(page, "rtl").locator(".recharts-line-curve").first()).toBeVisible()
