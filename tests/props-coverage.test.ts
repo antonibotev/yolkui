@@ -124,7 +124,7 @@ const components: Record<string, Coverage> = {
   },
   "donut-chart": {
     parts: [],
-    own: ["data", "index", "category", "title", "label", "config", "valueFormatter", "showLegend"],
+    own: ["data", "index", "category", "title", "label", "thickness", "config", "valueFormatter", "showLegend"],
     skip: {},
   },
   sparkline: {

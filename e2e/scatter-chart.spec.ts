@@ -58,6 +58,20 @@ test.describe("Scatter Chart", () => {
     await expect(chart.locator("[data-slot=chart-tooltip-content]")).toHaveCount(0)
   })
 
+  test("the lines of the grid lie on whole pixels, in one line with those beside the names", { tag: "@enhancement" }, async ({ page }) => {
+    await page.goto(sink)
+    const chart = variant(page, "demo")
+    await expect(chart.locator("[data-slot=chart-index-labels] line").first()).toBeAttached()
+    const lines = await chart.evaluate((el) => {
+      const places = (selector: string, end: string) => [...new Set([...el.querySelectorAll(selector)].map((line) => Number(line.getAttribute(end))))].sort((a, b) => a - b)
+      return { grid: places(".recharts-cartesian-grid-vertical line", "x1"), names: places("[data-slot=chart-index-labels] line", "x1"), across: places(".recharts-cartesian-grid-horizontal line", "y1") }
+    })
+    expect(lines.grid.length).toBeGreaterThan(2)
+    expect(lines.across.length).toBeGreaterThan(2)
+    for (const place of [...lines.grid, ...lines.across]) expect(place % 1).toBe(0.5)
+    for (const place of lines.names) expect(lines.grid).toContain(place)
+  })
+
   test("a pointer that only passes over a dot leaves no tooltip behind", async ({ page, isMobile }) => {
     test.skip(isMobile, "a phone has no pointer")
     await page.goto(sink)

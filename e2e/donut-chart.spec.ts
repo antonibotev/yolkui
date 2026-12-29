@@ -24,6 +24,61 @@ test.describe("Donut Chart", () => {
     await expect(center).toHaveText(/6,355.*Visitors/)
   })
 
+  // The box of the drawn ring, and the thickness from the two large radii of a part.
+  const ringOf = (page: Page, name: string) =>
+    variant(page, name).evaluate((section) => {
+      const ring = section.querySelector(".recharts-pie")!.getBoundingClientRect()
+      const list = section.querySelector("[data-slot=chart-legend]")!.getBoundingClientRect()
+      const chart = section.querySelector("[data-slot=donut-chart]")!.getBoundingClientRect()
+      const arcs = [...section.querySelector(".recharts-pie-sector path")!.getAttribute("d")!.matchAll(/A\s*([\d.]+)/g)].map((arc) => Number(arc[1]))
+      const [edge, hole] = [...new Set(arcs)].filter((r) => r > 10).sort((a, b) => b - a)
+      return { size: Math.round(ring.height), width: Math.round(ring.width), thickness: Math.round((edge - hole) * 100) / 100, bottom: ring.bottom, right: ring.right, list: { top: list.top, left: list.left, bottom: list.bottom }, chart: chart.height }
+    })
+  const setHeight = (page: Page, name: string, height: string, width = "") =>
+    variant(page, name).evaluate((section, [h, w]) => {
+      const chart = section.querySelector<HTMLElement>("[data-slot=donut-chart]")!
+      chart.style.height = h
+      chart.style.width = w
+    }, [height, width])
+
+  test("the ring is 176, grows with the height of the chart and comes back, with the same thickness", async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 900 })
+    await page.goto(sink)
+    for (const name of ["demo", "legend"]) {
+      // Wide enough for the list to stand beside the ring.
+      await setHeight(page, name, "", "576px")
+      await expect.poll(async () => (await ringOf(page, name)).size).toBe(176)
+      expect(await ringOf(page, name)).toMatchObject({ width: 176, thickness: 19.36, chart: 176 })
+      await setHeight(page, name, "300px", "576px")
+      await expect.poll(async () => (await ringOf(page, name)).size).toBe(300)
+      expect(await ringOf(page, name)).toMatchObject({ width: 300, thickness: 19.36, chart: 300 })
+      await setHeight(page, name, "", "576px")
+      await expect.poll(async () => (await ringOf(page, name)).size).toBe(176)
+    }
+    await expect.poll(async () => (await ringOf(page, "size")).size).toBe(288)
+    expect((await ringOf(page, "size")).thickness).toBe(12)
+  })
+
+  test("in a high chart the list keeps its room: beside the ring, and under it when narrow", async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 900 })
+    await page.goto(sink)
+    await setHeight(page, "legend", "500px", "460px")
+    await expect.poll(async () => (await ringOf(page, "legend")).size).toBe(244)
+    const beside = await ringOf(page, "legend")
+    expect(beside.list.left).toBeGreaterThanOrEqual(beside.right + 39)
+    // Narrow: less space, then a smaller ring, so the list stays beside it. In the end it goes below, and the ring is 176 again.
+    for (const [width, size, gap] of [[392, 176, 40], [372, 176, 20], [356, 160, 20], [340, 176, undefined], [300, 176, undefined]] as const) {
+      for (const height of ["", "500px"]) {
+        await setHeight(page, "legend", height, `${width}px`)
+        await expect.poll(async () => (await ringOf(page, "legend")).size).toBe(size)
+        const { right, bottom, list, thickness } = await ringOf(page, "legend")
+        expect(thickness).toBe(19.36)
+        if (gap) expect(Math.round(list.left - right)).toBe(gap)
+        else expect(list.top).toBeGreaterThanOrEqual(bottom + 23)
+      }
+    }
+  })
+
   test("in forced colors the parts keep the colors of the list", { tag: "@enhancement" }, async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "forced colors emulation is Chromium only")
     await page.emulateMedia({ forcedColors: "active" })

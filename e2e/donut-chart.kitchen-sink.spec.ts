@@ -10,7 +10,7 @@ test("every variant draws, with no console errors", async ({ page }) => {
   await page.goto("/fixtures/donut-chart/kitchen-sink")
 
   const variants = page.locator("section[data-variant]")
-  expect(await variants.count()).toBe(4)
+  expect(await variants.count()).toBe(5)
   for (const variant of await variants.all()) {
     const name = (await variant.getAttribute("data-variant"))!
     await variant.scrollIntoViewIfNeeded()

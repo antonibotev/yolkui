@@ -5673,6 +5673,38 @@ exports[`what a screen reader says in every example > donut-chart-rtl 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > donut-chart-size 1`] = `
+[
+  "status",
+  "group, Visits by source",
+  "10,580",
+  "Visits",
+  "list",
+  "listitem, level 1, position 1, set size 4",
+  "Search",
+  "5,230",
+  "49%",
+  "end of listitem, level 1, position 1, set size 4",
+  "listitem, level 1, position 2, set size 4",
+  "Direct",
+  "3,110",
+  "29%",
+  "end of listitem, level 1, position 2, set size 4",
+  "listitem, level 1, position 3, set size 4",
+  "Social",
+  "1,480",
+  "14%",
+  "end of listitem, level 1, position 3, set size 4",
+  "listitem, level 1, position 4, set size 4",
+  "Email",
+  "760",
+  "7%",
+  "end of listitem, level 1, position 4, set size 4",
+  "end of list",
+  "end of group, Visits by source",
+]
+`;
+
 exports[`what a screen reader says in every example > drawer-demo 1`] = `
 [
   "status",

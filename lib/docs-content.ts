@@ -5180,6 +5180,12 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         example: "donut-chart-colors",
       },
       {
+        id: "size",
+        title: "Size and thickness",
+        text: "The ring is 176px. Give the chart a height, here className=\"h-72\", and the ring grows with it. thickness is in pixels and stays the same at every size.",
+        example: "donut-chart-size",
+      },
+      {
         id: "rtl",
         title: "Right to left",
         text: "Wrap the page in Base UI's DirectionProvider with direction=\"rtl\". The list then stands on the left of the ring and reads from the right.",
@@ -5197,6 +5203,8 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
             ["category", "`DonutChart`", "the key that holds the value", "required"],
             ["title", "`DonutChart`", "what the chart shows; a screen reader reads it as the name", "required"],
             ["label", "`DonutChart`", "what the total counts, under it", "—"],
+            ["thickness", "`DonutChart`", "the thickness of the ring in pixels, up to half of the way to its center", "`19.36`"],
+            ["className", "`DonutChart`", "set `h-*` for a larger ring", "a ring of 176px"],
             ["config", "`DonutChart`", "a `label` and a `color` for a part, by its name", "the name, and the next of `--chart-1` to `--chart-5`"],
             ["valueFormatter", "`DonutChart`", "a function that writes the values and the total", "`1,234`"],
             ["showLegend", "`DonutChart`", "`boolean`: the list beside the ring", "`false`"],

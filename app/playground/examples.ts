@@ -269,6 +269,7 @@ export { default as DonutChartDemo } from "@/components/examples/donut-chart-dem
 export { default as DonutChartColors } from "@/components/examples/donut-chart-colors"
 export { default as DonutChartLegend } from "@/components/examples/donut-chart-legend"
 export { default as DonutChartRtl } from "@/components/examples/donut-chart-rtl"
+export { default as DonutChartSize } from "@/components/examples/donut-chart-size"
 export { default as LineChartDemo } from "@/components/examples/line-chart-demo"
 export { default as LineChartCompact } from "@/components/examples/line-chart-compact"
 export { default as LineChartGaps } from "@/components/examples/line-chart-gaps"

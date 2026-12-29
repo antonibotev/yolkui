@@ -1232,6 +1232,7 @@ export default function Playground() {
           <ex.DonutChartDemo />
           <ex.DonutChartColors />
           <ex.DonutChartLegend />
+          <ex.DonutChartSize />
           <ex.DonutChartRtl />
         </WhenNear>
       </section>

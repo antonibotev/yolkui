@@ -57,6 +57,24 @@ describe("DonutChart", () => {
     expect(parts().every((part, i) => part === before[i])).toBe(true)
   })
 
+  // The two large radii in a part's path: the edge of the ring, then the edge of its hole.
+  const radii = (part: Element) => [...new Set([...part.getAttribute("d")!.matchAll(/A\s*([\d.]+)/g)].map((arc) => Math.round(Number(arc[1]) * 100) / 100))].filter((r) => r > 10).sort((a, b) => b - a)
+
+  it.each([
+    ["is 19.36 thick by itself", undefined, 80.64],
+    ["is as thick as thickness says, in pixels", 30, 70],
+    ["keeps a hole of half its width", 80, 50],
+  ])("the ring %s", async (_, thickness, hole) => {
+    const { parts } = await draw({ thickness })
+    for (const part of parts()) expect(radii(part)).toEqual([100, hole])
+  })
+
+  it("takes a new thickness", async () => {
+    const { parts, rerender } = await draw()
+    rerender(<DonutChart data={data} index="device" category="visitors" title="Visitors by device" thickness={10} />)
+    expect(radii(parts()[0])).toEqual([100, 90])
+  })
+
   it("counts a missing or negative value as zero", async () => {
     const { center } = await draw({ data: [data[0], { device: "mobile", visitors: null }, { device: "tablet", visitors: -5 }] })
     expect(center).toHaveTextContent("600Visitors")

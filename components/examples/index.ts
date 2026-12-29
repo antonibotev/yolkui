@@ -54,6 +54,7 @@ import DonutChartDemoExample from "./donut-chart-demo"
 import DonutChartColorsExample from "./donut-chart-colors"
 import DonutChartLegendExample from "./donut-chart-legend"
 import DonutChartRtlExample from "./donut-chart-rtl"
+import DonutChartSizeExample from "./donut-chart-size"
 import LineChartDemoExample from "./line-chart-demo"
 import LineChartCompactExample from "./line-chart-compact"
 import LineChartGapsExample from "./line-chart-gaps"
@@ -1021,6 +1022,7 @@ export const examples = {
   "donut-chart-colors": DonutChartColorsExample,
   "donut-chart-legend": DonutChartLegendExample,
   "donut-chart-rtl": DonutChartRtlExample,
+  "donut-chart-size": DonutChartSizeExample,
   "line-chart-demo": LineChartDemoExample,
   "line-chart-compact": LineChartCompactExample,
   "line-chart-gaps": LineChartGapsExample,

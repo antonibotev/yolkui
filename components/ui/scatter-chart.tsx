@@ -85,6 +85,9 @@ function Marker({ point, label, rows }: { point: Point; label?: React.ReactNode;
   )
 }
 
+/** The lines of the grid, on whole pixels as the lines beside the names. The ticks stand at even steps, from one end of the plot to the other. */
+const linesOf = (from = 0, size = 0, ticks: number[]) => ticks.map((_, i) => onLine(from + (i * size) / Math.max(1, ticks.length - 1)))
+
 const extent = (values: number[]) => {
   if (!values.length) return valueScale(0, 1)
   const low = Math.min(...values)
@@ -200,7 +203,12 @@ function ScatterChart({
         }}
       >
         <RechartsScatterChart accessibilityLayer={false} role="application" tabIndex={0} aria-label={title} margin={margin}>
-          {showGridLines ? <CartesianGrid /> : null}
+          {showGridLines ? (
+            <CartesianGrid
+              horizontalCoordinatesGenerator={({ offset }) => linesOf(offset.top, offset.height, up.ticks)}
+              verticalCoordinatesGenerator={({ offset }) => linesOf(offset.left, offset.width, across.ticks)}
+            />
+          ) : null}
           {showXAxis ? <IndexLabels labels={across.ticks.map(xFormatter)} place="on" rtl={rtl} grid={showGridLines} /> : null}
           <XAxis type="number" dataKey="x" domain={across.domain} ticks={across.ticks} interval={0} hide reversed={rtl} />
           <YAxis
