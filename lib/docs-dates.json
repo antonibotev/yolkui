@@ -44,8 +44,8 @@
     "date": "2026-12-06"
   },
   "/docs/components": {
-    "hash": "d99ffba06e01c538",
-    "date": "2026-12-24"
+    "hash": "611cb0061523344c",
+    "date": "2026-12-29"
   },
   "/docs/components/accordion": {
     "hash": "efdafbc080df9f92",
@@ -112,8 +112,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/chart": {
-    "hash": "d8722524c3cf302e",
-    "date": "2026-12-24"
+    "hash": "37ce6520866af9b1",
+    "date": "2026-12-29"
   },
   "/docs/components/checkbox": {
     "hash": "ba98ab00200aae09",
@@ -247,6 +247,10 @@
     "hash": "1f5f35eae0ffdf53",
     "date": "2026-12-22"
   },
+  "/docs/components/radar-chart": {
+    "hash": "2996dc1ee318daab",
+    "date": "2026-12-29"
+  },
   "/docs/components/radio-group": {
     "hash": "9d7b49eb51c5a8ca",
     "date": "2026-12-21"
@@ -258,6 +262,10 @@
   "/docs/components/resizable": {
     "hash": "b6863d5cbd1f7f20",
     "date": "2026-12-20"
+  },
+  "/docs/components/scatter-chart": {
+    "hash": "380ed66072f3bed8",
+    "date": "2026-12-29"
   },
   "/docs/components/scroll-area": {
     "hash": "b0b1846e0c5d585f",

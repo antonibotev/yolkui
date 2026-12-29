@@ -117,6 +117,8 @@ const toc: TocItem[] = [
   { id: "donut-chart", title: "Donut Chart" },
   { id: "line-chart", title: "Line Chart" },
   { id: "sparkline", title: "Sparkline" },
+  { id: "radar-chart", title: "Radar Chart" },
+  { id: "scatter-chart", title: "Scatter Chart" },
   { id: "theming", title: "Theming" },
   { id: "colors", title: "Colors" },
   { id: "surfaces", title: "Surfaces" },
@@ -1186,8 +1188,6 @@ export default function Playground() {
         <WhenNear>
           <ex.ChartDemo />
           <ex.ChartRtl />
-          <ex.ChartScatter />
-          <ex.ChartTooltip />
         </WhenNear>
       </section>
 
@@ -1255,6 +1255,26 @@ export default function Playground() {
           <ex.SparklineGaps />
           <ex.SparklineRtl />
           <ex.SparklineTable />
+        </WhenNear>
+      </section>
+
+      <section>
+        <h2 id="radar-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Radar Chart</h2>
+        <WhenNear>
+          <ex.RadarChartDemo />
+          <ex.RadarChartLegend />
+          <ex.RadarChartLines />
+          <ex.RadarChartRtl />
+        </WhenNear>
+      </section>
+
+      <section>
+        <h2 id="scatter-chart" className="mb-4 scroll-mt-20 text-h3 font-medium text-foreground">Scatter Chart</h2>
+        <WhenNear>
+          <ex.ScatterChartDemo />
+          <ex.ScatterChartGroups />
+          <ex.ScatterChartLegend />
+          <ex.ScatterChartRtl />
         </WhenNear>
       </section>
 

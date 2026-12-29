@@ -53,9 +53,11 @@ import "components/examples/number-field-demo.tsx" as numberFieldDemo
 import "components/examples/pagination-demo.tsx" as paginationDemo
 import "components/examples/popover-demo.tsx" as popoverDemo
 import "components/examples/progress-demo.tsx" as progressDemo
+import "components/examples/radar-chart-demo.tsx" as radarChartDemo
 import "components/examples/radio-group-demo.tsx" as radioGroupDemo
 import "components/examples/rating-demo.tsx" as ratingDemo
 import "components/examples/resizable-demo.tsx" as resizableDemo
+import "components/examples/scatter-chart-demo.tsx" as scatterChartDemo
 import "components/examples/scroll-area-demo.tsx" as scrollAreaDemo
 import "components/examples/segmented-control-demo.tsx" as segmentedControlDemo
 import "components/examples/select-demo.tsx" as selectDemo
@@ -100,7 +102,7 @@ allComponents = frame {
   grid = frame {
     width: 1472px,
     layout: {grid: {columns: [1fr, 1fr, 1fr], column-gap: 64px, row-gap: 64px}},
-    children: [accordionCell, alertCell, alertDialogCell, areaChartCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, barChartCell, barListCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, carouselCell, chartCell, checkboxCell, codeBlockCell, collapsibleCell, colorPickerCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, donutChartCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, imageCropperCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, lineChartCell, listboxCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radioGroupCell, ratingCell, resizableCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, sparklineCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, timelineCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tokenInputCell, tooltipCell, treeCell],
+    children: [accordionCell, alertCell, alertDialogCell, areaChartCell, aspectRatioCell, autocompleteCell, avatarCell, badgeCell, barChartCell, barListCell, breadcrumbCell, buttonCell, buttonGroupCell, calendarCell, cardCell, carouselCell, chartCell, checkboxCell, codeBlockCell, collapsibleCell, colorPickerCell, comboboxCell, commandCell, contextMenuCell, dateInputCell, datePickerCell, dialogCell, donutChartCell, drawerCell, dropdownMenuCell, emptyCell, fieldCell, hoverCardCell, imageCropperCell, inputCell, inputGroupCell, inputOtpCell, itemCell, kbdCell, labelCell, lineChartCell, listboxCell, menubarCell, meterCell, nativeSelectCell, navigationMenuCell, numberFieldCell, paginationCell, popoverCell, progressCell, radarChartCell, radioGroupCell, ratingCell, resizableCell, scatterChartCell, scrollAreaCell, segmentedControlCell, selectCell, separatorCell, sheetCell, sidebarCell, skeletonCell, sliderCell, sparklineCell, spinnerCell, switchCell, tableCell, tabsCell, textareaCell, timelineCell, toastCell, toggleCell, toggleGroupCell, toolbarCell, tokenInputCell, tooltipCell, treeCell],
 
   accordionCell = frame {
     width: 448px,
@@ -552,6 +554,15 @@ allComponents = frame {
     demo = frame : progressDemo.ProgressDemo { width: 100% }
   }
 
+  radarChartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Radar Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : radarChartDemo.RadarChartDemo { width: 100% }
+  }
+
   radioGroupCell = frame {
     width: 448px,
     layout: {direction: .column, item-gap: 16px},
@@ -577,6 +588,15 @@ allComponents = frame {
 
     name = text { contents: "Resizable", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
     demo = frame : resizableDemo.ResizableDemo { width: 100% }
+  }
+
+  scatterChartCell = frame {
+    width: 448px,
+    layout: {direction: .column, item-gap: 16px},
+    children: [name, demo],
+
+    name = text { contents: "Scatter Chart", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+    demo = frame : scatterChartDemo.ScatterChartDemo { width: 100% }
   }
 
   scrollAreaCell = frame {

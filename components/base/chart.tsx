@@ -48,8 +48,8 @@ type ChartContainerProps = React.ComponentProps<"div"> & {
  * theme, and hands each series its color as `var(--color-<key>)`.
  *
  * The chart takes focus, and the arrow keys walk its points with the tooltip.
- * Say what it shows with `title` on the Recharts chart: a screen reader reads it
- * as the chart's name.
+ * Say what it shows with `aria-label` on the Recharts chart: a screen reader reads it
+ * as the chart's name. (`title` works too, but the browser shows it as a hint on hover.)
  */
 function ChartContainer({ id, className, children, config, initialDimension = INITIAL_DIMENSION, ...props }: ChartContainerProps) {
   const uniqueId = React.useId()
@@ -65,7 +65,7 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
       const surface = root.querySelector('svg[role="application"]')
       if (!surface) return false
       const named = surface.hasAttribute("aria-label") || surface.hasAttribute("aria-labelledby") || surface.querySelector(":scope > title")?.textContent?.trim()
-      if (!named) console.warn('ChartContainer: give the chart a name that says what it shows, with title on the Recharts chart: <BarChart title="Visitors by month">.')
+      if (!named) console.warn('ChartContainer: give the chart a name that says what it shows, with aria-label on the Recharts chart: <BarChart aria-label="Visitors by month">.')
       return true
     }
     if (check()) return

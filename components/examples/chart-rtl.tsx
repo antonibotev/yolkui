@@ -25,7 +25,7 @@ export default function ChartRtl() {
   return (
     <ChartContainer dir="rtl" lang="ar" config={config} className="min-h-52 w-full max-w-xl">
       {/* "Visitors by month" */}
-      <BarChart accessibilityLayer data={data} title="الزوار حسب الشهر">
+      <BarChart accessibilityLayer data={data} aria-label="الزوار حسب الشهر">
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" reversed tickLine={false} tickMargin={10} axisLine={false} />
         <YAxis orientation="right" tickLine={false} axisLine={false} width={32} />

@@ -33,8 +33,6 @@ import PaginationRtlExample from "./pagination-rtl"
 import ButtonDemoExample from "./button-demo"
 import ChartDemoExample from "./chart-demo"
 import ChartRtlExample from "./chart-rtl"
-import ChartScatterExample from "./chart-scatter"
-import ChartTooltipExample from "./chart-tooltip"
 import AreaChartDemoExample from "./area-chart-demo"
 import AreaChartPercentExample from "./area-chart-percent"
 import AreaChartRtlExample from "./area-chart-rtl"
@@ -66,6 +64,14 @@ import SparklineDemoExample from "./sparkline-demo"
 import SparklineGapsExample from "./sparkline-gaps"
 import SparklineRtlExample from "./sparkline-rtl"
 import SparklineTableExample from "./sparkline-table"
+import RadarChartDemoExample from "./radar-chart-demo"
+import RadarChartLegendExample from "./radar-chart-legend"
+import RadarChartLinesExample from "./radar-chart-lines"
+import RadarChartRtlExample from "./radar-chart-rtl"
+import ScatterChartDemoExample from "./scatter-chart-demo"
+import ScatterChartGroupsExample from "./scatter-chart-groups"
+import ScatterChartLegendExample from "./scatter-chart-legend"
+import ScatterChartRtlExample from "./scatter-chart-rtl"
 import ThemingDarkSectionExample from "./theming-dark-section"
 import ButtonGroupDemoExample from "./button-group-demo"
 import ButtonGroupInputExample from "./button-group-input"
@@ -994,8 +1000,6 @@ export const examples = {
   "sidebar-rtl": SidebarRtlExample,
   "chart-demo": ChartDemoExample,
   "chart-rtl": ChartRtlExample,
-  "chart-scatter": ChartScatterExample,
-  "chart-tooltip": ChartTooltipExample,
   "area-chart-demo": AreaChartDemoExample,
   "area-chart-percent": AreaChartPercentExample,
   "area-chart-rtl": AreaChartRtlExample,
@@ -1027,6 +1031,14 @@ export const examples = {
   "sparkline-gaps": SparklineGapsExample,
   "sparkline-rtl": SparklineRtlExample,
   "sparkline-table": SparklineTableExample,
+  "radar-chart-demo": RadarChartDemoExample,
+  "radar-chart-legend": RadarChartLegendExample,
+  "radar-chart-lines": RadarChartLinesExample,
+  "radar-chart-rtl": RadarChartRtlExample,
+  "scatter-chart-demo": ScatterChartDemoExample,
+  "scatter-chart-groups": ScatterChartGroupsExample,
+  "scatter-chart-legend": ScatterChartLegendExample,
+  "scatter-chart-rtl": ScatterChartRtlExample,
   "theming-dark-section": ThemingDarkSectionExample,
 }
 

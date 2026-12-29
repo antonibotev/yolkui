@@ -48,8 +48,8 @@ type ChartContainerProps = React.ComponentProps<"div"> & {
  * theme, and hands each series its color as `var(--color-<key>)`.
  *
  * The chart takes focus, and the arrow keys walk its points with the tooltip.
- * Say what it shows with `title` on the Recharts chart: a screen reader reads it
- * as the chart's name.
+ * Say what it shows with `aria-label` on the Recharts chart: a screen reader reads it
+ * as the chart's name. (`title` works too, but the browser shows it as a hint on hover.)
  */
 function ChartContainer({ id, className, children, config, initialDimension = INITIAL_DIMENSION, ...props }: ChartContainerProps) {
   const uniqueId = React.useId()
@@ -65,7 +65,7 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
       const surface = root.querySelector('svg[role="application"]')
       if (!surface) return false
       const named = surface.hasAttribute("aria-label") || surface.hasAttribute("aria-labelledby") || surface.querySelector(":scope > title")?.textContent?.trim()
-      if (!named) console.warn('ChartContainer: give the chart a name that says what it shows, with title on the Recharts chart: <BarChart title="Visitors by month">.')
+      if (!named) console.warn('ChartContainer: give the chart a name that says what it shows, with aria-label on the Recharts chart: <BarChart aria-label="Visitors by month">.')
       return true
     }
     if (check()) return
@@ -88,7 +88,7 @@ function ChartContainer({ id, className, children, config, initialDimension = IN
           // Until the browser measures the box, the chart has the size of initialDimension, which can be wider than a phone.
           !sized && "overflow-hidden",
           // Axis labels: Recharts 3 names the text itself; the first selector is for a chart written for Recharts 2.
-          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-polar-angle-axis-tick-value]:fill-muted-foreground [&_.recharts-polar-radius-axis-tick-value]:fill-muted-foreground",
+          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground! [&_.recharts-polar-radius-axis-tick_text]:fill-muted-foreground!",
           // Recharts anchors the axis labels by left and right, which dir="rtl" would turn around.
           "[&_.recharts-surface]:[direction:ltr]",
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",

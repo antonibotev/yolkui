@@ -122,15 +122,20 @@ type ChartPanelProps = React.ComponentProps<typeof ChartTooltipContent> & {
   /** How far the marks of a group reach on each side of its center, from the width of the plot. */
   half: (plotWidth: number) => number
   reach: (row: Row) => number
+  /** How far a dot stands above that point: half its height. A bar ends on the point itself. */
+  dot?: number
   valueFormatter: (value: number) => string
 }
 
-/** The tooltip, 8px past the group's highest mark, or beside the group when there is no room above it. */
-export function ChartPanel({ vertical = false, half: halfOf, reach, valueFormatter, coordinate, ...props }: ChartPanelProps) {
+/** The tooltip, 8px past the end of the group's highest bar or 16px past the edge of its highest dot, or beside the group when there is no room above it. */
+export function ChartPanel({ vertical = false, half: halfOf, reach, dot = 0, valueFormatter, coordinate, ...props }: ChartPanelProps) {
   const ref = React.useRef<HTMLDivElement>(null)
   const plot = usePlotArea()
   const xScale = useXAxisScale()
   const yScale = useYAxisScale()
+  // A dot is small, so the tooltip leaves it more space than a bar.
+  const space = dot ? 16 : 8
+  const gap = space + dot
   const row = props.payload?.[0]?.payload as Row | undefined
   const shown = Boolean(props.active && row && plot)
   const end = row ? reach(row) : 0
@@ -155,12 +160,12 @@ export function ChartPanel({ vertical = false, half: halfOf, reach, valueFormatt
     if (vertical) {
       start = clamp(x + (end < 0 ? -width - 8 : 8), left, Math.max(left, right - width))
       top = clamp(y - height / 2, -above, Math.max(-above, chartHeight - height))
-    } else if (y - 8 - height >= -above) {
+    } else if (y - gap - height >= -above) {
       start = clamp(x - width / 2, 0, Math.max(0, right - width))
-      top = y - 8 - height
+      top = y - gap - height
     } else {
-      const after = x + half + 8
-      start = clamp(after + width <= right ? after : x - half - 8 - width, 0, Math.max(0, right - width))
+      const after = x + half + space
+      start = clamp(after + width <= right ? after : x - half - space - width, 0, Math.max(0, right - width))
       top = Math.max(0, y)
     }
     box.style.left = `${start}px`
@@ -268,7 +273,7 @@ export function HoverLine({ points, labels, rtl }: { points?: { x: number; y: nu
 }
 
 // The surface under the chart: a Card names its own, and a page is --background.
-const SURFACE = "var(--avatar-cutout, var(--background))"
+export const SURFACE = "var(--avatar-cutout, var(--background))"
 
 type DotProps = { cx?: number; cy?: number; index?: number }
 

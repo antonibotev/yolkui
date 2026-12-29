@@ -4218,67 +4218,6 @@ exports[`what a screen reader says in every example > chart-rtl 1`] = `
 ]
 `;
 
-exports[`what a screen reader says in every example > chart-scatter 1`] = `
-[
-  "status",
-  "application, Rent by size of the flat",
-  "group",
-  "20",
-  "end of group",
-  "group",
-  "40",
-  "end of group",
-  "group",
-  "60",
-  "end of group",
-  "group",
-  "80",
-  "end of group",
-  "group",
-  "100",
-  "end of group",
-  "group",
-  "500",
-  "end of group",
-  "group",
-  "1000",
-  "end of group",
-  "group",
-  "1500",
-  "end of group",
-  "group",
-  "2000",
-  "end of group",
-  "group",
-  "2500",
-  "end of group",
-  "end of application, Rent by size of the flat",
-]
-`;
-
-exports[`what a screen reader says in every example > chart-tooltip 1`] = `
-[
-  "status",
-  "application, Calories burned by day, running and swimming",
-  "group",
-  "Mon",
-  "end of group",
-  "group",
-  "Tue",
-  "end of group",
-  "group",
-  "Wed",
-  "end of group",
-  "group",
-  "Thu",
-  "end of group",
-  "group",
-  "Fri",
-  "end of group",
-  "end of application, Calories burned by day, running and swimming",
-]
-`;
-
 exports[`what a screen reader says in every example > checkbox-demo 1`] = `
 [
   "status",
@@ -8635,6 +8574,140 @@ exports[`what a screen reader says in every example > progress-upload 1`] = `
 ]
 `;
 
+exports[`what a screen reader says in every example > radar-chart-demo 1`] = `
+[
+  "status",
+  "application, City bike and trail bike, six scores out of 100",
+  "group",
+  "Speed",
+  "end of group",
+  "group",
+  "Grip",
+  "end of group",
+  "group",
+  "Weight",
+  "end of group",
+  "group",
+  "Comfort",
+  "end of group",
+  "group",
+  "Price",
+  "end of group",
+  "group",
+  "Range",
+  "end of group",
+  "end of application, City bike and trail bike, six scores out of 100",
+]
+`;
+
+exports[`what a screen reader says in every example > radar-chart-legend 1`] = `
+[
+  "status",
+  "Bikes",
+  "Six scores",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "City bike",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "Trail bike",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, City bike and trail bike, with a legend and the scale",
+  "group",
+  "Speed",
+  "end of group",
+  "group",
+  "Grip",
+  "end of group",
+  "group",
+  "Weight",
+  "end of group",
+  "group",
+  "Comfort",
+  "end of group",
+  "group",
+  "Price",
+  "end of group",
+  "group",
+  "Range",
+  "end of group",
+  "group",
+  "25",
+  "end of group",
+  "group",
+  "50",
+  "end of group",
+  "group",
+  "75",
+  "end of group",
+  "group",
+  "100",
+  "end of group",
+  "end of application, City bike and trail bike, with a legend and the scale",
+]
+`;
+
+exports[`what a screen reader says in every example > radar-chart-lines 1`] = `
+[
+  "status",
+  "application, Three bikes, six scores out of 100",
+  "group",
+  "Speed",
+  "end of group",
+  "group",
+  "Grip",
+  "end of group",
+  "group",
+  "Weight",
+  "end of group",
+  "group",
+  "Comfort",
+  "end of group",
+  "group",
+  "Price",
+  "end of group",
+  "group",
+  "Range",
+  "end of group",
+  "end of application, Three bikes, six scores out of 100",
+]
+`;
+
+exports[`what a screen reader says in every example > radar-chart-rtl 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "دراجة المدينة",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "دراجة الجبل",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, دراجتان وستة تقييمات",
+  "group",
+  "السرعة",
+  "end of group",
+  "group",
+  "الثبات",
+  "end of group",
+  "group",
+  "الوزن",
+  "end of group",
+  "group",
+  "الراحة",
+  "end of group",
+  "group",
+  "السعر",
+  "end of group",
+  "group",
+  "المدى",
+  "end of group",
+  "end of application, دراجتان وستة تقييمات",
+]
+`;
+
 exports[`what a screen reader says in every example > radio-group-demo 1`] = `
 [
   "status",
@@ -8955,6 +9028,116 @@ exports[`what a screen reader says in every example > resizable-vertical 1`] = `
   "Editor",
   "separator, Resize editor, orientated horizontally, max value 100, min value 0, 1 control, 50",
   "Terminal",
+]
+`;
+
+exports[`what a screen reader says in every example > scatter-chart-demo 1`] = `
+[
+  "status",
+  "application, Rent by size of the flat",
+  "group",
+  "0 m²",
+  "end of group",
+  "group",
+  "25 m²",
+  "end of group",
+  "group",
+  "50 m²",
+  "end of group",
+  "group",
+  "75 m²",
+  "end of group",
+  "end of application, Rent by size of the flat",
+]
+`;
+
+exports[`what a screen reader says in every example > scatter-chart-groups 1`] = `
+[
+  "status",
+  "application, Rent by size, center and suburb",
+  "group",
+  "0 m²",
+  "end of group",
+  "group",
+  "25 m²",
+  "end of group",
+  "group",
+  "50 m²",
+  "end of group",
+  "group",
+  "75 m²",
+  "end of group",
+  "end of application, Rent by size, center and suburb",
+]
+`;
+
+exports[`what a screen reader says in every example > scatter-chart-legend 1`] = `
+[
+  "status",
+  "Average rent",
+  "€1,256",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "Center",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "Suburb",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, Rent by size, with a legend and values",
+  "group",
+  "0 m²",
+  "end of group",
+  "group",
+  "25 m²",
+  "end of group",
+  "group",
+  "50 m²",
+  "end of group",
+  "group",
+  "75 m²",
+  "end of group",
+  "group",
+  "€0",
+  "end of group",
+  "group",
+  "€1,000",
+  "end of group",
+  "group",
+  "€2,000",
+  "end of group",
+  "group",
+  "€3,000",
+  "end of group",
+  "end of application, Rent by size, with a legend and values",
+]
+`;
+
+exports[`what a screen reader says in every example > scatter-chart-rtl 1`] = `
+[
+  "status",
+  "list",
+  "listitem, level 1, position 1, set size 2",
+  "المركز",
+  "end of listitem, level 1, position 1, set size 2",
+  "listitem, level 1, position 2, set size 2",
+  "الضاحية",
+  "end of listitem, level 1, position 2, set size 2",
+  "end of list",
+  "application, الإيجار حسب المساحة",
+  "group",
+  "0",
+  "end of group",
+  "group",
+  "25",
+  "end of group",
+  "group",
+  "50",
+  "end of group",
+  "group",
+  "75",
+  "end of group",
+  "end of application, الإيجار حسب المساحة",
 ]
 `;
 

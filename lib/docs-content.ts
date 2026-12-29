@@ -4708,8 +4708,8 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
   chart: {
     demo: "chart-demo",
     usage: {
-      when: "Gives a chart you write in [Recharts](https://recharts.org) the theme's colors, a tooltip and a legend. Use it for the charts that have no component of their own: radar, scatter, radial bars, or two kinds in one. For the usual ones start from a ready chart, which needs only your data: [Bar Chart](/docs/components/bar-chart), [Line Chart](/docs/components/line-chart), [Area Chart](/docs/components/area-chart), [Donut Chart](/docs/components/donut-chart), [Sparkline](/docs/components/sparkline) or [Bar List](/docs/components/bar-list). For one number against a limit, use a [Meter](/docs/components/meter).",
-      code: "import { Bar, BarChart, XAxis } from \"recharts\"\nimport { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from \"@/components/ui/chart\"\n\nconst config = {\n  desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n} satisfies ChartConfig\n\n<ChartContainer config={config} className=\"min-h-52 w-full\">\n  <BarChart accessibilityLayer data={data} title=\"Visitors by month\">\n    <XAxis dataKey=\"month\" />\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={2} />\n  </BarChart>\n</ChartContainer>",
+      when: "Gives a chart you write in [Recharts](https://recharts.org) the theme's colors, a tooltip and a legend. Use it for the charts that have no component of their own: radial bars, a funnel, or two kinds in one. For the usual ones start from a ready chart, which needs only your data: [Bar Chart](/docs/components/bar-chart), [Line Chart](/docs/components/line-chart), [Area Chart](/docs/components/area-chart), [Donut Chart](/docs/components/donut-chart), [Radar Chart](/docs/components/radar-chart), [Scatter Chart](/docs/components/scatter-chart), [Sparkline](/docs/components/sparkline) or [Bar List](/docs/components/bar-list). For one number against a limit, use a [Meter](/docs/components/meter).",
+      code: "import { Bar, BarChart, XAxis } from \"recharts\"\nimport { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from \"@/components/ui/chart\"\n\nconst config = {\n  desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n} satisfies ChartConfig\n\n<ChartContainer config={config} className=\"min-h-52 w-full\">\n  <BarChart accessibilityLayer data={data} aria-label=\"Visitors by month\">\n    <XAxis dataKey=\"month\" />\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={2} />\n  </BarChart>\n</ChartContainer>",
     },
     composition: "ChartContainer\n└── a Recharts chart (RadarChart, ScatterChart, BarChart…)\n    ├── ChartTooltip\n    │   └── ChartTooltipContent\n    └── ChartLegend\n        └── ChartLegendContent",
     keyboard: [
@@ -4725,16 +4725,10 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         code: "const config = {\n  desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n  mobile: { label: \"Mobile\", theme: { light: \"#2563eb\", dark: \"#60a5fa\" } },\n} satisfies ChartConfig",
       },
       {
-        id: "scatter",
-        title: "Scatter chart",
-        text: "A Recharts ScatterChart: each dot is one flat, placed by its size and its rent. hideLabel and hideIndicator leave only the two values in the tooltip.",
-        example: "chart-scatter",
-      },
-      {
         id: "tooltip",
         title: "Tooltip",
         text: "ChartTooltipContent takes indicator (dot, line or dashed), hideLabel and hideIndicator. labelFormatter rewrites the label, and formatter draws each row yourself, here with a unit after the value. cursor={false} on ChartTooltip removes the band behind the hovered bars.",
-        example: "chart-tooltip",
+        code: "<ChartTooltip\n  cursor={false}\n  content={\n    <ChartTooltipContent\n      indicator=\"dashed\"\n      labelFormatter={(label) => `${label}, calories`}\n      formatter={(value, name) => (\n        <div className=\"flex w-full justify-between gap-4\">\n          <span className=\"text-muted-foreground\">{name}</span>\n          <span className=\"font-medium tabular-nums\">{value} kcal</span>\n        </div>\n      )}\n    />\n  }\n/>",
       },
       {
         id: "rtl",
@@ -4767,7 +4761,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         text: "Recharts draws the chart and moves through it with the keyboard. Chart adds the name check, the focus outline and a tooltip that a screen reader hears.",
         points: [
           "Add accessibilityLayer to the Recharts chart. The chart then takes focus, the arrow keys move through its points, and a screen reader hears the tooltip for each one.",
-          "Give the chart a name with title, such as title=\"Visitors by month\". Without one a screen reader says only \"application\", and a warning shows in development.",
+          "Give the chart a name with aria-label, such as aria-label=\"Visitors by month\". The title prop works too, but the browser shows it as a hint on hover. Without a name a screen reader says only \"application\", and a warning shows in development.",
           "A chart under the keyboard's focus shows a 2px outline.",
           "The tooltip and the legend put a label beside each color. On the chart itself keep to a few series.",
           "On a light page cyan, amber and green (--chart-2 to --chart-4) are under 3:1 against the background, so a chart needs its tooltip, its legend or text beside it. On a dark page all five pass.",
@@ -4947,6 +4941,145 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
       },
     ],
   },
+  "radar-chart": {
+    demo: "radar-chart-demo",
+    usage: {
+      when: "Compares a few things over the same scores, with one shape for each. Use it for five to eight scores on one scale and up to three shapes: a reader sees which one is strong where, not the exact numbers. To compare exact amounts, use a [Bar Chart](/docs/components/bar-chart); for the parts of a total, a [Donut Chart](/docs/components/donut-chart); to see if two numbers rise together, a [Scatter Chart](/docs/components/scatter-chart).",
+      code: "import { RadarChart } from \"@/components/ui/radar-chart\"\n\nconst data = [\n  { score: \"Speed\", city: 88, trail: 54 },\n  { score: \"Grip\", city: 52, trail: 93 },\n  { score: \"Weight\", city: 61, trail: 48 },\n  { score: \"Comfort\", city: 84, trail: 72 },\n  { score: \"Price\", city: 76, trail: 58 },\n]\n\n<RadarChart data={data} index=\"score\" categories={[\"city\", \"trail\"]} maxValue={100} title=\"Two bikes, five scores\" />",
+    },
+    keyboard: [
+      ["Tab", "Moves to the chart and shows the tooltip of its first score."],
+      ["ArrowRight · ArrowLeft", "Move to the next and the previous score and show its tooltip."],
+      ["Enter", "Hides the tooltip of the current score, and shows it again."],
+    ],
+    sections: [
+      {
+        id: "lines",
+        title: "Lines only",
+        text: "filled={false} draws the lines without the tint under them. Use it for three shapes, where the tints would cover each other.",
+        example: "radar-chart-lines",
+      },
+      {
+        id: "legend",
+        title: "Legend and values",
+        text: "Both are off until you ask for them. showLegend names the colors above the chart, and showValues writes the scale on the rings. The chart shares its height with the heading, so give it more with className.",
+        example: "radar-chart-legend",
+      },
+      {
+        id: "rtl",
+        title: "Right to left",
+        text: "Wrap the page in Base UI's DirectionProvider with direction=\"rtl\". The legend and the tooltip read from the right. The scores keep their places around the chart, and ArrowRight still moves clockwise.",
+        example: "radar-chart-rtl",
+      },
+      {
+        id: "api",
+        title: "API",
+        text: "The CLI installs Recharts 3 with Radar Chart. The root takes every prop of a div.",
+        table: {
+          head: ["Prop", "On", "Values", "Default"],
+          rows: [
+            ["data", "`RadarChart`", "the rows, one object for each score", "required"],
+            ["index", "`RadarChart`", "the key that names the score", "required"],
+            ["categories", "`RadarChart`", "the keys to draw, one shape and one color for each", "required"],
+            ["title", "`RadarChart`", "what the chart shows; a screen reader reads it as the name", "required"],
+            ["config", "`RadarChart`", "a `label` and a `color` for a category, by its key", "the key, and the next of `--chart-1` to `--chart-5`"],
+            ["filled", "`RadarChart`", "`boolean`: a pale tint inside each shape", "`true`"],
+            ["maxValue", "`RadarChart`", "where the scale ends; it always starts at 0", "a round number above the highest value"],
+            ["valueFormatter · indexFormatter", "`RadarChart`", "functions that write the values, and the names around the chart", "`1,234` · the name"],
+            ["heading", "`RadarChart`", "what stands above the chart: a label and a total", "—"],
+            ["showLegend", "`RadarChart`", "`boolean`: names the colors above the chart", "`false`"],
+            ["showValues", "`RadarChart`", "`boolean`: the scale on the rings", "`false`"],
+            ["showGridLines · showTooltip", "`RadarChart`", "`boolean`", "`true`"],
+            ["className", "`RadarChart`", "set `h-*` for the height", "`h-76`"],
+          ],
+        },
+      },
+      {
+        id: "accessibility",
+        title: "Accessibility",
+        text: "Recharts draws the shapes and moves through the scores with the keyboard. Radar Chart adds the name, the focus outline and a tooltip that a screen reader hears.",
+        points: [
+          "title is required. A screen reader announces the chart by it, so say what the chart compares: \"Two bikes, six scores\", not \"Chart\".",
+          "The arrow keys walk the scores, and a screen reader hears the tooltip of each one: the name, then every value with its label.",
+          "The tooltip and the legend put a label beside each color. With two or more shapes, turn on showLegend so a reader knows them before the first hover.",
+          "On a light page cyan, amber and green are under 3:1 against the background. The tooltip holds the same values as text. When a reader needs all of them at once, put a [Table](/docs/components/table) near the chart.",
+          "A chart under the keyboard's focus shows a 2px outline.",
+        ],
+      },
+    ],
+  },
+
+  "scatter-chart": {
+    demo: "scatter-chart-demo",
+    usage: {
+      when: "Places one dot for each row by two numbers, to show if one rises with the other, and which rows stand apart. Use it when both values are numbers. For one value over time, use a [Line Chart](/docs/components/line-chart); to compare a few named amounts, a [Bar Chart](/docs/components/bar-chart); for the same scores of a few things, a [Radar Chart](/docs/components/radar-chart).",
+      code: "import { ScatterChart } from \"@/components/ui/scatter-chart\"\n\nconst data = [\n  { street: \"Oak Street\", size: 28, rent: 820 },\n  { street: \"Park Road\", size: 46, rent: 1180 },\n  { street: \"Church Street\", size: 83, rent: 2160 },\n]\n\n<ScatterChart data={data} index=\"street\" x=\"size\" y=\"rent\" title=\"Rent by size of the flat\" />",
+    },
+    keyboard: [
+      ["Tab", "Moves to the chart and shows the tooltip of its first dot, the lowest along the bottom."],
+      ["ArrowRight · ArrowLeft", "Move to the next and the previous dot along the bottom and show its tooltip."],
+      ["Enter", "Hides the tooltip of the current dot, and shows it again."],
+      ["Escape", "Hides the tooltip."],
+    ],
+    sections: [
+      {
+        id: "groups",
+        title: "Groups",
+        text: "category names the key that holds the group of a row. Each group takes the next chart color, and the tooltip names it. config sets a label or a color of your own, by the group's name.",
+        example: "scatter-chart-groups",
+      },
+      {
+        id: "legend",
+        title: "Legend and values",
+        text: "Both are off until you ask for them. showLegend names the groups above the chart, and showYAxis writes the values at the side.",
+        example: "scatter-chart-legend",
+      },
+      {
+        id: "rtl",
+        title: "Right to left",
+        text: "Wrap the page in Base UI's DirectionProvider with direction=\"rtl\". The lowest value along the bottom then stands on the right, and the labels, the tooltip and the arrow keys follow.",
+        example: "scatter-chart-rtl",
+      },
+      {
+        id: "api",
+        title: "API",
+        text: "The CLI installs Recharts 3 with Scatter Chart. The root takes every prop of a div. A row without both numbers has no dot.",
+        table: {
+          head: ["Prop", "On", "Values", "Default"],
+          rows: [
+            ["data", "`ScatterChart`", "the rows, one object for each dot", "required"],
+            ["x · y", "`ScatterChart`", "the keys of the two numbers that place a dot", "required"],
+            ["title", "`ScatterChart`", "what the chart shows; a screen reader reads it as the name", "required"],
+            ["index", "`ScatterChart`", "the key that names a dot, as the tooltip's title", "—"],
+            ["category", "`ScatterChart`", "the key that names a dot's group, one color for each", "—"],
+            ["config", "`ScatterChart`", "a `label` and a `color` for a group, by its name", "the name, and the next of `--chart-1` to `--chart-5`"],
+            ["xLabel · yLabel", "`ScatterChart`", "what the tooltip calls the two numbers", "the keys"],
+            ["xFormatter · yFormatter", "`ScatterChart`", "functions that write the two numbers, on the axes and in the tooltip", "`1,234`"],
+            ["heading", "`ScatterChart`", "what stands above the chart: a label and a total", "—"],
+            ["showLegend", "`ScatterChart`", "`boolean`: names the groups above the chart", "`false`"],
+            ["showXAxis", "`ScatterChart`", "`boolean`: the values along the bottom", "`true`"],
+            ["showYAxis", "`ScatterChart`", "`boolean`: the values at the side", "`false`"],
+            ["showGridLines · showTooltip", "`ScatterChart`", "`boolean`", "`true`"],
+            ["className", "`ScatterChart`", "set `h-*` for the height", "`h-76`"],
+          ],
+        },
+      },
+      {
+        id: "accessibility",
+        title: "Accessibility",
+        text: "Recharts draws the dots. Scatter Chart adds the name, the keyboard, the focus outline and a tooltip that a screen reader hears.",
+        points: [
+          "title is required. A screen reader announces the chart by it, so say what the chart shows: \"Rent by size of the flat\", not \"Chart\".",
+          "The arrow keys walk the dots one by one, from the lowest value along the bottom to the highest. A screen reader hears the tooltip of each: its name, its group and both numbers.",
+          "Give index a key when the rows have names. Without it, a reader hears only the two numbers.",
+          "The space around a dot answers the pointer too, 24px across.",
+          "On a light page cyan, amber and green are under 3:1 against the background. The tooltip names the group and holds both numbers as text. When a reader needs all of them at once, put a [Table](/docs/components/table) near the chart.",
+          "A chart under the keyboard's focus shows a 2px outline.",
+        ],
+      },
+    ],
+  },
+
   "line-chart": {
     demo: "line-chart-demo",
     usage: {

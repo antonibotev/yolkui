@@ -66,6 +66,11 @@ const components: Record<string, Coverage> = {
     parts: [],
     own: ["config", "initialDimension", "content", "indicator", "hideLabel", "hideIndicator", "labelFormatter", "formatter", "nameKey", "labelKey", "labelClassName", "color", "hideIcon"],
     skip: {
+      indicator: "the Tooltip section shows it in code; the ready charts show the tooltip itself",
+      hideLabel: "the API table says it",
+      hideIndicator: "the API table says it",
+      labelFormatter: "the same as indicator",
+      formatter: "the same as indicator",
       initialDimension: "the size a server draws before the browser measures; nothing to see once it has",
       nameKey: "for a chart whose rows name their own series (a pie); the API table says it",
       labelKey: "the same as nameKey, for the label",
@@ -95,6 +100,26 @@ const components: Record<string, Coverage> = {
       showXAxis: "the same as showTooltip",
       minValue: "an area starts at zero, or its fill misstates the amount",
       maxValue: "Line Chart's value axis example shows it",
+    },
+  },
+  "radar-chart": {
+    parts: [],
+    own: ["data", "index", "categories", "title", "config", "filled", "maxValue", "valueFormatter", "indexFormatter", "heading", "showLegend", "showValues", "showTooltip", "showGridLines"],
+    skip: {
+      valueFormatter: "Line Chart's value axis example shows it; the same on every chart",
+      indexFormatter: "Bar Chart's value axis example shows it; the same on every chart",
+      showTooltip: "Line Chart's compact example shows it; the same on every chart",
+      showGridLines: "the same as showTooltip",
+    },
+  },
+  "scatter-chart": {
+    parts: [],
+    own: ["data", "x", "y", "index", "category", "title", "config", "xLabel", "yLabel", "xFormatter", "yFormatter", "heading", "showLegend", "showTooltip", "showGridLines", "showXAxis", "showYAxis"],
+    skip: {
+      config: "Bar Chart's demo shows it; here the groups are named in the rows, so only a color of your own needs it",
+      showTooltip: "Line Chart's compact example shows it; the same on every chart",
+      showGridLines: "the same as showTooltip",
+      showXAxis: "the same as showTooltip",
     },
   },
   "donut-chart": {

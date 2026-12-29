@@ -22,7 +22,7 @@ const config = {
 export default function ChartDemo() {
   return (
     <ChartContainer config={config} className="aspect-square w-full max-w-sm">
-      <RadarChart accessibilityLayer data={data} title="City bike and trail bike, six scores out of 100">
+      <RadarChart accessibilityLayer data={data} aria-label="City bike and trail bike, six scores out of 100">
         <PolarGrid />
         <PolarAngleAxis dataKey="skill" />
         <ChartTooltip content={<ChartTooltipContent />} />

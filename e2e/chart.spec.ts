@@ -11,10 +11,10 @@ const plot = (page: Page, name: string) => variant(page, name).getByRole("applic
 test.describe("Chart", () => {
   test("the arrows walk the points of a chart written in Recharts", async ({ page }) => {
     await page.goto(sink)
-    await expect(variant(page, "tooltip").locator(".recharts-bar-rectangle path").first()).toBeVisible()
-    await plot(page, "tooltip").focus()
+    await expect(variant(page, "demo").locator(".recharts-radar-polygon path").first()).toBeVisible()
+    await plot(page, "demo").focus()
     await page.keyboard.press("ArrowRight")
-    await expect(variant(page, "tooltip").getByRole("status")).toContainText("Tuesday")
+    await expect(variant(page, "demo").getByRole("status")).toContainText("Grip")
   })
 
   test("right to left, the numbers of the value axis stand outside the bars", async ({ page }) => {

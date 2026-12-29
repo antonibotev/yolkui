@@ -3,7 +3,7 @@ import type { Recipe } from "../recipe"
 /** How the default theme draws Chart. What it does is in components/base/chart.tsx. */
 const recipe = {
   "yk-chart": "font-sans text-caption text-foreground",
-  "yk-chart-axis": "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-polar-angle-axis-tick-value]:fill-muted-foreground [&_.recharts-polar-radius-axis-tick-value]:fill-muted-foreground",
+  "yk-chart-axis": "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground! [&_.recharts-polar-radius-axis-tick_text]:fill-muted-foreground!",
   "yk-chart-grid": "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
   "yk-chart-cursor": "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-radial-bar-background-sector]:fill-muted",
   "yk-chart-focus": "[&_.recharts-surface:focus-visible]:rounded-sm",

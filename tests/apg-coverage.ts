@@ -63,6 +63,8 @@ export const patternsOf: Record<string, string[] | { none: string }> = {
   "area-chart": { none: "a chart drawn by Recharts; the arrow keys that walk its points are Recharts' own layer, with no WAI-ARIA pattern" },
   "bar-chart": { none: "a chart drawn by Recharts; the arrow keys that walk its points are Recharts' own layer, with no WAI-ARIA pattern" },
   "line-chart": { none: "a chart drawn by Recharts; the arrow keys that walk its points are Recharts' own layer, with no WAI-ARIA pattern" },
+  "radar-chart": { none: "a chart drawn by Recharts; the arrow keys that walk its points are Recharts' own layer, with no WAI-ARIA pattern" },
+  "scatter-chart": { none: "a picture of dots; the arrow keys walk them as in the other charts, with no WAI-ARIA pattern" },
   "chart-frame": { none: "what the ready charts share; never used on its own" },
   "donut-chart": { none: "a picture beside a native list of its parts" },
   sparkline: { none: "one image with a name" },

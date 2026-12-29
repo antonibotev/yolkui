@@ -318,7 +318,7 @@ describe("Chart", () => {
     const own = Object.entries(examples).filter(([name]) => name.startsWith("chart-"))
 
     it("has an example for every case on its docs page", () => {
-      expect(own.map(([name]) => name).sort()).toEqual(["demo", "rtl", "scatter", "tooltip"].map((name) => `chart-${name}`))
+      expect(own.map(([name]) => name).sort()).toEqual(["demo", "rtl"].map((name) => `chart-${name}`))
     })
 
     it.each(own)("%s draws a named chart with no axe violations and no warning", async (_name, Example) => {

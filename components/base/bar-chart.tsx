@@ -166,7 +166,7 @@ function BarChart({
       <Chart
         accessibilityLayer
         data={data}
-        title={title}
+        aria-label={title}
         layout={layout}
         stackOffset={percent ? "expand" : stacked ? "sign" : undefined}
         barGap={barGap}

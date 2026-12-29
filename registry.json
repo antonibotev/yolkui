@@ -932,6 +932,30 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar Chart",
+      "description": "One shape for each thing, over the same few scores, to compare them at a glance.",
+      "files": [
+        {
+          "path": "components/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:ui",
+      "title": "Scatter Chart",
+      "description": "Dots placed by two numbers, to show if one goes up with the other.",
+      "files": [
+        {
+          "path": "components/ui/scatter-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

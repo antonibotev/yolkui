@@ -61,7 +61,7 @@ function Trend({
       <Chart
         accessibilityLayer
         data={data}
-        title={title}
+        aria-label={title}
         stackOffset={percent ? "expand" : undefined}
         margin={{ top: 0, right: 0, bottom: showXAxis ? INDEX_LABELS_HEIGHT : 0, left: 0 }}
       >
@@ -101,6 +101,7 @@ function Trend({
             content={
               <ChartPanel
                 half={() => 4}
+                dot={4}
                 valueFormatter={valueFormatter}
                 reach={(row) => {
                   if (percent) return 1
