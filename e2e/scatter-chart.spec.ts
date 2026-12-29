@@ -52,6 +52,24 @@ test.describe("Scatter Chart", () => {
     await expect(chart.locator("[data-slot=chart-tooltip-content]")).toHaveCount(0)
   })
 
+  test("a pointer that only passes over a dot leaves no tooltip behind", async ({ page, isMobile }) => {
+    test.skip(isMobile, "a phone has no pointer")
+    await page.goto(sink)
+    const chart = variant(page, "demo")
+    const dot = chart.locator("[data-slot=scatter-chart-dot]").nth(6)
+    await expect(dot).toBeVisible()
+    await dot.scrollIntoViewIfNeeded()
+    const at = (await dot.boundingBox())!
+    // The same nodes must stay under the pointer while the tooltip opens and closes.
+    await dot.evaluate((node) => node.setAttribute("data-kept", ""))
+    for (let i = 0; i < 5; i++) {
+      await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2)
+      await page.mouse.move(0, 0)
+    }
+    await expect(chart.locator("[data-slot=chart-tooltip-content]")).toHaveCount(0)
+    await expect(chart.locator("[data-kept]")).toHaveCount(1)
+  })
+
   test("a click opens no dot, and a tap opens the one under it", async ({ page, isMobile }) => {
     await page.goto(sink)
     const chart = variant(page, "demo")

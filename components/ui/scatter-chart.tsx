@@ -45,6 +45,8 @@ function Dot({ cx, cy, payload, fill }: { cx?: number; cy?: number; payload?: Po
   )
 }
 
+const drawDot = (dot: object) => <Dot {...dot} />
+
 /** Two lines through the active dot, one to each axis, and its tooltip. */
 function Marker({ point, label, rows }: { point: Point; label?: React.ReactNode; rows: { name: string; value: string }[] }) {
   const [chart, setChart] = React.useState<Element | null>(null)
@@ -127,12 +129,25 @@ function ScatterChart({
 
   const groups = category ? [...new Set(data.map((row) => String(row[category])))] : [yLabel]
   const series = toSeries(groups, config)
-  const points = data.flatMap((row, i): Point[] => {
-    const [left, top] = [toNumber(row[x]), toNumber(row[y])]
-    return left === undefined || top === undefined ? [] : [{ i, x: left, y: top, row }]
-  })
-  const across = extent(points.map((point) => point.x))
-  const up = extent(points.map((point) => point.y))
+  // Recharts draws every dot again when what it gets is new, and Safari sends no mouseleave
+  // for a dot that is gone, so its tooltip would stay. Hover keeps the same rows, scales,
+  // margin and handlers.
+  const { points, rows, across, up } = React.useMemo(() => {
+    const points = data.flatMap((row, i): Point[] => {
+      const [left, top] = [toNumber(row[x]), toNumber(row[y])]
+      return left === undefined || top === undefined ? [] : [{ i, x: left, y: top, row }]
+    })
+    const across = extent(points.map((point) => point.x))
+    const up = extent(points.map((point) => point.y))
+    if (!category) return { points, across, up }
+    const rows = new Map<string, Point[]>()
+    for (const point of points) {
+      const name = String(point.row[category])
+      rows.set(name, [...(rows.get(name) ?? []), point])
+    }
+    return { points, rows, across, up }
+  }, [data, x, y, category])
+  const margin = React.useMemo(() => ({ top: 0, right: 0, bottom: showXAxis ? INDEX_LABELS_HEIGHT : 0, left: 0 }), [showXAxis])
   const point = open && showTooltip ? points.find(({ i }) => i === at) : undefined
   const group = point && category ? series.find((each) => each.category === String(point.row[category])) : undefined
 
@@ -140,6 +155,11 @@ function ScatterChart({
     setAt(i)
     setOpen(i !== undefined)
   }
+  const enter = React.useCallback((dot: { payload?: Point }) => {
+    setAt(dot.payload?.i)
+    setOpen(dot.payload !== undefined)
+  }, [])
+  const leave = React.useCallback(() => setOpen(false), [])
 
   // Recharts walks an axis with the arrow keys, not dots, so two dots over one value
   // would be one stop. These walk the dots.
@@ -177,7 +197,7 @@ function ScatterChart({
           setOpen(false)
         }}
       >
-        <RechartsScatterChart accessibilityLayer={false} role="application" tabIndex={0} aria-label={title} margin={{ top: 0, right: 0, bottom: showXAxis ? INDEX_LABELS_HEIGHT : 0, left: 0 }}>
+        <RechartsScatterChart accessibilityLayer={false} role="application" tabIndex={0} aria-label={title} margin={margin}>
           {showGridLines ? <CartesianGrid /> : null}
           {showXAxis ? <IndexLabels labels={across.ticks.map(xFormatter)} place="on" rtl={rtl} grid={showGridLines} /> : null}
           <XAxis type="number" dataKey="x" domain={across.domain} ticks={across.ticks} interval={0} hide reversed={rtl} />
@@ -221,12 +241,12 @@ function ScatterChart({
             <Scatter
               key={key}
               name={key}
-              data={category ? points.filter(({ row }) => String(row[category]) === name) : points}
+              data={rows ? rows.get(name) : points}
               fill={`var(--color-${key})`}
               isAnimationActive={false}
-              shape={(dot: object) => <Dot {...dot} />}
-              onMouseEnter={(dot: { payload?: Point }) => show(dot.payload?.i)}
-              onMouseLeave={() => setOpen(false)}
+              shape={drawDot}
+              onMouseEnter={enter}
+              onMouseLeave={leave}
             />
           ))}
         </RechartsScatterChart>
