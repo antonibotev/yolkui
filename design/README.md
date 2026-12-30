@@ -23,9 +23,11 @@ The boards and tokens come from the code. Run `npm run elyx:tokens` and `npm run
 
 ## What still draws differently
 
-I checked the boards with Elyx 1.0.2. `elyx/elyx.css` fixes what it can, and a few things wait for Elyx:
+I checked the boards with Elyx 1.0.3. `elyx/elyx.css` fixes what it can, and a few things wait for Elyx:
 
 - A Slider's thumb sits in the middle whatever its value, because Elyx measures nothing yet.
+- Charts have no labels on their axes, because Elyx draws no text inside an SVG. `elyx/measure.ts` gives each chart its size.
+- A table wider than its box squeezes its columns. A browser scrolls it.
 - An image from the `public` folder does not draw, and Arabic text draws as boxes. The boards leave out the right to left examples.
 
 [YolkUI in Elyx](https://yolkui.com/docs/elyx) on the docs site sets up Elyx for your own project.

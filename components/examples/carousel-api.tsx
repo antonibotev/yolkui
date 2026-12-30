@@ -5,7 +5,7 @@ import * as React from "react"
 import { Carousel, type CarouselApi, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
 function Slide({ children }: { children: React.ReactNode }) {
-  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-card text-h2 font-medium text-foreground">{children}</div>
+  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-muted text-h2 font-medium text-foreground">{children}</div>
 }
 
 /** setApi hands you Embla's API. Here it feeds the line under the carousel, which says where you are. */

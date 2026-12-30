@@ -127,7 +127,7 @@ function board(title: string, lead: string, demo: string, sections: Section[]) {
       `  fill: colors.colors.background,`,
       `  padding: [${PAD}px, ${PAD}px],`,
       `  layout: {direction: .column, item-gap: 80px},`,
-      `  children: [intro, ${groups.map((entry) => groupLayer(entry.group)).join(", ")}],`,
+      `  children: [${["intro", ...groups.map((entry) => groupLayer(entry.group))].join(", ")}],`,
       ``,
       `  intro = frame {`,
       `    width: ${INNER}px,`,
@@ -156,8 +156,8 @@ function board(title: string, lead: string, demo: string, sections: Section[]) {
 
 /** Every component's demo, three to a row, each under its name. */
 function cover(entries: { slug: string; title: string; demo: string }[]) {
-  // Wide enough for the widest demo, Toolbar's row, which a browser scrolls when cut.
-  const CELL = 448
+  // Wide enough for the widest demos, the charts, which take the width their classes name.
+  const CELL = 576
   const cell = ({ slug, title, demo }: (typeof entries)[number]) =>
     [
       `  ${camel(slug)}Cell = frame {`,

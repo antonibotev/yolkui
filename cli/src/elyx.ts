@@ -13,9 +13,9 @@ import { allDependencies, CliError, type Config, readPackageJson, targetPath } f
 const ELYX_DIR = "elyx"
 const BUILT_CSS = `${ELYX_DIR}/app.css`
 
-// What Elyx 1.0.2 still draws apart from a browser: the same rules as YolkUI's own
+// What Elyx 1.0.3 still draws apart from a browser: the same rules as YolkUI's own
 // elyx/elyx.css.
-const FIXES = `/* What Elyx 1.0.2 still draws apart from a browser. */
+const FIXES = `/* What Elyx 1.0.3 still draws apart from a browser. */
 
 /* A field's text ran past its edge, over the icon beside it. */
 input, textarea {
@@ -147,6 +147,19 @@ span.inline-grid > [data-slot="date-input-segment"] {
   grid-column: 1;
   grid-row: 1;
   width: 0;
+  min-width: 100%;
+}
+
+/* A checkbox column asks for one pixel and grows to its box in a browser. Elyx kept
+   the pixel, and the box fell onto the next column's text. */
+[data-slot="table"] :is(th, td):has([data-slot="checkbox"]) {
+  width: 1.5rem;
+  min-width: 1.5rem;
+}
+
+/* Carousel's slides shrank to their content, side by side. A slide fills the
+   carousel, as in a browser. */
+[data-slot="carousel-item"].basis-full {
   min-width: 100%;
 }
 `

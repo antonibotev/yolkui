@@ -6725,9 +6725,11 @@ export default function App({ children }) {
     {
       id: "what-works",
       title: "What works and what does not",
-      text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.2 on 19 December 2026. Components draw as they do in a browser, in light and dark mode, an open Dialog, menu or Popover included, and Elyx reads props such as `variant` and `size` from their types. A few things still draw differently.",
+      text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.3 on 31 December 2026. Components draw as they do in a browser, in light and dark mode, an open Dialog, menu or Popover included, and Elyx reads props such as `variant` and `size` from their types. A few things still draw differently.",
       points: [
         "A Slider's thumb sits in the middle whatever its value. The thumb places itself by measuring the track, and Elyx measures nothing yet.",
+        "A chart draws at 100 by 20 pixels, for the same reason, and with no labels on its axes, because Elyx draws no text inside an SVG. The YolkUI repository gives its own charts their size in [`elyx/measure.ts`](https://github.com/antonibotev/yolkui/blob/main/elyx/measure.ts).",
+        "A table wider than its box squeezes its columns until their texts run together. A browser scrolls it.",
         "Text in Arabic, or in another script your font has no letters for, draws as boxes.",
         "An image from the `public` folder does not draw. Elyx draws an image that the file imports.",
       ],
@@ -6741,12 +6743,12 @@ export default function App({ children }) {
     {
       id: "build-the-css",
       title: "Build the CSS",
-      text: "The steps below are what `init --elyx` writes, for a project you set up by hand. Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The rules after the fonts fix what Elyx 1.0.2 still draws apart from a browser: a field's text ran past its edge, Slider showed its hidden input and squeezed its track beside the label, the last outline button in a Button Group lost its end edge, a grid stretched a Button Group across the row, a long Badge label lost its ellipsis, table cells centered their text and the caption sat above the table, the selected tab's surface came out too wide, Number Field lost a separator, Calendar's arrows fell onto the month's name, and Date Input's placeholders slid one part to the right. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
+      text: "The steps below are what `init --elyx` writes, for a project you set up by hand. Elyx reads CSS as it is and does not run Tailwind. Add a small CSS file in a new `elyx` folder that imports your own, then build it with the Tailwind CLI. The rules after the fonts fix what Elyx 1.0.3 still draws apart from a browser: a field's text ran past its edge, Slider showed its hidden input and squeezed its track beside the label, the last outline button in a Button Group lost its end edge, a grid stretched a Button Group across the row, a long Badge label lost its ellipsis, table cells centered their text and the caption sat above the table, a table's checkboxes covered the text beside them, Carousel's slides shrank, the selected tab's surface came out too wide, Number Field lost a separator, Calendar's arrows fell onto the month's name, and Date Input's placeholders slid one part to the right. Build again whenever your styles change. In a project with a `src` folder, the paths on this page start there (`../src/app/globals.css`, `src/components/ui/button.tsx`).",
       shell: "npm install -D @tailwindcss/cli\nnpx @tailwindcss/cli -i elyx/elyx.css -o elyx/app.css",
       code: `/* elyx/elyx.css */
 @import "../app/globals.css";
 
-/* What Elyx 1.0.2 still draws apart from a browser. */
+/* What Elyx 1.0.3 still draws apart from a browser. */
 
 /* A field's text ran past its edge, over the icon beside it. */
 input, textarea {
@@ -6878,6 +6880,19 @@ span.inline-grid > [data-slot="date-input-segment"] {
   grid-column: 1;
   grid-row: 1;
   width: 0;
+  min-width: 100%;
+}
+
+/* A checkbox column asks for one pixel and grows to its box in a browser. Elyx kept
+   the pixel, and the box fell onto the next column's text. */
+[data-slot="table"] :is(th, td):has([data-slot="checkbox"]) {
+  width: 1.5rem;
+  min-width: 1.5rem;
+}
+
+/* Carousel's slides shrank to their content, side by side. A slide fills the
+   carousel, as in a browser. */
+[data-slot="carousel-item"].basis-full {
   min-width: 100%;
 }`,
     },

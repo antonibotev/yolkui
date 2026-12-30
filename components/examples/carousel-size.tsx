@@ -3,7 +3,7 @@ import * as React from "react"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
 function Slide({ children }: { children: React.ReactNode }) {
-  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-card text-h2 font-medium text-foreground">{children}</div>
+  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-muted text-h2 font-medium text-foreground">{children}</div>
 }
 
 /** A basis class on each slide sets how many show at once: two on a narrow screen, three from sm up. align: "start" lines the first slide up with the edge. */

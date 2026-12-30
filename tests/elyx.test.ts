@@ -30,6 +30,13 @@ describe("Elyx design files", () => {
     }
   })
 
+  // Elyx refuses a file with an empty place in a list, which a page with one example once wrote.
+  it("leave no empty place in a list", () => {
+    for (const [file, text] of Object.entries({ ...boardFiles, ...foundationFiles, ...guideFiles })) {
+      expect(text, file).not.toMatch(/children: \[[^\]]*,\s*[,\]]/)
+    }
+  })
+
   it("hold current foundation boards and no other", () => {
     const current = readdirSync(FOUNDATIONS_DIR)
     expect(current.sort(), "a foundation board is missing or left over: run npm run elyx:foundations").toEqual(Object.keys(foundationFiles).sort())

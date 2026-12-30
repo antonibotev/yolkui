@@ -6,7 +6,7 @@ import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
 function Slide({ children }: { children: React.ReactNode }) {
-  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-card text-h2 font-medium text-foreground">{children}</div>
+  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-muted text-h2 font-medium text-foreground">{children}</div>
 }
 
 /** Right to left: the first slide is on the right, Next moves to the left, and ArrowLeft goes on. Wrap the app in DirectionProvider beside dir="rtl". The text is Arabic (lang="ar"), as in a real RTL app. */

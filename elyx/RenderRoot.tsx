@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import "./app.css"
+import "./measure"
 
 /**
  * Elyx wraps every component it draws in this root: the built stylesheet, the

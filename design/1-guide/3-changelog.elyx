@@ -32,13 +32,44 @@ changelog = frame {
       children: [name, fact],
 
       name = text { contents: "Releases", width: 864px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 20, font-style: "Regular" }
-      fact = text { contents: "4 entries", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
+      fact = text { contents: "5 entries", width: 400px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 12, font-style: "Regular", align: .right }
     }
     part1 = frame {
       width: 100%,
       layout: {direction: .column, item-gap: 0px},
-      children: [release20261220, release20261219, release20261218, release20261217],
+      children: [release20261231, release20261220, release20261219, release20261218, release20261217],
 
+      release20261231 = frame {
+        width: 100%,
+        padding: [32px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .start},
+        children: [date, items],
+
+        date = text { contents: "2026-12-31", width: 200px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 16, font-style: "Medium" }
+        items = frame {
+          width: 720px,
+          layout: {direction: .column, item-gap: 12px},
+          children: [item1, item2],
+
+          item1 = frame {
+            width: 720px,
+            layout: {direction: .column, item-gap: 2px},
+            children: [name, words],
+
+            name = text { contents: "Charts.", width: 720px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            words = text { contents: "Boards for Area Chart, Bar Chart, Bar List, Donut Chart, Line Chart, Radar Chart, Scatter Chart and Sparkline.", width: 720px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+          }
+          item2 = frame {
+            width: 720px,
+            layout: {direction: .column, item-gap: 2px},
+            children: [name, words],
+
+            name = text { contents: "Fixes.", width: 720px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: 14, font-style: "Medium" }
+            words = text { contents: "The Chart board opens again, a slide fills its Carousel, and a table's checkboxes stand beside the text.", width: 720px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: 14, font-style: "Regular", line-height: 1.5 }
+          }
+        }
+      }
       release20261220 = frame {
         width: 100%,
         padding: [32px, 0px],

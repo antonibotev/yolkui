@@ -12,7 +12,7 @@ light = frame {
   fill: colors.colors.background,
   padding: [80px, 80px],
   layout: {direction: .column, item-gap: 80px},
-  children: [intro, ],
+  children: [intro],
 
   intro = frame {
     width: 800px,
@@ -35,7 +35,7 @@ dark = frame {
   fill: colors.colors.background,
   padding: [80px, 80px],
   layout: {direction: .column, item-gap: 80px},
-  children: [intro, ],
+  children: [intro],
 
   intro = frame {
     width: 800px,

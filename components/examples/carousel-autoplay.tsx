@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, useCarousel } from "@/components/ui/carousel"
 
 function Slide({ children }: { children: React.ReactNode }) {
-  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-card text-h2 font-medium text-foreground">{children}</div>
+  return <div className="flex aspect-square items-center justify-center rounded-lg border border-border bg-muted text-h2 font-medium text-foreground">{children}</div>
 }
 
 // The button's words say what it will do, so they also tell a screen reader whether the slides are moving.

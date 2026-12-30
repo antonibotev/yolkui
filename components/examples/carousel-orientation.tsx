@@ -3,7 +3,7 @@ import * as React from "react"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
 function Slide({ children }: { children: React.ReactNode }) {
-  return <div className="flex h-full items-center justify-center rounded-lg border border-border bg-card text-h2 font-medium text-foreground">{children}</div>
+  return <div className="flex h-full items-center justify-center rounded-lg border border-border bg-muted text-h2 font-medium text-foreground">{children}</div>
 }
 
 /** orientation="vertical" stacks the slides and moves them up and down, with ArrowUp and ArrowDown. The row of slides needs a height. */

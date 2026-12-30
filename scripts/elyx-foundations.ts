@@ -1164,6 +1164,10 @@ export const guideFiles: Record<string, string> = {}
   )
 
   const releases: [string, [string, string][]][] = [
+    ["2026-12-31", [
+      ["Charts.", "Boards for Area Chart, Bar Chart, Bar List, Donut Chart, Line Chart, Radar Chart, Scatter Chart and Sparkline."],
+      ["Fixes.", "The Chart board opens again, a slide fills its Carousel, and a table's checkboxes stand beside the text."],
+    ]],
     ["2026-12-20", [
       ["Foundations.", "Colors, Typography, Spacing and radius, Shadows and Icons, each with its values and where YolkUI uses them."],
       ["Guide.", "Getting started, Tokens and this page."],
