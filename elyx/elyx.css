@@ -3,7 +3,7 @@
 @import "../app/globals.css";
 
 /* The site names its fonts through next/font. Elyx finds them as files in
-   elyx/fonts and app/fonts, by the family name inside the file. */
+   elyx/fonts, by the family name inside the file. */
 :root {
   --font-inter: "Inter Variable";
   --font-paper-mono: "Paper Mono";

@@ -19,7 +19,7 @@ export const quote = (text: string) => JSON.stringify(text)
 export const header = (script: string, from: string, run: string, imports: string[] = []) => [
   `// Written by ${script} from ${from}. Run ${run}.`,
   `use "elyx/fonts/InterVariable.ttf"`,
-  `use "app/fonts/PaperMono-Variable.woff2"`,
+  `use "elyx/fonts/PaperMono-Variable.ttf"`,
   `import "design/tokens/colors.elyx" as colors`,
   `import "design/tokens/type.elyx" as roles`,
   ...imports,

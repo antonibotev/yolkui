@@ -1,6 +1,6 @@
 // Written by scripts/elyx-boards.ts from the Radio Group docs page. Run npm run elyx:boards after the examples change.
 use "elyx/fonts/InterVariable.ttf"
-use "app/fonts/PaperMono-Variable.woff2"
+use "elyx/fonts/PaperMono-Variable.ttf"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
 import "components/examples/radio-group-demo.tsx" as radioGroupDemo

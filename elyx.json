@@ -1,9 +1,9 @@
 {
   "name": "YolkUI",
   "files": {
-    "include": ["design", "elyx", "elyx/app.css", "components/ui", "components/examples", "app/fonts"]
+    "include": ["design", "elyx", "elyx/app.css", "components/ui", "components/examples"]
   },
-  "fonts": { "include": ["elyx/fonts", "app/fonts"] },
+  "fonts": { "include": ["elyx/fonts"] },
   "code": { "include": ["components/ui", "components/examples", "elyx/glyph.tsx", "elyx/guide.tsx"] },
   "color": { "space": "p3", "encoding": "oklch" },
   "exports": {

@@ -1,6 +1,6 @@
 // Written by scripts/elyx-foundations.ts from app/globals.css, Tailwind's theme.css and Button's resting text. Run npm run elyx:foundations after a token or a component's glyphs change.
 use "elyx/fonts/InterVariable.ttf"
-use "app/fonts/PaperMono-Variable.woff2"
+use "elyx/fonts/PaperMono-Variable.ttf"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
 import "design/2-foundations/checker.svg" as checker
