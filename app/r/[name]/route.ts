@@ -8,6 +8,7 @@ export function generateStaticParams() {
   ]
 }
 
+export const dynamic = "force-static"
 export const dynamicParams = false
 
 export async function GET(_request: Request, { params }: RouteContext<"/r/[name]">) {

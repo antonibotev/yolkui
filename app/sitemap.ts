@@ -4,6 +4,8 @@ import { allDocsPages, SITE_URL } from "@/lib/docs-nav"
 
 const lastChanged: Record<string, { date: string }> = dates
 
+export const dynamic = "force-static"
+
 /**
  * The home page, then every docs page in the navigation, so the sitemap lists a new page as soon as the nav has it,
  * with the day its content last changed (lib/docs-dates.json, kept by scripts/docs-dates.ts).

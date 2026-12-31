@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+// yolkui.com ships as plain files (scripts/build-static.mjs), and vercel.json does what the
+// rewrites and headers below do. They serve `next dev` and the build for the browser tests.
+const staticExport = process.env.STATIC_EXPORT === "1";
+
+const nextConfig: NextConfig = staticExport ? { output: "export" } : {
   // The home page and every docs page also answer as Markdown, for AI coding agents: at
   // `/index.md` and `<page>.md`, or at the page itself when the request asks for text/markdown.
   async rewrites() {
@@ -11,17 +15,17 @@ const nextConfig: NextConfig = {
           has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
           destination: "/index.md",
         },
-        { source: "/docs.md", destination: "/md/docs" },
-        { source: "/docs/:path*.md", destination: "/md/docs/:path*" },
+        { source: "/docs.md", destination: "/md/docs.md" },
+        { source: "/docs/:path*.md", destination: "/md/docs/:path*.md" },
         {
           source: "/docs/:path*",
           has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
-          destination: "/md/docs/:path*",
+          destination: "/md/docs/:path*.md",
         },
         {
           source: "/docs",
           has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
-          destination: "/md/docs",
+          destination: "/md/docs.md",
         },
       ],
       afterFiles: [],

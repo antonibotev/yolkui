@@ -9,11 +9,11 @@ export const dynamicParams = false
  * and a request for `/docs/<page>` with `Accept: text/markdown` here; this path is not linked.
  */
 export function generateStaticParams() {
-  return allDocsPages.filter((page) => !page.hidden).map((page) => ({ slug: page.href.split("/").slice(1) }))
+  return allDocsPages.filter((page) => !page.hidden).map((page) => ({ slug: `${page.href}.md`.split("/").slice(1) }))
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
-  const page = findDocsPage("/" + ((await params).slug ?? []).join("/"))
+  const page = findDocsPage("/" + ((await params).slug ?? []).join("/").replace(/\.md$/, ""))
   const markdown = page && !page.hidden ? docsMarkdown(page) : null
   if (!markdown) return new Response("Not found\n", { status: 404 })
   return new Response(markdown, {
