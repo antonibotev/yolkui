@@ -4,6 +4,7 @@
   "buildCommand": "node scripts/build-static.mjs",
   "outputDirectory": "out",
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/",
