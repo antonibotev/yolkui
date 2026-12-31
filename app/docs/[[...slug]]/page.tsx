@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Code } from "@/components/docs/code"
 import { CopyPage } from "@/components/docs/copy-page"
-import { PaperIcon } from "@/components/docs/icons"
+import { ElyxIcon, PaperIcon } from "@/components/docs/icons"
 import { Button, ButtonLink } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { DocsPage, DocsSection } from "@/components/docs/docs-page"
@@ -89,6 +89,7 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
           ) : guide ? (
             <div className="flex items-center gap-2">
               <PaperButton page={page} />
+              <ElyxButton page={page} />
               <CopyPage markdown={guideMarkdown(page, guide)} />
             </div>
           ) : null
@@ -138,6 +139,7 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
         content ? (
           <div className="flex items-center gap-2">
             <PaperButton page={page} />
+            <ElyxButton page={page} />
             <CopyPage markdown={pageMarkdown(page, content, manual)} />
           </div>
         ) : null
@@ -235,6 +237,31 @@ function PaperButton({ page }: { page: DocsNavPage }) {
         <PaperIcon />
       </TooltipTrigger>
       <TooltipContent>Open {page.title} in Paper</TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** The component's board in Elyx, beside its design in Paper. */
+function ElyxButton({ page }: { page: DocsNavPage }) {
+  if (!page.elyx) return null
+  return (
+    <Tooltip type="label">
+      <TooltipTrigger
+        render={
+          <ButtonLink
+            href={page.elyx}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+            size="icon-sm"
+            shape="pill"
+            className="shrink-0"
+          />
+        }
+      >
+        <ElyxIcon />
+      </TooltipTrigger>
+      <TooltipContent>Open {page.title} in Elyx</TooltipContent>
     </Tooltip>
   )
 }

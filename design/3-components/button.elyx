@@ -1,169 +1,4370 @@
-// Written by scripts/elyx-boards.ts from the Button docs page. Run npm run elyx:boards after the examples change.
+// Written by scripts/elyx-boards.ts from scripts/elyx-button-board.ts. Run npm run elyx:boards after a change.
 use "elyx/fonts/InterVariable.ttf"
 use "app/fonts/PaperMono-Variable.woff2"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
-import "components/examples/button-demo.tsx" as buttonDemo
-import "components/examples/button-variants.tsx" as buttonVariants
-import "components/examples/button-pill.tsx" as buttonPill
-import "components/examples/button-icons.tsx" as buttonIcons
-import "components/examples/button-states.tsx" as buttonStates
+import "elyx/glyph.tsx" as glyphs
+import "elyx/marks.tsx" as marks
+import "elyx/author.png" as authorPhoto
+import "components/ui/button.tsx" as button
+import "elyx/button-sample.tsx" as samples
 
 light = frame {
   left: 0px,
   top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, variantsGroup, contentGroup, statesGroup],
+  width: 3076px,
+  fill: colors.colors.muted,
+  padding: [48px, 48px],
+  layout: {direction: .column, item-gap: 48px},
+  children: [headerCard, lightPanel],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  headerCard = frame {
+    width: 2980px,
+    height: 640px,
+    fill: colors.colors.card,
+    corner-radius: 24px,
+    padding: [56px, 64px, 40px, 64px],
+    layout: {direction: .column, justify-content: .space-between},
+    children: [top, words],
 
-    title = text { contents: "Button", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A button or a link styled as one, with sizes, variants, icons and a loading state that keeps its width.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : buttonDemo.ButtonDemo { width: 100% }
-  }
+    top = frame {
+      width: 2852px,
+      layout: {direction: .row, justify-content: .space-between, align-items: .center},
+      children: [site, author],
 
-  variantsGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, variantsSection, pillSection],
+      site = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [yolk, address],
 
-    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    variantsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [note, example],
+        yolk = frame : marks.YolkMark { width: 32px, height: 32px }
+        address = text { contents: "yolkui.com", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+      author = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [photo, names],
 
-      note = text { contents: "Eleven variants in four sizes, 28 · 32 · 36 · 40, and an icon-only button at each size.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonVariants.ButtonVariants { width: 100% }
+        photo = frame { width: 32px, height: 32px, corner-radius: 16px, fill: {image: {ref: authorPhoto}} }
+        names = frame {
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [name, dot, handle],
+
+          name = text { contents: "Antoni Botev", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Medium", underline: .single }
+          dot = text { contents: "·", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          handle = text { contents: "@Sinote", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", underline: .single }
+        }
+      }
     }
+    words = frame {
+      width: 2852px,
+      layout: {direction: .column, item-gap: 56px},
+      children: [main, meta],
 
-    pillSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      main = frame {
+        width: 2852px,
+        layout: {direction: .row, justify-content: .space-between, align-items: .end},
+        children: [intro, links],
 
-      heading = text { contents: "Pill", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "shape=\"pill\" rounds both ends.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonPill.ButtonPill { width: 100% }
+        intro = frame {
+          width: 640px,
+          layout: {direction: .column, item-gap: 20px},
+          children: [title, about],
+
+          title = text { contents: "Button", width: 640px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.display, line-height: roles.line-heights.display, letter-spacing: roles.letter-spacings.display, font-style: "Regular" }
+          about = text { contents: "A button, or a link styled as one. Eleven variants, four sizes and four icon-only sizes, in two shapes.\n\nThe label rests slightly faded and turns solid on hover, press and focus. Loading keeps the width, and a disabled button stays focusable so a Tooltip can say why.", width: 640px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-lg, line-height: roles.line-heights.body-lg, letter-spacing: 0%, font-style: "Regular" }
+        }
+        links = frame {
+          layout: {direction: .column, item-gap: 16px},
+          children: [docs, github],
+
+          docs = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.BookMark { width: 24px, height: 24px }
+            address = text { contents: "yolkui.com/docs/components/button", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+          github = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.GitHubMark { width: 24px, height: 24px }
+            address = text { contents: "github.com/antonibotev/yolkui/blob/main/components/ui/button.tsx", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+        }
+      }
+      meta = frame {
+        width: 2852px,
+        padding: [25px, 0px, 0px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, justify-content: .space-between, align-items: .center},
+        children: [install, updated],
+
+        install = frame {
+          padding: [6px, 12px],
+          corner-radius: 8px,
+          fill: colors.colors.muted,
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [prompt, command],
+
+          prompt = text { contents: "$", fill: colors.colors.muted-foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+          command = text { contents: "npx @yolkui/cli add button", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+        }
+        updated = text { contents: "Updated 2026-12-21", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  lightPanel = frame {
+    width: 1466px,
+    fill: colors.colors.card,
+    border: {color: colors.colors.border, width: 1px},
+    corner-radius: 24px,
+    padding: [65px, 65px],
+    layout: {direction: .column, item-gap: 32px},
+    children: [heading, variantsAndSizesSection, iconsAndPaddingSection, statesSection],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, iconsSection],
+    heading = frame {
+      width: 1336px,
+      layout: {direction: .row, align-items: .center},
+      children: [mode, facts],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    iconsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
-
-      heading = text { contents: "Icons", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Icons are 16px, 14 at xs and sm.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonIcons.ButtonIcons { width: 100% }
+      mode = text { contents: "Light", width: 668px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+      facts = text { contents: "11 variants · 4 sizes · 2 shapes", width: 668px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
     }
-  }
+    variantsAndSizesSection = frame {
+      width: 1336px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-  statesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, statesSection],
+      title = text { contents: "Variants and sizes", width: 1336px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 1336px,
+        layout: {direction: .column},
+        children: [columns, defaultRow, secondaryRow, outlineRow, softRow, ghostRow, destructiveRow, accentRow, accentSoftRow, brandRow, brandSoftRow, linkRow],
 
-    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+        columns = frame {
+          width: 1336px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [column1, column2, column3, column4, column5, column6, column7, column8, column9, column10],
+
+          column1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Variant", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "xs · 28", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "sm · 32", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column4 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "default · 36", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column5 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "lg · 40", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column6 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "pill · 36", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "icon-xs", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "icon-sm", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "icon", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column10 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "icon-lg", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        defaultRow = frame {
+          width: 1336px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon-lg"} }
+          }
+        }
+        secondaryRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "secondary", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon-lg"} }
+          }
+        }
+        outlineRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "outline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon-lg"} }
+          }
+        }
+        softRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon-lg"} }
+          }
+        }
+        ghostRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "ghost", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon-lg"} }
+          }
+        }
+        destructiveRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon-lg"} }
+          }
+        }
+        accentRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "accent", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon-lg"} }
+          }
+        }
+        accentSoftRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "accent-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon-lg"} }
+          }
+        }
+        brandRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "brand", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon-lg"} }
+          }
+        }
+        brandSoftRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "brand-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", shape: "pill"} }
+          }
+          cell6 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon-xs"} }
+          }
+          cell7 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon-sm"} }
+          }
+          cell8 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon"} }
+          }
+          cell9 = frame {
+            width: 48px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon-lg"} }
+          }
+        }
+        linkRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 24px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+          name = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "link", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 80px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "link", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "link", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "link", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "link", size: "lg"} }
+          }
+          cell5 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "link", shape: "pill"} }
+          }
+          cell6 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+          cell7 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+          cell8 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+          cell9 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+    }
+    iconsAndPaddingSection = frame {
+      width: 1336px,
+      padding: [32px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
+
+      title = text { contents: "Icons and padding", width: 1336px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 1336px,
+        layout: {direction: .column},
+        children: [columns, xsRow, smRow, defaultRow, lgRow],
+
+        columns = frame {
+          width: 1336px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3, column4, column5, column6],
+
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Size", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "text only", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "leading icon", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column4 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "trailing icon", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column5 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "both", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column6 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Spacing", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        xsRow = frame {
+          width: 1336px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "xs", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", size: "xs"} }
+          }
+          cell2 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "start", size: "xs"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "end", size: "xs"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "both", size: "xs"} }
+          }
+          cell5 = text { contents: "gap 4 · padding 10, 8 beside an icon · 14px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        smRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", size: "sm"} }
+          }
+          cell2 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "start", size: "sm"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "end", size: "sm"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "both", size: "sm"} }
+          }
+          cell5 = text { contents: "gap 6 · padding 14, 10 beside an icon · 14px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        defaultRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", size: "default"} }
+          }
+          cell2 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "start", size: "default"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "end", size: "default"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "both", size: "default"} }
+          }
+          cell5 = text { contents: "gap 8 · padding 16, 12 beside an icon · 16px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        lgRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "lg", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", size: "lg"} }
+          }
+          cell2 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "start", size: "lg"} }
+          }
+          cell3 = frame {
+            width: 140px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "end", size: "lg"} }
+          }
+          cell4 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {icon: "both", size: "lg"} }
+          }
+          cell5 = text { contents: "gap 10 · padding 24, 16 beside an icon · 16px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+    }
     statesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [note, example],
+      width: 1336px,
+      padding: [32px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-      note = text { contents: "Loading keeps the width and the name, and a screen reader hears it once.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonStates.ButtonStates { width: 100% }
+      title = text { contents: "States", width: 1336px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 1336px,
+        layout: {direction: .column},
+        children: [columns, defaultRow, secondaryRow, outlineRow, softRow, ghostRow, destructiveRow, accentRow, accentSoftRow, brandRow, brandSoftRow],
+
+        columns = frame {
+          width: 1336px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3, column4, column5, column6, column7, column8],
+
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Variant", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "rest", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "hover", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "active", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "focus-visible", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "disabled", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "loading", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column8 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "invalid", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        defaultRow = frame {
+          width: 1336px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "default", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "default", invalid: .true} }
+          }
+        }
+        secondaryRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "secondary", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "secondary", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "secondary", invalid: .true} }
+          }
+        }
+        outlineRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "outline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "outline", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "outline", invalid: .true} }
+          }
+        }
+        softRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "soft", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "soft", invalid: .true} }
+          }
+        }
+        ghostRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "ghost", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "ghost", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "ghost", invalid: .true} }
+          }
+        }
+        destructiveRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "destructive", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "destructive", invalid: .true} }
+          }
+        }
+        accentRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "accent", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "accent", invalid: .true} }
+          }
+        }
+        accentSoftRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "accent-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "accent-soft", invalid: .true} }
+          }
+        }
+        brandRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "brand", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "brand", invalid: .true} }
+          }
+        }
+        brandSoftRow = frame {
+          width: 1336px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "brand-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"} }
+          }
+          cell2 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"}, pseudo-states: [.hover] }
+          }
+          cell3 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"}, pseudo-states: [.active] }
+          }
+          cell4 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"}, pseudo-states: [.focus] }
+          }
+          cell5 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", disabled: .true} }
+          }
+          cell6 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", loading: .true} }
+          }
+          cell7 = frame {
+            width: 120px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.ButtonSample { props: {variant: "brand-soft", invalid: .true} }
+          }
+        }
+      }
     }
   }
 }
 
 @with-context(appearance=dark)
 dark = frame {
-  left: 1040px,
-  top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, variantsGroup, contentGroup, statesGroup],
+  left: 1562px,
+  top: 736px,
+  width: 1466px,
+  fill: colors.colors.card,
+  border: {color: colors.colors.border, width: 1px},
+  corner-radius: 24px,
+  padding: [65px, 65px],
+  layout: {direction: .column, item-gap: 32px},
+  children: [heading, variantsAndSizesSection, iconsAndPaddingSection, statesSection],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  heading = frame {
+    width: 1336px,
+    layout: {direction: .row, align-items: .center},
+    children: [mode, facts],
 
-    title = text { contents: "Button", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A button or a link styled as one, with sizes, variants, icons and a loading state that keeps its width.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : buttonDemo.ButtonDemo { width: 100% }
+    mode = text { contents: "Dark", width: 668px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+    facts = text { contents: "11 variants · 4 sizes · 2 shapes", width: 668px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
   }
+  variantsAndSizesSection = frame {
+    width: 1336px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  variantsGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, variantsSection, pillSection],
+    title = text { contents: "Variants and sizes", width: 1336px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 1336px,
+      layout: {direction: .column},
+      children: [columns, defaultRow, secondaryRow, outlineRow, softRow, ghostRow, destructiveRow, accentRow, accentSoftRow, brandRow, brandSoftRow, linkRow],
 
-    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    variantsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [note, example],
+      columns = frame {
+        width: 1336px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [column1, column2, column3, column4, column5, column6, column7, column8, column9, column10],
 
-      note = text { contents: "Eleven variants in four sizes, 28 · 32 · 36 · 40, and an icon-only button at each size.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonVariants.ButtonVariants { width: 100% }
-    }
+        column1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
 
-    pillSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          label = text { contents: "Variant", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [label],
 
-      heading = text { contents: "Pill", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "shape=\"pill\" rounds both ends.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonPill.ButtonPill { width: 100% }
+          label = text { contents: "xs · 28", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "sm · 32", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column4 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "default · 36", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column5 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "lg · 40", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column6 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "pill · 36", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "icon-xs", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "icon-sm", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "icon", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column10 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "icon-lg", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      defaultRow = frame {
+        width: 1336px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "default", size: "icon-lg"} }
+        }
+      }
+      secondaryRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "secondary", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "secondary", size: "icon-lg"} }
+        }
+      }
+      outlineRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "outline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "outline", size: "icon-lg"} }
+        }
+      }
+      softRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "soft", size: "icon-lg"} }
+        }
+      }
+      ghostRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "ghost", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "ghost", size: "icon-lg"} }
+        }
+      }
+      destructiveRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "destructive", size: "icon-lg"} }
+        }
+      }
+      accentRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "accent", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent", size: "icon-lg"} }
+        }
+      }
+      accentSoftRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "accent-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "accent-soft", size: "icon-lg"} }
+        }
+      }
+      brandRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "brand", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand", size: "icon-lg"} }
+        }
+      }
+      brandSoftRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "brand-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", shape: "pill"} }
+        }
+        cell6 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon-xs"} }
+        }
+        cell7 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon-sm"} }
+        }
+        cell8 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon"} }
+        }
+        cell9 = frame {
+          width: 48px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "only", variant: "brand-soft", size: "icon-lg"} }
+        }
+      }
+      linkRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 24px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8, cell9],
+
+        name = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "link", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 80px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "link", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "link", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "link", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "link", size: "lg"} }
+        }
+        cell5 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "link", shape: "pill"} }
+        }
+        cell6 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+        cell7 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+        cell8 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+        cell9 = text { contents: "—", width: 48px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.caption, line-height: roles.line-heights.caption, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  iconsAndPaddingSection = frame {
+    width: 1336px,
+    padding: [32px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, iconsSection],
+    title = text { contents: "Icons and padding", width: 1336px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 1336px,
+      layout: {direction: .column},
+      children: [columns, xsRow, smRow, defaultRow, lgRow],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    iconsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 1336px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3, column4, column5, column6],
 
-      heading = text { contents: "Icons", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Icons are 16px, 14 at xs and sm.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonIcons.ButtonIcons { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Size", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "text only", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "leading icon", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column4 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "trailing icon", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column5 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "both", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column6 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Spacing", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      xsRow = frame {
+        width: 1336px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "xs", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", size: "xs"} }
+        }
+        cell2 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "start", size: "xs"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "end", size: "xs"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "both", size: "xs"} }
+        }
+        cell5 = text { contents: "gap 4 · padding 10, 8 beside an icon · 14px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      smRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", size: "sm"} }
+        }
+        cell2 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "start", size: "sm"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "end", size: "sm"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "both", size: "sm"} }
+        }
+        cell5 = text { contents: "gap 6 · padding 14, 10 beside an icon · 14px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      defaultRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", size: "default"} }
+        }
+        cell2 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "start", size: "default"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "end", size: "default"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "both", size: "default"} }
+        }
+        cell5 = text { contents: "gap 8 · padding 16, 12 beside an icon · 16px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      lgRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "lg", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", size: "lg"} }
+        }
+        cell2 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "start", size: "lg"} }
+        }
+        cell3 = frame {
+          width: 140px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "end", size: "lg"} }
+        }
+        cell4 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {icon: "both", size: "lg"} }
+        }
+        cell5 = text { contents: "gap 10 · padding 24, 16 beside an icon · 16px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  statesSection = frame {
+    width: 1336px,
+    padding: [32px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  statesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, statesSection],
+    title = text { contents: "States", width: 1336px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 1336px,
+      layout: {direction: .column},
+      children: [columns, defaultRow, secondaryRow, outlineRow, softRow, ghostRow, destructiveRow, accentRow, accentSoftRow, brandRow, brandSoftRow],
 
-    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    statesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [note, example],
+      columns = frame {
+        width: 1336px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3, column4, column5, column6, column7, column8],
 
-      note = text { contents: "Loading keeps the width and the name, and a screen reader hears it once.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : buttonStates.ButtonStates { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Variant", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "rest", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "hover", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "active", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "focus-visible", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "disabled", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "loading", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column8 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "invalid", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      defaultRow = frame {
+        width: 1336px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "default", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "default", invalid: .true} }
+        }
+      }
+      secondaryRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "secondary", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "secondary", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "secondary", invalid: .true} }
+        }
+      }
+      outlineRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "outline", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "outline", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "outline", invalid: .true} }
+        }
+      }
+      softRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "soft", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "soft", invalid: .true} }
+        }
+      }
+      ghostRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "ghost", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "ghost", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "ghost", invalid: .true} }
+        }
+      }
+      destructiveRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "destructive", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "destructive", invalid: .true} }
+        }
+      }
+      accentRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "accent", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "accent", invalid: .true} }
+        }
+      }
+      accentSoftRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "accent-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "accent-soft", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "accent-soft", invalid: .true} }
+        }
+      }
+      brandRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "brand", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "brand", invalid: .true} }
+        }
+      }
+      brandSoftRow = frame {
+        width: 1336px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5, cell6, cell7],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "brand-soft", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"} }
+        }
+        cell2 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"}, pseudo-states: [.hover] }
+        }
+        cell3 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"}, pseudo-states: [.active] }
+        }
+        cell4 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft"}, pseudo-states: [.focus] }
+        }
+        cell5 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", disabled: .true} }
+        }
+        cell6 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : button.Button { props: {children: "Button", variant: "brand-soft", loading: .true} }
+        }
+        cell7 = frame {
+          width: 120px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.ButtonSample { props: {variant: "brand-soft", invalid: .true} }
+        }
+      }
     }
   }
 }

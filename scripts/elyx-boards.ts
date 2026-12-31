@@ -20,6 +20,7 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import { componentContent } from "@/lib/docs-content"
 import { docsGroups } from "@/lib/docs-nav"
+import { buttonBoard } from "./elyx-button-board"
 import { camel, header, roleText } from "./elyx-shared"
 
 export const BOARDS_DIR = "design/3-components"
@@ -213,6 +214,9 @@ const pages = docsGroups
   .find((group) => group.title === "Components")!
   .pages.filter((page) => page.href.startsWith("/docs/components/") && !NOT_YET.has(page.href.split("/").pop()!))
 
+// Boards laid out by hand as tables, in place of the examples one under another.
+const OWN_BOARDS: Record<string, () => string> = { button: buttonBoard }
+
 /** Each board's file name and the text it should hold. */
 export const boardFiles: Record<string, string> = {}
 const covered: { slug: string; title: string; demo: string }[] = []
@@ -224,7 +228,7 @@ for (const page of pages) {
     // Right to left needs Arabic glyphs, which Elyx does not take from the system yet.
     .filter((section) => section.example && section.example !== content.demo && !/rtl/.test(section.example))
     .map((section) => ({ id: section.id, title: section.title, text: section.text, example: section.example! }))
-  boardFiles[`${slug}.elyx`] = board(page.title, page.description, content.demo, sections)
+  boardFiles[`${slug}.elyx`] = OWN_BOARDS[slug]?.() ?? board(page.title, page.description, content.demo, sections)
   covered.push({ slug, title: page.title, demo: content.demo })
 }
 
