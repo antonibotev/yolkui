@@ -157,8 +157,8 @@ function Combobox<Value, Multiple extends boolean | undefined = false>(props: Co
   )
 }
 
-// The field's glyphs are Select's size, 16 (14 in an xs field), not the 14 an icon-xs
-// button would force, so the chevron matches Select's and sits 12px from the edge.
+// The field's glyphs are Select's size, 16 (14 in an xs field, and in an sm one from `md`
+// up), not the 14 an icon-xs button would force, so the chevron matches Select's.
 const fieldGlyph = "yk-combobox-field-glyph"
 
 function ChevronDownIcon({ className }: { className?: string }) {
@@ -301,10 +301,9 @@ export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 
   shape?: InputGroupProps["shape"]
 }
 
-// The chevron's glyph sits where Select's does: the trigger's end padding from the
-// edge (10 · 12 · 12 · 14, pill 14 · 18 at default · lg). The 20px button has a 4px
-// margin and centres a 16px glyph (14 at xs), so the field's end padding is that
-// distance minus 6 (7 at xs). Read-only hides both buttons, so the field keeps its own padding.
+// The chevron sits as far from the field's end as from the top and bottom. Its 20px
+// button has a 4px margin and centres the glyph, so the padding is half of what is
+// left of the height, less that margin: 0 · 2 · 4 · 6 at xs · sm · default · lg. Read-only hides both buttons, so the field keeps its own padding.
 // Written out whole, so Tailwind finds every class.
 const endPadding = {
   default: {

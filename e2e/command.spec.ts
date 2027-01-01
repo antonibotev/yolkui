@@ -38,8 +38,8 @@ test.describe("Command", () => {
     expect(await css(row, "border-radius")).toBe("4px")
     expect((await box(demo.locator("[data-slot=command-group-heading]").first())).height).toBe(28)
     const icon = row.locator("svg").first()
-    expect((await box(icon)).width).toBe(16)
-    expect(await css(icon, "stroke-width")).toBe("2.25px")
+    expect((await box(icon)).width).toBe(14)
+    expect(await css(icon, "stroke-width")).toBe("2.571px")
   })
 
   for (const mode of ["light", "dark"] as const) {
@@ -154,13 +154,13 @@ test.describe("Command", () => {
     expect(await css(frame, "transition-duration")).toBe("0s")
   })
 
-  test("the checked command has a 16px check at its end, and the list is 192 tall", async ({ page }) => {
+  test("the checked command has a 14px check at its end, and the list is 192 tall", async ({ page }) => {
     await open(page)
     const checked = variant(page, "checked")
     const row = checked.getByRole("option", { name: "London (GMT)" })
     await expect(row).toHaveAttribute("aria-selected", "true")
     const [mark, rowBox] = [await box(row.locator("[data-slot=command-item-indicator]")), await box(row)]
-    expect(mark.width).toBe(16)
+    expect(mark.width).toBe(14)
     expect(Math.round(rowBox.x + rowBox.width - (mark.x + mark.width))).toBe(8)
     await expect(checked.locator("[data-slot=command-item-indicator]:visible")).toHaveCount(1)
     expect((await box(checked.locator("[data-slot=command-list]"))).height).toBe(192)

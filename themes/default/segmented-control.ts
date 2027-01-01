@@ -15,7 +15,7 @@ const recipe = {
   "yk-segmented-control-item": "gap-(--segment-gap) rounded-[inherit]",
   "yk-segmented-control-item-space": "px-(--segment-px) has-[>svg:first-child]:ps-(--segment-icon-px) has-[>svg:last-child]:pe-(--segment-icon-px)",
   "yk-segmented-control-item-icon-only": "has-[>svg:only-child]:px-0",
-  "yk-segmented-control-item-icon": "[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
+  "yk-segmented-control-item-icon": "[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571] in-data-[size=sm]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=sm]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
   "yk-segmented-control-item-surface": [
     // Before the indicator is measured the checked item draws the surface.
     "[[data-slot=segmented-control]:not([data-indicator=ready])_&]:data-checked:bg-segment-indicator [[data-slot=segmented-control]:not([data-indicator=ready])_&]:data-checked:shadow-soft",

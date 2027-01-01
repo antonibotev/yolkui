@@ -2,7 +2,7 @@ import type { Recipe } from "../recipe"
 
 /** How the default theme draws Autocomplete. What it does is in components/base/autocomplete.tsx. */
 const recipe = {
-  "yk-autocomplete-field-glyph": "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571]",
+  "yk-autocomplete-field-glyph": "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571] md:in-data-[size=sm]:size-3.5 md:in-data-[size=sm]:[stroke-width:2.571]",
   "yk-autocomplete-end-padding-default-xs": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0",
   "yk-autocomplete-end-padding-default-sm": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0.5",
   "yk-autocomplete-end-padding-default": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1",

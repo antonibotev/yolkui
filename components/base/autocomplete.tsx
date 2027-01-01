@@ -85,7 +85,7 @@ function useNameWarning(ref: React.RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
-// The × is Select's glyph size, 16 (14 in an xs field).
+// The × is Select's glyph size, 16 (14 in an xs field, and in an sm one from `md` up).
 const fieldGlyph = "yk-autocomplete-field-glyph"
 
 // The × sits where Combobox's does: the 20px button has a 4px margin, so the field's

@@ -42,7 +42,7 @@ const edgeCompact: Record<PaginationSize, string> = {
 }
 const ellipsisBox: Record<PaginationSize, string> = {
   xs: "size-7 [&>svg]:size-3.5 [&>svg]:[stroke-width:2.571]",
-  sm: "size-8 [&>svg]:size-4 [&>svg]:[stroke-width:2.25]",
+  sm: "size-8 [&>svg]:size-3.5 [&>svg]:[stroke-width:2.571]",
   default: "size-9 [&>svg]:size-4 [&>svg]:[stroke-width:2.25]",
   lg: "h-10 w-10 max-sm:w-9 [&>svg]:size-4 [&>svg]:[stroke-width:2.25]",
 }

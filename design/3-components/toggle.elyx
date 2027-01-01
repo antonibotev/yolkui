@@ -371,7 +371,7 @@ light = frame {
 
             sample = frame : samples.ToggleSize { props: {size: "sm"} }
           }
-          cell2 = text { contents: "32 high, 16px icon. Padding 12, 8 on the icon side, gap 4.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          cell2 = text { contents: "32 high, 14px icon. Padding 12, 8 on the icon side, gap 4.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
         }
         defaultRow = frame {
           width: 816px,
@@ -1093,7 +1093,7 @@ dark = frame {
 
           sample = frame : samples.ToggleSize { props: {size: "sm"} }
         }
-        cell2 = text { contents: "32 high, 16px icon. Padding 12, 8 on the icon side, gap 4.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        cell2 = text { contents: "32 high, 14px icon. Padding 12, 8 on the icon side, gap 4.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
       }
       defaultRow = frame {
         width: 816px,

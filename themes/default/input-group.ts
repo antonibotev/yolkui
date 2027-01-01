@@ -26,6 +26,8 @@ const recipe = {
     "data-[size=xs]:has-[>[data-align=inline-start]>svg:first-child]:ps-1.75 data-[size=xs]:has-[>[data-align=inline-end]>svg:last-child]:pe-1.75",
     "data-[size=xs]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-0 data-[size=xs]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-0",
     "data-[size=sm]:has-[>[data-align=inline-start]>svg:first-child]:ps-2 data-[size=sm]:has-[>[data-align=inline-end]>svg:last-child]:pe-2",
+    // From `md` up an sm field has 14px icons, as its text is 14.
+    "md:data-[size=sm]:has-[>[data-align=inline-start]>svg:first-child]:ps-2.25 md:data-[size=sm]:has-[>[data-align=inline-end]>svg:last-child]:pe-2.25",
     "data-[size=sm]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-0.5 data-[size=sm]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-0.5",
     "data-[size=default]:has-[>[data-align=inline-start]>svg:first-child]:ps-2.5 data-[size=default]:has-[>[data-align=inline-end]>svg:last-child]:pe-2.5",
     "data-[size=default]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-1 data-[size=default]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-1",
@@ -53,8 +55,8 @@ const recipe = {
     "enabled:file:hover:bg-soft-hover enabled:file:hover:text-soft-foreground enabled:file:active:bg-soft-active enabled:file:active:text-soft-foreground",
   ],
   "yk-input-group-addon": "gap-2 text-muted-foreground",
-  "yk-input-group-addon-icon": "[&>svg:not([class*='size-'])]:size-4 [&>svg:not([class*='size-'])]:[stroke-width:2.25] [&>svg]:shrink-0 in-data-[size=xs]:[&>svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&>svg:not([class*='size-'])]:[stroke-width:2.571]",
-  "yk-input-group-addon-text": "gap-2 whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
+  "yk-input-group-addon-icon": "[&>svg:not([class*='size-'])]:size-4 [&>svg:not([class*='size-'])]:[stroke-width:2.25] [&>svg]:shrink-0 in-data-[size=xs]:[&>svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&>svg:not([class*='size-'])]:[stroke-width:2.571] md:in-data-[size=sm]:[&>svg:not([class*='size-'])]:size-3.5 md:in-data-[size=sm]:[&>svg:not([class*='size-'])]:[stroke-width:2.571]",
+  "yk-input-group-addon-text": "gap-2 whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&>svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&>svg:not([class*='size-'])]:[stroke-width:2.571] md:in-data-[size=sm]:[&>svg:not([class*='size-'])]:size-3.5 md:in-data-[size=sm]:[&>svg:not([class*='size-'])]:[stroke-width:2.571]",
   "yk-input-group-button": [
     "not-aria-disabled:hover:bg-transparent not-aria-disabled:active:bg-transparent",
     // Button keeps its fill while a popup it opens is open; a field's button never fills

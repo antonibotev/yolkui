@@ -2,7 +2,7 @@ import type { Recipe } from "../recipe"
 
 /** How the default theme draws Combobox. What it does is in components/base/combobox.tsx. */
 const recipe = {
-  "yk-combobox-field-glyph": "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571]",
+  "yk-combobox-field-glyph": "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571] md:in-data-[size=sm]:size-3.5 md:in-data-[size=sm]:[stroke-width:2.571]",
   "yk-combobox-small-x-icon": "size-3",
   "yk-combobox-small-plus-icon": "size-3.5",
   "yk-combobox-end-padding-default-xs": "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0",

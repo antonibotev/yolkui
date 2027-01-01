@@ -223,11 +223,11 @@ function NavigationMenuItem({ className, value, ...props }: NavigationMenuPrimit
   )
 }
 
-// Only the gap and the padding change between sizes; the side holding an icon (the
-// chevron too) gets less, as Button.
+// The gap, the padding and the icon (14 at xs and sm, 16 above) change between sizes.
+// The side holding an icon (the chevron too) gets less padding, as Button.
 const itemSizes: Record<NavigationMenuSize, string> = {
   xs: "h-7 gap-1 px-2.5 text-label-sm has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
-  sm: "h-8 gap-1 px-3 has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2",
+  sm: "h-8 gap-1 px-3 has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
   default: "h-9 gap-2 px-4 has-[>svg:first-child]:ps-3 has-[>svg:last-child]:pe-3",
   lg: "h-10 gap-2.5 px-6 has-[>svg:first-child]:ps-4 has-[>svg:last-child]:pe-4",
 }
@@ -249,8 +249,9 @@ function navigationMenuTriggerStyle({ size = "default", className }: { size?: Na
     // Button's colour transition, without outline-color so focus appears at once.
     "transition-[color,background-color,border-color,text-decoration-color,fill,stroke] duration-150",
     "group-data-[orientation=vertical]/navigation-menu:w-full group-data-[orientation=vertical]/navigation-menu:justify-between",
-    itemSizes[size],
     "[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    // After the icon's own size, so xs and sm shrink it to 14.
+    itemSizes[size],
     // Under the pointer, while its panel is open, and on the current page (a link
     // with `active`): the gray --accent fill. Open is read from aria-expanded, not
     // Base UI's data-popup-open: a Tooltip around the trigger sets that too, and a

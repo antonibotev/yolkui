@@ -15,7 +15,7 @@ const recipe = {
   "yk-pagination-edge-compact-default": "w-9 px-0!",
   "yk-pagination-edge-compact-lg": "w-9 px-0!",
   "yk-pagination-ellipsis-box-xs": "size-7 [&>svg]:size-3.5 [&>svg]:[stroke-width:2.571]",
-  "yk-pagination-ellipsis-box-sm": "size-8 [&>svg]:size-4 [&>svg]:[stroke-width:2.25]",
+  "yk-pagination-ellipsis-box-sm": "size-8 [&>svg]:size-3.5 [&>svg]:[stroke-width:2.571]",
   "yk-pagination-ellipsis-box-default": "size-9 [&>svg]:size-4 [&>svg]:[stroke-width:2.25]",
   "yk-pagination-ellipsis-box-lg": "h-10 w-10 max-sm:w-9 [&>svg]:size-4 [&>svg]:[stroke-width:2.25]",
   "yk-pagination-narrow-large": "w-9",

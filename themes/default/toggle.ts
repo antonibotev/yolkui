@@ -30,7 +30,7 @@ const recipe = {
     "has-[>svg:first-child:not(:only-child)]:ps-2 has-[>svg:last-child:not(:only-child)]:pe-2 has-[>svg:only-child]:w-7 has-[>svg:only-child]:px-0",
   ],
   "yk-toggle-size-sm": [
-    "h-8 gap-1 px-3",
+    "h-8 gap-1 px-3 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
     "has-[>svg:first-child:not(:only-child)]:ps-2 has-[>svg:last-child:not(:only-child)]:pe-2 has-[>svg:only-child]:w-8 has-[>svg:only-child]:px-0",
   ],
   "yk-toggle-size-default": [

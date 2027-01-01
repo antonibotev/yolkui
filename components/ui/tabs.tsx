@@ -272,7 +272,7 @@ function TabsTrigger({ className, children, ...props }: TabsPrimitive.Tab.Props)
         "px-(--tabs-px) has-[>svg:first-child]:ps-(--tabs-icon-px) has-[>svg:last-child]:pe-(--tabs-icon-px)",
         // Icon-only: a square the list's height.
         "has-[>svg:only-child]:aspect-square has-[>svg:only-child]:flex-none has-[>svg:only-child]:px-0",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571] in-data-[size=sm]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=sm]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
         // Text rests at secondary's 65% (70% dark), as SegmentedControl. Hover and press only bring it to
         // full strength, never a fill: the sliding selection is the feedback.
         "text-secondary-foreground/65 dark:text-secondary-foreground/70",

@@ -223,8 +223,8 @@ function NavigationMenuItem({ className, value, ...props }: NavigationMenuPrimit
   )
 }
 
-// Only the gap and the padding change between sizes; the side holding an icon (the
-// chevron too) gets less, as Button.
+// The gap, the padding and the icon (14 at xs and sm, 16 above) change between sizes.
+// The side holding an icon (the chevron too) gets less padding, as Button.
 const itemSizes: Record<NavigationMenuSize, string> = {
   xs: "yk-navigation-menu-item-sizes-xs",
   sm: "yk-navigation-menu-item-sizes-sm",
@@ -243,8 +243,9 @@ function navigationMenuTriggerStyle({ size = "default", className }: { size?: Na
     "inline-flex shrink-0 cursor-pointer items-center justify-center yk-navigation-menu-trigger-style whitespace-nowrap",
     "yk-navigation-menu-trigger-style-text",
     "group-data-[orientation=vertical]/navigation-menu:w-full group-data-[orientation=vertical]/navigation-menu:justify-between",
-    itemSizes[size],
     "yk-navigation-menu-trigger-style-icon [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    // After the icon's own size, so xs and sm shrink it to 14.
+    itemSizes[size],
     // Under the pointer, while its panel is open, and on the current page (a link
     // with `active`): the gray --accent fill. Open is read from aria-expanded, not
     // Base UI's data-popup-open: a Tooltip around the trigger sets that too, and a

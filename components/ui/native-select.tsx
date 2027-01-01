@@ -84,7 +84,7 @@ const nativeSelectVariants = cva(
 )
 
 // The select itself: transparent, the whole hit area. The end padding leaves room
-// for the chevron: its inset, its 16px (14 at xs) and 8 before the text.
+// for the chevron: its inset, its 16px (14 at xs, and at sm from `md` up) and 8 before the text.
 const nativeSelectControlVariants = cva(
   [
     // appearance-none drops the browser's own arrow; the chevron is drawn over the
@@ -108,7 +108,7 @@ const nativeSelectControlVariants = cva(
     variants: {
       size: {
         xs: "ps-2.5 pe-7.25",
-        sm: "ps-3 pe-8",
+        sm: "ps-3 pe-8 md:pe-7.75",
         default: "ps-3 pe-8.5",
         lg: "ps-3.5 pe-9",
       },
@@ -117,7 +117,7 @@ const nativeSelectControlVariants = cva(
     compoundVariants: [
       // A pill needs more room at the ends, or the text runs into the curve (Input's).
       { shape: "pill", size: "xs", className: "ps-3 pe-7.25" },
-      { shape: "pill", size: "sm", className: "ps-3.5 pe-8" },
+      { shape: "pill", size: "sm", className: "ps-3.5 pe-8 md:pe-7.75" },
       { shape: "pill", size: "default", className: "ps-4 pe-8.5" },
       { shape: "pill", size: "lg", className: "ps-5 pe-9" },
     ],
@@ -133,7 +133,7 @@ const chevronVariants = cva(
   ],
   {
     variants: {
-      size: { xs: "end-1.75 size-3.5 [stroke-width:2.571]", sm: "end-2", default: "end-2.5", lg: "end-3" },
+      size: { xs: "end-1.75 size-3.5 [stroke-width:2.571]", sm: "end-2 md:end-2.25 md:size-3.5 md:[stroke-width:2.571]", default: "end-2.5", lg: "end-3" },
     },
     defaultVariants: { size: "default" },
   },

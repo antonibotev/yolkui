@@ -85,8 +85,8 @@ function useNameWarning(ref: React.RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
-// The × is Select's glyph size, 16 (14 in an xs field).
-const fieldGlyph = "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571]"
+// The × is Select's glyph size, 16 (14 in an xs field, and in an sm one from `md` up).
+const fieldGlyph = "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571] md:in-data-[size=sm]:size-3.5 md:in-data-[size=sm]:[stroke-width:2.571]"
 
 // The × sits where Combobox's does: the 20px button has a 4px margin, so the field's
 // end padding drops to what is left. Written out whole, so Tailwind finds every class.

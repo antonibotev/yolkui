@@ -359,7 +359,7 @@ function CommandItem({ className, children, value, keywords, onSelect, onClick, 
         "group/command-item relative flex min-h-8 w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 outline-none select-none",
         "data-highlighted:bg-accent data-highlighted:text-accent-foreground dark:data-highlighted:bg-muted",
         "data-disabled:cursor-not-allowed data-disabled:opacity-60",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571] [&_svg:not([class*='text-'])]:text-muted-foreground",
         "forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none",
         // Important: the muted icon colour above is as specific and comes later in the stylesheet.
         "forced-colors:data-highlighted:[&_svg]:text-[HighlightText]!",
@@ -378,7 +378,7 @@ function CommandItem({ className, children, value, keywords, onSelect, onClick, 
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className="ms-auto hidden size-4 text-foreground! group-data-[checked=true]/command-item:block group-has-data-[slot=command-shortcut]/command-item:hidden"
+        className="ms-auto hidden size-3.5 [stroke-width:2.571] text-foreground! group-data-[checked=true]/command-item:block group-has-data-[slot=command-shortcut]/command-item:hidden"
       >
         <path d="M20 6 9 17l-5-5" />
       </svg>

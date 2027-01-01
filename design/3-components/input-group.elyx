@@ -343,7 +343,7 @@ light = frame {
 
             sample = frame : samples.InputGroupSample { props: {sample: "sm"} }
           }
-          cell2 = text { contents: "32", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          cell2 = text { contents: "32 · 14px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
         }
         defaultRow = frame {
           width: 856px,
@@ -678,7 +678,7 @@ dark = frame {
 
           sample = frame : samples.InputGroupSample { props: {sample: "sm"} }
         }
-        cell2 = text { contents: "32", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        cell2 = text { contents: "32 · 14px icon", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
       }
       defaultRow = frame {
         width: 856px,

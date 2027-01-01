@@ -239,7 +239,7 @@ const selectTriggerVariants = cva(
       // Button's and Input's heights and padding; the chevron sits as far from the end as from the top and bottom.
       size: {
         xs: "h-7 gap-1.5 ps-2.5 pe-1.75 md:text-caption [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
-        sm: "h-8 ps-3 pe-2 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
+        sm: "h-8 ps-3 pe-2 md:pe-2.25 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] md:[&_svg:not([class*='size-'])]:size-3.5 md:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
         default: "h-9 ps-3 pe-2.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
         lg: "h-10 ps-3.5 pe-3 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
       },

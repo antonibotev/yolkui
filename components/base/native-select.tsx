@@ -81,7 +81,7 @@ const nativeSelectVariants = cva(
 )
 
 // The select itself: transparent, the whole hit area. The end padding leaves room
-// for the chevron: its inset, its 16px (14 at xs) and 8 before the text.
+// for the chevron: its inset, its 16px (14 at xs, and at sm from `md` up) and 8 before the text.
 const nativeSelectControlVariants = cva(
   [
     // appearance-none drops the browser's own arrow; the chevron is drawn over the
@@ -121,7 +121,7 @@ const chevronVariants = cva(
   ],
   {
     variants: {
-      size: { xs: "end-1.75 yk-native-select-chevron-size-xs", sm: "end-2", default: "end-2.5", lg: "end-3" },
+      size: { xs: "end-1.75 yk-native-select-chevron-size-xs", sm: "end-2 md:end-2.25 yk-native-select-chevron-size-sm", default: "end-2.5", lg: "end-3" },
     },
     defaultVariants: { size: "default" },
   },

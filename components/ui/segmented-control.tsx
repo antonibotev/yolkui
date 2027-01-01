@@ -288,7 +288,7 @@ function SegmentedControlItem({ className, children, disabled, readOnly, inputRe
         // aspect-square: Safari leaves a width drawn from the height out of the grid's
         // column sizing, so the control came out 32 wide and its items overlapped.
         "has-[>svg:only-child]:w-(--segment-h) has-[>svg:only-child]:px-0",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571] in-data-[size=sm]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=sm]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
         // Before the indicator is measured the checked item draws the surface.
         "[[data-slot=segmented-control]:not([data-indicator=ready])_&]:data-checked:bg-segment-indicator [[data-slot=segmented-control]:not([data-indicator=ready])_&]:data-checked:shadow-soft",
         // Text rests at secondary's 65% (70% dark); hover and press only bring it to

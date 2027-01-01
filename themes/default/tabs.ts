@@ -24,7 +24,7 @@ const recipe = {
   "yk-tabs-trigger": "gap-(--tabs-gap) rounded-[inherit]",
   "yk-tabs-trigger-space": "px-(--tabs-px) has-[>svg:first-child]:ps-(--tabs-icon-px) has-[>svg:last-child]:pe-(--tabs-icon-px)",
   "yk-tabs-trigger-icon-only": "has-[>svg:only-child]:px-0",
-  "yk-tabs-trigger-icon": "[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
+  "yk-tabs-trigger-icon": "[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] in-data-[size=xs]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=xs]:[&_svg:not([class*='size-'])]:[stroke-width:2.571] in-data-[size=sm]:[&_svg:not([class*='size-'])]:size-3.5 in-data-[size=sm]:[&_svg:not([class*='size-'])]:[stroke-width:2.571]",
   "yk-tabs-trigger-text": [
     // Text rests at secondary's 65% (70% dark), as SegmentedControl. Hover and press only bring it to
     // full strength, never a fill: the sliding selection is the feedback.

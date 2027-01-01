@@ -23,7 +23,7 @@ const sizes: Table = {
   columns: [{ title: "Size", width: 160 }, { title: "Example", width: 240 }, { title: "Detail", width: 320 }],
   rows: [
     { name: "xs", cells: [size({ size: "xs" }), { note: "28 high, 12px label, 14px icon. Padding 10, 8 on the icon side, gap 4." }] },
-    { name: "sm", cells: [size({ size: "sm" }), { note: "32 high, 16px icon. Padding 12, 8 on the icon side, gap 4." }] },
+    { name: "sm", cells: [size({ size: "sm" }), { note: "32 high, 14px icon. Padding 12, 8 on the icon side, gap 4." }] },
     { name: "default", cells: [size({ size: "default" }), { note: "36 high. Padding 16, 12 on the icon side, gap 8. Icon-only is a 36 square." }] },
     { name: "lg", cells: [size({ size: "lg" }), { note: "40 high. Padding 24, 16 on the icon side, gap 10." }] },
     { name: "pill", cells: [size({ shape: "pill" }), { note: "shape=\"pill\": fully round at any size." }] },

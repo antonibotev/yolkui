@@ -23,7 +23,7 @@ const sizes: Table = {
   columns: [{ title: "Size or shape", width: 160 }, { title: "Example", width: 280 }, { title: "Height", width: 320 }],
   rows: [
     { name: "xs", cells: [sample("xs"), { note: "28 · 12px text, 14px icon" }] },
-    { name: "sm", cells: [sample("sm"), { note: "32" }] },
+    { name: "sm", cells: [sample("sm"), { note: "32 · 14px icon" }] },
     { name: "default", cells: [sample("default"), { note: "36" }] },
     { name: "lg", cells: [sample("lg"), { note: "40" }] },
     { name: "pill", cells: [sample("pill"), { note: "Fully round; text padded wider at the ends." }] },

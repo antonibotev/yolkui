@@ -7,7 +7,7 @@ const recipe = {
   "yk-navigation-menu-list-surface": "group-data-inline/navigation-menu:border-b group-data-inline/navigation-menu:border-border group-data-inline/navigation-menu:pb-1",
   "yk-navigation-menu-list-surface-wide": "group-data-inline/navigation-menu:md:border-e group-data-inline/navigation-menu:md:border-b-0 group-data-inline/navigation-menu:md:pe-1 group-data-inline/navigation-menu:md:pb-0",
   "yk-navigation-menu-item-sizes-xs": "h-7 gap-1 px-2.5 text-label-sm has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
-  "yk-navigation-menu-item-sizes-sm": "h-8 gap-1 px-3 has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2",
+  "yk-navigation-menu-item-sizes-sm": "h-8 gap-1 px-3 has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
   "yk-navigation-menu-item-sizes-default": "h-9 gap-2 px-4 has-[>svg:first-child]:ps-3 has-[>svg:last-child]:pe-3",
   "yk-navigation-menu-item-sizes-lg": "h-10 gap-2.5 px-6 has-[>svg:first-child]:ps-4 has-[>svg:last-child]:pe-4",
   "yk-navigation-menu-trigger-style": "rounded-lg text-label",

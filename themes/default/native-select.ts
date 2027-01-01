@@ -35,15 +35,16 @@ const recipe = {
     "autofill:transition-[background-color] autofill:delay-[99999s] autofill:duration-0",
   ],
   "yk-native-select-control-size-xs": "ps-2.5 pe-7.25",
-  "yk-native-select-control-size-sm": "ps-3 pe-8",
+  "yk-native-select-control-size-sm": "ps-3 pe-8 md:pe-7.75",
   "yk-native-select-control-size-default": "ps-3 pe-8.5",
   "yk-native-select-control-size-lg": "ps-3.5 pe-9",
   "yk-native-select-control-shape-pill-size-xs": "ps-3 pe-7.25",
-  "yk-native-select-control-shape-pill-size-sm": "ps-3.5 pe-8",
+  "yk-native-select-control-shape-pill-size-sm": "ps-3.5 pe-8 md:pe-7.75",
   "yk-native-select-control-shape-pill-size-default": "ps-4 pe-8.5",
   "yk-native-select-control-shape-pill-size-lg": "ps-5 pe-9",
   "yk-native-select-chevron": "size-4 -translate-y-1/2 text-muted-foreground",
   "yk-native-select-chevron-size-xs": "size-3.5 [stroke-width:2.571]",
+  "yk-native-select-chevron-size-sm": "md:size-3.5 md:[stroke-width:2.571]",
 } satisfies Recipe
 
 export default recipe
