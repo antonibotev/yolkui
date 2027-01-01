@@ -6728,7 +6728,7 @@ export default function App({ children }) {
       text: "[Elyx](https://elyx.design) keeps designs as text files in your repository and draws your own React components on its canvas, with their Tailwind CSS styles. This page sets it up for a project where you [installed YolkUI](/docs/installation). I checked it with Elyx 1.0.3 on 31 December 2026. Components draw as they do in a browser, in light and dark mode, an open Dialog, menu or Popover included, and Elyx reads props such as `variant` and `size` from their types. A few things still draw differently.",
       points: [
         "A Slider's thumb sits in the middle whatever its value. The thumb places itself by measuring the track, and Elyx measures nothing yet.",
-        "A chart draws at 100 by 20 pixels, for the same reason, and with no labels on its axes, because Elyx draws no text inside an SVG. The YolkUI repository gives its own charts their size in [`elyx/measure.ts`](https://github.com/antonibotev/yolkui/blob/main/elyx/measure.ts).",
+        "A chart has no labels on its axes, because Elyx draws no text inside an SVG. It draws at the size its classes ask for (`h-76`, `max-w-xl`), or 448 by 252 pixels, and it does not follow a frame you resize.",
         "A table wider than its box squeezes its columns until their texts run together. A browser scrolls it.",
         "Text in Arabic, or in another script your font has no letters for, draws as boxes.",
         "An image from the `public` folder does not draw. Elyx draws an image that the file imports.",
@@ -6899,11 +6899,12 @@ span.inline-grid > [data-slot="date-input-segment"] {
     {
       id: "root-component",
       title: "Add a root component",
-      text: "Elyx wraps every component it draws in one root component. The root imports the built CSS and passes on the color scheme, so dark mode turns on when a frame is dark. Name it in `package.json`.",
+      text: "Elyx wraps every component it draws in one root component. The root imports the built CSS and passes on the color scheme, so dark mode turns on when a frame is dark. Name it in `package.json`. If you use charts, copy [`elyx/measure.ts`](https://github.com/antonibotev/yolkui/blob/main/elyx/measure.ts) from the YolkUI repository into the same folder. Elyx measures nothing, so without that file a chart draws at 100 by 20 pixels. Leave out its import if you have no charts.",
       code: [
         `// elyx/RenderRoot.tsx
 import type { ReactNode } from "react"
 import "./app.css"
+import "./measure"
 
 export function RenderRoot({
   children,

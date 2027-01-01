@@ -1,9 +1,19 @@
 /**
  * Elyx has no layout while the code runs, so every element measures 100 by 20, and
  * Recharts drew each chart at that size. This hands a chart the size its classes ask
- * for. Every other element keeps the size Elyx gives it.
+ * for (h-76, w-60, max-w-xl), and 448 pixels across, 16 by 9, when they ask for none.
+ * Every other element keeps the size Elyx gives it.
  */
 const WIDTHS: Record<string, number> = { xs: 320, sm: 384, md: 448, lg: 512, xl: 576, "2xl": 672 }
+
+/** The pixels a class such as h-76 or h-[300px] asks for, or 0. */
+function pixels(classes: string[], side: "h" | "w") {
+  for (const name of classes) {
+    const match = /^([hw])-(?:(\d+)|\[(\d+)px\])$/.exec(name)
+    if (match?.[1] === side) return match[2] ? Number(match[2]) * 4 : Number(match[3])
+  }
+  return 0
+}
 
 function chartSize(target: Element) {
   let width = 0
@@ -15,8 +25,7 @@ function chartSize(target: Element) {
     const slot = node.getAttribute("data-slot") ?? ""
     square ||= classes.includes("aspect-square")
     if (!height) {
-      const own = classes.map((name) => /^h-(\d+)$/.exec(name)).find(Boolean)
-      if (own) height = Number(own[1]) * 4
+      height = pixels(classes, "h")
     }
     // The heading or the legend over the plot, and the space under it.
     if (slot === "chart") {
@@ -24,13 +33,14 @@ function chartSize(target: Element) {
       if (before.length) above = 24 + (before.some((child) => String(child.innerHTML ?? "").includes("text-h3")) ? 48 : 16)
     }
     const max = classes.map((name) => /^max-w-(\w+)$/.exec(name)).find((match) => match && match[1] in WIDTHS)
-    if (max) width = WIDTHS[max[1]]
+    width = pixels(classes, "w") || (max ? WIDTHS[max[1]] : 0)
   }
   if (square) {
-    const side = height || (target.closest?.('[data-slot="donut-chart"]') ? 176 : width)
+    const side = height || (target.closest?.('[data-slot="donut-chart"]') ? 176 : width || WIDTHS.md)
     return { width: side, height: side }
   }
-  return width && height ? { width, height: height - above } : null
+  width ||= WIDTHS.md
+  return { width, height: height ? height - above : Math.round((width * 9) / 16) }
 }
 
 // Recharts asks for an element's style right before it reads the size, and Elyx's own
@@ -39,10 +49,8 @@ const getStyle = window.getComputedStyle
 window.getComputedStyle = (element, pseudo) => {
   if (String(element.getAttribute("class") ?? "").includes("recharts-responsive-container")) {
     const size = chartSize(element)
-    if (size) {
-      Object.defineProperty(element, "clientWidth", { configurable: true, value: size.width })
-      Object.defineProperty(element, "clientHeight", { configurable: true, value: size.height })
-    }
+    Object.defineProperty(element, "clientWidth", { configurable: true, value: size.width })
+    Object.defineProperty(element, "clientHeight", { configurable: true, value: size.height })
   }
   return getStyle.call(window, element, pseudo)
 }

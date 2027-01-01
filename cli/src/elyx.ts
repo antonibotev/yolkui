@@ -164,6 +164,79 @@ span.inline-grid > [data-slot="date-input-segment"] {
 }
 `
 
+// The same file as YolkUI's own elyx/measure.ts.
+const MEASURE = String.raw`/**
+ * Elyx has no layout while the code runs, so every element measures 100 by 20, and
+ * Recharts drew each chart at that size. This hands a chart the size its classes ask
+ * for (h-76, w-60, max-w-xl), and 448 pixels across, 16 by 9, when they ask for none.
+ * Every other element keeps the size Elyx gives it.
+ */
+const WIDTHS: Record<string, number> = { xs: 320, sm: 384, md: 448, lg: 512, xl: 576, "2xl": 672 }
+
+/** The pixels a class such as h-76 or h-[300px] asks for, or 0. */
+function pixels(classes: string[], side: "h" | "w") {
+  for (const name of classes) {
+    const match = /^([hw])-(?:(\d+)|\[(\d+)px\])$/.exec(name)
+    if (match?.[1] === side) return match[2] ? Number(match[2]) * 4 : Number(match[3])
+  }
+  return 0
+}
+
+function chartSize(target: Element) {
+  let width = 0
+  let height = 0
+  let square = false
+  let above = 0
+  for (let node: Element | null = target; node && !width; node = node.parentElement) {
+    const classes = String(node.getAttribute("class") ?? "").split(/\s+/)
+    const slot = node.getAttribute("data-slot") ?? ""
+    square ||= classes.includes("aspect-square")
+    if (!height) {
+      height = pixels(classes, "h")
+    }
+    // The heading or the legend over the plot, and the space under it.
+    if (slot === "chart") {
+      const before = [...(node.parentElement?.children ?? [])].filter((child) => child !== node && child.localName === "div")
+      if (before.length) above = 24 + (before.some((child) => String(child.innerHTML ?? "").includes("text-h3")) ? 48 : 16)
+    }
+    const max = classes.map((name) => /^max-w-(\w+)$/.exec(name)).find((match) => match && match[1] in WIDTHS)
+    width = pixels(classes, "w") || (max ? WIDTHS[max[1]] : 0)
+  }
+  if (square) {
+    const side = height || (target.closest?.('[data-slot="donut-chart"]') ? 176 : width || WIDTHS.md)
+    return { width: side, height: side }
+  }
+  width ||= WIDTHS.md
+  return { width, height: height ? height - above : Math.round((width * 9) / 16) }
+}
+
+// Recharts asks for an element's style right before it reads the size, and Elyx's own
+// element class is out of reach, so the size goes on the chart's element at that point.
+const getStyle = window.getComputedStyle
+window.getComputedStyle = (element, pseudo) => {
+  if (String(element.getAttribute("class") ?? "").includes("recharts-responsive-container")) {
+    const size = chartSize(element)
+    Object.defineProperty(element, "clientWidth", { configurable: true, value: size.width })
+    Object.defineProperty(element, "clientHeight", { configurable: true, value: size.height })
+  }
+  return getStyle.call(window, element, pseudo)
+}
+
+// Recharts starts its animation from nothing, and a board shows that first frame.
+// With reduced motion a chart draws finished at once.
+const match = window.matchMedia
+window.matchMedia = (query) => {
+  const result = match.call(window, query)
+  return query.includes("prefers-reduced-motion") ? ({ ...result, matches: !query.includes("no-preference"), media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } as unknown as MediaQueryList) : result
+}
+`
+
+/** elyx/measure: the size Elyx draws a chart at. A JavaScript project gets it without the types. */
+export function measure(tsx: boolean) {
+  if (tsx) return MEASURE
+  return MEASURE.replace(/: Record<string, number>|: string\[\]|: "h" \| "w"|: Element \| null|(?<=target): Element| as unknown as MediaQueryList/g, "")
+}
+
 /** The fonts a Next app loads through next/font/google: its CSS variable and family. */
 export function nextFonts(cwd: string): Record<string, string> {
   const fonts: Record<string, string> = {}
@@ -206,6 +279,7 @@ ${FIXES}
 export function renderRoot(tsx: boolean) {
   const props = tsx ? `{ children, colorScheme }: { children: ReactNode; colorScheme: "light" | "dark" }` : `{ children, colorScheme }`
   return `${tsx ? 'import type { ReactNode } from "react"\n' : ""}import "./app.css"
+import "./measure"
 
 /** Elyx draws every component inside this: the built styles and the mode a board asks for. */
 export function RenderRoot(${props}) {
@@ -267,6 +341,7 @@ export async function setupElyx(
 
   await writeNew(path.join(cwd, ELYX_DIR, "elyx.css"), elyxCss(config.tailwind.css, fonts), cwd, options.overwrite, options.yes)
   await writeNew(path.join(cwd, ELYX_DIR, rootFile), renderRoot(config.tsx), cwd, options.overwrite, options.yes)
+  await writeNew(path.join(cwd, ELYX_DIR, config.tsx ? "measure.ts" : "measure.js"), measure(config.tsx), cwd, options.overwrite, options.yes)
   mkdirSync(path.join(cwd, ELYX_DIR, "fonts"), { recursive: true })
 
   const elyxJson = path.join(cwd, "elyx.json")

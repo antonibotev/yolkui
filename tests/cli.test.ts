@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest"
 import { DARK_VARIANT, importsTailwind, mergeCss } from "@/cli/src/css"
 import { type Config, detectProject, pathAliases, rewriteImports, stripJsonComments, targetPath } from "@/cli/src/project"
 import { itemUrl } from "@/cli/src/registry"
-import { elyxConfig, elyxCss, nextFonts, renderRoot, withElyxPackage } from "@/cli/src/elyx"
+import { elyxConfig, elyxCss, measure, nextFonts, renderRoot, withElyxPackage } from "@/cli/src/elyx"
 import { installCommand } from "@/cli/src/io"
 import { themeCssVars } from "@/lib/registry"
 
@@ -293,6 +293,16 @@ const geistMono = Geist_Mono({
     const own = readFileSync("elyx/elyx.css", "utf8")
     const fixes = own.slice(own.indexOf("/* What Elyx"))
     expect(elyxCss("app/globals.css", {})).toContain(fixes.trimEnd())
+  })
+
+  it("writes the same chart sizes for Elyx as YolkUI's own elyx/measure.ts, and the root loads them", () => {
+    expect(measure(true)).toBe(readFileSync("elyx/measure.ts", "utf8"))
+    expect(renderRoot(true)).toContain('import "./measure"')
+    expect(renderRoot(false)).toContain('import "./measure"')
+  })
+
+  it("writes the chart sizes as plain JavaScript in a JavaScript project", () => {
+    expect(() => new Function(measure(false))).not.toThrow()
   })
 
   it("adds the root and the build script to package.json, once, in its own indent", () => {

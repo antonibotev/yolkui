@@ -1,6 +1,6 @@
 {
   "name": "@yolkui/cli",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Add accessible React components to your project, built on Base UI and Tailwind CSS. The CLI copies the code in and it becomes yours.",
   "license": "MIT",
   "author": "Antoni Botev (https://antonibotev.com)",
