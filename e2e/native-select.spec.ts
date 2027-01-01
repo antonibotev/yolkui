@@ -31,6 +31,14 @@ function resolveFill(page: Page, value: string) {
 }
 
 test.describe("Native Select", () => {
+  test("its chevron sits as far from the end as from the top and bottom, at every size and in the pill", async ({ page }) => {
+    await openSink(page)
+    for (const field of await variant(page, "sizes").locator("[data-slot=native-select-wrapper]").all()) {
+      const [area, chevron] = [await box(field), await box(field.locator("svg").last())]
+      expect(area.x + area.width - (chevron.x + chevron.width), `${area.height} tall`).toBeCloseTo(chevron.y - area.y, 0)
+    }
+  })
+
   test("its heights match Button's sizes, 28 · 32 · 36 · 40, and the pill is round", async ({ page }) => {
     await openSink(page)
     const sizes = variant(page, "sizes")
@@ -48,7 +56,7 @@ test.describe("Native Select", () => {
     const c = await box(chevron)
     const s = await box(select)
     expect([c.width, c.height]).toEqual([16, 16])
-    expect(s.x + s.width - (c.x + c.width)).toBe(12)
+    expect(s.x + s.width - (c.x + c.width)).toBe(10)
     expect(await css(chevron, "pointer-events")).toBe("none")
     const xs = surface(variant(page, "sizes").getByRole("combobox", { name: "Rows per page, xs", exact: true })).locator("[data-slot=native-select-icon]")
     expect((await box(xs)).width).toBe(14)
@@ -158,7 +166,7 @@ test.describe("Native Select", () => {
     const select = variant(page, "rtl").getByRole("combobox")
     const c = await box(surface(select).locator("[data-slot=native-select-icon]"))
     const s = await box(select)
-    expect(c.x - s.x).toBe(12)
+    expect(c.x - s.x).toBe(10)
   })
 
   test("at 320px nothing scrolls sideways", async ({ page }) => {

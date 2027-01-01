@@ -1,82 +1,377 @@
-// Written by scripts/elyx-boards.ts from the Label docs page. Run npm run elyx:boards after the examples change.
+// Written by scripts/elyx-boards.ts from scripts/elyx-tables/label.ts. Run npm run elyx:boards after a change.
 use "elyx/fonts/InterVariable.ttf"
 use "elyx/fonts/PaperMono-Variable.ttf"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
-import "components/examples/label-demo.tsx" as labelDemo
-import "components/examples/label-checkbox.tsx" as labelCheckbox
+import "elyx/glyph.tsx" as glyphs
+import "elyx/marks.tsx" as marks
+import "elyx/author.png" as authorPhoto
+import "elyx/samples/label.tsx" as samples
 
 light = frame {
   left: 0px,
   top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, contentGroup],
+  width: 2116px,
+  fill: colors.colors.muted,
+  padding: [48px, 48px],
+  layout: {direction: .column, item-gap: 48px},
+  children: [headerCard, lightPanel],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  headerCard = frame {
+    width: 2020px,
+    height: 640px,
+    fill: colors.colors.card,
+    corner-radius: 24px,
+    padding: [56px, 64px, 40px, 64px],
+    layout: {direction: .column, justify-content: .space-between},
+    children: [top, words],
 
-    title = text { contents: "Label", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A plain label for a control outside a Field.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : labelDemo.LabelDemo { width: 100% }
+    top = frame {
+      width: 1892px,
+      layout: {direction: .row, justify-content: .space-between, align-items: .center},
+      children: [site, author],
+
+      site = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [yolk, address],
+
+        yolk = frame : marks.YolkMark { width: 32px, height: 32px }
+        address = text { contents: "yolkui.com", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+      author = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [photo, names],
+
+        photo = frame { width: 32px, height: 32px, corner-radius: 16px, fill: {image: {ref: authorPhoto}} }
+        names = frame {
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [name, dot, handle],
+
+          name = text { contents: "Antoni Botev", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Medium", underline: .single }
+          dot = text { contents: "·", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          handle = text { contents: "@Sinote", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", underline: .single }
+        }
+      }
+    }
+    words = frame {
+      width: 1892px,
+      layout: {direction: .column, item-gap: 56px},
+      children: [main, meta],
+
+      main = frame {
+        width: 1892px,
+        layout: {direction: .row, justify-content: .space-between, align-items: .end},
+        children: [intro, links],
+
+        intro = frame {
+          width: 640px,
+          layout: {direction: .column, item-gap: 20px},
+          children: [title, about],
+
+          title = text { contents: "Label", width: 640px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.display, line-height: roles.line-heights.display, letter-spacing: roles.letter-spacings.display, font-style: "Regular" }
+          about = text { contents: "Label names a control that sits outside a Field. Point it at the control with htmlFor: a click then focuses or toggles the control, and a screen reader reads the label as its name.\n\nThe text uses the label role, 14px medium. After a Checkbox, Radio or Switch, it fades with a disabled one. Inside a Field, use FieldLabel instead: it also links the description and the error.", width: 640px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-lg, line-height: roles.line-heights.body-lg, letter-spacing: 0%, font-style: "Regular" }
+        }
+        links = frame {
+          layout: {direction: .column, item-gap: 16px},
+          children: [docs, github],
+
+          docs = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.BookMark { width: 24px, height: 24px }
+            address = text { contents: "yolkui.com/docs/components/label", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+          github = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.GitHubMark { width: 24px, height: 24px }
+            address = text { contents: "github.com/antonibotev/yolkui/blob/main/components/ui/label.tsx", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+        }
+      }
+      meta = frame {
+        width: 1892px,
+        padding: [25px, 0px, 0px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, justify-content: .space-between, align-items: .center},
+        children: [install, updated],
+
+        install = frame {
+          padding: [6px, 12px],
+          corner-radius: 8px,
+          fill: colors.colors.muted,
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [prompt, command],
+
+          prompt = text { contents: "$", fill: colors.colors.muted-foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+          command = text { contents: "npx @yolkui/cli add label", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+        }
+        updated = text { contents: "Updated 2026-12-10", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+    }
   }
+  lightPanel = frame {
+    width: 986px,
+    fill: colors.colors.card,
+    border: {color: colors.colors.border, width: 1px},
+    corner-radius: 24px,
+    padding: [65px, 65px],
+    layout: {direction: .column, item-gap: 32px},
+    children: [heading, usesSection],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, checkboxSection],
+    heading = frame {
+      width: 856px,
+      layout: {direction: .row, align-items: .center},
+      children: [mode, facts],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    checkboxSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      mode = text { contents: "Light", width: 428px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+      facts = text { contents: "beside a control · in a Field", width: 428px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
+    }
+    usesSection = frame {
+      width: 856px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-      heading = text { contents: "After a checkbox", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "After a Checkbox or radio, Label fades with a disabled one and shows the not-allowed cursor.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : labelCheckbox.LabelCheckbox { width: 100% }
+      title = text { contents: "Uses", width: 856px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 856px,
+        layout: {direction: .column},
+        children: [columns, afterARadioRow, afterACheckboxRow, disabledRow, inAFieldRow],
+
+        columns = frame {
+          width: 856px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
+
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 280px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        afterARadioRow = frame {
+          width: 856px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "After a radio", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 280px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.LabelSample { props: {sample: "radio"} }
+          }
+          cell2 = text { contents: "14/500, 8 after the control; htmlFor points it at the control.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        afterACheckboxRow = frame {
+          width: 856px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "After a checkbox", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 280px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.LabelSample { props: {sample: "checkbox"} }
+          }
+          cell2 = text { contents: "Clicking the label toggles the box, so the whole row is the hit area.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        disabledRow = frame {
+          width: 856px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Disabled", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 280px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.LabelSample { props: {sample: "disabled"} }
+          }
+          cell2 = text { contents: "Fades with a disabled control, once, and shows the not-allowed cursor.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        inAFieldRow = frame {
+          width: 856px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "In a Field", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 280px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.LabelSample { props: {sample: "field"} }
+          }
+          cell2 = text { contents: "Inside a Field use FieldLabel: it also wires the description and error.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
   }
 }
 
 @with-context(appearance=dark)
 dark = frame {
-  left: 1040px,
-  top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, contentGroup],
+  left: 1082px,
+  top: 736px,
+  width: 986px,
+  fill: colors.colors.card,
+  border: {color: colors.colors.border, width: 1px},
+  corner-radius: 24px,
+  padding: [65px, 65px],
+  layout: {direction: .column, item-gap: 32px},
+  children: [heading, usesSection],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  heading = frame {
+    width: 856px,
+    layout: {direction: .row, align-items: .center},
+    children: [mode, facts],
 
-    title = text { contents: "Label", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A plain label for a control outside a Field.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : labelDemo.LabelDemo { width: 100% }
+    mode = text { contents: "Dark", width: 428px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+    facts = text { contents: "beside a control · in a Field", width: 428px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
   }
+  usesSection = frame {
+    width: 856px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, checkboxSection],
+    title = text { contents: "Uses", width: 856px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 856px,
+      layout: {direction: .column},
+      children: [columns, afterARadioRow, afterACheckboxRow, disabledRow, inAFieldRow],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    checkboxSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 856px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "After a checkbox", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "After a Checkbox or radio, Label fades with a disabled one and shows the not-allowed cursor.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : labelCheckbox.LabelCheckbox { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 280px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      afterARadioRow = frame {
+        width: 856px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "After a radio", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 280px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.LabelSample { props: {sample: "radio"} }
+        }
+        cell2 = text { contents: "14/500, 8 after the control; htmlFor points it at the control.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      afterACheckboxRow = frame {
+        width: 856px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "After a checkbox", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 280px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.LabelSample { props: {sample: "checkbox"} }
+        }
+        cell2 = text { contents: "Clicking the label toggles the box, so the whole row is the hit area.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      disabledRow = frame {
+        width: 856px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Disabled", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 280px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.LabelSample { props: {sample: "disabled"} }
+        }
+        cell2 = text { contents: "Fades with a disabled control, once, and shows the not-allowed cursor.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      inAFieldRow = frame {
+        width: 856px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "In a Field", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 280px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.LabelSample { props: {sample: "field"} }
+        }
+        cell2 = text { contents: "Inside a Field use FieldLabel: it also wires the description and error.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
 }

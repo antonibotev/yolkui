@@ -44,7 +44,8 @@ export type Table = {
   plain?: boolean
   /** The lines end with the last column, not at the panel's edge. */
   hug?: boolean
-  rows: { name: string; cells: Cell[] }[]
+  /** A row can be plain on its own. */
+  rows: { name: string; plain?: boolean; cells: Cell[] }[]
 }
 
 const value = (prop: string | boolean) => (typeof prop === "boolean" ? `.${prop}` : quote(prop))
@@ -78,10 +79,10 @@ function tableLayer(table: Table, inner: number) {
     [`width: ${width}px`, `padding: [0px, 0px, 17px, 0px]`, line("bottom"), row],
     table.columns.map((column, i) => [`column${i + 1}`, frame(`column${i + 1}`, [`width: ${column.width}px`, `layout: {direction: .row}`], [["label", text("label", column.title, { size: "label", color: "muted-foreground" })]])]),
   )
-  const rows = table.rows.map(({ name, cells }, i): [string, string] => {
+  const rows = table.rows.map(({ name, plain = table.plain, cells }, i): [string, string] => {
     const layer = `${symbol(name)}Row`
     const nameWidth = table.columns[0].width
-    const title = table.plain
+    const title = plain
       ? text("name", name, { size: "label", weight: "Medium", width: nameWidth })
       : frame("name", [`width: ${nameWidth}px`, `layout: {direction: .row}`], [["chip", codeChip(name)]])
     return [
@@ -143,8 +144,8 @@ export function boardPage(page: {
   width: number
   /** The space between two tables, 32 unless a board asks for more. */
   sectionGap?: number
-  /** The first paragraph says what it is, the second how it behaves. */
-  about: [string, string]
+  /** Paragraphs: what it is, how it behaves, and when to take a neighbor instead. */
+  about: string[]
   facts: string
   updated: string
   imports: string[]

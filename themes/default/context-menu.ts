@@ -30,7 +30,7 @@ const recipe = {
   "yk-context-menu-checkbox-item-indicator": "[&_svg]:text-current",
   "yk-context-menu-radio-item-indicator": "size-1.5 rounded-full bg-current",
   "yk-context-menu-separator": "-mx-1 my-1 h-px shrink-0 bg-border",
-  "yk-context-menu-shortcut": "ps-2 text-caption tracking-wider text-muted-foreground",
+  "yk-context-menu-shortcut": "ps-2",
   "yk-context-menu-sub-trigger-chevron": "rtl:-scale-x-100",
 } satisfies Recipe
 

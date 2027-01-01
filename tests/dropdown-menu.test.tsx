@@ -755,6 +755,7 @@ describe("Dropdown Menu", () => {
       const shortcut = duplicate.querySelector("[data-slot=dropdown-menu-shortcut]")!
       expect(shortcut).toHaveAttribute("aria-hidden", "true")
       expect(shortcut).toHaveTextContent("⇧⌘D")
+      expect(shortcut.querySelector("[data-slot=kbd]")).toHaveTextContent("⇧⌘D")
       const rename = screen.getByRole("menuitem", { name: "Rename" })
       expect(rename).toHaveAttribute("aria-keyshortcuts", "F2")
     })

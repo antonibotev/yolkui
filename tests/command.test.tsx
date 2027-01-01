@@ -444,7 +444,8 @@ describe("Command", () => {
       expect(slot("command-list")).toHaveClass("max-h-72", "overflow-y-auto", "p-1")
       expect(slot("command-listbox")).toHaveAttribute("role", "listbox")
       expect(slot("command-item")).toHaveClass("min-h-8", "rounded-sm", "px-2", "data-highlighted:bg-accent", "dark:data-highlighted:bg-muted", "forced-colors:data-highlighted:bg-[Highlight]")
-      expect(slot("command-shortcut")).toHaveClass("ms-auto", "text-caption", "text-muted-foreground")
+      expect(slot("command-shortcut")).toHaveClass("ms-auto")
+      expect(slot("command-shortcut").querySelector("[data-slot=kbd]")).toHaveTextContent("⌘P")
     })
 
     it("shows the field's focus as an outline on the whole box", () => {

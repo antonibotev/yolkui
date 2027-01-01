@@ -63,7 +63,7 @@ const inputGroupVariants = cva(
   {
     variants: {
       // Same heights as Button, so a field and a button share a row. A button at
-      // either end sits 4px from the edge instead of the padding.
+      // either end sits closer to the edge than text does.
       size: {
         // 28px. Text drops to 12px from md up, like the xs Button's label, and icons
         // to 14px; phones keep 16px.
@@ -79,7 +79,7 @@ const inputGroupVariants = cva(
       },
     },
     compoundVariants: [
-      // A pill needs more room at the ends, or the text runs into the curve.
+      // A pill needs more room at the ends for text, or it runs into the curve.
       { shape: "pill", size: "xs", className: "px-3" },
       { shape: "pill", size: "sm", className: "px-3.5" },
       { shape: "pill", size: "default", className: "px-4" },
@@ -88,13 +88,25 @@ const inputGroupVariants = cva(
         className: [
           // A file field's button segment owns its start padding (see the control).
           "has-[>input[type=file]]:ps-px",
-          "has-[>[data-align=inline-start]>[data-slot=input-group-button]:first-child]:ps-1",
-          "has-[>[data-align=inline-end]>[data-slot=input-group-button]:last-child]:pe-1",
-          // A Popover puts focus guards around its trigger while its popup shows and closes, so the
-          // button stops being the first or last child. It still counts as the edge, or the field would
-          // grow as the popup opens.
-          "has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-1",
-          "has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-1",
+          // An icon or an icon button at an end sits as far from the end as from the top and
+          // bottom. Text keeps the field's own padding. The button is 20 with a margin of 4, so
+          // its padding is that much less. A Popover puts focus guards around its trigger while
+          // its popup shows and closes, so the button stops being the first or last child. It
+          // still counts as the edge, or the field would grow as the popup opens.
+          "data-[size=xs]:has-[>[data-align=inline-start]>svg:first-child]:ps-1.75 data-[size=xs]:has-[>[data-align=inline-end]>svg:last-child]:pe-1.75",
+          "data-[size=xs]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-0 data-[size=xs]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-0",
+          "data-[size=sm]:has-[>[data-align=inline-start]>svg:first-child]:ps-2 data-[size=sm]:has-[>[data-align=inline-end]>svg:last-child]:pe-2",
+          "data-[size=sm]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-0.5 data-[size=sm]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-0.5",
+          "data-[size=default]:has-[>[data-align=inline-start]>svg:first-child]:ps-2.5 data-[size=default]:has-[>[data-align=inline-end]>svg:last-child]:pe-2.5",
+          "data-[size=default]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-1 data-[size=default]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-1",
+          "data-[size=lg]:has-[>[data-align=inline-start]>svg:first-child]:ps-3 data-[size=lg]:has-[>[data-align=inline-end]>svg:last-child]:pe-3",
+          "data-[size=lg]:has-[>[data-align=inline-start]>[data-slot=input-group-button]:nth-child(1_of_:not([data-base-ui-focus-guard]))]:ps-1.5 data-[size=lg]:has-[>[data-align=inline-end]>[data-slot=input-group-button]:nth-last-child(1_of_:not([data-base-ui-focus-guard]))]:pe-1.5",
+          // A key cap (Kbd, 20 tall) at the end sits as far from the end as from the top and bottom.
+          // A pill keeps its own padding, or the cap's corners would touch the curve.
+          "data-[shape=default]:data-[size=xs]:has-[>[data-align=inline-end]>kbd:not([data-variant=plain]):last-child,>[data-align=inline-end]>[data-slot=input-group-text]:last-child>kbd:not([data-variant=plain]):last-child]:pe-1",
+          "data-[shape=default]:data-[size=sm]:has-[>[data-align=inline-end]>kbd:not([data-variant=plain]):last-child,>[data-align=inline-end]>[data-slot=input-group-text]:last-child>kbd:not([data-variant=plain]):last-child]:pe-1.5",
+          "data-[shape=default]:data-[size=default]:has-[>[data-align=inline-end]>kbd:not([data-variant=plain]):last-child,>[data-align=inline-end]>[data-slot=input-group-text]:last-child>kbd:not([data-variant=plain]):last-child]:pe-2",
+          "data-[shape=default]:data-[size=lg]:has-[>[data-align=inline-end]>kbd:not([data-variant=plain]):last-child,>[data-align=inline-end]>[data-slot=input-group-text]:last-child>kbd:not([data-variant=plain]):last-child]:pe-2.5",
         ],
       },
     ],

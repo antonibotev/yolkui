@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
 // Tooltip's accessibility in a real browser: axe in both modes at rest and with each
-// tooltip shown (with real colours, so the inverted fill and the shortcut's 70% are
+// tooltip shown (with real colours, so the inverted fill and the shortcut's Kbd are
 // checked too), and ARIA snapshots of what a reader gets. The page-structure rules are
 // off: a fixture is not a page.
 
@@ -63,6 +63,6 @@ test("the tree of a shown tooltip, its shortcut beside the text", async ({ page 
   await page.goto(sink)
   await page.locator('[data-variant="shortcut"]').getByRole("button").focus()
   await expect(page.locator("[role=tooltip][data-open]")).toMatchAriaSnapshot(`
-    - tooltip "Save the draft⌘S"
+    - tooltip "Save the draft ⌘S"
   `)
 })

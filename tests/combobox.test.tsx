@@ -967,7 +967,7 @@ describe("Combobox", () => {
       )
       const field = screen.getByRole("combobox", { name: "Framework" }).closest("[data-slot=input-group]")!
       expect(field.querySelector("[data-slot=combobox-trigger] svg")).toHaveClass("size-4")
-      expect(field.className).toContain("has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1.5")
+      expect(field.className).toContain("has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1")
       const owner = screen.getByRole("combobox", { name: "Owner" }).closest("[data-slot=input-group]")!
       expect(owner.querySelector("[data-slot=combobox-clear]")).not.toBeInTheDocument()
     })

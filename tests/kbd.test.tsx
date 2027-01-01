@@ -37,14 +37,15 @@ describe("Kbd", () => {
     expect(screen.getByText("K")).toHaveClass("[&_svg:not([class*='size-'])]:size-3", "[&_svg:not([class*='size-'])]:[stroke-width:3]")
   })
 
-  it("turns light in a tooltip and into an outline in a button", () => {
+  it("turns light in a tooltip and into plain text in a button", () => {
     render(<Kbd>K</Kbd>)
     expect(screen.getByText("K")).toHaveClass(
       "in-data-[slot=tooltip-content]:bg-background/15",
       "in-data-[slot=tooltip-content]:text-background",
       "in-data-[slot=button]:bg-transparent",
       "in-data-[slot=button]:text-current",
-      "in-data-[slot=button]:inset-ring-current/30",
+      "in-data-[slot=button]:inset-ring-0",
+      "in-data-[slot=button]:px-0",
     )
   })
 
@@ -74,6 +75,16 @@ describe("Kbd", () => {
     // jsdom's name joins the label and the key with no space; a browser puts one
     // between the two flex items.
     expect(screen.getByRole("button", { name: /^Accept ?Enter$/ })).toBeInTheDocument()
+  })
+})
+
+describe("Kbd, plain", () => {
+  it("drops the cap and keeps the text", () => {
+    render(<Kbd variant="plain">F2</Kbd>)
+    const key = screen.getByText("F2")
+    expect(key).toHaveAttribute("data-variant", "plain")
+    expect(key).toHaveClass("h-5", "text-muted-foreground")
+    expect(key.className).not.toMatch(/(^|\s|:)(bg-|inset-ring|px-|min-w-|border)/)
   })
 })
 

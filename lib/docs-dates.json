@@ -136,8 +136,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/command": {
-    "hash": "820e9640020ae7ed",
-    "date": "2026-12-21"
+    "hash": "6b587895143668b2",
+    "date": "2027-01-01"
   },
   "/docs/components/context-menu": {
     "hash": "d335cf34222254f3",
@@ -152,8 +152,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/dialog": {
-    "hash": "a768a75e206f15e3",
-    "date": "2026-12-21"
+    "hash": "690d62a270e14e8c",
+    "date": "2027-01-01"
   },
   "/docs/components/donut-chart": {
     "hash": "0812ff4c191f92ed",
@@ -184,12 +184,12 @@
     "date": "2026-12-20"
   },
   "/docs/components/input": {
-    "hash": "94fe9023b1754fd5",
-    "date": "2026-12-11"
+    "hash": "d8bfeef945446ea8",
+    "date": "2027-01-01"
   },
   "/docs/components/input-group": {
-    "hash": "59790f8e1ca1992c",
-    "date": "2026-12-21"
+    "hash": "92d7e928ea9ce63f",
+    "date": "2027-01-01"
   },
   "/docs/components/input-otp": {
     "hash": "2f13725c079f96e0",
@@ -200,8 +200,8 @@
     "date": "2026-12-21"
   },
   "/docs/components/kbd": {
-    "hash": "c1716e6232ee0940",
-    "date": "2026-12-22"
+    "hash": "644305f920876812",
+    "date": "2027-01-01"
   },
   "/docs/components/label": {
     "hash": "a10fbb76e66c1319",
@@ -308,8 +308,8 @@
     "date": "2026-12-17"
   },
   "/docs/components/switch": {
-    "hash": "13110e493861c04f",
-    "date": "2026-12-21"
+    "hash": "a23fe4503d792e47",
+    "date": "2027-01-01"
   },
   "/docs/components/table": {
     "hash": "c37039e5f5dc20b2",

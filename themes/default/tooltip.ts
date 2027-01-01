@@ -9,7 +9,8 @@ const recipe = {
     // Moving between grouped tooltips, or opened by focus: no fade.
     "data-instant:duration-0",
   ],
-  "yk-tooltip-shortcut": "ms-2 font-mono text-background/70",
+  // The 20px cap sits in the 16px line, so a tooltip with keys is as tall as one without.
+  "yk-tooltip-shortcut": "ms-2 -my-0.5 align-top",
 } satisfies Recipe
 
 export default recipe

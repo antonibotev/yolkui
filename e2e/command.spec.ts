@@ -176,7 +176,7 @@ test.describe("Command", () => {
     expect(Math.round(rowBox.x + rowBox.width - (icon.x + icon.width))).toBe(8)
     expect(Math.round(shortcut.x - rowBox.x)).toBe(8)
     // The keys still read left to right: ⌘ before the comma.
-    const keys = await row.locator("[data-slot=command-shortcut]").evaluate((el) => {
+    const keys = await row.locator("[data-slot=command-shortcut] [data-slot=kbd]").evaluate((el) => {
       const range = document.createRange()
       const text = el.firstChild!
       return [0, 1].map((index) => {
@@ -186,6 +186,20 @@ test.describe("Command", () => {
       })
     })
     expect(keys[0]).toBeLessThan(keys[1])
+  })
+
+  test("the row the pointer lit stays lit once the pointer leaves, and typing lights the first match", async ({ page, isMobile }) => {
+    test.skip(isMobile, "a pointer")
+    await open(page)
+    const demo = variant(page, "demo")
+    await hoverItem(demo.getByRole("option", { name: /Billing/ }))
+    await expect(lit(demo)).toHaveText(/Billing/)
+    await page.mouse.move(2, 2)
+    // Two frames: the highlight used to go back to the first row once the pointer was out.
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+    await expect(lit(demo)).toHaveText(/Billing/)
+    await field(demo).fill("cal")
+    await expect(lit(demo)).toHaveText(/Calendar/)
   })
 
   test("the text in the field is 16px on a phone and 14px on a wide screen", async ({ page, isMobile }) => {

@@ -308,16 +308,16 @@ export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 
 // Written out whole, so Tailwind finds every class.
 const endPadding = {
   default: {
-    xs: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0.75",
-    sm: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1.5",
-    default: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1.5",
-    lg: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-2",
+    xs: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0",
+    sm: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0.5",
+    default: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1",
+    lg: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1.5",
   },
   pill: {
-    xs: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0.75",
-    sm: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1.5",
-    default: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-2",
-    lg: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-3",
+    xs: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0",
+    sm: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-0.5",
+    default: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1",
+    lg: "not-data-readonly:has-[[data-slot=combobox-trigger],[data-slot=combobox-clear]]:pe-1.5",
   },
 } as const
 

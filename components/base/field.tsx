@@ -183,7 +183,8 @@ function FieldError({
     ))
   const inField = React.useContext(InField)
   const classes = cn(
-    "flex items-center yk-field-text",
+    // The mark stays beside the first line when the message wraps or is a list.
+    "flex items-start yk-field-text",
     "yk-field-error-content",
     besideCheckbox,
     className,

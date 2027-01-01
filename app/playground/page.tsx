@@ -821,6 +821,7 @@ export default function Playground() {
           <ex.KbdDemo />
           <ex.KbdGroup />
           <ex.KbdIcons />
+          <ex.KbdPlain />
           <ex.KbdButton />
           <ex.KbdTooltip />
           <ex.KbdInputGroup />

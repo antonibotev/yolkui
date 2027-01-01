@@ -11,6 +11,7 @@ import type { TocItem } from "@/components/docs/docs-toc"
 import { Example } from "@/components/docs/example"
 import { GlyphTable, ShadowTables } from "@/components/docs/foundation-tables"
 import { InlineCode } from "@/components/docs/inline-code"
+import { KeyboardKeys } from "@/components/docs/keyboard-keys"
 import { textLink, withCode } from "@/components/docs/rich-text"
 import { authorJsonLd, faqJsonLd, JsonLd } from "@/components/docs/json-ld"
 import { InstallTabs, type ManualInstall, ShellTabs } from "@/components/docs/install-tabs"
@@ -189,7 +190,7 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
           {content?.keyboard?.length ? (
             <div className="flex flex-col gap-3">
               <h3 className="text-h6 font-medium text-foreground">Keyboard</h3>
-              <DocsTable head={["Key", "What it does"]} rows={content.keyboard} />
+              <DocsTable head={["Key", "What it does"]} rows={content.keyboard} keys />
             </div>
           ) : null}
         </DocsSection>
@@ -408,15 +409,15 @@ async function Sections({ sections }: { sections: DocsSectionContent[] }) {
  * An API table: prop, values, default. It scrolls sideways inside its own box on a
  * narrow screen, never the page (the 320px rule).
  */
-function DocsTable({ head, rows }: { head: string[]; rows: string[][] }) {
+function DocsTable({ head, rows, keys = false }: { head: string[]; rows: string[][]; keys?: boolean }) {
   const code = (text: string, key?: number) => (
     <InlineCode key={key}>
       {text}
     </InlineCode>
   )
-  // The first column is code; elsewhere `backticks` mark the code parts.
+  // The first column is code, or keys in a Keyboard table; elsewhere `backticks` mark the code parts.
   const cell = (text: string, first: boolean) =>
-    first ? code(text) : text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? code(part, i) : part))
+    first ? keys ? <KeyboardKeys text={text} /> : code(text) : text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? code(part, i) : part))
   return (
     <div className="overflow-x-auto rounded-xl bg-(--docs-panel) ring-1 ring-hairline">
       <table className="w-full min-w-120 border-collapse text-start text-body-sm">

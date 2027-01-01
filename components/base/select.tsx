@@ -229,7 +229,7 @@ const selectTriggerVariants = cva(
           "aria-invalid:inset-ring aria-invalid:inset-ring-destructive",
         ],
       },
-      // Button's and Input's heights and padding; the chevron sits at the end padding.
+      // Button's and Input's heights and padding; the chevron sits as far from the end as from the top and bottom.
       size: {
         xs: "yk-select-trigger-size-xs",
         sm: "yk-select-trigger-size-sm",

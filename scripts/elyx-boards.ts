@@ -24,6 +24,11 @@ import { camel, header, roleText } from "./elyx-shared"
 import { badgeBoard } from "./elyx-tables/badge"
 import { buttonBoard } from "./elyx-tables/button"
 import { buttonGroupBoard } from "./elyx-tables/button-group"
+import { fieldBoard } from "./elyx-tables/field"
+import { inputBoard } from "./elyx-tables/input"
+import { inputGroupBoard } from "./elyx-tables/input-group"
+import { labelBoard } from "./elyx-tables/label"
+import { textareaBoard } from "./elyx-tables/textarea"
 import { segmentedControlBoard } from "./elyx-tables/segmented-control"
 import { toggleBoard } from "./elyx-tables/toggle"
 import { toggleGroupBoard } from "./elyx-tables/toggle-group"
@@ -224,6 +229,11 @@ const OWN_BOARDS: Record<string, () => string> = {
   badge: badgeBoard,
   button: buttonBoard,
   "button-group": buttonGroupBoard,
+  field: fieldBoard,
+  input: inputBoard,
+  "input-group": inputGroupBoard,
+  label: labelBoard,
+  textarea: textareaBoard,
   "segmented-control": segmentedControlBoard,
   toggle: toggleBoard,
   "toggle-group": toggleGroupBoard,

@@ -69,7 +69,7 @@ test.describe("Combobox", () => {
     await expect(clear).toBeHidden()
   })
 
-  test("the chevron's glyph sits 12 from the field's end, the × 4 before it", async ({ page }) => {
+  test("the chevron's glyph sits as far from the field's end as from its top, the × 4 before it", async ({ page }) => {
     const input = single(page)
     await input.click()
     await input.pressSequentially("Remix")
@@ -81,7 +81,7 @@ test.describe("Combobox", () => {
     const chevron = await box(end.locator("[data-slot=combobox-trigger]"))
     const glyph = await box(end.locator("[data-slot=combobox-trigger] svg"))
     const clear = await box(end.locator("[data-slot=combobox-clear]"))
-    expect(Math.round(field.x + field.width - (glyph.x + glyph.width))).toBe(12)
+    expect(field.x + field.width - (glyph.x + glyph.width)).toBeCloseTo(glyph.y - field.y, 0)
     expect(glyph.width).toBe(16)
     expect(Math.round(chevron.x - (clear.x + clear.width))).toBe(4)
   })
@@ -217,6 +217,7 @@ test.describe("Combobox · fixture", () => {
     await page.getByRole("combobox", { name: "Several" }).focus()
     await page.keyboard.press("Enter")
     await page.keyboard.type("gr")
+    await expect(page.getByRole("option")).toHaveText(["Grapes"])
     await page.keyboard.press("ArrowDown")
     await page.keyboard.press("Enter")
     await page.keyboard.press("Escape")

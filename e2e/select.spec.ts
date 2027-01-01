@@ -20,6 +20,14 @@ const list = (page: Page) => page.getByRole("listbox")
 test.describe("Select", () => {
   test.beforeEach(async ({ page }) => open(page))
 
+  test("its chevron sits as far from the end as from the top and bottom, at every size and in the pill", async ({ page }) => {
+    await page.goto("/fixtures/select/kitchen-sink")
+    for (const field of await page.locator('section[data-variant="sizes"] [data-slot=select-trigger]').all()) {
+      const [area, chevron] = [await box(field), await box(field.locator("svg").last())]
+      expect(area.x + area.width - (chevron.x + chevron.width), `${area.height} tall`).toBeCloseTo(chevron.y - area.y, 0)
+    }
+  })
+
   test("with a mouse the list opens over the trigger, the chosen item on the trigger's text", async ({ page, isMobile }) => {
     test.skip(isMobile, "touch opens below")
     const trigger = page.getByRole("combobox", { name: "Fruit" }).first()

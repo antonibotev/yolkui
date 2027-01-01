@@ -69,7 +69,7 @@ test("the tree of switches, a settings list, a controlled one before and after, 
     - region "controlled":
       - switch "Auto-save"
       - text: Auto-save
-      - paragraph: Save with ⌘S when you are ready.
+      - paragraph: Save with Command S when you are ready.
   `)
   await expect(variant(page, "invalid")).toMatchAriaSnapshot(`
     - region "invalid":

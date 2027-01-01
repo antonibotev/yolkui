@@ -127,11 +127,11 @@ input[type="range"] {
   display: none;
 }
 [data-slot="tabs-list"]:not([data-variant="line"]) > [data-slot="tabs-trigger"][data-active] {
-  background-color: var(--color-segment-indicator);
-  box-shadow: var(--shadow-soft);
+  background-color: var(--segment-indicator);
+  box-shadow: 0 1px 3px 0 var(--soft-lift), inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge), inset 0 0 0 1px var(--soft-ring);
 }
 [data-slot="tabs-list"][data-variant="line"] > [data-slot="tabs-trigger"][data-active] {
-  box-shadow: inset 0 -1px 0 var(--color-foreground);
+  box-shadow: inset 0 -1px 0 var(--foreground);
 }
 
 /* A Button Group separator before a field overlaps the field's first pixel and
@@ -170,6 +170,25 @@ span.inline-grid > [data-slot="date-input-segment"] {
    carousel, as in a browser. */
 [data-slot="carousel-item"].basis-full {
   min-width: 100%;
+}
+
+/* A field's focus outline starts on its edge, and Elyx painted the field over that
+   inner pixel, so the outline came out half as thick. The field draws the pixel itself. */
+:is([data-slot="input"], [data-slot="input-group"]):has(:focus-visible:not(button)),
+[data-slot="textarea"]:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+/* An invalid field with an icon before its text kept the grey ring: inside :has()
+   Elyx stopped looking at the icon. The input is the field's own child. The shadow is
+   written out: read through --shadow-soft-invalid it keeps the page's red in a dark part. */
+:is([data-slot="input"], [data-slot="input-group"]):has(> input[aria-invalid="true"]) {
+  box-shadow: 0 1px 3px 0 var(--soft-lift), inset 0 var(--soft-edge-offset) 0 0 var(--soft-edge), inset 0 0 0 1px var(--destructive);
+}
+
+/* A Label after a disabled control kept its full strength. */
+[data-disabled] ~ [data-slot="label"] {
+  opacity: 0.6;
 }
 `
 

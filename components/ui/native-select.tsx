@@ -107,25 +107,25 @@ const nativeSelectControlVariants = cva(
   {
     variants: {
       size: {
-        xs: "ps-2.5 pe-8",
-        sm: "ps-3 pe-9",
-        default: "ps-3 pe-9",
-        lg: "ps-3.5 pe-9.5",
+        xs: "ps-2.5 pe-7.25",
+        sm: "ps-3 pe-8",
+        default: "ps-3 pe-8.5",
+        lg: "ps-3.5 pe-9",
       },
       shape: { default: "", pill: "" },
     },
     compoundVariants: [
       // A pill needs more room at the ends, or the text runs into the curve (Input's).
-      { shape: "pill", size: "xs", className: "ps-3 pe-8" },
-      { shape: "pill", size: "sm", className: "ps-3.5 pe-9" },
-      { shape: "pill", size: "default", className: "ps-4 pe-9.5" },
-      { shape: "pill", size: "lg", className: "ps-5 pe-10.5" },
+      { shape: "pill", size: "xs", className: "ps-3 pe-7.25" },
+      { shape: "pill", size: "sm", className: "ps-3.5 pe-8" },
+      { shape: "pill", size: "default", className: "ps-4 pe-8.5" },
+      { shape: "pill", size: "lg", className: "ps-5 pe-9" },
     ],
     defaultVariants: { size: "default", shape: "default" },
   },
 )
 
-// The chevron's inset from the end, by size and shape; it never scales past 16px.
+// The chevron's inset from the end, the same as from the top and bottom; it never scales past 16px.
 const chevronVariants = cva(
   [
     "pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-muted-foreground",
@@ -133,14 +133,9 @@ const chevronVariants = cva(
   ],
   {
     variants: {
-      size: { xs: "end-2.5 size-3.5 [stroke-width:2.571]", sm: "end-3", default: "end-3", lg: "end-3.5" },
-      shape: { default: "", pill: "" },
+      size: { xs: "end-1.75 size-3.5 [stroke-width:2.571]", sm: "end-2", default: "end-2.5", lg: "end-3" },
     },
-    compoundVariants: [
-      { shape: "pill", size: "default", className: "end-3.5" },
-      { shape: "pill", size: "lg", className: "end-4.5" },
-    ],
-    defaultVariants: { size: "default", shape: "default" },
+    defaultVariants: { size: "default" },
   },
 )
 
@@ -184,7 +179,7 @@ function NativeSelect({ className, variant, size, shape, ...props }: NativeSelec
         strokeLinejoin="round"
         aria-hidden="true"
         data-slot="native-select-icon"
-        className={cn(chevronVariants({ size, shape }))}
+        className={cn(chevronVariants({ size }))}
       >
         <path d="m6 9 6 6 6-6" />
       </svg>

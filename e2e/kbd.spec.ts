@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { css, resolveColor } from "./helpers"
 
 // Kbd in a real browser, what jsdom cannot measure: the cap's size, its text, its icon,
-// the outline it becomes in a Button and its colours in a Tooltip, and forced colors.
+// the plain text it becomes in a Button and its colours in a Tooltip, and forced colors.
 // The rest of its list is in tests/kbd.test.tsx.
 
 const sink = "/fixtures/kbd/kitchen-sink"
@@ -56,13 +56,14 @@ test.describe("Kbd", () => {
     expect(second.x - (first.x + first.width)).toBeGreaterThanOrEqual(4)
   })
 
-  test("in a Button becomes an outline in the label's colour, with no fill", async ({ page }) => {
+  test("in a Button becomes plain text in the label's colour, with no fill, edge or padding", async ({ page }) => {
     await page.goto(sink)
     for (const button of await variant(page, "button").getByRole("button").all()) {
       const cap = button.locator("[data-slot=kbd]").first()
       expect(await css(cap, "background-color")).toBe("rgba(0, 0, 0, 0)")
       expect(await css(cap, "color")).toBe(await css(button, "color"))
-      expect(await css(cap, "box-shadow")).not.toBe("none")
+      expect(await css(cap, "box-shadow")).not.toMatch(/[1-9]px/)
+      expect(await css(cap, "padding-left")).toBe("0px")
     }
   })
 
@@ -75,6 +76,45 @@ test.describe("Kbd", () => {
     const cap = tooltip.locator("[data-slot=kbd]").first()
     expect(await css(cap, "color")).toBe(await resolveColor(page, "var(--background)"))
     expect((await box(cap)).height).toBe(20)
+  })
+
+  test("in a Tooltip and in a Button keeps its look on dark", async ({ page, isMobile }) => {
+    test.skip(isMobile, "a tooltip needs a pointer or a keyboard")
+    await page.addInitScript(() => localStorage.setItem("mode", "dark"))
+    await page.goto(sink)
+    await page.waitForFunction(() => document.documentElement.dataset.mode === "dark")
+    await variant(page, "tooltip").getByRole("button").first().focus()
+    const inTooltip = page.getByRole("tooltip").locator("[data-slot=kbd]").first()
+    await expect(inTooltip).toBeVisible()
+    expect(await css(inTooltip, "background-color")).toBe(await resolveColor(page, "color-mix(in oklab, var(--background) 15%, transparent)"))
+    expect(await css(variant(page, "button").locator("[data-slot=kbd]").first(), "background-color")).toBe("rgba(0, 0, 0, 0)")
+  })
+
+  test("plain is text as tall as the cap, with no fill, edge or padding, in a lit row too", async ({ page, isMobile }) => {
+    await page.goto(sink)
+    const row = variant(page, "plain").getByRole("button").first()
+    const key = row.locator("[data-slot=kbd]")
+    if (!isMobile) await row.hover()
+    expect(await css(key, "background-color")).toBe("rgba(0, 0, 0, 0)")
+    expect(await css(key, "box-shadow")).toBe("none")
+    expect(await css(key, "padding-left")).toBe("0px")
+    expect((await box(key)).height).toBe(20)
+  })
+
+  test("at the end of a field it is as far from the end as from the top and bottom, at every size", async ({ page }) => {
+    await page.goto(sink)
+    const field = variant(page, "input group").locator("[data-slot=input-group]")
+    for (const [size, height, gap] of [["default", 36, 8], ["xs", 28, 4], ["sm", 32, 6], ["lg", 40, 10]] as const) {
+      // The fixture has one size; the field reads the others from data-size.
+      await field.evaluate((element, [size, height]) => {
+        element.dataset.size = size
+        element.style.height = `${height}px`
+      }, [size, height] as const)
+      const [outer, cap] = [await box(field), await box(field.locator("[data-slot=kbd]").last())]
+      expect(cap.y - outer.y, size).toBeCloseTo(gap, 0)
+      expect(outer.y + outer.height - (cap.y + cap.height), size).toBeCloseTo(gap, 0)
+      expect(outer.x + outer.width - (cap.x + cap.width), size).toBeCloseTo(gap, 0)
+    }
   })
 
   test("keeps key names left to right inside right-to-left text", async ({ page }) => {

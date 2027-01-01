@@ -6,6 +6,7 @@ import "design/tokens/type.elyx" as roles
 import "components/examples/kbd-demo.tsx" as kbdDemo
 import "components/examples/kbd-group.tsx" as kbdGroup
 import "components/examples/kbd-icons.tsx" as kbdIcons
+import "components/examples/kbd-plain.tsx" as kbdPlain
 import "components/examples/kbd-button.tsx" as kbdButton
 import "components/examples/kbd-tooltip.tsx" as kbdTooltip
 import "components/examples/kbd-input-group.tsx" as kbdInputGroup
@@ -68,7 +69,7 @@ light = frame {
       children: [heading, note, example],
 
       heading = text { contents: "Button", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Inside a Button the cap becomes an outline in the label's color, so it reads on every variant.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      note = text { contents: "Inside a Button the key is plain text in the label's color, so nothing sits on the button's fill when the pointer changes it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
       example = frame : kbdButton.KbdButton { width: 100% }
     }
   }
@@ -76,9 +77,19 @@ light = frame {
   inContextGroup = frame {
     width: 800px,
     layout: {direction: .column, item-gap: 40px},
-    children: [label, tooltipSection, inputGroupSection],
+    children: [label, plainSection, tooltipSection, inputGroupSection],
 
     label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    plainSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Plain", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "variant=\"plain\" drops the fill, the edge and the padding and leaves the key as text.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : kbdPlain.KbdPlain { width: 100% }
+    }
+
     tooltipSection = frame {
       width: 800px,
       layout: {direction: .column, item-gap: 12px},
@@ -160,7 +171,7 @@ dark = frame {
       children: [heading, note, example],
 
       heading = text { contents: "Button", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Inside a Button the cap becomes an outline in the label's color, so it reads on every variant.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      note = text { contents: "Inside a Button the key is plain text in the label's color, so nothing sits on the button's fill when the pointer changes it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
       example = frame : kbdButton.KbdButton { width: 100% }
     }
   }
@@ -168,9 +179,19 @@ dark = frame {
   inContextGroup = frame {
     width: 800px,
     layout: {direction: .column, item-gap: 40px},
-    children: [label, tooltipSection, inputGroupSection],
+    children: [label, plainSection, tooltipSection, inputGroupSection],
 
     label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+    plainSection = frame {
+      width: 800px,
+      layout: {direction: .column, item-gap: 12px},
+      children: [heading, note, example],
+
+      heading = text { contents: "Plain", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
+      note = text { contents: "variant=\"plain\" drops the fill, the edge and the padding and leaves the key as text.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
+      example = frame : kbdPlain.KbdPlain { width: 100% }
+    }
+
     tooltipSection = frame {
       width: 800px,
       layout: {direction: .column, item-gap: 12px},

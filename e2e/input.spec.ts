@@ -27,6 +27,18 @@ for (const mode of ["light", "dark"] as const) {
       }
     })
 
+    test("in a pill an icon and the clear button sit as far from the end as from the top and bottom, at every size", async ({ page }) => {
+      await page.goto("/fixtures/input/kitchen-sink")
+      for (const size of ["xs", "sm", "default", "lg"]) {
+        const field = surface(page.getByRole("searchbox", { name: `Search, pill ${size}`, exact: true }))
+        const area = (await field.boundingBox())!
+        const icon = (await field.locator("svg").first().boundingBox())!
+        const clear = (await field.getByRole("button").locator("svg").boundingBox())!
+        expect(icon.x - area.x, `${size} icon`).toBeCloseTo(icon.y - area.y, 0)
+        expect(area.x + area.width - (clear.x + clear.width), `${size} clear`).toBeCloseTo(clear.y - area.y, 0)
+      }
+    })
+
     test("a click shows the close outline: 2px, -1px offset, --ring", async ({ page }) => {
       const control = section(page, "Input").getByRole("textbox", { name: "Rest" })
       await control.click()

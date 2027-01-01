@@ -28,6 +28,21 @@ test.describe("Input Group", () => {
     expect(parseFloat(await css(groups.last(), "border-top-left-radius"))).toBeGreaterThanOrEqual(18)
   })
 
+  test("an icon at the start, at every size and in the pill, sits as far from the end as from the top and bottom", async ({ page }) => {
+    await openSink(page)
+    for (const g of await variant(page, "sizes").locator("[data-slot=input-group]").all()) {
+      const [area, icon] = [await box(g), await box(g.locator("svg"))]
+      expect(icon.x - area.x, `${area.height} tall`).toBeCloseTo(icon.y - area.y, 0)
+    }
+  })
+
+  test("an icon button at the end sits as far from it as from the top and bottom", async ({ page }) => {
+    await openSink(page)
+    const copy = variant(page, "addons").getByRole("button", { name: "Copy" })
+    const [area, glyph] = [await box(group(copy)), await box(copy.locator("svg"))]
+    expect(area.x + area.width - (glyph.x + glyph.width)).toBeCloseTo(glyph.y - area.y, 0)
+  })
+
   test("an addon written after the field still sits at its start, and inline-end at the end", async ({ page }) => {
     await openSink(page)
     const field = variant(page, "addons").getByRole("textbox", { name: "Workspace address" })

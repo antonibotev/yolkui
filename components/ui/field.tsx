@@ -185,7 +185,8 @@ function FieldError({
     ))
   const inField = React.useContext(InField)
   const classes = cn(
-    "flex items-center gap-1.5 font-sans text-caption text-destructive",
+    // The mark stays beside the first line when the message wraps or is a list.
+    "flex items-start gap-1.5 font-sans text-caption text-destructive",
     "[&_ul]:ms-4 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-1",
     besideCheckbox,
     className,
@@ -245,7 +246,7 @@ function ErrorIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-3.5 shrink-0"
+      className="mt-px size-3.5 shrink-0"
     >
       <circle cx="12" cy="12" r="10" />
       <line x1="12" x2="12" y1="8" y2="12" />

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { useDirection } from "@base-ui/react/direction-provider"
+import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 
 /**
@@ -154,9 +155,9 @@ function TooltipContent({
               subtree counts for a name, aria-hidden too, so the shortcut sits outside. */}
           <span id={id}>{children}</span>
           {shortcut ? (
-            <kbd data-slot="tooltip-shortcut" className="ms-2 font-mono text-background/70">
-              {shortcut}
-            </kbd>
+            <span data-slot="tooltip-shortcut" className="inline-flex ms-2 -my-0.5 align-top">
+              <Kbd dir="ltr">{shortcut}</Kbd>
+            </span>
           ) : null}
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>

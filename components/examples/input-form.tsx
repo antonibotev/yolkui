@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronDown, Copy, Info, Mail } from "lucide-react";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input, PasswordInput } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
 import {
   InputGroup,
   InputGroupAddon,
@@ -171,9 +172,10 @@ export default function InputForm() {
           <InputGroupInput type="search" placeholder="Start typing…" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>
-              <kbd className="font-mono text-caption" aria-label="Command K">
-                ⌘K
-              </kbd>
+              <Kbd>
+                <span aria-hidden="true">⌘K</span>
+                <span className="sr-only">Command K</span>
+              </Kbd>
             </InputGroupText>
           </InputGroupAddon>
         </InputGroup>

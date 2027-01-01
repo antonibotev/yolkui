@@ -6168,10 +6168,8 @@ exports[`what a screen reader says in every example > input-form 1`] = `
   "end of group",
   "Quick search",
   "group",
-  "searchbox, Quick search, ⌘K, placeholder Start typing…",
+  "searchbox, Quick search, Command K, placeholder Start typing…",
   "Command K",
-  "⌘K",
-  "end, Command K",
   "end of group",
   "Password",
   "Password, correct horse, At least 12 characters.",
@@ -6725,6 +6723,35 @@ exports[`what a screen reader says in every example > kbd-input-group 1`] = `
   "Ctrl",
   "K",
   "end of group",
+]
+`;
+
+exports[`what a screen reader says in every example > kbd-plain 1`] = `
+[
+  "status",
+  "list, File",
+  "listitem, level 1, position 1, set size 3",
+  "button, New fileCommand N",
+  "New file",
+  "Command",
+  "N",
+  "end of button, New fileCommand N",
+  "end of listitem, level 1, position 1, set size 3",
+  "listitem, level 1, position 2, set size 3",
+  "button, OpenCommand O",
+  "Open",
+  "Command",
+  "O",
+  "end of button, OpenCommand O",
+  "end of listitem, level 1, position 2, set size 3",
+  "listitem, level 1, position 3, set size 3",
+  "button, SaveCommand S",
+  "Save",
+  "Command",
+  "S",
+  "end of button, SaveCommand S",
+  "end of listitem, level 1, position 3, set size 3",
+  "end of list, File",
 ]
 `;
 

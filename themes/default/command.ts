@@ -15,7 +15,7 @@ const recipe = {
   "yk-command-item-highlighted": "data-highlighted:bg-accent data-highlighted:text-accent-foreground dark:data-highlighted:bg-muted",
   "yk-command-item-icon": "[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25] [&_svg:not([class*='text-'])]:text-muted-foreground",
   "yk-command-item-indicator": "size-4 text-foreground!",
-  "yk-command-shortcut": "ps-2 text-caption tracking-wider text-muted-foreground [unicode-bidi:plaintext]",
+  "yk-command-shortcut": "ps-2",
 } satisfies Recipe
 
 export default recipe

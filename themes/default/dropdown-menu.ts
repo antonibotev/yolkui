@@ -31,7 +31,7 @@ const recipe = {
   "yk-dropdown-menu-checkbox-item-indicator": "[&_svg]:text-current",
   "yk-dropdown-menu-radio-item-indicator": "size-1.5 rounded-full bg-current",
   "yk-dropdown-menu-separator": "-mx-1 my-1 h-px shrink-0 bg-border",
-  "yk-dropdown-menu-shortcut": "ps-2 text-caption tracking-wider text-muted-foreground",
+  "yk-dropdown-menu-shortcut": "ps-2",
   "yk-dropdown-menu-sub-trigger-chevron": "rtl:-scale-x-100",
 } satisfies Recipe
 

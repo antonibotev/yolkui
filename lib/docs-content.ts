@@ -1568,7 +1568,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
     ],
     sections: [
       { id: "sizes", title: "Sizes", text: "The same four heights as [Button](/docs/components/button), so a field and a button line up.", example: "input-sizes" },
-      { id: "pill", title: "Pill", text: "shape=\"pill\", the same as the pill Button, with more end padding.", example: "input-pill" },
+      { id: "pill", title: "Pill", text: "shape=\"pill\", the same as the pill Button, with more padding beside text, so it clears the curve. An icon or a button at an end keeps its place: as far from the end as from the top and bottom.", example: "input-pill" },
       {
         id: "states",
         title: "States",
@@ -3213,7 +3213,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
   kbd: {
     demo: "kbd-demo",
     usage: {
-      when: "Shows which key to press: a shortcut beside a command, the keys that move through a list, a hint in a search field. Kbd only shows the keys, your code listens for them. A [Tooltip](/docs/components/tooltip) has a shortcut prop for plain key text, and a [Dropdown Menu](/docs/components/dropdown-menu) has DropdownMenuShortcut for the keys at the end of a row.",
+      when: "Shows which key to press: a shortcut beside a command, the keys that move through a list, a hint in a search field. Kbd only shows the keys, your code listens for them. A [Tooltip](/docs/components/tooltip) draws one from its shortcut prop, and a [Dropdown Menu](/docs/components/dropdown-menu) a plain one from DropdownMenuShortcut at the end of a row.",
       code: "import { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\n<KbdGroup>\n  <Kbd>Ctrl</Kbd>\n  <Kbd>K</Kbd>\n</KbdGroup>",
     },
     sections: [
@@ -3230,9 +3230,15 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
         example: "kbd-icons",
       },
       {
+        id: "plain",
+        title: "Plain",
+        text: "variant=\"plain\" drops the fill, the edge and the padding and leaves the key as text. Use it at the end of a row that changes its background under the pointer, where a cap would be a second box on the fill. The items of a [Dropdown Menu](/docs/components/dropdown-menu) and a [Command](/docs/components/command) draw their keys this way.",
+        example: "kbd-plain",
+      },
+      {
         id: "button",
         title: "Button",
-        text: "Inside a [Button](/docs/components/button) the cap becomes an outline in the label's color, so it reads on every variant. The key is part of the button's name: this one is \"Accept Enter\".",
+        text: "Inside a [Button](/docs/components/button) the key is plain text in the label's color, so nothing sits on the button's fill when the pointer changes it. The key is part of the button's name: this one is \"Accept Enter\".",
         example: "kbd-button",
       },
       {
@@ -3244,7 +3250,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
       {
         id: "input-group",
         title: "Input Group",
-        text: "At the end of an [Input Group](/docs/components/input-group), the shortcut that focuses the field. aria-keyshortcuts on the input tells a screen reader the same keys.",
+        text: "At the end of an [Input Group](/docs/components/input-group), the shortcut that focuses the field. The cap sits as far from the field's end as from its top and bottom. aria-keyshortcuts on the input tells a screen reader the same keys.",
         example: "kbd-input-group",
       },
       {
@@ -3256,11 +3262,11 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
       {
         id: "api",
         title: "API",
-        text: "Both parts are kbd elements and take every prop of one. Neither has props of its own.",
+        text: "Both parts are kbd elements and take every prop of one. Kbd adds variant: `default` is the cap, `plain` is the key as text with no fill, edge or padding.",
         table: {
           head: ["Part", "Element", "What it does"],
           rows: [
-            ["Kbd", "`kbd`", "One key as a cap, 20px tall and at least 20px wide. The children are the key's name, a symbol or an icon."],
+            ["Kbd", "`kbd`", "One key as a cap, 20px tall and at least 20px wide, or as plain text with `variant=\"plain\"`. The children are the key's name, a symbol or an icon."],
             ["KbdGroup", "`kbd`", "The keys of one shortcut in a row. HTML writes a key combination as a kbd around kbds, and this is that outer one."],
           ],
         },
@@ -4473,7 +4479,7 @@ export const componentContent: Partial<Record<string, ComponentContent>> = {
           "An item matches while every word typed is in its text or its keywords, in any order. The order of the items stays yours: Command ranks and moves nothing.",
           "A group with no match leaves the list with its heading, and CommandEmpty is a role=\"status\" beside the list, so a screen reader says \"No command found\" when it appears.",
           "While nothing matches, the field points at no item. Base UI would keep pointing at the one that was lit.",
-          "A CommandShortcut is a hint in text. Your code listens for the keys, and it should say them where the command lives too, since a palette is not the only way to find a command.",
+          "A CommandShortcut is a hint only. Your code listens for the keys, and it should say them where the command lives too, since a palette is not the only way to find a command.",
         ],
       },
     ],

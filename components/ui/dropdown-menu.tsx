@@ -4,6 +4,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { useDirection } from "@base-ui/react/direction-provider"
 
+import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 
 // Glyphs: Lucide's shapes (lucide.dev, ISC License) on its 24 grid. The stroke keeps
@@ -433,24 +434,24 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
   )
 }
 
-// Plain text at the end: 12px, muted, tracked 0.05em (tight enough to keep "F2"
-// together), no fill, so it reads as a hint
-// and never changes on hover.
+// The keys at the end of the row, in one plain Kbd: with no fill of its own it looks
+// the same on a lit row. The keys read left to right in a
+// right-to-left menu too (⌘D, never D⌘).
 // Hidden from assistive technology: the item carries the keys as aria-keyshortcuts
 // instead, so a screen reader never reads "command D" as text.
-function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+function DropdownMenuShortcut({ className, children, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"
       data-shortcut=""
       aria-hidden="true"
-      className={cn(
-        "ms-auto shrink-0 ps-2 text-caption tracking-wider text-muted-foreground",
-        "forced-colors:in-data-highlighted:text-[HighlightText]",
-        className,
-      )}
+      className={cn("ms-auto inline-flex shrink-0 ps-2", className)}
       {...props}
-    />
+    >
+      <Kbd variant="plain" dir="ltr" className="forced-colors:in-data-highlighted:text-[HighlightText]">
+        {children}
+      </Kbd>
+    </span>
   )
 }
 

@@ -245,7 +245,7 @@ describe("Switch, the WAI-ARIA pattern and its props", () => {
     expect(control).toHaveAccessibleDescription("Changes are saved as you type.")
     await user.click(control)
     expect(control).toHaveAttribute("aria-checked", "false")
-    expect(control).toHaveAccessibleDescription("Save with ⌘S when you are ready.")
+    expect(control).toHaveAccessibleDescription("Save with Command S when you are ready.")
   })
 
   it("is one Tab stop each, in the order of the page", async () => {

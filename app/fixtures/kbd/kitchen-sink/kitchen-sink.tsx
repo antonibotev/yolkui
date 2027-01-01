@@ -7,6 +7,7 @@ import KbdDemo from "@/components/examples/kbd-demo"
 import KbdGroup from "@/components/examples/kbd-group"
 import KbdIcons from "@/components/examples/kbd-icons"
 import KbdInputGroup from "@/components/examples/kbd-input-group"
+import KbdPlain from "@/components/examples/kbd-plain"
 import KbdRtl from "@/components/examples/kbd-rtl"
 import KbdTooltip from "@/components/examples/kbd-tooltip"
 
@@ -18,6 +19,7 @@ export function KbdKitchenSink() {
     ["group", <KbdGroup key="kbd-group" />],
     ["icons", <KbdIcons key="kbd-icons" />],
     ["input group", <KbdInputGroup key="kbd-input-group" />],
+    ["plain", <KbdPlain key="kbd-plain" />],
     ["rtl", <KbdRtl key="kbd-rtl" />],
     ["tooltip", <KbdTooltip key="kbd-tooltip" />],
   ]

@@ -83,6 +83,13 @@ test.describe("Field · kitchen sink", () => {
     expect(await css(error, "color")).toBe(await resolveColor(page, "var(--destructive)"))
   })
 
+  test("with several errors the icon sits beside the first one", async ({ page }) => {
+    const error = variant(page, "validation").getByRole("alert").filter({ has: page.getByRole("list") })
+    const icon = await box(error.locator("svg"))
+    const first = await box(error.getByRole("listitem").first())
+    expect(icon.y + icon.height / 2).toBeCloseTo(first.y + first.height / 2, 0)
+  })
+
   test("validate's message appears as the field loses focus, and leaves once it is fixed", async ({ page, isMobile }) => {
     test.skip(isMobile, "keyboard")
     const v = variant(page, "validation")

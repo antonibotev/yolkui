@@ -62,7 +62,7 @@ describe("Switch, what a screen reader says", () => {
         await user.tab({ shift: true })
         await user.tab()
       }),
-    ).toContain("switch, Auto-save, Save with ⌘S when you are ready., not checked")
+    ).toContain("switch, Auto-save, Save with Command S when you are ready., not checked")
   })
 
   it("says a disabled switch is disabled, with its reason, and Tab still reaches it", async () => {

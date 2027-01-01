@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { Kbd } from "@/components/ui/kbd"
 
 /**
  * modal={false}: the page stays usable, so there is no backdrop, no scroll lock and
@@ -28,11 +29,26 @@ export default function DialogNonModal() {
         </DialogHeader>
         <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2">
           <dt>Search</dt>
-          <dd className="font-mono text-caption text-muted-foreground">⌘K</dd>
+          <dd>
+            <Kbd>
+              <span aria-hidden="true">⌘K</span>
+              <span className="sr-only">Command K</span>
+            </Kbd>
+          </dd>
           <dt>New project</dt>
-          <dd className="font-mono text-caption text-muted-foreground">⌘N</dd>
+          <dd>
+            <Kbd>
+              <span aria-hidden="true">⌘N</span>
+              <span className="sr-only">Command N</span>
+            </Kbd>
+          </dd>
           <dt>Toggle sidebar</dt>
-          <dd className="font-mono text-caption text-muted-foreground">⌘B</dd>
+          <dd>
+            <Kbd>
+              <span aria-hidden="true">⌘B</span>
+              <span className="sr-only">Command B</span>
+            </Kbd>
+          </dd>
         </dl>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Close</DialogClose>

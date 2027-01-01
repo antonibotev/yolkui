@@ -318,6 +318,7 @@ import SpinnerRtlExample from "./spinner-rtl"
 import KbdDemoExample from "./kbd-demo"
 import KbdGroupExample from "./kbd-group"
 import KbdIconsExample from "./kbd-icons"
+import KbdPlainExample from "./kbd-plain"
 import KbdButtonExample from "./kbd-button"
 import KbdTooltipExample from "./kbd-tooltip"
 import KbdInputGroupExample from "./kbd-input-group"
@@ -796,6 +797,7 @@ export const examples = {
   "kbd-demo": KbdDemoExample,
   "kbd-group": KbdGroupExample,
   "kbd-icons": KbdIconsExample,
+  "kbd-plain": KbdPlainExample,
   "kbd-button": KbdButtonExample,
   "kbd-tooltip": KbdTooltipExample,
   "kbd-input-group": KbdInputGroupExample,

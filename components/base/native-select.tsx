@@ -113,7 +113,7 @@ const nativeSelectControlVariants = cva(
   },
 )
 
-// The chevron's inset from the end, by size and shape; it never scales past 16px.
+// The chevron's inset from the end, the same as from the top and bottom; it never scales past 16px.
 const chevronVariants = cva(
   [
     "pointer-events-none absolute top-1/2 yk-native-select-chevron",
@@ -121,14 +121,9 @@ const chevronVariants = cva(
   ],
   {
     variants: {
-      size: { xs: "end-2.5 yk-native-select-chevron-size-xs", sm: "end-3", default: "end-3", lg: "end-3.5" },
-      shape: { default: "", pill: "" },
+      size: { xs: "end-1.75 yk-native-select-chevron-size-xs", sm: "end-2", default: "end-2.5", lg: "end-3" },
     },
-    compoundVariants: [
-      { shape: "pill", size: "default", className: "end-3.5" },
-      { shape: "pill", size: "lg", className: "end-4.5" },
-    ],
-    defaultVariants: { size: "default", shape: "default" },
+    defaultVariants: { size: "default" },
   },
 )
 
@@ -172,7 +167,7 @@ function NativeSelect({ className, variant, size, shape, ...props }: NativeSelec
         strokeLinejoin="round"
         aria-hidden="true"
         data-slot="native-select-icon"
-        className={cn(chevronVariants({ size, shape }))}
+        className={cn(chevronVariants({ size }))}
       >
         <path d="m6 9 6 6 6-6" />
       </svg>

@@ -236,12 +236,12 @@ const selectTriggerVariants = cva(
           "aria-invalid:inset-ring aria-invalid:inset-ring-destructive",
         ],
       },
-      // Button's and Input's heights and padding; the chevron sits at the end padding.
+      // Button's and Input's heights and padding; the chevron sits as far from the end as from the top and bottom.
       size: {
-        xs: "h-7 gap-1.5 px-2.5 md:text-caption [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
-        sm: "h-8 px-3 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
-        default: "h-9 px-3 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
-        lg: "h-10 px-3.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
+        xs: "h-7 gap-1.5 ps-2.5 pe-1.75 md:text-caption [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='size-'])]:[stroke-width:2.571]",
+        sm: "h-8 ps-3 pe-2 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
+        default: "h-9 ps-3 pe-2.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
+        lg: "h-10 ps-3.5 pe-3 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:[stroke-width:2.25]",
       },
       shape: {
         default: "rounded-lg",
@@ -252,8 +252,8 @@ const selectTriggerVariants = cva(
       // A pill needs more room at the ends, or the text runs into the curve (Input's).
       { shape: "pill", size: "xs", className: "ps-3" },
       { shape: "pill", size: "sm", className: "ps-3.5" },
-      { shape: "pill", size: "default", className: "ps-4 pe-3.5" },
-      { shape: "pill", size: "lg", className: "ps-5 pe-4.5" },
+      { shape: "pill", size: "default", className: "ps-4" },
+      { shape: "pill", size: "lg", className: "ps-5" },
     ],
     defaultVariants: { variant: "soft", size: "default", shape: "default" },
   },

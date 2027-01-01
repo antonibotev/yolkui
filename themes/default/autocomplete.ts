@@ -3,14 +3,14 @@ import type { Recipe } from "../recipe"
 /** How the default theme draws Autocomplete. What it does is in components/base/autocomplete.tsx. */
 const recipe = {
   "yk-autocomplete-field-glyph": "size-4 in-data-[size=xs]:size-3.5 in-data-[size=xs]:[stroke-width:2.571]",
-  "yk-autocomplete-end-padding-default-xs": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0.75",
-  "yk-autocomplete-end-padding-default-sm": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1.5",
-  "yk-autocomplete-end-padding-default": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1.5",
-  "yk-autocomplete-end-padding-default-lg": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-2",
-  "yk-autocomplete-end-padding-pill-xs": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0.75",
-  "yk-autocomplete-end-padding-pill-sm": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1.5",
-  "yk-autocomplete-end-padding-pill-default": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-2",
-  "yk-autocomplete-end-padding-pill-lg": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-3",
+  "yk-autocomplete-end-padding-default-xs": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0",
+  "yk-autocomplete-end-padding-default-sm": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0.5",
+  "yk-autocomplete-end-padding-default": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1",
+  "yk-autocomplete-end-padding-default-lg": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1.5",
+  "yk-autocomplete-end-padding-pill-xs": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0",
+  "yk-autocomplete-end-padding-pill-sm": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-0.5",
+  "yk-autocomplete-end-padding-pill-default": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1",
+  "yk-autocomplete-end-padding-pill-lg": "not-data-readonly:has-[[data-slot=autocomplete-clear]]:pe-1.5",
   "yk-autocomplete-input-group-addon": "gap-0",
   "yk-autocomplete-content": "min-w-40 flex-col rounded-lg bg-popover p-1 text-popover-foreground",
   "yk-autocomplete-content-surface": [

@@ -4,6 +4,7 @@ import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
 import { useDirection } from "@base-ui/react/direction-provider"
 
+import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 
 // Glyphs: Lucide's shapes (lucide.dev, ISC License) on its 24 grid. The stroke keeps
@@ -523,24 +524,24 @@ function ContextMenuSeparator({ className, ...props }: ContextMenuPrimitive.Sepa
   )
 }
 
-// Plain text at the end: 12px, muted, tracked 0.05em (tight enough to keep "F2"
-// together), no fill, so it reads as a hint
-// and never changes on hover.
+// The keys at the end of the row, in one plain Kbd: with no fill of its own it looks
+// the same on a lit row. The keys read left to right in a
+// right-to-left menu too (⌘D, never D⌘).
 // Hidden from assistive technology: the item carries the keys as aria-keyshortcuts
 // instead, so a screen reader never reads "command D" as text.
-function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+function ContextMenuShortcut({ className, children, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="context-menu-shortcut"
       data-shortcut=""
       aria-hidden="true"
-      className={cn(
-        "ms-auto shrink-0 yk-context-menu-shortcut",
-        "forced-colors:in-data-highlighted:text-[HighlightText]",
-        className,
-      )}
+      className={cn("ms-auto inline-flex shrink-0 yk-context-menu-shortcut", className)}
       {...props}
-    />
+    >
+      <Kbd variant="plain" dir="ltr" className="forced-colors:in-data-highlighted:text-[HighlightText]">
+        {children}
+      </Kbd>
+    </span>
   )
 }
 

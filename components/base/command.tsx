@@ -4,6 +4,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
 
+import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 
@@ -135,6 +136,8 @@ function Command({ className, label = "Command menu", shouldFilter = true, filte
           onSearchChange?.(next)
         }}
         autoHighlight="always"
+        // The row the pointer lit stays lit when the pointer leaves, so the highlight does not jump back to the first one.
+        keepHighlight
       >
         <div
           ref={frameRef}
@@ -383,19 +386,15 @@ function CommandItem({ className, children, value, keywords, onSelect, onClick, 
   )
 }
 
-/** The keys a command answers to, at the item's end. A hint: your code listens for the keys. */
-function CommandShortcut({ className, ...props }: React.ComponentProps<"span">) {
+/** The keys a command answers to, in a Kbd at the item's end. A hint: your code listens for the keys. */
+function CommandShortcut({ className, children, ...props }: React.ComponentProps<"span">) {
   return (
-    <span
-      data-slot="command-shortcut"
-      className={cn(
-        // Keys read left to right in a right-to-left row too (⌘P, never P⌘), while the row's direction still places them at its end.
-        "ms-auto shrink-0 yk-command-shortcut",
-        "forced-colors:in-data-highlighted:text-[HighlightText]",
-        className,
-      )}
-      {...props}
-    />
+    <span data-slot="command-shortcut" className={cn("ms-auto inline-flex shrink-0 yk-command-shortcut", className)} {...props}>
+      {/* Keys read left to right in a right-to-left row too: ⌘P, never P⌘. */}
+      <Kbd variant="plain" dir="ltr" className="forced-colors:in-data-highlighted:text-[HighlightText]">
+        {children}
+      </Kbd>
+    </span>
   )
 }
 

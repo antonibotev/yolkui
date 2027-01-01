@@ -63,7 +63,7 @@ const inputGroupVariants = cva(
   {
     variants: {
       // Same heights as Button, so a field and a button share a row. A button at
-      // either end sits 4px from the edge instead of the padding.
+      // either end sits closer to the edge than text does.
       size: {
         // 28px. Text drops to 12px from md up, like the xs Button's label, and icons
         // to 14px; phones keep 16px.
@@ -79,7 +79,7 @@ const inputGroupVariants = cva(
       },
     },
     compoundVariants: [
-      // A pill needs more room at the ends, or the text runs into the curve.
+      // A pill needs more room at the ends for text, or it runs into the curve.
       { shape: "pill", size: "xs", className: "yk-input-group-shape-pill-size-xs" },
       { shape: "pill", size: "sm", className: "yk-input-group-shape-pill-size-sm" },
       { shape: "pill", size: "default", className: "yk-input-group-shape-pill-size-default" },
