@@ -73,8 +73,8 @@ test.describe("Listbox", () => {
     await openIn(page)
     const list = variant(page, "demo").getByRole("listbox")
     const pro = list.getByRole("option", { name: "Pro" })
-    // The one option with tabindex 0 is the chosen one.
-    expect(await list.locator('[role=option][tabindex="0"]').allInnerTexts()).toEqual(["Pro"])
+    // The one option with tabindex 0 is the chosen one. The tabindex comes once the page runs.
+    await expect(list.locator('[role=option][tabindex="0"]')).toHaveText(["Pro"])
     await pro.focus()
     await page.keyboard.press("ArrowDown")
     await expect(list.getByRole("option", { name: "Team" })).toBeFocused()

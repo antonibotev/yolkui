@@ -25,8 +25,10 @@ test.describe("Donut Chart", () => {
   })
 
   // The box of the drawn ring, and the thickness from the two large radii of a part.
-  const ringOf = (page: Page, name: string) =>
-    variant(page, name).evaluate((section) => {
+  const ringOf = async (page: Page, name: string) => {
+    // The ring is drawn after the page has measured its box.
+    await expect(variant(page, name).locator(".recharts-pie-sector path").first()).toBeAttached()
+    return variant(page, name).evaluate((section) => {
       const ring = section.querySelector(".recharts-pie")!.getBoundingClientRect()
       const list = section.querySelector("[data-slot=chart-legend]")!.getBoundingClientRect()
       const chart = section.querySelector("[data-slot=donut-chart]")!.getBoundingClientRect()
@@ -34,6 +36,7 @@ test.describe("Donut Chart", () => {
       const [edge, hole] = [...new Set(arcs)].filter((r) => r > 10).sort((a, b) => b - a)
       return { size: Math.round(ring.height), width: Math.round(ring.width), thickness: Math.round((edge - hole) * 100) / 100, bottom: ring.bottom, right: ring.right, list: { top: list.top, left: list.left, bottom: list.bottom }, chart: chart.height }
     })
+  }
   const setHeight = (page: Page, name: string, height: string, width = "") =>
     variant(page, name).evaluate((section, [h, w]) => {
       const chart = section.querySelector<HTMLElement>("[data-slot=donut-chart]")!
