@@ -18,6 +18,33 @@ const dialog = () => screen.findByRole("dialog", { name: "Choose a date" })
 const iso = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
 
 describe("DatePicker", () => {
+  describe("with today outside min and max", () => {
+    it.each([
+      ["past the last day", { max: "2001-12-20" }, "December 2001"],
+      ["before the first day", { min: "2999-03-10" }, "March 2999"],
+    ])("opens on the nearest month with a day to pick when today is %s, and returns focus", async (_, limits, month) => {
+      const user = userEvent.setup()
+      render(<DatePicker aria-label="Start date" locale="en-US" {...limits} />)
+      await user.click(trigger())
+      const popup = await dialog()
+      expect(within(popup).getByRole("grid", { name: month })).toBeInTheDocument()
+      await waitFor(() => expect(document.activeElement).toHaveAttribute("data-day", expect.stringMatching(/^(2001-12|2999-03)/)))
+      expect(document.activeElement).toBeEnabled()
+      await user.keyboard("{Escape}")
+      await waitFor(() => expect(trigger()).toHaveFocus())
+    })
+
+    it("keeps focus inside when no day in the month can be picked", async () => {
+      const user = userEvent.setup()
+      render(<DatePicker aria-label="Start date" locale="en-US" unavailable={() => true} />)
+      await user.click(trigger())
+      const popup = await dialog()
+      await waitFor(() => expect(popup).toContainElement(document.activeElement as HTMLElement))
+      await user.keyboard("{Escape}")
+      await waitFor(() => expect(trigger()).toHaveFocus())
+    })
+  })
+
   describe("the field", () => {
     it("is a Date Input with a button that names what it opens and which date it is for", () => {
       const { container } = render(

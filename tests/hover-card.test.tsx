@@ -190,7 +190,7 @@ describe("HoverCard", () => {
       await user.hover(link())
       await shown()
       expect(card()).toHaveClass("w-64", "max-w-(--available-width)", "rounded-lg", "bg-popover", "p-4", "text-popover-foreground", "ring-1", "ring-hairline", "shadow-(--popover-shadow)")
-      expect(card()).toHaveClass("dark:[--accent:var(--muted)]", "[--avatar-cutout:var(--color-popover)]", "forced-colors:border")
+      expect(card()).toHaveClass("dark:[--accent:var(--muted)]", "[--avatar-cutout:var(--popover)]", "forced-colors:border")
     })
 
     it("opens with a 150ms fade and scale from the link, with no scale under reduced motion", async () => {

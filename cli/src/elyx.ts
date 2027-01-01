@@ -31,12 +31,21 @@ input[type="range"] {
 /* The opposite border of a rounded box with no border on one side went missing,
    so the last outline button in a Button Group lost its end edge. Here each joined
    outline button keeps both borders and overlaps its neighbor by one pixel, which
-   draws the same single seam. Unlayered, so it wins over the utilities. */
+   draws the same single seam. Toggle Group joins its items the same way.
+   Unlayered, so it wins over the utilities. */
 [data-slot="button-group"][data-orientation="horizontal"] > [data-variant="outline"]:not(:first-child) {
   border-inline-start-width: 1px;
   margin-inline-start: -1px;
 }
 [data-slot="button-group"][data-orientation="vertical"] > [data-variant="outline"]:not(:first-child) {
+  border-top-width: 1px;
+  margin-top: -1px;
+}
+[data-slot="toggle-group"][data-spacing="0"][data-orientation="horizontal"] > [data-variant="outline"]:not(:first-child) {
+  border-inline-start-width: 1px;
+  margin-inline-start: -1px;
+}
+[data-slot="toggle-group"][data-spacing="0"][data-orientation="vertical"] > [data-variant="outline"]:not(:first-child) {
   border-top-width: 1px;
   margin-top: -1px;
 }

@@ -142,7 +142,7 @@ describe("Meter", () => {
   describe("look", () => {
     it("draws Progress's bar: a 4px muted track and a fill in the primary colour", () => {
       const { container } = render(<Meter value={37} aria-label="Storage" />)
-      expect(slot(container, "meter")).toHaveClass("group/meter", "flex", "w-full", "flex-wrap", "gap-y-2", "[--meter-fill:var(--color-primary)]")
+      expect(slot(container, "meter")).toHaveClass("group/meter", "flex", "w-full", "flex-wrap", "gap-y-2", "[--meter-fill:var(--primary)]")
       expect(slot(container, "meter")).toHaveAttribute("data-tone", "neutral")
       expect(slot(container, "meter-track")).toHaveClass("h-1", "w-full", "basis-full", "rounded-full", "bg-muted", "overflow-hidden", "forced-colors:outline-1")
       expect(slot(container, "meter-indicator")).toHaveClass("h-full", "bg-(color:--meter-fill)", "transition-[width]", "motion-reduce:transition-none", "forced-colors:bg-[CanvasText]")
@@ -152,7 +152,7 @@ describe("Meter", () => {
       const { container } = render(<Meter value={37} tone={tone} aria-label="Storage" />)
       expect(slot(container, "meter")).toHaveAttribute("data-tone", tone)
       expect(slot(container, "meter").className).toContain("[--meter-fill:")
-      expect(slot(container, "meter")).not.toHaveClass("[--meter-fill:var(--color-primary)]")
+      expect(slot(container, "meter")).not.toHaveClass("[--meter-fill:var(--primary)]")
     })
 
     // tests/contrast.test.ts checks Progress's fills against the track and the page;

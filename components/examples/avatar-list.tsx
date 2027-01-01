@@ -18,7 +18,7 @@ const members = [
  */
 export default function AvatarList() {
   return (
-    <ul className="w-full max-w-md divide-y rounded-xl border bg-card [--avatar-cutout:var(--color-card)]">
+    <ul className="w-full max-w-md divide-y rounded-xl border bg-card [--avatar-cutout:var(--card)]">
       {members.map((member) => (
         <li key={member.email} className="flex items-center gap-3 px-4 py-3">
           <Avatar size="lg" name={member.name} aria-hidden="true">

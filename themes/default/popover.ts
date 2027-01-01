@@ -12,7 +12,7 @@ const recipe = {
     // step above, as every popup of ours (Select, the menus).
     "dark:[--accent:var(--muted)]",
     // A surface with its own fill sets the avatar cutout (Card's rule).
-    "[--avatar-cutout:var(--color-popover)]",
+    "[--avatar-cutout:var(--popover)]",
   ],
   "yk-popover-popup-motion": "transition-[opacity,scale] duration-150 ease-out",
   "yk-popover-popup-closed": "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",

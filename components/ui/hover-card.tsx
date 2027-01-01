@@ -85,7 +85,7 @@ function HoverCardContent({
               // On dark --accent barely shows on --popover; the popup points it at --muted, as every popup of ours.
               "dark:[--accent:var(--muted)]",
               // A surface with its own fill sets the avatar cutout.
-              "[--avatar-cutout:var(--color-popover)]",
+              "[--avatar-cutout:var(--popover)]",
               "wrap-break-word",
               // Opens with a 150ms fade and scale from 95%, from the link, as every popup of ours.
               "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out",

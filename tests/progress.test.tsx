@@ -58,7 +58,7 @@ describe("Progress", () => {
     const { container } = render(<ProgressDemo />)
     expect(container.querySelector("[data-slot=progress-track]")).toHaveClass("h-1", "rounded-full", "bg-muted")
     expect(container.querySelector("[data-slot=progress]")).toHaveAttribute("data-tone", "neutral")
-    expect(container.querySelector("[data-slot=progress]")!.className).toContain("[--progress-fill:var(--color-primary)]")
+    expect(container.querySelector("[data-slot=progress]")!.className).toContain("[--progress-fill:var(--primary)]")
     expect(container.querySelector("[data-slot=progress-value]")).toHaveClass("font-mono", "tabular-nums", "ms-auto", "text-body-sm")
     expect(container.querySelector("[data-slot=progress-label]")).toHaveClass("text-label")
   })
@@ -67,7 +67,7 @@ describe("Progress", () => {
     const { container } = render(<ProgressTones />)
     const bars = container.querySelectorAll("[data-slot=progress]")
     expect([...bars].map((bar) => bar.getAttribute("data-tone"))).toEqual(["neutral", "success", "destructive"])
-    expect(bars[1].className).toContain("--color-success")
+    expect(bars[1].className).toContain("--success")
     expect(bars[2].querySelector("[data-slot=progress-label]")!.className).toContain(
       "group-data-[tone=destructive]/progress:text-destructive-subtle-foreground",
     )

@@ -147,7 +147,7 @@ const popupClassName = cn(
   "max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain",
   "rounded-2xl bg-popover p-6 font-sans text-body-sm text-popover-foreground",
   "shadow-(--dialog-shadow) ring-1 ring-hairline",
-  "[--avatar-cutout:var(--color-popover)]",
+  "[--avatar-cutout:var(--popover)]",
   "wrap-break-word",
   "scale-[calc(1-0.1*var(--nested-dialogs,0))]",
   "transition-[opacity,scale,translate,filter] duration-150 ease-out motion-reduce:transition-[opacity,filter]",
@@ -245,14 +245,14 @@ function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">)
 // the same ring (the tone's text at 7%, 10% on dark), so a tile beside a Badge or
 // an Avatar fallback reads as one family.
 const mediaTones = {
-  neutral: "bg-secondary text-secondary-foreground [--media-ring:var(--color-secondary-foreground)]",
-  brand: "bg-brand-subtle text-brand-subtle-foreground [--media-ring:var(--color-brand-subtle-foreground)]",
-  accent: "bg-accent-subtle text-accent-subtle-foreground [--media-ring:var(--color-accent-subtle-foreground)]",
-  success: "bg-success-subtle text-success-subtle-foreground [--media-ring:var(--color-success-subtle-foreground)]",
-  info: "bg-info-subtle text-info-subtle-foreground [--media-ring:var(--color-info-subtle-foreground)]",
-  warning: "bg-warning-subtle text-warning-subtle-foreground [--media-ring:var(--color-warning-subtle-foreground)]",
+  neutral: "bg-secondary text-secondary-foreground [--media-ring:var(--secondary-foreground)]",
+  brand: "bg-brand-subtle text-brand-subtle-foreground [--media-ring:var(--brand-subtle-foreground)]",
+  accent: "bg-accent-subtle text-accent-subtle-foreground [--media-ring:var(--accent-subtle-foreground)]",
+  success: "bg-success-subtle text-success-subtle-foreground [--media-ring:var(--success-subtle-foreground)]",
+  info: "bg-info-subtle text-info-subtle-foreground [--media-ring:var(--info-subtle-foreground)]",
+  warning: "bg-warning-subtle text-warning-subtle-foreground [--media-ring:var(--warning-subtle-foreground)]",
   destructive:
-    "bg-destructive-subtle text-destructive-subtle-foreground [--media-ring:var(--color-destructive-subtle-foreground)]",
+    "bg-destructive-subtle text-destructive-subtle-foreground [--media-ring:var(--destructive-subtle-foreground)]",
 } as const
 
 type AlertDialogMediaProps = React.ComponentProps<"div"> & {

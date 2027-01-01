@@ -106,7 +106,7 @@ const toastClassName = cn(
   "rounded-xl bg-popover font-sans text-body-sm text-popover-foreground",
   "shadow-(--popover-shadow) ring-1 ring-hairline",
   // A surface with its own fill sets the avatar cutout (Card's rule).
-  "[--avatar-cutout:var(--color-popover)]",
+  "[--avatar-cutout:var(--popover)]",
   "forced-colors:border forced-colors:border-[CanvasText]",
   // A toast takes focus from F6 or Tab: Button's outline, never a ring.
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",

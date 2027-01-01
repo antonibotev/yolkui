@@ -20,8 +20,13 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import { componentContent } from "@/lib/docs-content"
 import { docsGroups } from "@/lib/docs-nav"
-import { buttonBoard } from "./elyx-button-board"
 import { camel, header, roleText } from "./elyx-shared"
+import { badgeBoard } from "./elyx-tables/badge"
+import { buttonBoard } from "./elyx-tables/button"
+import { buttonGroupBoard } from "./elyx-tables/button-group"
+import { segmentedControlBoard } from "./elyx-tables/segmented-control"
+import { toggleBoard } from "./elyx-tables/toggle"
+import { toggleGroupBoard } from "./elyx-tables/toggle-group"
 
 export const BOARDS_DIR = "design/3-components"
 export const COVER_FILE = `${BOARDS_DIR}/0-all-components.elyx`
@@ -215,7 +220,14 @@ const pages = docsGroups
   .pages.filter((page) => page.href.startsWith("/docs/components/") && !NOT_YET.has(page.href.split("/").pop()!))
 
 // Boards laid out by hand as tables, in place of the examples one under another.
-const OWN_BOARDS: Record<string, () => string> = { button: buttonBoard }
+const OWN_BOARDS: Record<string, () => string> = {
+  badge: badgeBoard,
+  button: buttonBoard,
+  "button-group": buttonGroupBoard,
+  "segmented-control": segmentedControlBoard,
+  toggle: toggleBoard,
+  "toggle-group": toggleGroupBoard,
+}
 
 /** Each board's file name and the text it should hold. */
 export const boardFiles: Record<string, string> = {}

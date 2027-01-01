@@ -3,7 +3,7 @@ import type { Recipe } from "../recipe"
 /** How the default theme draws Sheet. What it does is in components/base/sheet.tsx. */
 const recipe = {
   "yk-sheet-content": "bg-popover font-sans text-body-sm text-popover-foreground shadow-(--dialog-shadow) ring-1 ring-hairline",
-  "yk-sheet-content-cutout": "[--avatar-cutout:var(--color-popover)]",
+  "yk-sheet-content-cutout": "[--avatar-cutout:var(--popover)]",
   "yk-sheet-content-motion": "transition-[opacity,translate] duration-200 ease-out",
   "yk-sheet-content-closed": "data-starting-style:opacity-0 data-ending-style:opacity-0",
   "yk-sheet-content-right": "data-[side=right]:w-3/4 data-[side=right]:rounded-l-2xl data-[side=right]:sm:max-w-sm",

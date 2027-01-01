@@ -84,7 +84,7 @@ function FieldSeparator({ className, children, ...props }: React.ComponentProps<
       {children && (
         // The text sits on the line and hides it under itself: the fill is the
         // surface's (Card sets --avatar-cutout to its own), the page's elsewhere.
-        <span data-slot="field-separator-content" className="relative mx-auto bg-(--avatar-cutout,var(--color-background)) px-2">
+        <span data-slot="field-separator-content" className="relative mx-auto bg-(--avatar-cutout,var(--background)) px-2">
           {children}
         </span>
       )}

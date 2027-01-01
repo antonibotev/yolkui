@@ -247,7 +247,7 @@ describe("AvatarBadge", () => {
       </Avatar>,
     )
     const badge = container.querySelector("[data-slot=avatar-badge]")!
-    expect(badge).toHaveClass("end-0", "bottom-0", "ring-2", "ring-[var(--avatar-cutout,var(--color-background))]")
+    expect(badge).toHaveClass("end-0", "bottom-0", "ring-2", "ring-[var(--avatar-cutout,var(--background))]")
     expect(badge).toHaveAttribute("data-position", "bottom")
     expect(badge).not.toHaveClass("right-0")
   })
@@ -337,7 +337,7 @@ describe("AvatarGroup", () => {
     )
     expect(avatar(container)).toHaveClass(
       "in-data-[slot=avatar-group]:ring-2",
-      "in-data-[slot=avatar-group]:ring-[var(--avatar-cutout,var(--color-background))]",
+      "in-data-[slot=avatar-group]:ring-[var(--avatar-cutout,var(--background))]",
     )
     // Overlap reads the size of any avatar inside, not only a direct child.
     expect(container.querySelector("[data-slot=avatar-group]")).toHaveClass("has-[[data-size=lg]]:-space-x-2")

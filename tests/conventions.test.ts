@@ -68,6 +68,16 @@ describe("conventions", () => {
     expect(offenders(/(?<=[\s"'`:])(outline-hidden|transition-colors|transition-all)(?=[\s"'`]|$)/g)).toEqual([])
   })
 
+  it("reads a theme color by its own name, never through --color-*", () => {
+    // --color-success is var(--success) worked out once on :root, in the page's mode.
+    // A dark section on a light page inherited that light color; --success itself is
+    // set again in the dark block, so it follows the nearest data-mode.
+    const css = readFileSync("app/globals.css", "utf8")
+    const theme = [...css.matchAll(/--color-([a-z0-9-]+): var\(--\1\);/g)].map((match) => match[1])
+    expect(theme).toContain("success-subtle")
+    expect(offenders(new RegExp(`var\\(--color-(?:${theme.join("|")})(?=[),])`, "g"))).toEqual([])
+  })
+
   it("imports only React, Base UI, our own files and the registry's packages", () => {
     const allowed = /^(react|react-dom|@\/.+|@base-ui\/react\/(internals\/)?[\w-]+|class-variance-authority|react-day-picker(\/.+)?|react-resizable-panels|recharts|embla-carousel-react)$/
     const imports = components.flatMap(({ file, source }) =>

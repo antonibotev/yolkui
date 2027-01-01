@@ -56,7 +56,7 @@ describe("Alert", () => {
     const className = getStatus().className
     expect(className).toContain("bg-card")
     expect(className).toContain("ring-hairline")
-    expect(className).toContain("[--alert-tint:var(--color-success-subtle-foreground)]")
+    expect(className).toContain("[--alert-tint:var(--success-subtle-foreground)]")
     expect(className).toContain("text-(color:--alert-tint)")
     expect(className).not.toContain("bg-success-subtle")
     expect(className).not.toContain("[--secondary:")
@@ -606,7 +606,7 @@ describe("Alert", () => {
       </Alert>,
     )
     const className = getStatus().className
-    expect(className).toContain("[--alert-tint:var(--color-info-subtle-foreground)]")
+    expect(className).toContain("[--alert-tint:var(--info-subtle-foreground)]")
     expect(className).toContain("[&>[data-slot=alert-action]]:[--secondary:color-mix(in_oklab,var(--alert-tint)_14%,transparent)]")
   })
 

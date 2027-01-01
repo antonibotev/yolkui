@@ -10,7 +10,7 @@ const recipe = {
   "yk-field-title": "gap-2 font-sans text-label font-medium text-foreground",
   "yk-field-separator": "h-5 items-center font-sans text-caption text-muted-foreground",
   "yk-field-separator-line": "h-px bg-border",
-  "yk-field-separator-content": "bg-(--avatar-cutout,var(--color-background)) px-2",
+  "yk-field-separator-content": "bg-(--avatar-cutout,var(--background)) px-2",
   "yk-field-label": "font-sans text-label text-foreground",
   "yk-field-label-space": "has-[>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:gap-2",
   "yk-field-beside-checkbox": [

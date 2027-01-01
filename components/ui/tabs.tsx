@@ -84,9 +84,9 @@ const tabsListVariants = cva(
       variant: {
         default: "bg-segment-track forced-colors:border forced-colors:border-[ButtonBorder]",
         line: [
-          "min-w-full rounded-none shadow-[inset_0_-1px_0_var(--color-border)] forced-colors:border-b forced-colors:border-[CanvasText]",
+          "min-w-full rounded-none shadow-[inset_0_-1px_0_var(--border)] forced-colors:border-b forced-colors:border-[CanvasText]",
           // Vertical: the hairline runs down the start edge (it flips in RTL).
-          "data-[orientation=vertical]:min-w-0 data-[orientation=vertical]:shadow-[inset_1px_0_0_var(--color-border)] rtl:data-[orientation=vertical]:shadow-[inset_-1px_0_0_var(--color-border)]",
+          "data-[orientation=vertical]:min-w-0 data-[orientation=vertical]:shadow-[inset_1px_0_0_var(--border)] rtl:data-[orientation=vertical]:shadow-[inset_-1px_0_0_var(--border)]",
           "forced-colors:data-[orientation=vertical]:border-b-0 forced-colors:data-[orientation=vertical]:border-s",
         ],
       },

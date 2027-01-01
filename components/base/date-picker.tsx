@@ -62,6 +62,17 @@ function refusedDays(min: string | undefined, max: string | undefined, unavailab
   return refused.length ? refused : undefined
 }
 
+/** The month an empty field opens on: today's, or the nearest that min and max leave open. */
+function openMonth(min: string | undefined, max: string | undefined) {
+  const [earliest, latest, today] = [toDate(min), toDate(max), new Date()]
+  if (latest && toIso(today) > toIso(latest)) return latest
+  if (earliest && toIso(today) < toIso(earliest)) return earliest
+  return undefined
+}
+
+/** The calendar focuses a day itself. With no day to pick in the month, focus goes to the popup's first control, never outside it. */
+const focusInside = (popup: HTMLElement | null) => !popup?.contains(popup.ownerDocument.activeElement)
+
 type FieldButtonsProps = {
   id: string
   name: string
@@ -214,6 +225,7 @@ function DatePicker({
   }
 
   const field = React.useRef<HTMLDivElement | null>(null)
+  const popup = React.useRef<HTMLDivElement | null>(null)
   const mergedRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       field.current = node
@@ -275,8 +287,8 @@ function DatePicker({
         )}
       />
       {/* The calendar hangs from the field's start, not from the small button, and has 12 of padding of its own.
-          Focus starts on the picked day, or today, not on the month's first arrow. */}
-      <PopoverContent anchor={field} align="start" className="w-auto yk-date-picker-popover-content" aria-label={openLabel} initialFocus={false}>
+          Focus starts on the picked day, today or the first day open to a pick, not on the month's first arrow. */}
+      <PopoverContent anchor={field} align="start" className="w-auto yk-date-picker-popover-content" aria-label={openLabel} initialFocus={() => focusInside(popup.current)} ref={popup}>
         <div className="flex flex-col md:flex-row">
           {presets?.length ? (
             <Presets
@@ -294,7 +306,7 @@ function DatePicker({
           ) : null}
           <Calendar
             autoFocus
-            defaultMonth={selected}
+            defaultMonth={selected ?? openMonth(min, max)}
             {...calendar}
             mode="single"
             required
@@ -432,6 +444,7 @@ function DateRangePicker({
   }
 
   const field = React.useRef<HTMLDivElement | null>(null)
+  const popup = React.useRef<HTMLDivElement | null>(null)
   const mergedRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       field.current = node
@@ -565,7 +578,7 @@ function DateRangePicker({
           </>
         )}
       />
-      <PopoverContent anchor={field} align="start" className="w-auto yk-date-picker-date-range-picker-popover-content" aria-label={openLabel} initialFocus={false}>
+      <PopoverContent anchor={field} align="start" className="w-auto yk-date-picker-date-range-picker-popover-content" aria-label={openLabel} initialFocus={() => focusInside(popup.current)} ref={popup}>
         <div className="flex flex-col md:flex-row">
           {presets?.length ? (
             <Presets
@@ -586,7 +599,7 @@ function DateRangePicker({
           ) : null}
           <Calendar
             autoFocus
-            defaultMonth={toDate(start)}
+            defaultMonth={toDate(start) ?? openMonth(min, max)}
             numberOfMonths={2}
             {...calendar}
             mode="range"

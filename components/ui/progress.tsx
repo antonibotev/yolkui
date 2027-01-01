@@ -24,12 +24,12 @@ function mergeClassName<State>(base: string, className: string | ((state: State)
 // toward their tone's text colour, in both modes: 3.4:1 and 4.0:1 (the contrast
 // test checks every tone).
 const toneClassName = {
-  neutral: "[--progress-fill:var(--color-primary)]",
-  accent: "[--progress-fill:color-mix(in_oklab,var(--color-accent-primary),var(--color-accent-subtle-foreground)_30%)]",
-  success: "[--progress-fill:var(--color-success)]",
-  info: "[--progress-fill:var(--color-info)]",
-  warning: "[--progress-fill:color-mix(in_oklab,var(--color-warning),var(--color-warning-subtle-foreground)_30%)]",
-  destructive: "[--progress-fill:var(--color-destructive)]",
+  neutral: "[--progress-fill:var(--primary)]",
+  accent: "[--progress-fill:color-mix(in_oklab,var(--accent-primary),var(--accent-subtle-foreground)_30%)]",
+  success: "[--progress-fill:var(--success)]",
+  info: "[--progress-fill:var(--info)]",
+  warning: "[--progress-fill:color-mix(in_oklab,var(--warning),var(--warning-subtle-foreground)_30%)]",
+  destructive: "[--progress-fill:var(--destructive)]",
 } as const
 
 type ProgressTone = keyof typeof toneClassName

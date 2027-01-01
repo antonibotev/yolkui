@@ -490,7 +490,7 @@ function NavigationMenuPositioner({
             "rounded-lg bg-popover text-popover-foreground",
             "shadow-(--popover-shadow) ring-1 ring-hairline",
             // An Avatar's ring in a panel takes the panel's colour, as on a Card.
-            "[--avatar-cutout:var(--color-popover)]",
+            "[--avatar-cutout:var(--popover)]",
             // On dark --accent sits half a step above --popover and barely shows; the
             // panel points it at --muted, as our menus do.
             "dark:[--accent:var(--muted)]",

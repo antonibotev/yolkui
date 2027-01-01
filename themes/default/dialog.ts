@@ -10,7 +10,7 @@ const recipe = {
     "rounded-2xl bg-popover p-6 font-sans text-body-sm text-popover-foreground",
     "shadow-(--dialog-shadow) ring-1 ring-hairline",
     // A surface with its own fill sets the avatar cutout (Card's rule).
-    "[--avatar-cutout:var(--color-popover)]",
+    "[--avatar-cutout:var(--popover)]",
   ],
   "yk-dialog-popup-behind": "scale-[calc(1-0.1*var(--nested-dialogs,0))]",
   "yk-dialog-popup-motion": "transition-[opacity,scale,translate,filter] duration-150 ease-out",

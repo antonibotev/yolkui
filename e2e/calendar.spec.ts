@@ -136,7 +136,8 @@ test.describe("Calendar", () => {
     const rtl = variant(page, "rtl")
     // After hydration: a page built on another day shows that day's month until React redraws it.
     await hydrated(rtl.locator("tbody button").first())
-    const buttons = await rtl.locator("tbody tr").first().getByRole("button").all()
+    // The second row: a month's first can hold a single day.
+    const buttons = await rtl.locator("tbody tr").nth(1).getByRole("button").all()
     expect((await box(buttons[0])).x).toBeGreaterThan((await box(buttons.at(-1)!)).x)
     test.skip(isMobile, "no keyboard on a phone")
     const focused = rtl.locator("tbody button[tabindex='0']")

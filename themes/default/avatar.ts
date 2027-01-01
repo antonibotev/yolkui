@@ -8,7 +8,7 @@ const recipe = {
   "yk-avatar-size-xl": "size-12 data-[shape=square]:rounded-xl",
   "yk-avatar-size-2xl": "size-16 data-[shape=square]:rounded-2xl",
   "yk-avatar": "rounded-full",
-  "yk-avatar-surface": "in-data-[slot=avatar-group]:ring-2 in-data-[slot=avatar-group]:ring-[var(--avatar-cutout,var(--color-background))]",
+  "yk-avatar-surface": "in-data-[slot=avatar-group]:ring-2 in-data-[slot=avatar-group]:ring-[var(--avatar-cutout,var(--background))]",
   "yk-avatar-image": "rounded-[inherit]",
   "yk-avatar-fallback": "rounded-[inherit] font-sans font-medium",
   "yk-avatar-fallback-surface": [
@@ -23,7 +23,7 @@ const recipe = {
   "yk-avatar-tone-destructive": "bg-destructive text-destructive-foreground",
   "yk-avatar-tone-neutral": "bg-muted-foreground text-background",
   "yk-avatar-badge": "rounded-full",
-  "yk-avatar-badge-cutout": "ring-2 ring-[var(--avatar-cutout,var(--color-background))]",
+  "yk-avatar-badge-cutout": "ring-2 ring-[var(--avatar-cutout,var(--background))]",
   "yk-avatar-badge-fill": "bg-primary text-primary-foreground",
   "yk-avatar-badge-size": "size-1.5 group-data-[size=default]/avatar:size-2 group-data-[size=lg]/avatar:size-2.5 group-data-[size=xl]/avatar:size-3 group-data-[size=2xl]/avatar:size-4",
   "yk-avatar-badge-icon": "[&>svg]:size-2.5 [&>svg]:[stroke-width:3.6]",
@@ -34,7 +34,7 @@ const recipe = {
   "yk-avatar-group-count": "size-8 shrink-0 items-center justify-center rounded-full font-mono font-medium",
   "yk-avatar-group-count-surface": [
     "bg-secondary text-secondary-foreground text-caption inset-ring inset-ring-secondary-foreground/7 dark:inset-ring-secondary-foreground/10",
-    "ring-2 ring-[var(--avatar-cutout,var(--color-background))]",
+    "ring-2 ring-[var(--avatar-cutout,var(--background))]",
     "group-has-[[data-size=sm]]/avatar-group:size-6",
     "group-has-[[data-size=lg]]/avatar-group:size-10 group-has-[[data-size=lg]]/avatar-group:text-body-sm",
     "group-has-[[data-size=xl]]/avatar-group:size-12 group-has-[[data-size=xl]]/avatar-group:text-body",

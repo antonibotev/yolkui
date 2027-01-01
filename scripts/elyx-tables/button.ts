@@ -1,6 +1,6 @@
 /** The Button board: every variant at every size, the icons, and every state, as tables. */
 import docsDates from "@/lib/docs-dates.json"
-import { boardPage, type Cell, type Table } from "./elyx-board-layout"
+import { boardPage, type Cell, type Table } from "../elyx-board-layout"
 
 const VARIANTS = ["default", "secondary", "outline", "soft", "ghost", "destructive", "accent", "accent-soft", "brand", "brand-soft", "link"]
 
@@ -75,8 +75,10 @@ const states: Table = {
 
 export const buttonBoard = () =>
   boardPage({
-    from: "scripts/elyx-button-board.ts",
+    from: "scripts/elyx-tables/button.ts",
     slug: "button",
+    width: 1466,
+    sectionGap: 64,
     title: "Button",
     about: [
       "A button, or a link styled as one. Eleven variants, four sizes and four icon-only sizes, in two shapes.",
@@ -84,6 +86,6 @@ export const buttonBoard = () =>
     ],
     facts: "11 variants · 4 sizes · 2 shapes",
     updated: docsDates["/docs/components/button"].date,
-    imports: [`import "components/ui/button.tsx" as button`, `import "elyx/button-sample.tsx" as samples`],
+    imports: [`import "components/ui/button.tsx" as button`, `import "elyx/samples/button.tsx" as samples`],
     tables: [variants, icons, states],
   })

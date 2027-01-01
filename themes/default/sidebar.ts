@@ -10,7 +10,7 @@ const recipe = {
   "yk-sidebar-container": "transition-[translate,width] duration-200 ease-out",
   "yk-sidebar-container-space": "p-2",
   "yk-sidebar-container-surface": "border-sidebar-border group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1px)] group-data-[side=left]:border-r group-data-[side=right]:border-l",
-  "yk-sidebar-inner": "bg-sidebar [--avatar-cutout:var(--color-sidebar)]",
+  "yk-sidebar-inner": "bg-sidebar [--avatar-cutout:var(--sidebar)]",
   "yk-sidebar-inner-motion": "transition-[visibility] duration-200",
   "yk-sidebar-inner-surface": "group-data-[variant=floating]:rounded-2xl group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border",
   "yk-sidebar-trigger": "aria-expanded:bg-transparent aria-expanded:text-foreground/75 dark:aria-expanded:text-foreground/85",

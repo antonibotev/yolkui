@@ -2,12 +2,12 @@ import type { Recipe } from "../recipe"
 
 /** How the default theme draws Progress. What it does is in components/base/progress.tsx. */
 const recipe = {
-  "yk-progress-tone-neutral": "[--progress-fill:var(--color-primary)]",
-  "yk-progress-tone-accent": "[--progress-fill:color-mix(in_oklab,var(--color-accent-primary),var(--color-accent-subtle-foreground)_30%)]",
-  "yk-progress-tone-success": "[--progress-fill:var(--color-success)]",
-  "yk-progress-tone-info": "[--progress-fill:var(--color-info)]",
-  "yk-progress-tone-warning": "[--progress-fill:color-mix(in_oklab,var(--color-warning),var(--color-warning-subtle-foreground)_30%)]",
-  "yk-progress-tone-destructive": "[--progress-fill:var(--color-destructive)]",
+  "yk-progress-tone-neutral": "[--progress-fill:var(--primary)]",
+  "yk-progress-tone-accent": "[--progress-fill:color-mix(in_oklab,var(--accent-primary),var(--accent-subtle-foreground)_30%)]",
+  "yk-progress-tone-success": "[--progress-fill:var(--success)]",
+  "yk-progress-tone-info": "[--progress-fill:var(--info)]",
+  "yk-progress-tone-warning": "[--progress-fill:color-mix(in_oklab,var(--warning),var(--warning-subtle-foreground)_30%)]",
+  "yk-progress-tone-destructive": "[--progress-fill:var(--destructive)]",
   "yk-progress": "gap-x-3 gap-y-2",
   "yk-progress-track": "h-1 w-full basis-full items-center overflow-hidden rounded-full bg-muted",
   "yk-progress-indicator": "bg-(color:--progress-fill)",

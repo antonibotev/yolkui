@@ -323,7 +323,7 @@ function Sidebar({
             data-sidebar="sidebar"
             data-slot="sidebar-inner"
             className={cn(
-              "flex size-full flex-col bg-sidebar [--avatar-cutout:var(--color-sidebar)]",
+              "flex size-full flex-col bg-sidebar [--avatar-cutout:var(--sidebar)]",
               // Off the screen nothing inside takes focus and a screen reader skips
               // it; it stays visible while it slides out.
               "transition-[visibility] duration-200 group-data-[collapsible=offcanvas]:invisible motion-reduce:transition-none",

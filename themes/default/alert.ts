@@ -2,17 +2,17 @@ import type { Recipe } from "../recipe"
 
 /** How the default theme draws Alert. What it does is in components/base/alert.tsx. */
 const recipe = {
-  "yk-alert-tint-neutral": "[--alert-tint:var(--color-foreground)]",
-  "yk-alert-tint-info": "[--alert-tint:var(--color-info-subtle-foreground)]",
-  "yk-alert-tint-success": "[--alert-tint:var(--color-success-subtle-foreground)]",
-  "yk-alert-tint-warning": "[--alert-tint:var(--color-warning-subtle-foreground)]",
-  "yk-alert-tint-destructive": "[--alert-tint:var(--color-destructive-subtle-foreground)]",
-  "yk-alert-plain": "bg-card text-(color:--alert-tint) ring-1 ring-hairline [--avatar-cutout:var(--color-card)]",
-  "yk-alert-subtle-neutral": "bg-muted text-foreground inset-ring inset-ring-hairline [--avatar-cutout:var(--color-muted)]",
-  "yk-alert-subtle-info": "bg-info-subtle text-info-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-info-subtle)]",
-  "yk-alert-subtle-success": "bg-success-subtle text-success-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-success-subtle)]",
-  "yk-alert-subtle-warning": "bg-warning-subtle text-warning-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-warning-subtle)]",
-  "yk-alert-subtle-destructive": "bg-destructive-subtle text-destructive-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-destructive-subtle)]",
+  "yk-alert-tint-neutral": "[--alert-tint:var(--foreground)]",
+  "yk-alert-tint-info": "[--alert-tint:var(--info-subtle-foreground)]",
+  "yk-alert-tint-success": "[--alert-tint:var(--success-subtle-foreground)]",
+  "yk-alert-tint-warning": "[--alert-tint:var(--warning-subtle-foreground)]",
+  "yk-alert-tint-destructive": "[--alert-tint:var(--destructive-subtle-foreground)]",
+  "yk-alert-plain": "bg-card text-(color:--alert-tint) ring-1 ring-hairline [--avatar-cutout:var(--card)]",
+  "yk-alert-subtle-neutral": "bg-muted text-foreground inset-ring inset-ring-hairline [--avatar-cutout:var(--muted)]",
+  "yk-alert-subtle-info": "bg-info-subtle text-info-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--info-subtle)]",
+  "yk-alert-subtle-success": "bg-success-subtle text-success-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--success-subtle)]",
+  "yk-alert-subtle-warning": "bg-warning-subtle text-warning-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--warning-subtle)]",
+  "yk-alert-subtle-destructive": "bg-destructive-subtle text-destructive-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--destructive-subtle)]",
   "yk-alert-subtle-action": [
     "[&>[data-slot=alert-action]]:[--secondary:color-mix(in_oklab,var(--alert-tint)_14%,transparent)]",
     "[&>[data-slot=alert-action]]:[--secondary-hover:color-mix(in_oklab,var(--alert-tint)_20%,transparent)]",

@@ -326,7 +326,7 @@ describe("Navigation Menu", () => {
     await user.click(screen.getByRole("button", { name: "Product" }))
     const link = await screen.findByRole("link", { name: /Analytics/ })
     expect(link.closest("[data-slot=navigation-menu-content]")).toHaveClass("max-h-(--available-height)", "overflow-y-auto")
-    expect(document.querySelector("[data-slot=navigation-menu-popup]")).toHaveClass("[--avatar-cutout:var(--color-popover)]")
+    expect(document.querySelector("[data-slot=navigation-menu-popup]")).toHaveClass("[--avatar-cutout:var(--popover)]")
   })
 
   it("rests its text slightly faded and brings it to full strength, as our ghost Button", () => {

@@ -1,152 +1,1586 @@
-// Written by scripts/elyx-boards.ts from the Badge docs page. Run npm run elyx:boards after the examples change.
+// Written by scripts/elyx-boards.ts from scripts/elyx-tables/badge.ts. Run npm run elyx:boards after a change.
 use "elyx/fonts/InterVariable.ttf"
 use "elyx/fonts/PaperMono-Variable.ttf"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
-import "components/examples/badge-icons.tsx" as badgeIcons
-import "components/examples/badge-tones.tsx" as badgeTones
-import "components/examples/badge-sizes.tsx" as badgeSizes
-import "components/examples/badge-link.tsx" as badgeLink
+import "elyx/glyph.tsx" as glyphs
+import "elyx/marks.tsx" as marks
+import "elyx/author.png" as authorPhoto
+import "components/ui/badge.tsx" as badge
+import "elyx/samples/badge.tsx" as samples
 
 light = frame {
   left: 0px,
   top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, variantsGroup, sizesGroup, contentGroup],
+  width: 2452px,
+  fill: colors.colors.muted,
+  padding: [48px, 48px],
+  layout: {direction: .column, item-gap: 48px},
+  children: [headerCard, lightPanel],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  headerCard = frame {
+    width: 2356px,
+    height: 640px,
+    fill: colors.colors.card,
+    corner-radius: 24px,
+    padding: [56px, 64px, 40px, 64px],
+    layout: {direction: .column, justify-content: .space-between},
+    children: [top, words],
 
-    title = text { contents: "Badge", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A status or category label in solid, subtle, outline or dot emphasis.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : badgeIcons.BadgeIcons { width: 100% }
-  }
+    top = frame {
+      width: 2228px,
+      layout: {direction: .row, justify-content: .space-between, align-items: .center},
+      children: [site, author],
 
-  variantsGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, tonesSection],
+      site = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [yolk, address],
 
-    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    tonesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+        yolk = frame : marks.YolkMark { width: 32px, height: 32px }
+        address = text { contents: "yolkui.com", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+      author = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [photo, names],
 
-      heading = text { contents: "Tones and emphasis", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "tone picks the color and emphasis how loud it is.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : badgeTones.BadgeTones { width: 100% }
+        photo = frame { width: 32px, height: 32px, corner-radius: 16px, fill: {image: {ref: authorPhoto}} }
+        names = frame {
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [name, dot, handle],
+
+          name = text { contents: "Antoni Botev", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Medium", underline: .single }
+          dot = text { contents: "·", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          handle = text { contents: "@Sinote", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", underline: .single }
+        }
+      }
+    }
+    words = frame {
+      width: 2228px,
+      layout: {direction: .column, item-gap: 56px},
+      children: [main, meta],
+
+      main = frame {
+        width: 2228px,
+        layout: {direction: .row, justify-content: .space-between, align-items: .end},
+        children: [intro, links],
+
+        intro = frame {
+          width: 640px,
+          layout: {direction: .column, item-gap: 20px},
+          children: [title, about],
+
+          title = text { contents: "Badge", width: 640px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.display, line-height: roles.line-heights.display, letter-spacing: roles.letter-spacings.display, font-style: "Regular" }
+          about = text { contents: "A short label for a status, a count or a category. Not a button: it says something, it does nothing.\n\ntone picks the colour, emphasis how loud it is: solid, subtle (the default), outline or a dot. 12px medium text, 22 high, radius 6.", width: 640px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-lg, line-height: roles.line-heights.body-lg, letter-spacing: 0%, font-style: "Regular" }
+        }
+        links = frame {
+          layout: {direction: .column, item-gap: 16px},
+          children: [docs, github],
+
+          docs = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.BookMark { width: 24px, height: 24px }
+            address = text { contents: "yolkui.com/docs/components/badge", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+          github = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.GitHubMark { width: 24px, height: 24px }
+            address = text { contents: "github.com/antonibotev/yolkui/blob/main/components/ui/badge.tsx", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+        }
+      }
+      meta = frame {
+        width: 2228px,
+        padding: [25px, 0px, 0px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, justify-content: .space-between, align-items: .center},
+        children: [install, updated],
+
+        install = frame {
+          padding: [6px, 12px],
+          corner-radius: 8px,
+          fill: colors.colors.muted,
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [prompt, command],
+
+          prompt = text { contents: "$", fill: colors.colors.muted-foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+          command = text { contents: "npx @yolkui/cli add badge", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+        }
+        updated = text { contents: "Updated 2026-12-22", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  lightPanel = frame {
+    width: 1154px,
+    fill: colors.colors.card,
+    border: {color: colors.colors.border, width: 1px},
+    corner-radius: 24px,
+    padding: [65px, 65px],
+    layout: {direction: .column, item-gap: 32px},
+    children: [heading, tonesAndEmphasisSection, sizesAndShapeSection, contentSection],
 
-  sizesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, sizesSection],
+    heading = frame {
+      width: 1024px,
+      layout: {direction: .row, align-items: .center},
+      children: [mode, facts],
 
-    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    sizesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
-
-      heading = text { contents: "Sizes, shape and count", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "sm and default, shape=\"pill\", and size=\"count\" for a number.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : badgeSizes.BadgeSizes { width: 100% }
+      mode = text { contents: "Light", width: 512px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+      facts = text { contents: "tones · sizes · content", width: 512px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
     }
-  }
+    tonesAndEmphasisSection = frame {
+      width: 1024px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, linkSection],
+      title = text { contents: "Tones and emphasis", width: 1024px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 1024px,
+        layout: {direction: .column},
+        children: [columns, neutralRow, brandRow, accentRow, successRow, infoRow, warningRow, destructiveRow],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    linkSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+        columns = frame {
+          width: 1024px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3, column4, column5, column6],
 
-      heading = text { contents: "As a link", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "render turns a badge into a link or a button, for a tag that leads to its list.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : badgeLink.BadgeLink { width: 100% }
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Tone", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "solid", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "subtle", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column4 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "outline", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column5 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "dot", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column6 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        neutralRow = frame {
+          width: 1024px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "neutral", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "solid", children: "Draft"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "subtle", children: "Draft"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "outline", children: "Draft"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "dot", children: "Draft"} }
+          }
+          cell5 = text { contents: "--primary solid; subtle is --secondary, the default.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        brandRow = frame {
+          width: 1024px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "brand", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "brand", emphasis: "solid", children: "Beta"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "brand", emphasis: "subtle", children: "Beta"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "brand", emphasis: "outline", children: "Beta"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "brand", emphasis: "dot", children: "Beta"} }
+          }
+          cell5 = text { contents: "Amber: a launch or a beta, never a status.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        accentRow = frame {
+          width: 1024px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "accent", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "accent", emphasis: "solid", children: "New"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "accent", emphasis: "subtle", children: "New"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "accent", emphasis: "outline", children: "New"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "accent", emphasis: "dot", children: "New"} }
+          }
+          cell5 = text { contents: "The blue: something new or linked.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        successRow = frame {
+          width: 1024px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "success", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "success", emphasis: "solid", children: "Paid"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "success", emphasis: "subtle", children: "Paid"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "success", emphasis: "outline", children: "Paid"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "success", emphasis: "dot", children: "Paid"} }
+          }
+          cell5 = text { contents: "--success: done, paid, live.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        infoRow = frame {
+          width: 1024px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "info", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "info", emphasis: "solid", children: "Syncing"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "info", emphasis: "subtle", children: "Syncing"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "info", emphasis: "outline", children: "Syncing"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "info", emphasis: "dot", children: "Syncing"} }
+          }
+          cell5 = text { contents: "--info: in progress, worth knowing.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        warningRow = frame {
+          width: 1024px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "warning", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "warning", emphasis: "solid", children: "Expiring"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "warning", emphasis: "subtle", children: "Expiring"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "warning", emphasis: "outline", children: "Expiring"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "warning", emphasis: "dot", children: "Expiring"} }
+          }
+          cell5 = text { contents: "Orange: soon to need action.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        destructiveRow = frame {
+          width: 1024px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2, cell3, cell4, cell5],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "solid", children: "Failed"} }
+          }
+          cell2 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "subtle", children: "Failed"} }
+          }
+          cell3 = frame {
+            width: 64px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "outline", children: "Failed"} }
+          }
+          cell4 = frame {
+            width: 112px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "dot", children: "Failed"} }
+          }
+          cell5 = text { contents: "--destructive: failed or blocked.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+    }
+    sizesAndShapeSection = frame {
+      width: 1024px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
+
+      title = text { contents: "Sizes and shape", width: 1024px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 776px,
+        layout: {direction: .column},
+        children: [columns, smRow, defaultRow, pillRow, countRow],
+
+        columns = frame {
+          width: 776px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
+
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Size", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 200px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        smRow = frame {
+          width: 776px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 200px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "sm"} }
+          }
+          cell2 = text { contents: "18 high, padding 6, 5 on the side with a dot or icon, gap 5.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        defaultRow = frame {
+          width: 776px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 200px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "default"} }
+          }
+          cell2 = text { contents: "22 high, padding 8, 7 on the dot or icon side, gap 6. 12px medium text, radius 6.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        pillRow = frame {
+          width: 776px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "pill", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 200px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "pill"} }
+          }
+          cell2 = text { contents: "shape=\"pill\": fully round.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        countRow = frame {
+          width: 776px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "count", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 200px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "count"} }
+          }
+          cell2 = text { contents: "20 high, at least 20 wide, round, mono and tabular so 3 and 12 keep one shape.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+    }
+    contentSection = frame {
+      width: 1024px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
+
+      title = text { contents: "Content", width: 1024px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 752px,
+        layout: {direction: .column},
+        children: [columns, leadingIconRow, trailingIconRow, dotRow, longTextRow],
+
+        columns = frame {
+          width: 752px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
+
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        leadingIconRow = frame {
+          width: 752px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Leading icon", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "leading"} }
+          }
+          cell2 = text { contents: "A 12px icon before the label; the badge passes its colour to it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        trailingIconRow = frame {
+          width: 752px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Trailing icon", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "trailing"} }
+          }
+          cell2 = text { contents: "After the label for a link that leaves the page.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        dotRow = frame {
+          width: 752px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Dot", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "dot"} }
+          }
+          cell2 = text { contents: "A 6px dot on --secondary: the quietest way to show a status. The word still says it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        longTextRow = frame {
+          width: 752px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Long text", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.BadgeSample { props: {sample: "long"} }
+          }
+          cell2 = text { contents: "Truncates with an ellipsis instead of wrapping; the badge never grows past its box.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
   }
 }
 
 @with-context(appearance=dark)
 dark = frame {
-  left: 1040px,
-  top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, variantsGroup, sizesGroup, contentGroup],
+  left: 1250px,
+  top: 736px,
+  width: 1154px,
+  fill: colors.colors.card,
+  border: {color: colors.colors.border, width: 1px},
+  corner-radius: 24px,
+  padding: [65px, 65px],
+  layout: {direction: .column, item-gap: 32px},
+  children: [heading, tonesAndEmphasisSection, sizesAndShapeSection, contentSection],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  heading = frame {
+    width: 1024px,
+    layout: {direction: .row, align-items: .center},
+    children: [mode, facts],
 
-    title = text { contents: "Badge", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A status or category label in solid, subtle, outline or dot emphasis.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : badgeIcons.BadgeIcons { width: 100% }
+    mode = text { contents: "Dark", width: 512px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+    facts = text { contents: "tones · sizes · content", width: 512px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
   }
+  tonesAndEmphasisSection = frame {
+    width: 1024px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  variantsGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, tonesSection],
+    title = text { contents: "Tones and emphasis", width: 1024px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 1024px,
+      layout: {direction: .column},
+      children: [columns, neutralRow, brandRow, accentRow, successRow, infoRow, warningRow, destructiveRow],
 
-    label = text { contents: "VARIANTS", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    tonesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 1024px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3, column4, column5, column6],
 
-      heading = text { contents: "Tones and emphasis", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "tone picks the color and emphasis how loud it is.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : badgeTones.BadgeTones { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Tone", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "solid", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "subtle", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column4 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "outline", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column5 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "dot", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column6 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      neutralRow = frame {
+        width: 1024px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "neutral", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "solid", children: "Draft"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "subtle", children: "Draft"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "outline", children: "Draft"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "neutral", emphasis: "dot", children: "Draft"} }
+        }
+        cell5 = text { contents: "--primary solid; subtle is --secondary, the default.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      brandRow = frame {
+        width: 1024px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "brand", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "brand", emphasis: "solid", children: "Beta"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "brand", emphasis: "subtle", children: "Beta"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "brand", emphasis: "outline", children: "Beta"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "brand", emphasis: "dot", children: "Beta"} }
+        }
+        cell5 = text { contents: "Amber: a launch or a beta, never a status.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      accentRow = frame {
+        width: 1024px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "accent", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "accent", emphasis: "solid", children: "New"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "accent", emphasis: "subtle", children: "New"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "accent", emphasis: "outline", children: "New"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "accent", emphasis: "dot", children: "New"} }
+        }
+        cell5 = text { contents: "The blue: something new or linked.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      successRow = frame {
+        width: 1024px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "success", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "success", emphasis: "solid", children: "Paid"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "success", emphasis: "subtle", children: "Paid"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "success", emphasis: "outline", children: "Paid"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "success", emphasis: "dot", children: "Paid"} }
+        }
+        cell5 = text { contents: "--success: done, paid, live.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      infoRow = frame {
+        width: 1024px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "info", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "info", emphasis: "solid", children: "Syncing"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "info", emphasis: "subtle", children: "Syncing"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "info", emphasis: "outline", children: "Syncing"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "info", emphasis: "dot", children: "Syncing"} }
+        }
+        cell5 = text { contents: "--info: in progress, worth knowing.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      warningRow = frame {
+        width: 1024px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "warning", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "warning", emphasis: "solid", children: "Expiring"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "warning", emphasis: "subtle", children: "Expiring"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "warning", emphasis: "outline", children: "Expiring"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "warning", emphasis: "dot", children: "Expiring"} }
+        }
+        cell5 = text { contents: "Orange: soon to need action.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      destructiveRow = frame {
+        width: 1024px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2, cell3, cell4, cell5],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "destructive", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "solid", children: "Failed"} }
+        }
+        cell2 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "subtle", children: "Failed"} }
+        }
+        cell3 = frame {
+          width: 64px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "outline", children: "Failed"} }
+        }
+        cell4 = frame {
+          width: 112px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : badge.Badge { props: {tone: "destructive", emphasis: "dot", children: "Failed"} }
+        }
+        cell5 = text { contents: "--destructive: failed or blocked.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  sizesAndShapeSection = frame {
+    width: 1024px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  sizesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, sizesSection],
+    title = text { contents: "Sizes and shape", width: 1024px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 776px,
+      layout: {direction: .column},
+      children: [columns, smRow, defaultRow, pillRow, countRow],
 
-    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    sizesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 776px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "Sizes, shape and count", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "sm and default, shape=\"pill\", and size=\"count\" for a number.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : badgeSizes.BadgeSizes { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Size", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 200px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      smRow = frame {
+        width: 776px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 200px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "sm"} }
+        }
+        cell2 = text { contents: "18 high, padding 6, 5 on the side with a dot or icon, gap 5.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      defaultRow = frame {
+        width: 776px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 200px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "default"} }
+        }
+        cell2 = text { contents: "22 high, padding 8, 7 on the dot or icon side, gap 6. 12px medium text, radius 6.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      pillRow = frame {
+        width: 776px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "pill", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 200px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "pill"} }
+        }
+        cell2 = text { contents: "shape=\"pill\": fully round.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      countRow = frame {
+        width: 776px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "count", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 200px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "count"} }
+        }
+        cell2 = text { contents: "20 high, at least 20 wide, round, mono and tabular so 3 and 12 keep one shape.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  contentSection = frame {
+    width: 1024px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, linkSection],
+    title = text { contents: "Content", width: 1024px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 752px,
+      layout: {direction: .column},
+      children: [columns, leadingIconRow, trailingIconRow, dotRow, longTextRow],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    linkSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 752px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "As a link", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "render turns a badge into a link or a button, for a tag that leads to its list.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : badgeLink.BadgeLink { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      leadingIconRow = frame {
+        width: 752px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Leading icon", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "leading"} }
+        }
+        cell2 = text { contents: "A 12px icon before the label; the badge passes its colour to it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      trailingIconRow = frame {
+        width: 752px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Trailing icon", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "trailing"} }
+        }
+        cell2 = text { contents: "After the label for a link that leaves the page.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      dotRow = frame {
+        width: 752px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Dot", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "dot"} }
+        }
+        cell2 = text { contents: "A 6px dot on --secondary: the quietest way to show a status. The word still says it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      longTextRow = frame {
+        width: 752px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Long text", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.BadgeSample { props: {sample: "long"} }
+        }
+        cell2 = text { contents: "Truncates with an ellipsis instead of wrapping; the badge never grows past its box.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
 }

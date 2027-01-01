@@ -172,7 +172,7 @@ const popupClassName = cn(
   "h-(--drawer-content-height) max-h-(--drawer-content-max-height,none) w-(--drawer-content-width,auto)",
   // Dialog's surface: --popover, a hairline and the dialog shadow.
   "bg-popover font-sans text-body-sm text-popover-foreground shadow-(--dialog-shadow) ring-1 ring-hairline",
-  "[--avatar-cutout:var(--color-popover)] forced-colors:border forced-colors:border-[CanvasText]",
+  "[--avatar-cutout:var(--popover)] forced-colors:border forced-colors:border-[CanvasText]",
   // The slide follows the finger: Base UI writes the swipe into the variables below.
   "transform-[translate3d(var(--translate-x,0px),var(--translate-y,0px),0)_scale(var(--stack-scale))] will-change-transform [interpolate-size:allow-keywords]",
   "transition-[transform,height,opacity,filter] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
@@ -185,7 +185,7 @@ const popupClassName = cn(
   "[--stack-progress:clamp(0,var(--drawer-swipe-progress),1)] [--stack-peek-offset:max(0px,calc((var(--nested-drawers)-var(--stack-progress))*var(--peek)))]",
   "[--stack-scale-base:max(0,calc(1-(var(--nested-drawers)*var(--stack-step))))] [--stack-scale:clamp(0,calc(var(--stack-scale-base)+(var(--stack-step)*var(--stack-progress))),1)] [--stack-shrink:calc(1-var(--stack-scale))]",
   // Pulled past its resting place, the drawer shows a strip of its own fill, never the page.
-  "after:pointer-events-none after:absolute after:bg-(--drawer-bleed-background,var(--color-popover))",
+  "after:pointer-events-none after:absolute after:bg-(--drawer-bleed-background,var(--popover))",
   "data-[swipe-axis=y]:after:inset-x-0 data-[swipe-axis=y]:after:h-(--bleed) data-[swipe-axis=x]:after:inset-y-0 data-[swipe-axis=x]:after:w-(--bleed)",
   "data-[swipe-direction=down]:after:top-full data-[swipe-direction=up]:after:bottom-full data-[swipe-direction=left]:after:right-full data-[swipe-direction=right]:after:left-full",
   // Size. Top and bottom: as tall as the content, 96 short of the screen at most

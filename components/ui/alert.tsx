@@ -22,17 +22,17 @@ type AlertEmphasis = "plain" | "subtle"
 // the token Toast's icons and Badge's outline use for a status colour on a neutral
 // surface. Plain writes its icon and text in it; subtle mixes the buttons' fills from it.
 const tintClasses: Record<AlertTone, string> = {
-  neutral: "[--alert-tint:var(--color-foreground)]",
-  info: "[--alert-tint:var(--color-info-subtle-foreground)]",
-  success: "[--alert-tint:var(--color-success-subtle-foreground)]",
-  warning: "[--alert-tint:var(--color-warning-subtle-foreground)]",
-  destructive: "[--alert-tint:var(--color-destructive-subtle-foreground)]",
+  neutral: "[--alert-tint:var(--foreground)]",
+  info: "[--alert-tint:var(--info-subtle-foreground)]",
+  success: "[--alert-tint:var(--success-subtle-foreground)]",
+  warning: "[--alert-tint:var(--warning-subtle-foreground)]",
+  destructive: "[--alert-tint:var(--destructive-subtle-foreground)]",
 }
 
 // Plain, the default: a card with the hairline. The icon and the text are in the
 // tone's colour (shadcn colours its destructive alert's text the same way); the
 // neutral tone's tint is the foreground. Every Button on it is as anywhere else.
-const plainClasses = "bg-card text-(color:--alert-tint) ring-1 ring-hairline [--avatar-cutout:var(--color-card)]"
+const plainClasses = "bg-card text-(color:--alert-tint) ring-1 ring-hairline [--avatar-cutout:var(--card)]"
 
 // Subtle: the whole alert takes the tone's subtle pair, the tokens Badge's subtle
 // emphasis uses: its light fill under its dark text. The edge is that text colour
@@ -41,14 +41,14 @@ const plainClasses = "bg-card text-(color:--alert-tint) ring-1 ring-hairline [--
 // gray. Neutral is the muted fill with the hairline. Each sets --avatar-cutout,
 // as every surface with its own fill does.
 const subtleClasses: Record<AlertTone, string> = {
-  neutral: "bg-muted text-foreground inset-ring inset-ring-hairline [--avatar-cutout:var(--color-muted)]",
-  info: "bg-info-subtle text-info-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-info-subtle)]",
+  neutral: "bg-muted text-foreground inset-ring inset-ring-hairline [--avatar-cutout:var(--muted)]",
+  info: "bg-info-subtle text-info-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--info-subtle)]",
   success:
-    "bg-success-subtle text-success-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-success-subtle)]",
+    "bg-success-subtle text-success-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--success-subtle)]",
   warning:
-    "bg-warning-subtle text-warning-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-warning-subtle)]",
+    "bg-warning-subtle text-warning-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--warning-subtle)]",
   destructive:
-    "bg-destructive-subtle text-destructive-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--color-destructive-subtle)]",
+    "bg-destructive-subtle text-destructive-subtle-foreground inset-ring inset-ring-current/14 dark:inset-ring-current/16 [--avatar-cutout:var(--destructive-subtle)]",
 }
 
 // On a tint the neutral Buttons do not sit well: a gray or a near-black block on a

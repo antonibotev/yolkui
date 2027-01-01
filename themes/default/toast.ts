@@ -8,7 +8,7 @@ const recipe = {
     "rounded-xl bg-popover font-sans text-body-sm text-popover-foreground",
     "shadow-(--popover-shadow) ring-1 ring-hairline",
     // A surface with its own fill sets the avatar cutout (Card's rule).
-    "[--avatar-cutout:var(--color-popover)]",
+    "[--avatar-cutout:var(--popover)]",
   ],
   "yk-toast-stack": [
     // The stack (Base UI's): behind the newest, each older toast is 10% smaller and

@@ -24,8 +24,8 @@ describe("Badge", () => {
 
   it("sets the tone's colour variables, so emphasis can paint from them", () => {
     render(<Badge tone="success">Paid</Badge>)
-    expect(badge("Paid")).toHaveClass("[--tone:var(--color-success)]")
-    expect(badge("Paid")).toHaveClass("[--tone-subtle-foreground:var(--color-success-subtle-foreground)]")
+    expect(badge("Paid")).toHaveClass("[--tone:var(--success)]")
+    expect(badge("Paid")).toHaveClass("[--tone-subtle-foreground:var(--success-subtle-foreground)]")
   })
 
   it("keeps the tone variables when a className is passed", () => {
@@ -34,7 +34,7 @@ describe("Badge", () => {
         Expiring
       </Badge>,
     )
-    expect(badge("Expiring")).toHaveClass("[--tone:var(--color-warning)]", "ml-2", "text-label")
+    expect(badge("Expiring")).toHaveClass("[--tone:var(--warning)]", "ml-2", "text-label")
     // text-label replaces the base text-caption: both set the size.
     expect(badge("Expiring")).not.toHaveClass("text-caption")
   })
@@ -81,7 +81,7 @@ describe("Badge", () => {
     const link = screen.getByRole("link", { name: "Design" })
     expect(link).toHaveAttribute("href", "/tags/design")
     expect(link).toHaveAttribute("data-slot", "badge")
-    expect(link).toHaveClass("[--tone:var(--color-accent-primary)]", "focus-visible:outline-2")
+    expect(link).toHaveClass("[--tone:var(--accent-primary)]", "focus-visible:outline-2")
   })
 
   it("maps shadcn's variant names onto tone and emphasis, and lets those win", () => {
@@ -96,17 +96,17 @@ describe("Badge", () => {
         </Badge>
       </>,
     )
-    expect(badge("A")).toHaveClass("[--tone:var(--color-primary)]", "bg-(color:--tone)")
+    expect(badge("A")).toHaveClass("[--tone:var(--primary)]", "bg-(color:--tone)")
     expect(badge("B")).toHaveClass("bg-(color:--tone-subtle)")
-    expect(badge("C")).toHaveClass("[--tone:var(--color-destructive)]", "bg-(color:--tone)")
+    expect(badge("C")).toHaveClass("[--tone:var(--destructive)]", "bg-(color:--tone)")
     expect(badge("D")).toHaveClass("bg-transparent")
-    expect(badge("E")).toHaveClass("[--tone:var(--color-destructive)]", "bg-(color:--tone-subtle)")
+    expect(badge("E")).toHaveClass("[--tone:var(--destructive)]", "bg-(color:--tone-subtle)")
     expect(badge("A")).not.toHaveAttribute("variant")
   })
 
   it("takes the fill's own hover token when solid, the step Button uses", () => {
     render(<Badge tone="success" emphasis="solid">Paid</Badge>)
-    expect(badge("Paid")).toHaveClass("[--tone-hover:var(--color-success-hover)]", "[:is(a,button)&]:not-disabled:not-aria-disabled:hover:bg-(color:--tone-hover)")
+    expect(badge("Paid")).toHaveClass("[--tone-hover:var(--success-hover)]", "[:is(a,button)&]:not-disabled:not-aria-disabled:hover:bg-(color:--tone-hover)")
   })
 
   it("never lights a disabled badge button on hover, and fades it like Button", () => {

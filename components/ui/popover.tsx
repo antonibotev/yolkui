@@ -108,7 +108,7 @@ const popupClassName = cn(
   // step above, as every popup of ours (Select, the menus).
   "dark:[--accent:var(--muted)]",
   // A surface with its own fill sets the avatar cutout (Card's rule).
-  "[--avatar-cutout:var(--color-popover)]",
+  "[--avatar-cutout:var(--popover)]",
   // A word too long for the line breaks instead of running out (Card's).
   "wrap-break-word",
   // Opens with a 150ms fade and scale from 95%, from the trigger, as every popup of ours.

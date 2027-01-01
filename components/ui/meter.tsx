@@ -33,12 +33,12 @@ function mergeClassName<State>(base: string, className: string | ((state: State)
 // light and blue-600 accent on dark, so those two fills move 30% toward their
 // tone's text colour, in both modes.
 const toneClassName = {
-  neutral: "[--meter-fill:var(--color-primary)]",
-  accent: "[--meter-fill:color-mix(in_oklab,var(--color-accent-primary),var(--color-accent-subtle-foreground)_30%)]",
-  success: "[--meter-fill:var(--color-success)]",
-  info: "[--meter-fill:var(--color-info)]",
-  warning: "[--meter-fill:color-mix(in_oklab,var(--color-warning),var(--color-warning-subtle-foreground)_30%)]",
-  destructive: "[--meter-fill:var(--color-destructive)]",
+  neutral: "[--meter-fill:var(--primary)]",
+  accent: "[--meter-fill:color-mix(in_oklab,var(--accent-primary),var(--accent-subtle-foreground)_30%)]",
+  success: "[--meter-fill:var(--success)]",
+  info: "[--meter-fill:var(--info)]",
+  warning: "[--meter-fill:color-mix(in_oklab,var(--warning),var(--warning-subtle-foreground)_30%)]",
+  destructive: "[--meter-fill:var(--destructive)]",
 } as const
 
 type MeterTone = keyof typeof toneClassName

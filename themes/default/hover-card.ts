@@ -10,7 +10,7 @@ const recipe = {
     // On dark --accent barely shows on --popover; the popup points it at --muted, as every popup of ours.
     "dark:[--accent:var(--muted)]",
     // A surface with its own fill sets the avatar cutout.
-    "[--avatar-cutout:var(--color-popover)]",
+    "[--avatar-cutout:var(--popover)]",
   ],
   "yk-hover-card-content-motion": "transition-[opacity,scale] duration-150 ease-out",
   "yk-hover-card-content-closed": "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",

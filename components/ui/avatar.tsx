@@ -102,7 +102,7 @@ function Avatar({ className, size = "default", shape = "circle", name, children,
           sizeClasses[size],
           // In a group, the cutout ring is the avatar's own, so it holds when each
           // avatar is wrapped in a link or a tooltip trigger, not only as a direct child.
-          "in-data-[slot=avatar-group]:ring-2 in-data-[slot=avatar-group]:ring-[var(--avatar-cutout,var(--color-background))]",
+          "in-data-[slot=avatar-group]:ring-2 in-data-[slot=avatar-group]:ring-[var(--avatar-cutout,var(--background))]",
           className,
         )}
         {...props}
@@ -286,7 +286,7 @@ function AvatarBadge({ className, tone, label, position = "bottom", children, ..
       className={cn(
         "absolute end-0 z-3 inline-flex items-center justify-center rounded-full select-none",
         position === "top" ? "top-0 has-[svg]:-top-0.5" : "bottom-0 has-[svg]:-bottom-0.5",
-        "ring-2 ring-[var(--avatar-cutout,var(--color-background))]",
+        "ring-2 ring-[var(--avatar-cutout,var(--background))]",
         tone ? toneClasses[tone] : "bg-primary text-primary-foreground",
         // A quarter of the avatar: 6 · 8 · 10 · 12 · 16.
         "size-1.5 group-data-[size=default]/avatar:size-2 group-data-[size=lg]/avatar:size-2.5 group-data-[size=xl]/avatar:size-3 group-data-[size=2xl]/avatar:size-4",
@@ -346,7 +346,7 @@ function AvatarGroupCount({ className, label, children, ...props }: AvatarGroupC
       className={cn(
         "relative inline-flex size-8 shrink-0 items-center justify-center rounded-full font-mono font-medium tabular-nums",
         "bg-secondary text-secondary-foreground text-caption inset-ring inset-ring-secondary-foreground/7 dark:inset-ring-secondary-foreground/10",
-        "ring-2 ring-[var(--avatar-cutout,var(--color-background))]",
+        "ring-2 ring-[var(--avatar-cutout,var(--background))]",
         "group-has-[[data-size=sm]]/avatar-group:size-6",
         "group-has-[[data-size=lg]]/avatar-group:size-10 group-has-[[data-size=lg]]/avatar-group:text-body-sm",
         "group-has-[[data-size=xl]]/avatar-group:size-12 group-has-[[data-size=xl]]/avatar-group:text-body",

@@ -143,7 +143,7 @@ function SheetContent({
             "group/sheet fixed z-50 flex flex-col overflow-y-auto overscroll-contain",
             // Dialog's surface: --popover, a hairline and the dialog shadow.
             "bg-popover font-sans text-body-sm text-popover-foreground shadow-(--dialog-shadow) ring-1 ring-hairline",
-            "[--avatar-cutout:var(--color-popover)] wrap-break-word",
+            "[--avatar-cutout:var(--popover)] wrap-break-word",
             "outline-none forced-colors:border forced-colors:border-[CanvasText]",
             // It fades in over 200ms and moves the last 40px from its edge; under
             // reduced motion it only fades.
