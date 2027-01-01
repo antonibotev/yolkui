@@ -297,12 +297,13 @@ const geistMono = Geist_Mono({
 
   it("writes the same chart sizes for Elyx as YolkUI's own elyx/measure.ts, and the root loads them", () => {
     expect(measure(true)).toBe(readFileSync("elyx/measure.ts", "utf8"))
-    expect(renderRoot(true)).toContain('import "./measure"')
-    expect(renderRoot(false)).toContain('import "./measure"')
+    expect(renderRoot(true)).toContain('import { measureFrom } from "./measure"')
+    expect(renderRoot(false)).toContain('import { measureFrom } from "./measure"')
+    expect(renderRoot(true)).toContain("<span hidden ref={measureFrom} />")
   })
 
   it("writes the chart sizes as plain JavaScript in a JavaScript project", () => {
-    expect(() => new Function(measure(false))).not.toThrow()
+    expect(() => new Function(measure(false).replace("export function", "function"))).not.toThrow()
   })
 
   it("adds the root and the build script to package.json, once, in its own indent", () => {

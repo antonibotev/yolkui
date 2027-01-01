@@ -256,6 +256,7 @@
   /* Switch, dark: the track follows --border (gray-800), its ring quieter than soft's;
      the off thumb is gray-600, a full step above --soft-active so it stands off the
      track (no semantic token sits there); on, the thumb is --primary-foreground. */
+  --switch-track: var(--border);
   --switch-ring: color-mix(in oklab, var(--soft-ring) 70%, transparent);
   --switch-thumb: var(--color-gray-600);
   --switch-thumb-checked: var(--primary-foreground);
@@ -287,6 +288,7 @@
   /* --brand and its states are the same in both modes and come from :root. */
   /* A touch brighter than accent-soft's: white reads less against amber than blue. */
   --brand-soft-ring: --alpha(var(--color-white) / 32%);
+  --brand-separator: var(--brand-soft-ring);
   --brand-soft-edge: --alpha(var(--color-white) / 20%);
 
   --destructive: var(--color-rose-400);

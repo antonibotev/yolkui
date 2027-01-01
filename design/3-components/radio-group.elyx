@@ -1,194 +1,973 @@
-// Written by scripts/elyx-boards.ts from the Radio Group docs page. Run npm run elyx:boards after the examples change.
+// Written by scripts/elyx-boards.ts from scripts/elyx-tables/radio-group.ts. Run npm run elyx:boards after a change.
 use "elyx/fonts/InterVariable.ttf"
 use "elyx/fonts/PaperMono-Variable.ttf"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
-import "components/examples/radio-group-demo.tsx" as radioGroupDemo
-import "components/examples/radio-group-descriptions.tsx" as radioGroupDescriptions
-import "components/examples/radio-group-horizontal.tsx" as radioGroupHorizontal
-import "components/examples/radio-group-invalid.tsx" as radioGroupInvalid
-import "components/examples/radio-group-disabled.tsx" as radioGroupDisabled
-import "components/examples/radio-group-read-only.tsx" as radioGroupReadOnly
+import "elyx/glyph.tsx" as glyphs
+import "elyx/marks.tsx" as marks
+import "elyx/author.png" as authorPhoto
+import "elyx/samples/radio-group.tsx" as samples
 
 light = frame {
   left: 0px,
   top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, layoutGroup, contentGroup, statesGroup],
+  width: 2196px,
+  fill: colors.colors.muted,
+  padding: [48px, 48px],
+  layout: {direction: .column, item-gap: 48px},
+  children: [headerCard, lightPanel],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  headerCard = frame {
+    width: 2100px,
+    height: 640px,
+    fill: colors.colors.card,
+    corner-radius: 24px,
+    padding: [56px, 64px, 40px, 64px],
+    layout: {direction: .column, justify-content: .space-between},
+    children: [top, words],
 
-    title = text { contents: "Radio Group", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "One choice from a short list, named by a legend.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : radioGroupDemo.RadioGroupDemo { width: 100% }
-  }
+    top = frame {
+      width: 1972px,
+      layout: {direction: .row, justify-content: .space-between, align-items: .center},
+      children: [site, author],
 
-  layoutGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, horizontalSection],
+      site = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [yolk, address],
 
-    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    horizontalSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+        yolk = frame : marks.YolkMark { width: 32px, height: 32px }
+        address = text { contents: "yolkui.com", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+      author = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [photo, names],
 
-      heading = text { contents: "Horizontal", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "orientation=\"horizontal\" puts the items in a row, 24 apart, and the legend on its own line above.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupHorizontal.RadioGroupHorizontal { width: 100% }
+        photo = frame { width: 32px, height: 32px, corner-radius: 16px, fill: {image: {ref: authorPhoto}} }
+        names = frame {
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [name, dot, handle],
+
+          name = text { contents: "Antoni Botev", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Medium", underline: .single }
+          dot = text { contents: "·", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          handle = text { contents: "@Sinote", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", underline: .single }
+        }
+      }
+    }
+    words = frame {
+      width: 1972px,
+      layout: {direction: .column, item-gap: 56px},
+      children: [main, meta],
+
+      main = frame {
+        width: 1972px,
+        layout: {direction: .row, justify-content: .space-between, align-items: .end},
+        children: [intro, links],
+
+        intro = frame {
+          width: 640px,
+          layout: {direction: .column, item-gap: 20px},
+          children: [title, about],
+
+          title = text { contents: "Radio Group", width: 640px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.display, line-height: roles.line-heights.display, letter-spacing: roles.letter-spacings.display, font-style: "Regular" }
+          about = text { contents: "One choice from a short list, all of it in view. Arrow keys move the choice; Tab enters and leaves the group as one stop.\n\nCheckbox's surface on a circle: off is soft, on fills with primary around a 6px dot. For a long list use a Select.", width: 640px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-lg, line-height: roles.line-heights.body-lg, letter-spacing: 0%, font-style: "Regular" }
+        }
+        links = frame {
+          layout: {direction: .column, item-gap: 16px},
+          children: [docs, github],
+
+          docs = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.BookMark { width: 24px, height: 24px }
+            address = text { contents: "yolkui.com/docs/components/radio-group", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+          github = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.GitHubMark { width: 24px, height: 24px }
+            address = text { contents: "github.com/antonibotev/yolkui/blob/main/components/ui/radio-group.tsx", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+        }
+      }
+      meta = frame {
+        width: 1972px,
+        padding: [25px, 0px, 0px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, justify-content: .space-between, align-items: .center},
+        children: [install, updated],
+
+        install = frame {
+          padding: [6px, 12px],
+          corner-radius: 8px,
+          fill: colors.colors.muted,
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [prompt, command],
+
+          prompt = text { contents: "$", fill: colors.colors.muted-foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+          command = text { contents: "npx @yolkui/cli add radio-group", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+        }
+        updated = text { contents: "Updated 2026-12-21", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  lightPanel = frame {
+    width: 1026px,
+    fill: colors.colors.card,
+    border: {color: colors.colors.border, width: 1px},
+    corner-radius: 24px,
+    padding: [65px, 65px],
+    layout: {direction: .column, item-gap: 32px},
+    children: [heading, groupPartSection, statesSection],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, descriptionsSection],
+    heading = frame {
+      width: 896px,
+      layout: {direction: .row, align-items: .center},
+      children: [mode, facts],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    descriptionsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
-
-      heading = text { contents: "Descriptions", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Put a FieldDescription in an item's FieldItem, under its label.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupDescriptions.RadioGroupDescriptions { width: 100% }
+      mode = text { contents: "Light", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+      facts = text { contents: "vertical, descriptions, horizontal, invalid · 8 states", width: 448px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
     }
-  }
+    groupPartSection = frame {
+      width: 896px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-  statesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, invalidSection, disabledSection, readOnlySection],
+      title = text { contents: "Group", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 896px,
+        layout: {direction: .column},
+        children: [columns, verticalRow, descriptionsRow, horizontalRow, invalidRow],
 
-    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    invalidSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+        columns = frame {
+          width: 896px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
 
-      heading = text { contents: "Invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "The Field around the group holds one error for all of it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupInvalid.RadioGroupInvalid { width: 100% }
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        verticalRow = frame {
+          width: 896px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Vertical", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioGroupSample { props: {sample: "vertical"} }
+          }
+          cell2 = text { contents: "The default: items 12 apart under a FieldLegend; Tab enters the group once, arrows move the choice.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        descriptionsRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Descriptions", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioGroupSample { props: {sample: "descriptions"} }
+          }
+          cell2 = text { contents: "A FieldDescription under each label lines up with its text, 24 in; items move 16 apart.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        horizontalRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Horizontal", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioGroupSample { props: {sample: "horizontal"} }
+          }
+          cell2 = text { contents: "orientation=\"horizontal\": a row 24 apart, the legend on its own line above.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        invalidRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Invalid", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioGroupSample { props: {sample: "invalid"} }
+          }
+          cell2 = text { contents: "Every circle takes the red ring; FieldError says why, once.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
+    statesSection = frame {
+      width: 896px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-    disabledSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      title = text { contents: "States", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 896px,
+        layout: {direction: .column},
+        children: [columns, uncheckedRow, hoverRow, checkedRow, checkedHoverRow, focusVisibleRow, ariaInvalidRow, disabledRow, readOnlyRow],
 
-      heading = text { contents: "Disabled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "A disabled option fades with its label, and nobody can pick it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupDisabled.RadioGroupDisabled { width: 100% }
-    }
+        columns = frame {
+          width: 896px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
 
-    readOnlySection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
 
-      heading = text { contents: "Read-only", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "readOnly shows a value someone else controls.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupReadOnly.RadioGroupReadOnly { width: 100% }
+            label = text { contents: "State", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "What changes", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        uncheckedRow = frame {
+          width: 896px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "unchecked", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {} }
+          }
+          cell2 = text { contents: "Checkbox's soft surface on a circle: ring, edge and lift.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        hoverRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {}, pseudo-states: [.hover] }
+          }
+          cell2 = text { contents: "The ring and edge darken; hovering the label does the same.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        checkedRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "checked", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {on: .true} }
+          }
+          cell2 = text { contents: "Fills with primary around a 6px dot in primary-foreground.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        checkedHoverRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "checked hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {on: .true}, pseudo-states: [.hover] }
+          }
+          cell2 = text { contents: "Primary darkens one step.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        focusVisibleRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "focus-visible", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {}, pseudo-states: [.focus] }
+          }
+          cell2 = text { contents: "A 2px outline 2px off the circle, at once.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        ariaInvalidRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "aria-invalid", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {invalid: .true} }
+          }
+          cell2 = text { contents: "A red ring while unchecked; the error says why.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        disabledRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "disabled", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {disabled: .true} }
+          }
+          cell2 = text { contents: "Fades to 60% with its label, once; arrow keys still reach it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        readOnlyRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "read-only", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 144px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.RadioState { props: {on: .true, readOnly: .true} }
+          }
+          cell2 = text { contents: "Full strength and submitted; it cannot change.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
   }
 }
 
 @with-context(appearance=dark)
 dark = frame {
-  left: 1040px,
-  top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, layoutGroup, contentGroup, statesGroup],
+  left: 1122px,
+  top: 736px,
+  width: 1026px,
+  fill: colors.colors.card,
+  border: {color: colors.colors.border, width: 1px},
+  corner-radius: 24px,
+  padding: [65px, 65px],
+  layout: {direction: .column, item-gap: 32px},
+  children: [heading, groupPartSection, statesSection],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  heading = frame {
+    width: 896px,
+    layout: {direction: .row, align-items: .center},
+    children: [mode, facts],
 
-    title = text { contents: "Radio Group", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "One choice from a short list, named by a legend.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : radioGroupDemo.RadioGroupDemo { width: 100% }
+    mode = text { contents: "Dark", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+    facts = text { contents: "vertical, descriptions, horizontal, invalid · 8 states", width: 448px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
   }
+  groupPartSection = frame {
+    width: 896px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  layoutGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, horizontalSection],
+    title = text { contents: "Group", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 896px,
+      layout: {direction: .column},
+      children: [columns, verticalRow, descriptionsRow, horizontalRow, invalidRow],
 
-    label = text { contents: "LAYOUT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    horizontalSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 896px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "Horizontal", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "orientation=\"horizontal\" puts the items in a row, 24 apart, and the legend on its own line above.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupHorizontal.RadioGroupHorizontal { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      verticalRow = frame {
+        width: 896px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Vertical", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioGroupSample { props: {sample: "vertical"} }
+        }
+        cell2 = text { contents: "The default: items 12 apart under a FieldLegend; Tab enters the group once, arrows move the choice.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      descriptionsRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Descriptions", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioGroupSample { props: {sample: "descriptions"} }
+        }
+        cell2 = text { contents: "A FieldDescription under each label lines up with its text, 24 in; items move 16 apart.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      horizontalRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Horizontal", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioGroupSample { props: {sample: "horizontal"} }
+        }
+        cell2 = text { contents: "orientation=\"horizontal\": a row 24 apart, the legend on its own line above.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      invalidRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Invalid", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioGroupSample { props: {sample: "invalid"} }
+        }
+        cell2 = text { contents: "Every circle takes the red ring; FieldError says why, once.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  statesSection = frame {
+    width: 896px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  contentGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, descriptionsSection],
+    title = text { contents: "States", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 896px,
+      layout: {direction: .column},
+      children: [columns, uncheckedRow, hoverRow, checkedRow, checkedHoverRow, focusVisibleRow, ariaInvalidRow, disabledRow, readOnlyRow],
 
-    label = text { contents: "CONTENT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    descriptionsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 896px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "Descriptions", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Put a FieldDescription in an item's FieldItem, under its label.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupDescriptions.RadioGroupDescriptions { width: 100% }
-    }
-  }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
 
-  statesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, invalidSection, disabledSection, readOnlySection],
+          label = text { contents: "State", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [label],
 
-    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    invalidSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
 
-      heading = text { contents: "Invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "The Field around the group holds one error for all of it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupInvalid.RadioGroupInvalid { width: 100% }
-    }
+          label = text { contents: "What changes", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      uncheckedRow = frame {
+        width: 896px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
 
-    disabledSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
 
-      heading = text { contents: "Disabled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "A disabled option fades with its label, and nobody can pick it.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupDisabled.RadioGroupDisabled { width: 100% }
-    }
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
 
-    readOnlySection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+            label = text { contents: "unchecked", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
 
-      heading = text { contents: "Read-only", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "readOnly shows a value someone else controls.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : radioGroupReadOnly.RadioGroupReadOnly { width: 100% }
+          sample = frame : samples.RadioState { props: {} }
+        }
+        cell2 = text { contents: "Checkbox's soft surface on a circle: ring, edge and lift.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      hoverRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {}, pseudo-states: [.hover] }
+        }
+        cell2 = text { contents: "The ring and edge darken; hovering the label does the same.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      checkedRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "checked", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {on: .true} }
+        }
+        cell2 = text { contents: "Fills with primary around a 6px dot in primary-foreground.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      checkedHoverRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "checked hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {on: .true}, pseudo-states: [.hover] }
+        }
+        cell2 = text { contents: "Primary darkens one step.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      focusVisibleRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "focus-visible", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {}, pseudo-states: [.focus] }
+        }
+        cell2 = text { contents: "A 2px outline 2px off the circle, at once.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      ariaInvalidRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "aria-invalid", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {invalid: .true} }
+        }
+        cell2 = text { contents: "A red ring while unchecked; the error says why.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      disabledRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "disabled", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {disabled: .true} }
+        }
+        cell2 = text { contents: "Fades to 60% with its label, once; arrow keys still reach it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      readOnlyRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "read-only", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 144px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.RadioState { props: {on: .true, readOnly: .true} }
+        }
+        cell2 = text { contents: "Full strength and submitted; it cannot change.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
 }

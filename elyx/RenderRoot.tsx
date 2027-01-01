@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import "./app.css"
-import "./measure"
+import { measureFrom } from "./measure"
 
 /**
  * Elyx wraps every component it draws in this root: the built stylesheet, the
@@ -9,6 +9,7 @@ import "./measure"
 export function RenderRoot({ children, colorScheme }: { children: ReactNode; colorScheme: "light" | "dark" }) {
   return (
     <div data-mode={colorScheme} className="font-sans text-foreground">
+      <span hidden ref={measureFrom} />
       {children}
     </div>
   )

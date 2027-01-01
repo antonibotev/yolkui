@@ -26,6 +26,15 @@ const dark = block(".dark,")
 // Dark only overrides; everything else falls through from :root.
 const themes = { light, dark: { ...light, ...dark } }
 
+describe("a dark section on a light page", () => {
+  // A token that reads another token is resolved where it is declared, so one declared
+  // only for light keeps the light color inside a dark section.
+  it("declares again every token that reads another token", () => {
+    const reads = Object.keys(light).filter((name) => /var\(--(?!color-)/.test(light[name]))
+    expect(reads.filter((name) => !(name in dark) && !/^--(radius|font|text|leading)/.test(name))).toEqual([])
+  })
+})
+
 type Lab = [number, number, number]
 
 function oklabToLinear([L, a, b]: Lab) {

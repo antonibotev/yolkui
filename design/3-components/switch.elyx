@@ -1,213 +1,1185 @@
-// Written by scripts/elyx-boards.ts from the Switch docs page. Run npm run elyx:boards after the examples change.
+// Written by scripts/elyx-boards.ts from scripts/elyx-tables/switch.ts. Run npm run elyx:boards after a change.
 use "elyx/fonts/InterVariable.ttf"
 use "elyx/fonts/PaperMono-Variable.ttf"
 import "design/tokens/colors.elyx" as colors
 import "design/tokens/type.elyx" as roles
-import "components/examples/switch-demo.tsx" as switchDemo
-import "components/examples/switch-settings.tsx" as switchSettings
-import "components/examples/switch-controlled.tsx" as switchControlled
-import "components/examples/switch-sizes.tsx" as switchSizes
-import "components/examples/switch-invalid.tsx" as switchInvalid
-import "components/examples/switch-disabled.tsx" as switchDisabled
-import "components/examples/switch-readonly.tsx" as switchReadonly
+import "elyx/glyph.tsx" as glyphs
+import "elyx/marks.tsx" as marks
+import "elyx/author.png" as authorPhoto
+import "elyx/samples/switch.tsx" as samples
 
 light = frame {
   left: 0px,
   top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, sizesGroup, statesGroup, inContextGroup],
+  width: 2196px,
+  fill: colors.colors.muted,
+  padding: [48px, 48px],
+  layout: {direction: .column, item-gap: 48px},
+  children: [headerCard, lightPanel],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  headerCard = frame {
+    width: 2100px,
+    height: 640px,
+    fill: colors.colors.card,
+    corner-radius: 24px,
+    padding: [56px, 64px, 40px, 64px],
+    layout: {direction: .column, justify-content: .space-between},
+    children: [top, words],
 
-    title = text { contents: "Switch", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A setting that turns on or off and takes effect at once.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : switchDemo.SwitchDemo { width: 100% }
+    top = frame {
+      width: 1972px,
+      layout: {direction: .row, justify-content: .space-between, align-items: .center},
+      children: [site, author],
+
+      site = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [yolk, address],
+
+        yolk = frame : marks.YolkMark { width: 32px, height: 32px }
+        address = text { contents: "yolkui.com", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+      author = frame {
+        layout: {direction: .row, item-gap: 12px, align-items: .center},
+        children: [photo, names],
+
+        photo = frame { width: 32px, height: 32px, corner-radius: 16px, fill: {image: {ref: authorPhoto}} }
+        names = frame {
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [name, dot, handle],
+
+          name = text { contents: "Antoni Botev", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Medium", underline: .single }
+          dot = text { contents: "·", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+          handle = text { contents: "@Sinote", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", underline: .single }
+        }
+      }
+    }
+    words = frame {
+      width: 1972px,
+      layout: {direction: .column, item-gap: 56px},
+      children: [main, meta],
+
+      main = frame {
+        width: 1972px,
+        layout: {direction: .row, justify-content: .space-between, align-items: .end},
+        children: [intro, links],
+
+        intro = frame {
+          width: 640px,
+          layout: {direction: .column, item-gap: 20px},
+          children: [title, about],
+
+          title = text { contents: "Switch", width: 640px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.display, line-height: roles.line-heights.display, letter-spacing: roles.letter-spacings.display, font-style: "Regular" }
+          about = text { contents: "A setting that takes effect at once, with no Save button. For a choice that waits for a form, use a Checkbox.\n\nOff, a gray track holds the soft thumb flush; on, the track fills with primary and the thumb slides to the end and shrinks, so 1px of track shows around it. 40×20, or 32×16 at sm.", width: 640px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-lg, line-height: roles.line-heights.body-lg, letter-spacing: 0%, font-style: "Regular" }
+        }
+        links = frame {
+          layout: {direction: .column, item-gap: 16px},
+          children: [docs, github],
+
+          docs = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.BookMark { width: 24px, height: 24px }
+            address = text { contents: "yolkui.com/docs/components/switch", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+          github = frame {
+            layout: {direction: .row, item-gap: 10px, align-items: .center},
+            children: [mark, address, arrow],
+
+            mark = frame : marks.GitHubMark { width: 24px, height: 24px }
+            address = text { contents: "github.com/antonibotev/yolkui/blob/main/components/ui/switch.tsx", fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular", underline: .single }
+            arrow = frame : glyphs.Glyph { props: {name: "ArrowRight", size: 16} }
+          }
+        }
+      }
+      meta = frame {
+        width: 1972px,
+        padding: [25px, 0px, 0px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, justify-content: .space-between, align-items: .center},
+        children: [install, updated],
+
+        install = frame {
+          padding: [6px, 12px],
+          corner-radius: 8px,
+          fill: colors.colors.muted,
+          layout: {direction: .row, item-gap: 8px, align-items: .center},
+          children: [prompt, command],
+
+          prompt = text { contents: "$", fill: colors.colors.muted-foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+          command = text { contents: "npx @yolkui/cli add switch", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Regular" }
+        }
+        updated = text { contents: "Updated 2027-01-01", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body, line-height: roles.line-heights.body, letter-spacing: 0%, font-style: "Regular" }
+      }
+    }
   }
+  lightPanel = frame {
+    width: 1026px,
+    fill: colors.colors.card,
+    border: {color: colors.colors.border, width: 1px},
+    corner-radius: 24px,
+    padding: [65px, 65px],
+    layout: {direction: .column, item-gap: 32px},
+    children: [heading, sizesSection, contentSection, statesSection],
 
-  sizesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, sizesSection],
+    heading = frame {
+      width: 896px,
+      layout: {direction: .row, align-items: .center},
+      children: [mode, facts],
 
-    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
+      mode = text { contents: "Light", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+      facts = text { contents: "2 sizes · label, description, error · 8 states", width: 448px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
+    }
     sizesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [note, example],
+      width: 896px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-      note = text { contents: "The default switch is 40×20, the height of a label's line.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchSizes.SwitchSizes { width: 100% }
+      title = text { contents: "Sizes", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 896px,
+        layout: {direction: .column},
+        children: [columns, defaultRow, smRow],
+
+        columns = frame {
+          width: 896px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
+
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Size", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        defaultRow = frame {
+          width: 896px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchSample { props: {sample: "default"} }
+          }
+          cell2 = text { contents: "40×20; the thumb 24×20 off, 22×18 on.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        smRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 96px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchSample { props: {sample: "sm"} }
+          }
+          cell2 = text { contents: "32×16; the thumb 20×16 off, 18×14 on. Beside a label it sits 2 down.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
-  }
+    contentSection = frame {
+      width: 896px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-  statesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, invalidSection, disabledSection, readOnlySection],
+      title = text { contents: "Content", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 896px,
+        layout: {direction: .column},
+        children: [columns, labelRow, descriptionRow, smallRow, invalidRow],
 
-    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    invalidSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+        columns = frame {
+          width: 896px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
 
-      heading = text { contents: "Invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "An invalid switch draws its ring in red while it is off.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchInvalid.SwitchInvalid { width: 100% }
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        labelRow = frame {
+          width: 896px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Label", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {on: .true} }
+          }
+          cell2 = text { contents: "FieldLabel around the switch, 8 apart; the whole row is the hit area.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        descriptionRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Description", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchSample { props: {sample: "description"} }
+          }
+          cell2 = text { contents: "FieldDescription lines up with the label's text: 48 in, or 40 beside an sm switch.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        smallRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Small", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchSample { props: {sample: "small"} }
+          }
+          cell2 = text { contents: "size=\"sm\" beside a label: 2 down, so it centres on the first line.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        invalidRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = text { contents: "Invalid", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+          cell1 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchSample { props: {sample: "invalid"} }
+          }
+          cell2 = text { contents: "FieldError lines up the same way, with its mark.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
+    statesSection = frame {
+      width: 896px,
+      padding: [0px, 0px, 0px, 0px],
+      layout: {direction: .column, item-gap: 24px},
+      children: [title, table],
 
-    disabledSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      title = text { contents: "States", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+      table = frame {
+        width: 896px,
+        layout: {direction: .column},
+        children: [columns, offRow, onRow, hoverRow, onHoverRow, focusVisibleRow, ariaInvalidRow, disabledRow, readOnlyRow],
 
-      heading = text { contents: "Disabled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "A disabled switch fades with its label, nobody can change it, and a form leaves it out.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchDisabled.SwitchDisabled { width: 100% }
-    }
+        columns = frame {
+          width: 896px,
+          padding: [0px, 0px, 17px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [column1, column2, column3],
 
-    readOnlySection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          column1 = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [label],
 
-      heading = text { contents: "Read-only", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "readOnly shows a value someone else controls.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchReadonly.SwitchReadOnly { width: 100% }
-    }
-  }
+            label = text { contents: "State", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column2 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [label],
 
-  inContextGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, settingsSection, controlledSection],
+            label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+          column3 = frame {
+            width: 320px,
+            layout: {direction: .row},
+            children: [label],
 
-    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    settingsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+            label = text { contents: "What changes", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+          }
+        }
+        offRow = frame {
+          width: 896px,
+          padding: [24px, 0px, 24px, 0px],
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
 
-      heading = text { contents: "Settings list", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "For a list of settings, put the label and a FieldDescription in a FieldContent and the switch after it in a horizontal Field.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchSettings.SwitchSettings { width: 100% }
-    }
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
 
-    controlledSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
 
-      heading = text { contents: "Controlled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Pass checked and onCheckedChange to hold the state yourself, when the page reacts to it at once.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchControlled.SwitchControlled { width: 100% }
+              label = text { contents: "off", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {} }
+          }
+          cell2 = text { contents: "A gray track holds the soft thumb flush: 24 wide, the track's full height.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        onRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "on", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {on: .true} }
+          }
+          cell2 = text { contents: "The track fills with primary; the thumb slides 16 and shrinks to 22×18, so 1px of track shows around it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        hoverRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {}, pseudo-states: [.hover] }
+          }
+          cell2 = text { contents: "The off track darkens one step; the thumb stays as it is.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        onHoverRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "on hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {on: .true}, pseudo-states: [.hover] }
+          }
+          cell2 = text { contents: "Primary darkens one step.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        focusVisibleRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "focus-visible", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {}, pseudo-states: [.focus] }
+          }
+          cell2 = text { contents: "A 2px outline 2px off the track, at once.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        ariaInvalidRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "aria-invalid", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {invalid: .true} }
+          }
+          cell2 = text { contents: "Off, the track and thumb take a red ring; the error says why.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        disabledRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "disabled", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {disabled: .true} }
+          }
+          cell2 = text { contents: "Fades to 60% with its label, once; stays focusable so a tooltip can say why.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+        readOnlyRow = frame {
+          width: 896px,
+          padding: [25px, 0px, 24px, 0px],
+          border: {color: colors.colors.border, width: 1px, sides: [.top]},
+          layout: {direction: .row, item-gap: 48px, align-items: .center},
+          children: [name, cell1, cell2],
+
+          name = frame {
+            width: 160px,
+            layout: {direction: .row},
+            children: [chip],
+
+            chip = frame {
+              padding: [2px, 6px],
+              corner-radius: 4px,
+              fill: colors.colors.muted,
+              border: {color: colors.colors.hairline, width: 1px},
+              layout: {direction: .row},
+              children: [label],
+
+              label = text { contents: "read-only", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+            }
+          }
+          cell1 = frame {
+            width: 176px,
+            layout: {direction: .row},
+            children: [sample],
+
+            sample = frame : samples.SwitchState { props: {on: .true, readOnly: .true} }
+          }
+          cell2 = text { contents: "Full strength; it cannot change, and the pointer stays an arrow.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
     }
   }
 }
 
 @with-context(appearance=dark)
 dark = frame {
-  left: 1040px,
-  top: 0px,
-  width: 960px,
-  fill: colors.colors.background,
-  padding: [80px, 80px],
-  layout: {direction: .column, item-gap: 80px},
-  children: [intro, sizesGroup, statesGroup, inContextGroup],
+  left: 1122px,
+  top: 736px,
+  width: 1026px,
+  fill: colors.colors.card,
+  border: {color: colors.colors.border, width: 1px},
+  corner-radius: 24px,
+  padding: [65px, 65px],
+  layout: {direction: .column, item-gap: 32px},
+  children: [heading, sizesSection, contentSection, statesSection],
 
-  intro = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 12px},
-    children: [title, lead, demo],
+  heading = frame {
+    width: 896px,
+    layout: {direction: .row, align-items: .center},
+    children: [mode, facts],
 
-    title = text { contents: "Switch", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h3, font-style: roles.font-styles.h3 }
-    lead = text { contents: "A setting that turns on or off and takes effect at once.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-    demo = frame : switchDemo.SwitchDemo { width: 100% }
+    mode = text { contents: "Dark", width: 448px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h2, line-height: roles.line-heights.h2, letter-spacing: 0%, font-style: "Regular" }
+    facts = text { contents: "2 sizes · label, description, error · 8 states", width: 448px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular", align: .right }
   }
+  sizesSection = frame {
+    width: 896px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  sizesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, sizesSection],
+    title = text { contents: "Sizes", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 896px,
+      layout: {direction: .column},
+      children: [columns, defaultRow, smRow],
 
-    label = text { contents: "SIZES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    sizesSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [note, example],
+      columns = frame {
+        width: 896px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      note = text { contents: "The default switch is 40×20, the height of a label's line.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchSizes.SwitchSizes { width: 100% }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Size", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      defaultRow = frame {
+        width: 896px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "default", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchSample { props: {sample: "default"} }
+        }
+        cell2 = text { contents: "40×20; the thumb 24×20 off, 22×18 on.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      smRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "sm", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 96px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchSample { props: {sample: "sm"} }
+        }
+        cell2 = text { contents: "32×16; the thumb 20×16 off, 18×14 on. Beside a label it sits 2 down.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  contentSection = frame {
+    width: 896px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  statesGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, invalidSection, disabledSection, readOnlySection],
+    title = text { contents: "Content", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 896px,
+      layout: {direction: .column},
+      children: [columns, labelRow, descriptionRow, smallRow, invalidRow],
 
-    label = text { contents: "STATES", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    invalidSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 896px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "Invalid", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "An invalid switch draws its ring in red while it is off.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchInvalid.SwitchInvalid { width: 100% }
-    }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
 
-    disabledSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          label = text { contents: "Case", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
 
-      heading = text { contents: "Disabled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "A disabled switch fades with its label, nobody can change it, and a form leaves it out.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchDisabled.SwitchDisabled { width: 100% }
-    }
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
 
-    readOnlySection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          label = text { contents: "Detail", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      labelRow = frame {
+        width: 896px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
 
-      heading = text { contents: "Read-only", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "readOnly shows a value someone else controls.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchReadonly.SwitchReadOnly { width: 100% }
+        name = text { contents: "Label", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {on: .true} }
+        }
+        cell2 = text { contents: "FieldLabel around the switch, 8 apart; the whole row is the hit area.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      descriptionRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Description", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchSample { props: {sample: "description"} }
+        }
+        cell2 = text { contents: "FieldDescription lines up with the label's text: 48 in, or 40 beside an sm switch.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      smallRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Small", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchSample { props: {sample: "small"} }
+        }
+        cell2 = text { contents: "size=\"sm\" beside a label: 2 down, so it centres on the first line.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      invalidRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = text { contents: "Invalid", width: 160px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Medium" }
+        cell1 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchSample { props: {sample: "invalid"} }
+        }
+        cell2 = text { contents: "FieldError lines up the same way, with its mark.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
+  statesSection = frame {
+    width: 896px,
+    padding: [0px, 0px, 0px, 0px],
+    layout: {direction: .column, item-gap: 24px},
+    children: [title, table],
 
-  inContextGroup = frame {
-    width: 800px,
-    layout: {direction: .column, item-gap: 40px},
-    children: [label, settingsSection, controlledSection],
+    title = text { contents: "States", width: 896px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h4, line-height: roles.line-heights.h4, letter-spacing: 0%, font-style: "Regular" }
+    table = frame {
+      width: 896px,
+      layout: {direction: .column},
+      children: [columns, offRow, onRow, hoverRow, onHoverRow, focusVisibleRow, ariaInvalidRow, disabledRow, readOnlyRow],
 
-    label = text { contents: "IN CONTEXT", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.overline, font-style: roles.font-styles.overline }
-    settingsSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+      columns = frame {
+        width: 896px,
+        padding: [0px, 0px, 17px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.bottom]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [column1, column2, column3],
 
-      heading = text { contents: "Settings list", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "For a list of settings, put the label and a FieldDescription in a FieldContent and the switch after it in a horizontal Field.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchSettings.SwitchSettings { width: 100% }
-    }
+        column1 = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [label],
 
-    controlledSection = frame {
-      width: 800px,
-      layout: {direction: .column, item-gap: 12px},
-      children: [heading, note, example],
+          label = text { contents: "State", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column2 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [label],
 
-      heading = text { contents: "Controlled", width: 800px, fill: colors.colors.foreground, font-family: "Inter Variable", font-size: roles.font-sizes.h6, font-style: roles.font-styles.h6 }
-      note = text { contents: "Pass checked and onCheckedChange to hold the state yourself, when the page reacts to it at once.", width: 800px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, font-style: roles.font-styles.body-sm }
-      example = frame : switchControlled.SwitchControlled { width: 100% }
+          label = text { contents: "Example", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+        column3 = frame {
+          width: 320px,
+          layout: {direction: .row},
+          children: [label],
+
+          label = text { contents: "What changes", fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.label, line-height: roles.line-heights.label, letter-spacing: 0%, font-style: "Regular" }
+        }
+      }
+      offRow = frame {
+        width: 896px,
+        padding: [24px, 0px, 24px, 0px],
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "off", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {} }
+        }
+        cell2 = text { contents: "A gray track holds the soft thumb flush: 24 wide, the track's full height.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      onRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "on", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {on: .true} }
+        }
+        cell2 = text { contents: "The track fills with primary; the thumb slides 16 and shrinks to 22×18, so 1px of track shows around it.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      hoverRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {}, pseudo-states: [.hover] }
+        }
+        cell2 = text { contents: "The off track darkens one step; the thumb stays as it is.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      onHoverRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "on hover", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {on: .true}, pseudo-states: [.hover] }
+        }
+        cell2 = text { contents: "Primary darkens one step.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      focusVisibleRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "focus-visible", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {}, pseudo-states: [.focus] }
+        }
+        cell2 = text { contents: "A 2px outline 2px off the track, at once.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      ariaInvalidRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "aria-invalid", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {invalid: .true} }
+        }
+        cell2 = text { contents: "Off, the track and thumb take a red ring; the error says why.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      disabledRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "disabled", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {disabled: .true} }
+        }
+        cell2 = text { contents: "Fades to 60% with its label, once; stays focusable so a tooltip can say why.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
+      readOnlyRow = frame {
+        width: 896px,
+        padding: [25px, 0px, 24px, 0px],
+        border: {color: colors.colors.border, width: 1px, sides: [.top]},
+        layout: {direction: .row, item-gap: 48px, align-items: .center},
+        children: [name, cell1, cell2],
+
+        name = frame {
+          width: 160px,
+          layout: {direction: .row},
+          children: [chip],
+
+          chip = frame {
+            padding: [2px, 6px],
+            corner-radius: 4px,
+            fill: colors.colors.muted,
+            border: {color: colors.colors.hairline, width: 1px},
+            layout: {direction: .row},
+            children: [label],
+
+            label = text { contents: "read-only", fill: colors.colors.foreground, font-family: "Paper Mono", font-size: roles.font-sizes.code, line-height: roles.line-heights.code, letter-spacing: 0%, font-style: "Medium" }
+          }
+        }
+        cell1 = frame {
+          width: 176px,
+          layout: {direction: .row},
+          children: [sample],
+
+          sample = frame : samples.SwitchState { props: {on: .true, readOnly: .true} }
+        }
+        cell2 = text { contents: "Full strength; it cannot change, and the pointer stays an arrow.", width: 320px, fill: colors.colors.muted-foreground, font-family: "Inter Variable", font-size: roles.font-sizes.body-sm, line-height: roles.line-heights.body-sm, letter-spacing: 0%, font-style: "Regular" }
+      }
     }
   }
 }

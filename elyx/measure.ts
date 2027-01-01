@@ -2,6 +2,7 @@
  * Elyx has no layout while the code runs, so every element measures 100 by 20, and
  * Recharts drew each chart at that size. This hands a chart the size its classes ask
  * for (h-76, w-60, max-w-xl), and 448 pixels across, 16 by 9, when they ask for none.
+ * Slider places its thumb by the size of its track, so the track gets its size too.
  * Every other element keeps the size Elyx gives it.
  */
 const WIDTHS: Record<string, number> = { xs: 320, sm: 384, md: 448, lg: 512, xl: 576, "2xl": 672 }
@@ -41,6 +42,37 @@ function chartSize(target: Element) {
   }
   width ||= WIDTHS.md
   return { width, height: height ? height - above : Math.round((width * 9) / 16) }
+}
+
+/** The track's and the thumb's size, from the slider's classes. */
+function sliderSize(target: Element) {
+  const slot = target.getAttribute("data-slot")
+  if (slot === "slider-thumb") return { width: 20, height: 20 }
+  if (slot !== "slider-control") return null
+  const size = { width: 0, height: 0 }
+  for (let node: Element | null = target.parentElement; node; node = node.parentElement) {
+    const classes = String(node.getAttribute("class") ?? "").split(/\s+/)
+    const max = classes.map((name) => /^max-w-(\w+)$/.exec(name)).find((match) => match && match[1] in WIDTHS)
+    size.width ||= pixels(classes, "w") || (max ? WIDTHS[max[1]] : 0)
+    size.height ||= pixels(classes, "h")
+  }
+  return { width: size.width || WIDTHS.md, height: size.height || 160 }
+}
+
+let measuring = false
+/**
+ * The root passes its first element here. Elyx's element class can only be reached
+ * from a drawn element, and refs run in order, so this is in place before a slider measures.
+ */
+export function measureFrom(element: Element | null) {
+  if (!element || measuring) return
+  measuring = true
+  const elements = Object.getPrototypeOf(element)
+  const getRect = elements.getBoundingClientRect
+  elements.getBoundingClientRect = function (this: Element) {
+    const size = sliderSize(this)
+    return size ? { ...size, x: 0, y: 0, top: 0, left: 0, right: size.width, bottom: size.height } : getRect.call(this)
+  }
 }
 
 // Recharts asks for an element's style right before it reads the size, and Elyx's own

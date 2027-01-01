@@ -184,3 +184,33 @@ span.inline-grid > [data-slot="date-input-segment"] {
 [data-disabled] ~ [data-slot="label"] {
   opacity: 0.6;
 }
+
+/* A range's fill starts at its first thumb. Elyx left it at the start of the track. */
+[data-slot="slider"][data-orientation="horizontal"]:has([data-slot="slider-thumb"] ~ [data-slot="slider-thumb"]) [data-slot="slider-range"] {
+  inset-inline-start: 0 !important;
+  margin-inline-start: var(--start-position);
+}
+
+/* A mixed checkbox kept the check and hid the dash. */
+[data-slot="checkbox"][data-indeterminate] svg:first-child {
+  display: none;
+}
+[data-slot="checkbox"][data-indeterminate] svg:last-child {
+  display: block;
+}
+
+/* A horizontal Radio Group wraps its legend onto a line of its own, and Elyx kept
+   one line, so the legend was squeezed beside the choices. A grid gives it the first row. */
+[data-slot="radio-group"][data-orientation="horizontal"]:has([data-slot="field-legend"]) {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+}
+[data-slot="radio-group"][data-orientation="horizontal"] > [data-slot="field-legend"] {
+  grid-column: 1 / -1;
+}
+
+/* Choices with a description kept the smaller gap of a plain list. */
+:is([data-slot="radio-group"], [data-slot="checkbox-group"]):has([data-slot="field-description"]) {
+  gap: 1rem;
+}
